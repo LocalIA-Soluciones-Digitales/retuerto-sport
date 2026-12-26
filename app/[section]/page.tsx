@@ -2,14 +2,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClubInfo } from '../../components/club-info';
 import { AnnouncementGrid, FormBadges, Heading, StatTiles } from '../../components/content';
-import { ClubMark } from '../../components/club-mark';
 import { Fixtures, LeagueFilter } from '../../components/filters';
 import { Compare } from '../../components/compare';
 import { InstallGuide } from '../../components/install';
 import { Leaderboards, PlayerDirectory } from '../../components/leaders';
 import { SettingsPanel } from '../../components/preferences';
 import { clubPlayers, playerRows } from '../../lib/players';
-import { crest } from '../../lib/branding';
+import { crest, heroPhoto } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
 import type { ClubData } from '../../lib/models';
 import { average, percent, teamStats } from '../../lib/stats';
@@ -110,10 +109,7 @@ export default async function Section({ params, searchParams }: Props) {
   const rows = section === 'jugadores' || section === 'comparar' ? playerRows(clubPlayers(data)) : [];
   const summaries = section === 'equipos' ? teamSummaries(data) : [];
   return <>
-    <div className={section === 'club' ? 'page-intro club-intro' : 'page-intro'}>
-      {section === 'club' && <ClubMark crest={crest?.src ?? null} size={52} />}
-      <div><h1>{title}</h1><p>{description}</p></div>
-    </div>
+    {section !== 'club' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && (data.categories.length ? data.categories.map(category => {
       const teams = data.teams.filter(team => team.categoryId === category.id);
       if (!teams.length) return null;
@@ -130,6 +126,7 @@ export default async function Section({ params, searchParams }: Props) {
     {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
     {section === 'comparar' && <Compare key={initialCompare.join(',')} players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} initial={initialCompare} />}
-    {section === 'club' && <ClubInfo />}
+    {section === 'club' && <ClubInfo crest={crest?.src ?? null} photo={heroPhoto?.src ?? '/campo.webp'} teamCount={data.teams.length}
+      categories={data.categories.filter(category => data.teams.some(team => team.categoryId === category.id)).map(category => category.name)} />}
   </>;
 }

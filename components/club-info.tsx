@@ -1,45 +1,117 @@
-import { ArrowUpRight, Landmark, Mail, MapPin, Share2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { ClubMark } from './club-mark';
+import styles from './club-info.module.css';
 
-const socials = [
-  ['Facebook', 'https://www.facebook.com/pages/category/Amateur-Sports-Team/SD-Retuerto-Sport-111348787135020/'],
+// Fuentes: sdretuertosport.es (historia e instalaciones) y Wikipedia. Solo datos en los que coinciden.
+const timeline = [
+  ['1923', 'Nace el club del barrio', 'Se funda la Sociedad Deportiva Retuerto Sport, ligada al barrio de Retuerto, en Barakaldo. Durante más de ocho décadas compite en las categorías regionales de Bizkaia.'],
+  ['2009', 'Campeón de División de Honor', 'El primer equipo gana la División de Honor de Bizkaia y consigue el primer ascenso de su historia a Tercera División.'],
+  ['2009/10', 'Debut en categoría nacional', 'Primera temporada del club en Tercera División, compitiendo con los equipos más fuertes de Euskadi.'],
+  ['2012/13', 'Segundo ascenso', 'Subcampeón de liga y vencedor de la promoción: el Retuerto vuelve a Tercera División.'],
+  ['2023', 'Cien años de fútbol', 'El club cumple un siglo desde su fundación, con la cantera como seña de identidad.'],
+] as const;
+
+const alumni = [
+  ['Javier Luke', 'Debutó en categoría regional con el Retuerto y llegó a Primera División.'],
+  ['Jabo', 'Javier Sa Pasarin. De Ibarreta a Primera División.'],
+  ['Iñaki Lafuente', 'Portero formado en la base del club. Dio el salto a la cantera del Athletic Club.'],
+] as const;
+
+const links = [
+  ['Web oficial', 'https://www.sdretuertosport.es/'],
   ['Instagram', 'https://www.instagram.com/sdretuertosport/'],
+  ['Facebook', 'https://www.facebook.com/pages/category/Amateur-Sports-Team/SD-Retuerto-Sport-111348787135020/'],
   ['X', 'https://x.com/SDRetuertoSport'],
 ] as const;
 
-export function ClubInfo() {
-  return <div className="settings-grid club-info">
-    <section className="panel">
-      <h2><Landmark aria-hidden="true" size={21} /> Historia</h2>
-      <p>Fundada en <strong>1923</strong>, la Sociedad Deportiva Retuerto Sport está ligada al barrio de Retuerto, en Barakaldo. En 2023 cumplió un siglo de historia.</p>
-      <p>El club debutó en Tercera División en la temporada 2009/10 y volvió a ascender en la 2012/13. Su fútbol base formó a jugadores como el portero Iñaki Lafuente, que después pasó a la cantera del Athletic Club.</p>
-      <p><a href="https://www.sdretuertosport.es/historia">Historia en la web del club</a></p>
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Campo+de+f%C3%BAtbol+de+Ibarreta+Jose+Vara+Kalea+2+Barakaldo';
+
+export function ClubInfo({ crest, photo, teamCount, categories }: { crest: string | null; photo: string; teamCount: number; categories: string[] }) {
+  const years = new Date().getFullYear() - 1923;
+  return <div className={styles.page}>
+    <header className={styles.hero} style={{ '--club-photo': `url("${photo}")` } as React.CSSProperties}>
+      <div className={styles.heroInner}>
+        <p className={styles.eyebrow}><ClubMark crest={crest} size={34} /> Sociedad Deportiva · Barakaldo, Bizkaia</p>
+        <h1 className={styles.heroTitle}>Un siglo de fútbol <em>en Retuerto.</em></h1>
+        <p className={styles.heroLead}>Desde 1923, el club del barrio. Rojiblanco, de cantera y con casa en Ibarreta.</p>
+      </div>
+      <dl className={styles.facts}>
+        <div><dt>Fundación</dt><dd>1923</dd></div>
+        <div><dt>Años de historia</dt><dd>{years}</dd></div>
+        <div><dt>Equipos esta temporada</dt><dd>{teamCount}</dd></div>
+        <div><dt>Aforo de Ibarreta</dt><dd>822</dd></div>
+      </dl>
+    </header>
+
+    <section className={styles.section} aria-labelledby="historia">
+      <div className={styles.sectionHead}>
+        <p className={styles.kicker}>01 · Historia</p>
+        <h2 id="historia">De los campos regionales <em>a Tercera División</em></h2>
+      </div>
+      <ol className={styles.timeline}>
+        {timeline.map(([year, title, text]) => <li key={year}>
+          <span className={styles.year}>{year}</span>
+          <div><h3>{title}</h3><p>{text}</p></div>
+        </li>)}
+      </ol>
     </section>
-    <section className="panel">
-      <h2><MapPin aria-hidden="true" size={21} /> Instalaciones</h2>
-      <p><strong>Campo de fútbol de Ibarreta</strong></p>
-      <address>Jose Vara Kalea, 2<br />48903 Barakaldo, Bizkaia</address>
-      <p>El campo es de césped artificial y tiene un aforo de 822 personas, según la ficha del club.</p>
-      <p><a href="https://www.sdretuertosport.es/instalaciones">Ficha y ubicación de Ibarreta</a></p>
-    </section>
-    <section className="panel">
-      <h2><Mail aria-hidden="true" size={21} /> Contacto</h2>
-      <p>Horario de atención de lunes a viernes, de 18:00 a 20:00.</p>
-      <ul className="club-contacts">
-        <li><a href="mailto:retuertosport@hotmail.com">retuertosport@hotmail.com</a></li>
-        <li>Fútbol federado <a href="tel:+34665710582">665 71 05 82</a></li>
-        <li>Fútbol escolar <a href="tel:+34688617190">688 61 71 90</a></li>
+
+    <section className={styles.section} aria-labelledby="cantera">
+      <div className={styles.sectionHead}>
+        <p className={styles.kicker}>02 · Cantera</p>
+        <h2 id="cantera">Formamos <em>futbolistas</em></h2>
+        <p className={styles.sectionLead}>{teamCount} equipos federados{categories.length ? `: ${categories.join(', ').toLowerCase()}` : ''}. Del barrio han salido jugadores que llegaron a lo más alto.</p>
+      </div>
+      <ul className={styles.alumni}>
+        {alumni.map(([name, text], index) => <li key={name}>
+          <span className={styles.alumniIndex}>{String(index + 1).padStart(2, '0')}</span>
+          <h3>{name}</h3><p>{text}</p>
+        </li>)}
       </ul>
-      <p><a href="https://www.sdretuertosport.es/contacto">Formulario de contacto del club</a></p>
+      <div className={styles.kit}>
+        <span className={styles.stripes} aria-hidden />
+        <div><h3>Los colores</h3><p>Camiseta a rayas verticales rojas y blancas, pantalón y medias negras.</p></div>
+      </div>
     </section>
-    <section className="panel">
-      <h2><Share2 aria-hidden="true" size={21} /> Enlaces oficiales</h2>
-      <ul className="club-links">
-        {[['Web oficial', 'https://www.sdretuertosport.es/'], ...socials].map(([name, url]) =>
-          <li key={name}><a href={url}>{name}<ArrowUpRight aria-hidden="true" size={15} /></a></li>
-        )}
-      </ul>
-      <p>Número de registro deportivo <strong>CD0000434</strong>.</p>
-      <p><a href="https://www.euskadi.eus/gobierno-vasco/-/entidad/s-d-retuerto-sport/">Registro de Entidades Deportivas de Euskadi</a></p>
+
+    <section className={styles.section} aria-labelledby="ibarreta">
+      <div className={styles.sectionHead}>
+        <p className={styles.kicker}>03 · Instalaciones</p>
+        <h2 id="ibarreta">Campo de <em>Ibarreta</em></h2>
+      </div>
+      <div className={styles.venue}>
+        <div className={styles.venuePhoto} style={{ backgroundImage: `url("${photo}")` }} role="img" aria-label="Campo de fútbol de Ibarreta" />
+        <div>
+          <dl className={styles.specs}>
+            <div><dt>Superficie</dt><dd>Césped artificial</dd></div>
+            <div><dt>Terreno de juego</dt><dd>98 × 58 m</dd></div>
+            <div><dt>Aforo</dt><dd>822 personas</dd></div>
+            <div><dt>Titularidad</dt><dd>Federación Vizcaína de Fútbol</dd></div>
+          </dl>
+          <address className={styles.address}>Jose Vara Kalea, 2<br />48903 Barakaldo, Bizkaia</address>
+          <a className={styles.textLink} href={mapsUrl}>Cómo llegar <ArrowUpRight size={16} aria-hidden /></a>
+        </div>
+      </div>
+    </section>
+
+    <section className={styles.section} aria-labelledby="contacto">
+      <div className={styles.sectionHead}>
+        <p className={styles.kicker}>04 · Contacto</p>
+        <h2 id="contacto">Habla <em>con el club</em></h2>
+        <p className={styles.sectionLead}>Atención de lunes a viernes, de 18:00 a 20:00.</p>
+      </div>
+      <div className={styles.contact}>
+        <dl className={styles.specs}>
+          <div><dt>Correo</dt><dd><a href="mailto:retuertosport@hotmail.com">retuertosport@hotmail.com</a></dd></div>
+          <div><dt>Fútbol federado</dt><dd><a href="tel:+34665710582">665 71 05 82</a></dd></div>
+          <div><dt>Fútbol escolar</dt><dd><a href="tel:+34688617190">688 61 71 90</a></dd></div>
+          <div><dt>Formulario</dt><dd><a href="https://www.sdretuertosport.es/contacto">sdretuertosport.es/contacto</a></dd></div>
+        </dl>
+        <ul className={styles.links}>
+          {links.map(([name, url]) => <li key={name}><a href={url}>{name}<ArrowUpRight size={18} aria-hidden /></a></li>)}
+        </ul>
+      </div>
+      <p className={styles.registry}>Entidad inscrita en el <a href="https://www.euskadi.eus/gobierno-vasco/-/entidad/s-d-retuerto-sport/">Registro de Entidades Deportivas de Euskadi</a> con el número CD0000434.</p>
     </section>
   </div>;
 }
