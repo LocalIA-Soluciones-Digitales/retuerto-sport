@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowUpRight, GitCompareArrows } from 'lucide-react';
 import { FormBadges, Heading, MatchCard, MatchGrid, MatchList, ScorersTable, Standings, StatTiles } from '../../../components/content';
 import { Bars, Crest, Dorsal, LeaderCards, Roster, teamLeaders } from '../../../components/players';
 import { Favorite } from '../../../components/preferences';
+import { BadgeList, CalendarButton, GoalsChart, PointsChart, ResultBar, SeasonStrip } from '../../../components/visual';
+import { badges, timeline } from '../../../lib/insights';
 import { getClubData } from '../../../lib/club';
 import { dateLabel } from '../../../lib/dates';
 import { categories as categoryInfo } from '../../../lib/fvf/teams';
@@ -141,14 +143,16 @@ export default async function Detail({ params }: Props) {
     ? `https://www.fvf-bff.eus/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=${team.fvf.teamCode}&codgrupo=${competition.fvf.groupCode}`
     : null;
   const best = stats.biggestWin ? goalsOf(stats.biggestWin) : null;
+  const line = timeline(matches);
+  const medals = badges(matches, stats);
   const teamGoals = goalBuckets(players.flatMap(player => player.appearances), matchMinutes(team));
   const hasGoalMinutes = teamGoals.some(bucket => bucket.goals > 0);
 
   return <><Link className="back" href="/equipos"><ArrowLeft size={17} /> Equipos</Link>
-    <div className="page-intro detail-intro"><div><h1>{team.name}</h1><p>{caption || 'Competición por confirmar'}</p></div><Favorite team={team} /></div>
+    <div className="page-intro detail-intro"><div><h1>{team.name}</h1><p>{caption || 'Competición por confirmar'}</p></div><div className="detail-actions">{pending.some(match => match.date) && <CalendarButton team={team} />}<Favorite team={team} /></div></div>
 
     <nav className="subnav" aria-label="Secciones del equipo">
-      <a href="#resumen">Resumen</a><a href="#partidos">Partidos</a>{team.playerStats && <a href="#plantilla">Plantilla</a>}<a href="#clasificacion">Clasificación</a>
+      <a href="#resumen">Resumen</a>{line.length > 0 && <a href="#temporada">Temporada</a>}<a href="#partidos">Partidos</a>{team.playerStats && <a href="#plantilla">Plantilla</a>}<a href="#clasificacion">Clasificación</a>
     </nav>
 
     <section className="block anchor" id="resumen">
@@ -164,6 +168,23 @@ export default async function Detail({ params }: Props) {
       ]} />
       {stats.form.length > 0 && <p className="form-line">Últimos partidos: <FormBadges form={stats.form} /></p>}
     </section>
+
+    {line.length > 0 && <section className="block anchor" id="temporada">
+      <Heading title="La temporada de un vistazo" />
+      <SeasonStrip points={line} />
+      <div className="chart-grid">
+        <PointsChart points={line} />
+        <GoalsChart points={line} />
+      </div>
+      <div className="split panel">
+        <div><h3 className="panel-title">En casa</h3><ResultBar won={stats.home.won} drawn={stats.home.drawn} lost={stats.home.lost} labels /></div>
+        <div><h3 className="panel-title">Fuera</h3><ResultBar won={stats.away.won} drawn={stats.away.drawn} lost={stats.away.lost} labels /></div>
+      </div>
+    </section>}
+
+    {stats.played > 0 && <section className="block"><Heading title="Logros del equipo" />
+      <BadgeList items={medals} empty="Todavía no hay logros. ¡El primero está a la vuelta de la esquina!" />
+    </section>}
 
     {pending[0] && <section className="block"><Heading title="Próximo partido" /><div className="match-grid"><MatchCard match={pending[0]} showTeam={false} /></div></section>}
     <section className="block anchor" id="partidos"><Heading title="Resultados" href={`/partidos?estado=resultados&equipo=${team.id}`} action="Ver en la agenda" /><MatchGrid matches={finished} teams={data.teams} showTeam={false} empty="Todavía no hay resultados." /></section>

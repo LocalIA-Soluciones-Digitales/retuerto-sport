@@ -6,6 +6,7 @@ import { formLabel, formShort, resultFor } from '../lib/stats';
 import { Favorite } from './preferences';
 import { Crest } from './players';
 import { playerUrl } from '../lib/players';
+import { categoryColor } from '../lib/insights';
 
 export const statusNames = { scheduled: 'Programado', postponed: 'Aplazado', finished: 'Finalizado', pending: 'Pendiente' };
 
@@ -24,7 +25,7 @@ export function MatchCard({ match, team, showTeam = true }: { match: Match; team
   const result = resultFor(match);
   return <article className="match-card">
     <div className="match-meta">
-      <span>{showTeam && team ? <Link href={`/equipos/${team.id}`}>{team.name}</Link> : null}{showTeam && team ? ' · ' : ''}Jornada {match.round}</span>
+      <span style={team ? { '--cat': categoryColor[team.categoryId] } as React.CSSProperties : undefined}>{showTeam && team ? <Link href={`/equipos/${team.id}`}><span className="cat-dot" />{team.name}</Link> : null}{showTeam && team ? ' · ' : ''}Jornada {match.round}</span>
       {result ? <span className={`status result-${result}`}>{formLabel[result]}</span> : <span className={`status ${match.status}`}>{statusNames[match.status]}</span>}
     </div>
     <div className="match-main">
@@ -56,7 +57,7 @@ export function MatchList({ matches, teams }: { matches: Match[]; teams: Team[] 
       const result = resultFor(match);
       return <li key={match.id}>
         <span className="agenda-time">{match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : '--:--'}</span>
-        <span className="agenda-team">{team ? <Link href={`/equipos/${team.id}`}>{team.name}</Link> : null}</span>
+        <span className="agenda-team" style={team ? { '--cat': categoryColor[team.categoryId] } as React.CSSProperties : undefined}>{team ? <Link href={`/equipos/${team.id}`}><span className="cat-dot" />{team.name}</Link> : null}</span>
         <span className="agenda-match"><span className={match.clubSide === 'home' ? 'club-name' : undefined}>{match.home}</span> <b>{match.score ? `${match.score.home}-${match.score.away}` : 'vs'}</b> <span className={match.clubSide === 'away' ? 'club-name' : undefined}>{match.away}</span></span>
         <span className="agenda-venue">{match.venue}</span>
         {result ? <span className={`form-dot result-${result}`} title={formLabel[result]}>{formShort[result]}</span> : <span className={`status ${match.status}`}>{statusNames[match.status]}</span>}
