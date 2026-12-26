@@ -13,7 +13,7 @@ insert into retuerto.ajustes (clave, valor, descripcion) values
   ('fisio.dias_max', '30', 'Días hacia delante que se pueden reservar'),
   ('fisio.horas_cancelacion', '24', 'Horas mínimas para que una familia cancele su cita'),
   ('fisio.confirmacion_automatica', 'true', 'true = las citas del portal quedan confirmadas; false = la fisio las confirma'),
-  ('pagos.instrucciones', '"Si prefieres no pagar online, puedes pagar en la oficina del club (Ibarreta) en efectivo o con Bizum. Indica el concepto y el nombre del jugador."', 'Texto para las familias en Pagos')
+  ('pagos.instrucciones', '"Si prefieres no pagar online, pregunta en el club cómo hacerlo e indica el concepto y el nombre del jugador."', 'Texto para las familias en Pagos')
 on conflict (clave) do nothing;
 
 insert into retuerto.cuentas (nombre, tipo, orden) values
@@ -46,11 +46,13 @@ insert into retuerto.categorias_contables (nombre, tipo, clave, orden) values
   ('Otros gastos', 'gasto', 'otros_gastos', 12)
 on conflict (clave) do nothing;
 
-insert into retuerto.fisio_tipos (nombre, minutos, color, orden) values
+insert into retuerto.fisio_tipos (nombre, minutos, color, orden)
+select v.* from (values
   ('Valoración', 45, '#7a1f3d', 1),
   ('Tratamiento', 30, '#1f5f7a', 2),
   ('Seguimiento', 20, '#2f7a1f', 3),
-  ('Readaptación', 45, '#8a5a00', 4);
+  ('Readaptación', 45, '#8a5a00', 4)) as v(nombre, minutos, color, orden)
+where not exists (select 1 from retuerto.fisio_tipos t where t.nombre = v.nombre);
 
 insert into retuerto.espacios (nombre, tipo, divisible, orden) values
   ('Campo de Ibarreta', 'campo', true, 1),
