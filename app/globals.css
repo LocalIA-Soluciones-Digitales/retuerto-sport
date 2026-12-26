@@ -1210,3 +1210,7 @@ html.scrolled .header { box-shadow: 0 10px 30px -18px rgb(58 5 18 / .8); }
 
 /* Pie */
 .footer { background: var(--club-ink) !important; }
+
+/* Clasificaciones: escudo junto al nombre de cada equipo */
+.standing-club { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.standing-club > .crest-img, .standing-club > .crest { flex: none; }

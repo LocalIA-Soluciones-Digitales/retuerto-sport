@@ -100,7 +100,7 @@ export function Standings({ rows, caption }: { rows: Standing[]; caption: string
   return <div className="table-wrap" tabIndex={0} role="region" aria-label={caption}><table><caption>{caption}</caption>
     <thead><tr>{columns.map(([short, full]) => <th key={short} scope="col" title={full}>{short}</th>)}</tr></thead>
     <tbody>{rows.map(row => <tr key={`${row.position}-${row.club}`} className={row.teamId ? 'highlight' : undefined}>
-      <td>{row.position}</td><th scope="row">{row.teamId ? <Link href={`/equipos/${row.teamId}`}>{row.club}</Link> : row.club}</th><td><strong>{row.points}</strong></td><td>{row.played}</td><td>{row.won}</td><td>{row.drawn}</td><td>{row.lost}</td><td>{row.for}</td><td>{row.against}</td><td>{row.for - row.against > 0 ? '+' : ''}{row.for - row.against}</td>
+      <td>{row.position}</td><th scope="row"><span className="standing-club"><Crest name={row.club} club={Boolean(row.teamId)} size={26} />{row.teamId ? <Link href={`/equipos/${row.teamId}`}>{row.club}</Link> : <span>{row.club}</span>}</span></th><td><strong>{row.points}</strong></td><td>{row.played}</td><td>{row.won}</td><td>{row.drawn}</td><td>{row.lost}</td><td>{row.for}</td><td>{row.against}</td><td>{row.for - row.against > 0 ? '+' : ''}{row.for - row.against}</td>
       {hasForm && <td><FormBadges form={row.form} /></td>}
     </tr>)}</tbody>
   </table></div>;
