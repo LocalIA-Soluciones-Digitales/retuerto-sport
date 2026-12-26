@@ -1,11 +1,12 @@
 /* Página «El club»: maquetación editorial, sin tarjetas ni redondeos. */
 .page {
-  --club-display: var(--font-display, Georgia, "Times New Roman", serif);
+  --club-display: var(--font-display, "Arial Narrow", sans-serif);
   display: flex;
   flex-direction: column;
 }
 .page h2, .page h3 { margin: 0; }
-.page em { font-style: italic; font-weight: 400; color: var(--red); }
+.page em { font-style: normal; color: var(--red); }
+.page h2, .heroTitle, .links a { text-transform: uppercase; }
 .page dd { margin: 0; color: inherit; }
 
 /* Cabecera a sangre con foto de Ibarreta */
@@ -28,8 +29,8 @@
   font-family: var(--club-display);
   font-size: clamp(44px, 8.4vw, 104px);
   line-height: .98;
-  font-weight: 600;
-  letter-spacing: -.035em;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 .heroTitle em { color: #ff8aa1; }
 .heroLead { margin-top: 22px; max-width: 46ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; color: #f3e8ed; }
@@ -43,7 +44,7 @@
 .facts > div:nth-child(odd) { padding-right: 16px; border-right: 1px solid #ffffff24; }
 .facts > div:nth-child(even) { padding-left: 16px; }
 .facts dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #d9c4ce; }
-.facts dd { margin-top: 6px; font-family: var(--club-display); font-size: clamp(36px, 5vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -.03em; }
+.facts dd { margin-top: 6px; font-family: var(--club-display); font-size: clamp(36px, 5vw, 60px); line-height: 1; font-weight: 800; letter-spacing: 0; }
 
 /* Secciones numeradas */
 .section {
@@ -59,8 +60,8 @@
   font-family: var(--club-display);
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.02;
-  font-weight: 600;
-  letter-spacing: -.03em;
+  font-weight: 800;
+  letter-spacing: 0;
   max-width: 16ch;
 }
 .sectionLead { margin-top: 16px; max-width: 44ch; color: var(--muted); font-size: 17px; line-height: 1.55; }
@@ -74,7 +75,7 @@
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
-.year { font-family: var(--club-display); font-size: clamp(30px, 3.6vw, 44px); line-height: 1; font-weight: 600; color: var(--red); letter-spacing: -.02em; }
+.year { font-family: var(--club-display); font-size: clamp(30px, 3.6vw, 44px); line-height: 1; font-weight: 800; color: var(--red); letter-spacing: -.02em; }
 .timeline h3, .alumni h3, .kit h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
 .timeline p, .alumni p, .kit p { margin-top: 6px; color: var(--muted); line-height: 1.6; max-width: 60ch; }
 
@@ -115,7 +116,7 @@
 .links a {
   display: flex; justify-content: space-between; align-items: center;
   padding: 16px 0; border-bottom: 1px solid var(--line);
-  font-family: var(--club-display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -.02em;
+  font-family: var(--club-display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.02em;
   transition: color .2s ease, padding .2s ease;
 }
 .links a svg { color: var(--red); transition: transform .2s ease; }

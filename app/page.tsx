@@ -1,22 +1,22 @@
 import Link from 'next/link';
 import { AnnouncementGrid, FormBadges } from '../components/content';
 import { ClubMark } from '../components/club-mark';
+import { InstagramBand } from '../components/club-bar';
 import { ArrowLink, Band } from '../components/editorial';
 import { FixtureBoard, TeamBoard } from '../components/home-board';
 import boardStyles from '../components/home-board.module.css';
-import { Countdown, Porra, type PorraMatch } from '../components/live';
+import { Countdown } from '../components/live';
 import { FavoriteMatches } from '../components/preferences';
 import { Dorsal } from '../components/players';
 import { CalendarButton, MatchdayCard, PointsChart, ResultBar, SeasonStrip } from '../components/visual';
 import { isExpired } from '../lib/announcements';
 import { crest, heroPhoto } from '../lib/branding';
 import { getClubData } from '../lib/club';
-import { finishedOf, timeline, weekendMatches } from '../lib/insights';
-import type { FormResult } from '../lib/models';
+import { timeline, weekendMatches } from '../lib/insights';
 import { clubPlayers, leaderboard, playerUrl } from '../lib/players';
 import { homeSchedule } from '../lib/schedule';
 import { teamRows } from '../lib/team-rows';
-import { goalsOf, resultFor, teamStats } from '../lib/stats';
+import { teamStats } from '../lib/stats';
 
 export const revalidate = 3600;
 
@@ -25,7 +25,6 @@ export default async function Home() {
   const { matches, teams, announcements, tables, categories, competitions } = data;
   const scorers = leaderboard(clubPlayers(data), player => player.total.goals, 5);
   const { upcoming } = homeSchedule(matches);
-  const finished = finishedOf(matches);
   const weekend = weekendMatches(matches);
   const agenda = weekend.length ? weekend : upcoming.slice(0, 8);
   const atHome = agenda.filter(match => match.clubSide === 'home').length;
@@ -44,14 +43,6 @@ export default async function Home() {
 
   const rows = teamRows(data);
 
-  const teamName = (id: string) => teams.find(team => team.id === id)?.name ?? '';
-  const porraUpcoming: PorraMatch[] = weekend.slice(0, 6).map(match => ({
-    id: match.id, teamName: teamName(match.teamId), rival: match.clubSide === 'home' ? match.away : match.home, home: match.clubSide === 'home', date: match.date,
-  }));
-  const porraResults: Record<string, { result: FormResult; label: string }> = Object.fromEntries(finished.slice(-150).map(match => {
-    const { own, rival } = goalsOf(match);
-    return [match.id, { result: resultFor(match)!, label: `${teamName(match.teamId)} ${own}-${rival}` }];
-  }));
 
   return <>
     <section className={`hero-full ${boardStyles.heroCompact}`} style={{ '--hero-photo': `url("${heroImage}")` } as React.CSSProperties}>
@@ -114,8 +105,6 @@ export default async function Home() {
       </li>)}</ol>
     </Band>}
 
-    {porraUpcoming.length > 0 && <Band tone="dark" align="left" eyebrow="Para toda la familia" title="Juega a" accent="la porra" className={boardStyles.band}>
-      <div className="narrow"><Porra upcoming={porraUpcoming} results={porraResults} /></div>
-    </Band>}
+    <InstagramBand />
   </>;
 }

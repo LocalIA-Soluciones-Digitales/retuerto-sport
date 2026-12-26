@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Inter } from 'next/font/google';
+import { Barlow_Condensed, Inter } from 'next/font/google';
 import Link from 'next/link';
 import { CloudOff, FlaskConical } from 'lucide-react';
 import { Brand, Nav } from '../components/nav';
+import { Sponsors, TopBar } from '../components/club-bar';
 import { InstallBanner } from '../components/install';
 import { Motion } from '../components/motion';
 import { ClientInit } from '../components/preferences';
@@ -12,7 +13,7 @@ import { dateLabel } from '../lib/dates';
 import { staleHours } from '../lib/freshness';
 import './globals.css';
 
-const display = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const display = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -37,12 +38,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const stale = staleHours(sync);
   return <html lang="es" className={`${display.variable} ${sans.variable}`}><body>
     <a className="skip" href="#contenido">Saltar al contenido</a>
+    <TopBar />
     <header className="header"><div className="shell header-inner"><Brand crest={crest?.src ?? null} /><Nav /></div></header>
     <main className="shell main" id="contenido">
       {sync.source === 'demo' && <aside className="demo"><FlaskConical size={15} aria-hidden /><span><strong>Modo demostración.</strong> Los datos deportivos son ficticios hasta la primera sincronización con la federación (<code>npm run sync</code>).</span></aside>}
       {stale !== null && <aside className="demo"><CloudOff size={15} aria-hidden /><span><strong>Datos sin actualizar.</strong> La última actualización desde la federación fue el {dateLabel(sync.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}. Los resultados más recientes pueden faltar; se actualizará solo en cuanto vuelva a funcionar.</span></aside>}
       {children}
     </main>
+    <Sponsors />
     <footer className="footer">
       <div className="shell footer-grid">
         <div className="footer-brand">

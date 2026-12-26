@@ -1,0 +1,35 @@
+/* Partidos: calendario a la izquierda (ordenador) o desplegable (móvil) */
+.layout { display: grid; gap: 20px; }
+.aside { display: grid; gap: 10px; align-content: start; }
+.toggle {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px;
+  border: 1px solid var(--line); border-radius: var(--radius) !important; background: var(--surface); color: var(--text);
+  font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.toggle[aria-expanded=true] { border-color: var(--text); }
+.toggleRange { text-transform: none; font-family: var(--font-sans), sans-serif; font-size: 14px; letter-spacing: 0; }
+.panel { display: none; gap: 10px; }
+.open { display: grid; }
+.range { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 8px !important; background: var(--tint); }
+.range button { min-height: 36px; border-radius: var(--radius) !important; font-weight: 700; font-size: 14px; color: var(--muted); }
+.range button[aria-pressed=true] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.quick { display: flex; gap: 8px; }
+.quick button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: var(--radius) !important; font-weight: 700; font-size: 14px; }
+.quick button:hover { border-color: var(--red); color: var(--red); }
+
+.content { min-width: 0; }
+.rangeBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.rangeBar h2 { font-family: var(--font-display), sans-serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; text-transform: uppercase; line-height: 1; }
+.rangeBar h2::first-letter { text-transform: uppercase; }
+.rangeBar > button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius) !important; }
+.rangeBar > button:hover { border-color: var(--text); }
+.rangeBar h2 { order: -1; flex-basis: 100%; margin-bottom: 6px; }
+.rangeBar .clear { width: auto; display: inline-flex; gap: 6px; padding: 0 14px; margin-left: auto; font-weight: 700; font-size: 14px; }
+
+@media (min-width: 1000px) {
+  .layout { grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .aside { position: sticky; top: 90px; }
+  .toggle { display: none; }
+  .panel { display: grid; }
+  .rangeBar h2 { order: 0; flex-basis: auto; margin: 0 8px; }
+}

@@ -58,7 +58,11 @@ export function MatchList({ matches, teams }: { matches: Match[]; teams: Team[] 
       return <li key={match.id}>
         <span className="agenda-time">{match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : '--:--'}</span>
         <span className="agenda-team" style={team ? { '--cat': categoryColor[team.categoryId] } as React.CSSProperties : undefined}>{team ? <Link href={`/equipos/${team.id}`}><span className="cat-dot" />{team.name}</Link> : null}</span>
-        <span className="agenda-match"><span className={match.clubSide === 'home' ? 'club-name' : undefined}>{match.home}</span> <b>{match.score ? `${match.score.home}-${match.score.away}` : 'vs'}</b> <span className={match.clubSide === 'away' ? 'club-name' : undefined}>{match.away}</span></span>
+        <span className="agenda-match">
+          <span className={match.clubSide === 'home' ? 'agenda-side home club-name' : 'agenda-side home'}><span>{match.home}</span><Crest name={match.home} club={match.clubSide === 'home'} size={30} /></span>
+          <b className={match.score ? 'agenda-score' : 'agenda-score agenda-vs'}>{match.score ? `${match.score.home} - ${match.score.away}` : 'vs'}</b>
+          <span className={match.clubSide === 'away' ? 'agenda-side away club-name' : 'agenda-side away'}><Crest name={match.away} club={match.clubSide === 'away'} size={30} /><span>{match.away}</span></span>
+        </span>
         <span className="agenda-venue">{match.venue}</span>
         {result ? <span className={`form-dot result-${result}`} title={formLabel[result]}>{formShort[result]}</span> : <span className={`status ${match.status}`}>{statusNames[match.status]}</span>}
       </li>;
