@@ -119,7 +119,7 @@ export default async function Section({ params }: Props) {
     {section === 'clasificaciones' && <LeagueFilter competitions={data.competitions} tables={data.tables} teams={data.teams} seasons={data.seasons} />}
     {section === 'estadisticas' && <Statistics data={data} />}
     {section === 'familias' && <Families rows={teamRows(data)} categories={data.categories} />}
-    {section === 'anuncios' && (data.announcements.length ? <AnnouncementGrid announcements={data.announcements} /> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
+    {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><AnnouncementGrid announcements={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
     {section === 'comparar' && <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />}

@@ -14,7 +14,8 @@
 /* Hueco del punto: existe en todos los días para que los números queden alineados. */
 .day::after { content: ''; width: 5px; height: 5px; border-radius: 50% !important; background: transparent; }
 .day:hover { background: var(--tint); }
-.outside { color: var(--muted); opacity: .45; }
+/* Días de otro mes: atenuados con el color secundario, sin opacidad, para mantener el contraste 4,5:1 (son botones). */
+.outside { color: var(--muted); font-weight: 400; }
 .has { font-weight: 800; }
 .has::after { background: var(--brand-action); }
 .today { box-shadow: inset 0 0 0 1.5px var(--text); }
