@@ -1456,5 +1456,10 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-26T14:56:24.029Z"
+ "updatedAt": "2026-12-26T14:56:24.029Z",
+ "health": {
+  "lastOk": "2026-12-26T14:56:24.029Z",
+  "failures": 1,
+  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+ }
 }

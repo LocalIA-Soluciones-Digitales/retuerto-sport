@@ -4,9 +4,10 @@
   "updatedAt": "2026-12-26T14:56:24.029Z",
   "seasonId": "2026-27",
   "warnings": [
-   "No se ha encontrado el grupo de «HC - RETUERTO \"A\"» (código 13687). Puede no haber jugado todavía; si persiste, añade competitionCode y groupCode en config/fvf.json.",
-   "Sincronización parcial (grupos): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
-  ]
+   "No se pudo leer la lista de equipos del club; se usa la última conocida.",
+   "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  ],
+  "failures": 1
  },
  "seasons": [
   {
@@ -212,7 +213,7 @@
    "fvfName": "RETUERTO \"A\"",
    "categoryId": "juvenil",
    "competitionId": "sin-grupo-13690",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13690"
    }
@@ -223,7 +224,7 @@
    "fvfName": "RETUERTO \"B\"",
    "categoryId": "juvenil",
    "competitionId": "sin-grupo-13699",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13699"
    }
@@ -234,7 +235,7 @@
    "fvfName": "RETUERTO \"A\"",
    "categoryId": "cadete",
    "competitionId": "sin-grupo-13687",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13687"
    }
@@ -245,7 +246,7 @@
    "fvfName": "RETUERTO \"B\"",
    "categoryId": "cadete",
    "competitionId": "sin-grupo-13696",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13696"
    }
@@ -256,7 +257,7 @@
    "fvfName": "RETUERTO \"C\"",
    "categoryId": "cadete",
    "competitionId": "24188571",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13683"
    }
@@ -267,7 +268,7 @@
    "fvfName": "SD RETUERTO SPORT 2013 B",
    "categoryId": "infantil",
    "competitionId": "sin-grupo-25072044",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25072044"
    }
@@ -278,7 +279,7 @@
    "fvfName": "SD RETUERTO SPORT 2014 B",
    "categoryId": "infantil",
    "competitionId": "sin-grupo-25072043",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25072043"
    }
@@ -289,7 +290,7 @@
    "fvfName": "RETUERTO",
    "categoryId": "infantil",
    "competitionId": "sin-grupo-13689",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13689"
    }
@@ -300,7 +301,7 @@
    "fvfName": "RETUERTO",
    "categoryId": "infantil",
    "competitionId": "sin-grupo-13692",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13692"
    }
@@ -311,7 +312,7 @@
    "fvfName": "SD RETUERTO SPORT 2015 A",
    "categoryId": "alevin",
    "competitionId": "sin-grupo-24986412",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "24986412"
    }
@@ -322,7 +323,7 @@
    "fvfName": "SD RETUERTO SPORT 2015 B",
    "categoryId": "alevin",
    "competitionId": "sin-grupo-25175489",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25175489"
    }
@@ -333,7 +334,7 @@
    "fvfName": "SD RETUERTO SPORT 2016 A",
    "categoryId": "alevin",
    "competitionId": "sin-grupo-25039088",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25039088"
    }
@@ -344,7 +345,7 @@
    "fvfName": "SD RETUERTO SPORT 2016 B",
    "categoryId": "alevin",
    "competitionId": "sin-grupo-25186608",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25186608"
    }
@@ -355,7 +356,7 @@
    "fvfName": "SD RETUERTO SPORT 2017 A",
    "categoryId": "benjamin",
    "competitionId": "sin-grupo-25195719",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25195719"
    }
@@ -366,7 +367,7 @@
    "fvfName": "SD RETUERTO SPORT 2017 B",
    "categoryId": "benjamin",
    "competitionId": "sin-grupo-25199165",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25199165"
    }
@@ -377,7 +378,7 @@
    "fvfName": "SD RETUERTO SPORT 2018",
    "categoryId": "benjamin",
    "competitionId": "sin-grupo-25195704",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25195704"
    }
