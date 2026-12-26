@@ -103,6 +103,20 @@ export interface PlayerStat {
   ownGoals: number;
   yellow: number;
   red: number;
+  /** Dorsal más habitual. */
+  number?: number;
+  /** Partido a partido (el id coincide con Match.externalId / código de acta). */
+  appearances: PlayerAppearance[];
+}
+
+export interface PlayerAppearance {
+  matchId: string;
+  started: boolean;
+  minutes: number;
+  goals: number;
+  goalMinutes: number[];
+  yellow: number;
+  red: number;
 }
 
 export interface Announcement {

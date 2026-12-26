@@ -1,4 +1,4 @@
-import type { PlayerStat } from '../models';
+import type { PlayerAppearance, PlayerStat } from '../models';
 import type { MatchSheet, SheetCard, SheetGoal, SheetPlayer, SheetSub } from './parsers';
 import { key, personName, slugify } from './text';
 
@@ -33,6 +33,7 @@ export function clubSheetFrom(sheet: MatchSheet, side: 'home' | 'away', teamCode
 /** Agrega estadísticas por jugador a partir de las actas de un equipo. */
 export function aggregatePlayers(teamId: string, sheets: ClubSheet[], matchMinutes: number): PlayerStat[] {
   const stats = new Map<string, PlayerStat>();
+  const numbers = new Map<string, number[]>();
   for (const sheet of sheets) {
     const idByName = new Map<string, string>();
     for (const player of sheet.players) {
@@ -40,15 +41,21 @@ export function aggregatePlayers(teamId: string, sheets: ClubSheet[], matchMinut
       idByName.set(key(player.name), playerId);
       const stat = stats.get(playerId) ?? {
         teamId, playerId, name: personName(player.name),
-        called: 0, starts: 0, subIn: 0, minutes: 0, goals: 0, penaltyGoals: 0, ownGoals: 0, yellow: 0, red: 0,
+        called: 0, starts: 0, subIn: 0, minutes: 0, goals: 0, penaltyGoals: 0, ownGoals: 0, yellow: 0, red: 0, appearances: [],
       };
       stat.called += 1;
       if (player.starter) stat.starts += 1;
+      stat.appearances.push({ matchId: sheet.actaId, started: player.starter, minutes: 0, goals: 0, goalMinutes: [], yellow: 0, red: 0 });
+      if (player.number !== undefined) (numbers.get(playerId) ?? numbers.set(playerId, []).get(playerId)!).push(player.number);
       stats.set(playerId, stat);
     }
     const statFor = (name: string) => {
       const id = idByName.get(key(name));
       return id ? stats.get(id) : undefined;
+    };
+    const appearanceFor = (name: string): PlayerAppearance | undefined => {
+      const stat = statFor(name);
+      return stat?.appearances[stat.appearances.length - 1];
     };
 
     // Minutos: titulares hasta su cambio o expulsión; suplentes desde su entrada.
@@ -70,7 +77,10 @@ export function aggregatePlayers(teamId: string, sheets: ClubSheet[], matchMinut
       if (start === undefined) continue;
       const end = Math.min(left.get(k) ?? matchMinutes, matchMinutes);
       const stat = statFor(player.name);
-      if (stat) stat.minutes += Math.max(0, end - start);
+      const minutes = Math.max(0, end - start);
+      if (stat) stat.minutes += minutes;
+      const appearance = appearanceFor(player.name);
+      if (appearance) appearance.minutes = minutes;
     }
 
     for (const goal of sheet.goals) {
@@ -80,15 +90,25 @@ export function aggregatePlayers(teamId: string, sheets: ClubSheet[], matchMinut
       else {
         stat.goals += 1;
         if (goal.type === 'penalty') stat.penaltyGoals += 1;
+        const appearance = appearanceFor(goal.name);
+        if (appearance) { appearance.goals += 1; if (goal.minute !== null) appearance.goalMinutes.push(goal.minute); }
       }
     }
     for (const card of sheet.cards) {
       const stat = statFor(card.name);
       if (!stat) continue;
-      if (card.color === 'yellow') stat.yellow += 1;
-      else if (card.color === 'second-yellow') { stat.yellow += 1; stat.red += 1; }
-      else stat.red += 1;
+      const appearance = appearanceFor(card.name);
+      const yellow = card.color === 'red' ? 0 : 1;
+      const red = card.color === 'yellow' ? 0 : 1;
+      stat.yellow += yellow; stat.red += red;
+      if (appearance) { appearance.yellow += yellow; appearance.red += red; }
     }
+  }
+  for (const [playerId, list] of numbers) {
+    const counts = new Map<number, number>();
+    for (const n of list) counts.set(n, (counts.get(n) ?? 0) + 1);
+    const stat = stats.get(playerId);
+    if (stat) stat.number = [...counts].sort((a, b) => b[1] - a[1])[0][0];
   }
   return [...stats.values()].sort((a, b) => b.minutes - a.minutes || b.called - a.called || a.name.localeCompare(b.name));
 }

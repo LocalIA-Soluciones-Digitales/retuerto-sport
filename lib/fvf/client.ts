@@ -88,7 +88,10 @@ export class FvfClient {
       await sleep(60_000);
       body = await this.raw(path);
     }
-    if (body.trim() === '' || /No se ha aceptado el cookie/.test(body) && body.length < 300) {
+    const empty = body.trim() === '' || (/No se ha aceptado el cookie/.test(body) && body.length < 300);
+    // Una consulta exploratoria vacía (expectContent: false) es una respuesta válida, no un bloqueo.
+    if (empty && !expectContent) return '';
+    if (empty) {
       this.consecutiveEmpty += 1;
       if (this.consecutiveEmpty >= 3) throw new FvfThrottledError();
       return '';

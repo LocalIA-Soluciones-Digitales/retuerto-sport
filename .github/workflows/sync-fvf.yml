@@ -2,11 +2,9 @@ name: Sincronizar datos de la federación
 
 on:
   schedule:
-    # Horas en UTC. Cada ejecución hace como máximo 40 peticiones (ver config/fvf.json);
-    # lo que no dé tiempo se completa en la siguiente.
-    - cron: '30 4 * * *'          # diario
-    - cron: '30 11 * * 1,2'       # lunes y martes, para terminar de recoger la jornada
-    - cron: '0 15,19,22 * * 6,0'  # fines de semana, resultados del día
+    # Horas en UTC. Cada ejecución hace como máximo 40 peticiones (ver config/fvf.json) y
+    # solo pide lo que ha cambiado; la carga inicial de la temporada se reparte entre ejecuciones.
+    - cron: '15 5-21/2 * * *'
   workflow_dispatch:
     inputs:
       reset:
@@ -34,7 +32,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Sincronizar
-        run: npm run sync -- ${{ inputs.reset && '--reset' || '' }}
+        env:
+          RESET: ${{ github.event_name == 'workflow_dispatch' && inputs.reset == true }}
+        run: |
+          if [ "$RESET" = "true" ]; then npm run sync -- --reset; else npm run sync; fi
       - name: Guardar cambios
         run: |
           if git diff --quiet -- data/fvf; then

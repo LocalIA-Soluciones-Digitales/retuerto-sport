@@ -1,7 +1,7 @@
 import type { Competition, Match, MatchStatus, PlayerStat, Scorer, SportsData, Standing, Table, Team } from '../models';
 import { FvfBudgetError, FvfThrottledError, type FvfClient } from './client';
 import {
-  parseClubTeams, parseJsArray, parseMatchSheet, parseScorers, parseSelect, parseStandings, parseTeamPage, parseWeekMatches,
+  parseClubTeams, parseMatchSheet, parseScorers, parseSelect, parseStandings, parseTeamPage, parseWeekMatches,
   type ClubTeam, type FvfOption, type ScorerRow, type StandingRow, type TeamPage, type WeekMatch,
 } from './parsers';
 import { aggregatePlayers, clubSheetFrom, type ClubSheet } from './players';
@@ -166,7 +166,8 @@ async function discoverTeams(ctx: SyncContext) {
       if (!competition) continue;
       let groups = groupsCache.get(competition.code);
       if (!groups) {
-        groups = parseJsArray(await client.get(`NFG_CmpJornada_Exec?${P_JORNADA}&codcompeticion=${competition.code}`, { expectContent: false }), 'grupos');
+        // La página de jornadas con la competición en la URL trae los grupos ya rellenos en el <select>.
+        groups = parseSelect(await client.get(`NFG_CmpJornada?${P_JORNADA}&CodCompeticion=${competition.code}&CodTemporada=${config.season.fvfCode}`), 'grupo');
         groupsCache.set(competition.code, groups);
       }
       const group = groups.find(option => key(option.name) === key(candidate.group));
@@ -285,8 +286,9 @@ export async function runSync(ctx: SyncContext): Promise<void> {
     ['semanas recientes', () => syncWindows(ctx, 'recent')],
     ['grupos', () => discoverTeams(ctx)],
     ['calendarios y clasificaciones', () => syncTeamData(ctx, statsTeamsFor())],
-    ['actas', () => syncSheets(ctx, statsTeamsFor())],
+    // Las semanas anteriores aportan los códigos de acta de los partidos ya jugados.
     ['semanas anteriores', () => syncWindows(ctx, 'backfill')],
+    ['actas', () => syncSheets(ctx, statsTeamsFor())],
   ];
   for (const [name, step] of steps) {
     try {

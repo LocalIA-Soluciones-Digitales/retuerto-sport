@@ -62,8 +62,8 @@ export const demoData: SportsData = {
     { competitionId: 'demo-senior', name: 'Jugador Ejemplo Dos', club: 'Retuerto Sport', teamId: 'primer-equipo', played: 4, goals: 2, penalties: 0 },
   ],
   players: [
-    { teamId: 'primer-equipo', playerId: 'demo-1', name: 'Jugador Ejemplo Uno', called: 4, starts: 4, subIn: 0, minutes: 340, goals: 4, penaltyGoals: 1, ownGoals: 0, yellow: 1, red: 0 },
-    { teamId: 'primer-equipo', playerId: 'demo-2', name: 'Jugador Ejemplo Dos', called: 4, starts: 3, subIn: 1, minutes: 290, goals: 2, penaltyGoals: 0, ownGoals: 0, yellow: 0, red: 0 },
-    { teamId: 'primer-equipo', playerId: 'demo-3', name: 'Portero Ejemplo', called: 4, starts: 4, subIn: 0, minutes: 360, goals: 0, penaltyGoals: 0, ownGoals: 0, yellow: 0, red: 0 },
+    { teamId: 'primer-equipo', playerId: 'demo-1', name: 'Jugador Ejemplo Uno', called: 4, starts: 4, subIn: 0, minutes: 340, goals: 4, penaltyGoals: 1, ownGoals: 0, yellow: 1, red: 0, appearances: [] },
+    { teamId: 'primer-equipo', playerId: 'demo-2', name: 'Jugador Ejemplo Dos', called: 4, starts: 3, subIn: 1, minutes: 290, goals: 2, penaltyGoals: 0, ownGoals: 0, yellow: 0, red: 0, appearances: [] },
+    { teamId: 'primer-equipo', playerId: 'demo-3', name: 'Portero Ejemplo', called: 4, starts: 4, subIn: 0, minutes: 360, goals: 0, penaltyGoals: 0, ownGoals: 0, yellow: 0, red: 0, appearances: [] },
   ],
 };

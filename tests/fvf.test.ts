@@ -80,7 +80,11 @@ test('agrega estadísticas de jugador solo con el lado del Retuerto', () => {
   assert.ok(!JSON.stringify(club).includes('APELLIDO8 FICTICIO'), 'no guarda jugadores rivales');
   const stats = aggregatePlayers('primer-equipo', [club], 90);
   const izan = stats.find(player => player.name === 'Nombre5 Apellido5 Ficticio');
-  assert.deepEqual(izan && { ...izan }, {
+  assert.deepEqual(izan?.appearances, [{ matchId: '10056138', started: true, minutes: 82, goals: 1, goalMinutes: [31], yellow: 1, red: 0 }]);
+  assert.equal(izan?.number, 4);
+  const { appearances: _a, number: _n, ...totals } = izan!;
+  void _a; void _n;
+  assert.deepEqual(totals, {
     teamId: 'primer-equipo', playerId: '900023', name: 'Nombre5 Apellido5 Ficticio',
     called: 1, starts: 1, subIn: 0, minutes: 82, goals: 1, penaltyGoals: 1, ownGoals: 0, yellow: 1, red: 0,
   });
@@ -131,7 +135,7 @@ test('construye los datos de la web a partir del estado', () => {
   state.sheets['10056138'] = clubSheetFrom(parseMatchSheet(fixture('acta.html'), '10056138'), 'away', '13678');
   state.updatedAt = '2026-12-26T10:00:00.000Z';
 
-  const data = buildSportsData(config, state, [], new Date('2026-12-26T10:00:00Z'));
+  const data = buildSportsData({ ...config, playerStatsCategories: ['senior'] }, state, [], new Date('2026-12-26T10:00:00Z'));
   const first = data.teams.find(team => team.id === 'primer-equipo');
   assert.equal(first?.playerStats, true);
   assert.equal(data.teams.find(team => team.id === 'alevin-2016-a')?.playerStats, false);
