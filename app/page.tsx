@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { AnnouncementGrid, FormBadges } from '../components/content';
 import { ClubMark } from '../components/club-mark';
 import { ArrowLink, Band } from '../components/editorial';
-import { FixtureBoard, TeamBoard, type TeamRow } from '../components/home-board';
+import { FixtureBoard, TeamBoard } from '../components/home-board';
 import boardStyles from '../components/home-board.module.css';
 import { Countdown, Porra, type PorraMatch } from '../components/live';
 import { FavoriteMatches } from '../components/preferences';
@@ -15,6 +15,7 @@ import { finishedOf, timeline, weekendMatches } from '../lib/insights';
 import type { FormResult } from '../lib/models';
 import { clubPlayers, leaderboard, playerUrl } from '../lib/players';
 import { homeSchedule } from '../lib/schedule';
+import { teamRows } from '../lib/team-rows';
 import { goalsOf, resultFor, teamStats } from '../lib/stats';
 
 export const revalidate = 3600;
@@ -41,23 +42,7 @@ export default async function Home() {
   const featured = announcements.filter(item => !isExpired(item)).slice(0, 3);
   const heroImage = heroPhoto?.src ?? '/campo.webp';
 
-  // Una fila por equipo: dónde está en su liga, cómo llega y qué le toca.
-  const teamRows: TeamRow[] = teams.map(team => {
-    const own = matches.filter(match => match.teamId === team.id);
-    const stats = teamStats(own);
-    const competition = competitions.find(item => item.id === team.competitionId);
-    const standing = tables.find(table => table.competitionId === team.competitionId)?.rows.find(row => row.teamId === team.id);
-    return {
-      team,
-      competition: [competition?.name, competition?.groupName].filter(Boolean).join(' · '),
-      position: standing?.position,
-      points: standing?.points ?? (stats.played ? stats.points : undefined),
-      played: stats.played,
-      form: stats.form.slice(-5),
-      last: finished.filter(match => match.teamId === team.id).at(-1),
-      next: upcoming.find(match => match.teamId === team.id),
-    };
-  });
+  const rows = teamRows(data);
 
   const teamName = (id: string) => teams.find(team => team.id === id)?.name ?? '';
   const porraUpcoming: PorraMatch[] = weekend.slice(0, 6).map(match => ({
@@ -95,7 +80,7 @@ export default async function Home() {
 
     <Band tone="paper" align="left" eyebrow={`Temporada ${season} · ${teams.length} equipos`} title="Todos" accent="los equipos"
       action={{ href: '/clasificaciones', label: 'Clasificaciones' }} className={boardStyles.band}>
-      <TeamBoard rows={teamRows} categories={categories} />
+      <TeamBoard rows={rows} categories={categories} />
     </Band>
 
     {firstTeam && <Band tone="dark" align="left" eyebrow={[firstCompetition?.name, firstCompetition?.groupName].filter(Boolean).join(' · ')} title={firstTeam.name} accent="jornada a jornada"

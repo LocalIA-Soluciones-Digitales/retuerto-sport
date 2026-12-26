@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
 import { categoryColor } from '../lib/insights';
-import type { Category, CategoryId, FormResult, Match, Team } from '../lib/models';
+import type { Category, CategoryId, Match, Team } from '../lib/models';
+import type { TeamRow } from '../lib/team-rows';
 import { formLabel, goalsOf, resultFor } from '../lib/stats';
 import { Crest } from './players';
 import styles from './home-board.module.css';
@@ -46,17 +47,6 @@ export function FixtureBoard({ matches, teams, categories }: { matches: Match[];
       })}</ul>
     </section>)}
   </div>;
-}
-
-export interface TeamRow {
-  team: Team;
-  competition: string;
-  position?: number;
-  points?: number;
-  played: number;
-  form: FormResult[];
-  last?: Match;
-  next?: Match;
 }
 
 /** Todos los equipos de un vistazo, por categoría: posición, forma, último resultado y próximo partido. */
