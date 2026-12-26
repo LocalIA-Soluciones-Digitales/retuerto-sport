@@ -7622,6 +7622,141 @@
      "L"
     ]
    }
+  ],
+  "25215072": [
+   {
+    "position": 1,
+    "name": "SD RETUERTO SPORT 2017 A",
+    "teamCode": "25195719",
+    "points": 15,
+    "played": 5,
+    "won": 5,
+    "drawn": 0,
+    "lost": 0,
+    "for": 23,
+    "against": 5,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "BARAKALDO CF 2017JA",
+    "teamCode": "25195687",
+    "points": 12,
+    "played": 5,
+    "won": 4,
+    "drawn": 0,
+    "lost": 1,
+    "for": 33,
+    "against": 18,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "SPORTING DE LUTXANA 17 GORRIA",
+    "teamCode": "25217465",
+    "points": 12,
+    "played": 6,
+    "won": 4,
+    "drawn": 0,
+    "lost": 2,
+    "for": 35,
+    "against": 20,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "C. PORTUGALETE 2017 BELTZA",
+    "teamCode": "25195685",
+    "points": 9,
+    "played": 5,
+    "won": 3,
+    "drawn": 0,
+    "lost": 2,
+    "for": 33,
+    "against": 18,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "CF TRAPAGARAN 2017 T2",
+    "teamCode": "25195692",
+    "points": 3,
+    "played": 5,
+    "won": 1,
+    "drawn": 0,
+    "lost": 4,
+    "for": 18,
+    "against": 29,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "DINAMO BENJAMIN ARRANTZALE",
+    "teamCode": "25217486",
+    "points": 3,
+    "played": 5,
+    "won": 1,
+    "drawn": 0,
+    "lost": 4,
+    "for": 13,
+    "against": 41,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "SESTAO RIVER CLUB 2017 BELTZA",
+    "teamCode": "25195712",
+    "points": 0,
+    "played": 5,
+    "won": 0,
+    "drawn": 0,
+    "lost": 5,
+    "for": 11,
+    "against": 35,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   }
   ]
  },
  "scorers": {
@@ -8401,11 +8536,12 @@
   "1807894": "2026-12-26T19:22:11.159Z",
   "24986412": "2026-12-26T20:09:00.005Z",
   "25039088": "2026-12-26T20:09:00.005Z",
-  "25072043": "2026-12-26T23:41:15.752Z",
-  "25072044": "2026-12-26T23:41:15.752Z",
+  "25072043": "2026-12-26T23:48:13.596Z",
+  "25072044": "2026-12-26T23:48:13.596Z",
   "25175489": "2026-12-26T21:54:56.961Z",
   "25186608": "2026-12-26T23:41:15.752Z",
-  "25195704": "2026-12-26T23:41:15.752Z"
+  "25195704": "2026-12-26T23:48:13.596Z",
+  "25195719": "2026-12-26T23:48:13.596Z"
  },
  "competitions": [
   {
@@ -8613,9 +8749,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-26T23:41:15.752Z",
+ "updatedAt": "2026-12-26T23:48:13.596Z",
  "health": {
-  "lastOk": "2026-12-26T23:41:15.752Z",
+  "lastOk": "2026-12-26T23:48:13.596Z",
   "failures": 0
  }
 }
