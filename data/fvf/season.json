@@ -4,9 +4,10 @@
   "updatedAt": "2026-12-26T20:09:00.005Z",
   "seasonId": "2026-27",
   "warnings": [
-   "Sincronización parcial (calendarios y clasificaciones): Se ha alcanzado el máximo de 15 peticiones por ejecución."
+   "No se pudo leer la lista de equipos del club; se usa la última conocida.",
+   "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
   ],
-  "failures": 0
+  "failures": 1
  },
  "seasons": [
   {
