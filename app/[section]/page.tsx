@@ -44,8 +44,11 @@ export function generateStaticParams() {
   return Object.keys(pages).map(section => ({ section }));
 }
 export async function generateMetadata({ params }: Props) {
-  const [title, description] = getPage((await params).section);
-  return { title, description };
+  const { section } = await params;
+  const [title, description] = getPage(section);
+  // Listado de jugadores y comparador: fuera de los buscadores.
+  const robots = section === 'jugadores' || section === 'comparar' ? { index: false, follow: false } : undefined;
+  return { title, description, ...(robots ? { robots } : {}) };
 }
 
 function Statistics({ data }: { data: ClubData }) {

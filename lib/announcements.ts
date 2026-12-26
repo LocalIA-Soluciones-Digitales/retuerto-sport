@@ -12,7 +12,8 @@ markdown.use({
     html: () => '',
     link({ href, tokens }) {
       const text = this.parser.parseInline(tokens);
-      const safe = /^(https?:|mailto:|tel:|\/)/i.test(href) ? href : '#';
+      // Enlaces web, correo, teléfono o rutas internas (no «//otro-dominio»).
+      const safe = /^(https?:|mailto:|tel:|\/(?!\/))/i.test(href) ? href : '#';
       const external = /^https?:/i.test(safe);
       return `<a href="${safe.replace(/"/g, '&quot;')}"${external ? ' rel="noopener noreferrer" target="_blank"' : ''}>${text}</a>`;
     },

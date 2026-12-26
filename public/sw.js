@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión con lo último que se vio.
-const VERSION = 'v2';
+const VERSION = 'v4';
 const PAGES = `retuerto-pages-${VERSION}`;
 const ASSETS = `retuerto-assets-${VERSION}`;
 const OFFLINE = '/offline.html';
@@ -41,6 +41,9 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Zonas privadas (panel, portal de familias, acceso) y datos personales (jugadores): nunca en caché,
+  // para que una retirada de datos no se quede guardada en los dispositivos.
+  if (/^\/(gestion|mi-club|acceso|auth|api|jugadores|comparar)(\/|$)/.test(url.pathname)) return;
   if (request.mode === 'navigate') return event.respondWith(networkFirst(request));
   if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/club-icons/') || /\.(png|jpe?g|webp|svg|woff2?)$/.test(url.pathname)) {
     event.respondWith(cacheFirst(request));

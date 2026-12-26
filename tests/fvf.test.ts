@@ -160,7 +160,15 @@ test('construye los datos de la web a partir del estado', () => {
   assert.equal(data.competitions.find(c => c.id === 'sin-grupo-1807894')?.name, 'Segunda División 2A');
   assert.equal(data.tables[0].rows.find(row => row.teamId === 'primer-equipo')?.position, 6);
   assert.equal(data.scorers.filter(scorer => scorer.teamId === 'primer-equipo').length, 11);
+  // Aunque el estado guarde goleadores de otros clubes (versiones antiguas), no se publican.
+  assert.ok(data.scorers.every(scorer => scorer.teamId));
   assert.equal(data.players.length, 19);
+});
+
+test('la configuración no publica estadísticas individuales de la cantera', () => {
+  // Activarlas en categorías de menores exige consentimiento (art. 7 y 92 LOPDGDD).
+  assert.deepEqual(config.playerStatsCategories, ['senior']);
+  assert.ok(Object.values(config.teams).every(team => team.playerStats !== true || team.name === 'Primer equipo'));
 });
 
 test('lleva la cuenta de fallos y de la última sincronización correcta', () => {

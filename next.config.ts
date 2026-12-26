@@ -1,9 +1,51 @@
 import type { NextConfig } from 'next';
 
+const isDev = process.env.NODE_ENV !== 'production';
+
+/**
+ * Política de seguridad de contenidos. Sin nonces para conservar el renderizado
+ * estático/ISR (guía «Without Nonces» de Next.js): Next inserta scripts inline,
+ * de ahí 'unsafe-inline'. La web no carga nada de otros dominios.
+ * Al conectar Supabase o Stripe hay que añadir sus orígenes en connect-src / form-action.
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const securityHeaders = [
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+];
+
 const config: NextConfig = {
   // Los datos sincronizados y los anuncios se leen del disco en el servidor.
   outputFileTracingIncludes: {
     '/*': ['./public/**/*.{png,svg,PNG,SVG,webp,jpg,jpeg,WEBP,JPG,JPEG}', './data/fvf/season.json', './content/anuncios/**/*.md'],
+  },
+  async headers() {
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Fichas de jugadores y comparador: fuera de los buscadores (también por metadatos).
+      { source: '/jugadores/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/comparar', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // El service worker debe revalidarse siempre para que las retiradas de datos lleguen a los dispositivos.
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }] },
+    ];
   },
 };
 

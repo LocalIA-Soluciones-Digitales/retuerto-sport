@@ -20,10 +20,8 @@ on:
         type: number
         default: 0
 
-permissions:
-  contents: write
-  issues: write
-  actions: write
+# Nada por defecto: cada job pide solo lo que necesita.
+permissions: {}
 
 concurrency:
   group: sync-fvf
@@ -38,13 +36,22 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write   # subir data/fvf
+      issues: write     # abrir/cerrar la incidencia de salud
+      actions: write    # encadenar ejecuciones durante la carga inicial
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions fijadas por SHA (versión en el comentario) para evitar cambios de etiqueta.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # El token NO se guarda en .git/config: no está al alcance de npm ci ni de los tests.
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # Sin scripts de instalación: una dependencia comprometida no puede ejecutar código al instalarse.
+      - run: npm ci --ignore-scripts
       - run: npm test
 
       - name: Sincronizar
@@ -57,7 +64,11 @@ jobs:
       # Se guarda también cuando la sincronización falla, para conservar el contador de fallos.
       - name: Guardar cambios
         if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # El token solo se usa aquí, para subir los datos.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config user.name "retuerto-sync[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet -- data/fvf; then
@@ -86,13 +97,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CHAIN: ${{ inputs.chain || 0 }}
+          PENDING: ${{ steps.sync.outputs.pending }}
+          REF: ${{ github.ref_name }}
         run: |
           if [ "$CHAIN" -ge "$MAX_CHAIN" ]; then
             echo "Límite de $MAX_CHAIN ejecuciones encadenadas: sigue en el horario normal."
             exit 0
           fi
-          echo "Quedan ${{ steps.sync.outputs.pending }} tareas: se lanza la ejecución $((CHAIN + 1))."
-          gh workflow run sync-fvf.yml --ref "${{ github.ref_name }}" -f chain=$((CHAIN + 1)) -f reset=false
+          echo "Quedan ${PENDING} tareas: se lanza la ejecución $((CHAIN + 1))."
+          gh workflow run sync-fvf.yml --ref "$REF" -f chain=$((CHAIN + 1)) -f reset=false
 
       # Si lleva más de 12 horas sin funcionar: la ejecución sale en rojo (GitHub envía un correo)
       # y se abre una incidencia en el repositorio. Cuando vuelve a funcionar, se cierra sola.
@@ -100,6 +113,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           issue=$(gh issue list --state open --search "\"$ALERT_TITLE\" in:title" --json number --jq '.[0].number // empty' || true)
           if report=$(npm run --silent sync -- --check 2>&1); then
@@ -113,7 +127,7 @@ jobs:
               "La web sigue mostrando los últimos datos buenos, pero no se están actualizando." \
               '```' "$report" )
             body=$(printf '%s\n```\n\nEjecución: %s\n\nQué revisar: si la web de la federación funciona; si el error dice que ha cambiado el formato, hay que adaptar el lector (lib/fvf/parsers.ts). Esta incidencia se cierra sola cuando vuelva a funcionar.' \
-              "$body" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
+              "$body" "$RUN_URL")
             if [ -z "$issue" ]; then
               gh issue create --title "$ALERT_TITLE" --body "$body"
             fi

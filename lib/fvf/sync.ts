@@ -272,9 +272,9 @@ async function syncTeamData(ctx: SyncContext, statsTeams: Set<string>) {
         const scorers = await client.get(`NFG_CMP_Goleadores?${P_JORNADA}&codcompeticion=${team.competitionCode}&codtemporada=${config.season.fvfCode}&codgrupo=${team.groupCode}`, { expectContent: false });
         const parsed = scorers ? parseScorers(scorers) : [];
         if (parsed.length) {
-          // Se guardan los 10 primeros del grupo y todos los del Retuerto; nada más.
+          // Solo jugadores del Retuerto: de otros clubes no se guarda ningún dato personal.
           const clubKey = key(team.fvfName);
-          state.scorers[team.groupCode!] = parsed.filter((row, index) => index < 10 || key(row.club) === clubKey);
+          state.scorers[team.groupCode!] = parsed.filter(row => key(row.club) === clubKey);
         }
       }
     }
@@ -492,9 +492,11 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
     if (!groupTeams.length) continue;
     for (const row of rows) {
       const team = groupTeams.find(item => key(item.fvfName) === key(row.club));
+      // Nunca se publican jugadores de otros clubes (aunque un estado antiguo los conserve).
+      if (!team) continue;
       scorers.push({
         competitionId: groupCode, name: personName(row.name),
-        club: teamTitle(row.club), ...(team ? { teamId: team.id } : {}), played: row.played, goals: row.goals, penalties: row.penalties,
+        club: teamTitle(row.club), teamId: team.id, played: row.played, goals: row.goals, penalties: row.penalties,
       });
     }
   }

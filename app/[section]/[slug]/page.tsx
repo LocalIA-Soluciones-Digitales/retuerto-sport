@@ -34,10 +34,13 @@ async function load(params: Props['params']) {
   }
   notFound();
 }
+/** Fichas de jugadores fuera de los buscadores. */
+const noIndex = { index: false, follow: false } as const;
+
 export async function generateMetadata({ params }: Props) {
   const item = await load(params);
   if (item.kind === 'team') return { title: item.team.name, description: `Partidos, clasificación, plantilla y estadísticas de ${item.team.name} del Retuerto Sport.` };
-  if (item.kind === 'player') return { title: item.player.name, description: `Estadísticas de ${item.player.name} (${item.player.team.name}) en el Retuerto Sport.` };
+  if (item.kind === 'player') return { title: item.player.name, description: `Estadísticas de ${item.player.name} (${item.player.team.name}) en el Retuerto Sport.`, robots: noIndex };
   return { title: item.announcement.title, description: item.announcement.excerpt };
 }
 export async function generateStaticParams() {

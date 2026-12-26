@@ -1,6 +1,8 @@
 import { decodeLatin } from './text';
 
 export const FVF_BASE = 'https://www.fvf-bff.eus/pnfg/NPcd/';
+/** Tamaño máximo de una página de la federación (las más grandes rondan los 150 KB). */
+const MAX_BYTES = 5 * 1024 * 1024;
 
 export class FvfThrottledError extends Error {
   constructor() {
@@ -67,11 +69,18 @@ export class FvfClient {
       this.storeCookies(response);
       const location = response.headers.get('location');
       if (response.status >= 300 && response.status < 400 && location) {
-        url = new URL(location, url).toString();
+        const next = new URL(location, url);
+        // Solo se siguen redirecciones dentro de la federación (las cookies no salen de ahí).
+        if (next.protocol !== 'https:' || !/(^|\.)fvf-bff\.eus$/.test(next.hostname)) throw new Error(`Redirección inesperada fuera de la federación: ${next.origin}`);
+        url = next.toString();
         continue;
       }
       if (!response.ok) throw new Error(`HTTP ${response.status} en ${url}`);
-      return decodeLatin(await response.arrayBuffer());
+      const bytes = await response.arrayBuffer();
+      // Las páginas reales pesan como mucho unos cientos de KB: una respuesta enorme no se analiza
+      // (protege al lector HTML de documentos anómalos o manipulados).
+      if (bytes.byteLength > MAX_BYTES) throw new Error(`Respuesta demasiado grande (${bytes.byteLength} bytes) en ${url}`);
+      return decodeLatin(bytes);
     }
     throw new Error(`Demasiadas redirecciones en ${path}`);
   }
