@@ -37,7 +37,9 @@ export function Motion() {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     const scan = () => {
       document.querySelectorAll<HTMLElement>(AUTO).forEach(element => {
-        if (element.classList.contains('reveal')) return;
+        if (element.classList.contains('revealed')) return;
+        // Ya preparado por una pasada anterior (StrictMode o cambio de ruta): se vuelve a observar.
+        if (element.classList.contains('reveal')) { observer.observe(element); return; }
         // Lo que ya está a la vista al cargar no se oculta para no provocar parpadeos.
         const rect = element.getBoundingClientRect();
         if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) return;
