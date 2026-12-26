@@ -2,11 +2,20 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { PlayerStat, Team } from '../lib/models';
 import { playerUrl, type ClubPlayer } from '../lib/players';
+import { crestFor } from '../lib/crests';
+
+/** Escudo propio, recortado igual que los de los rivales (código de club FVF 1061). */
+const clubCrest = crestFor('Retuerto Sport');
 
 export const initials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
 
 /** Escudo genérico con iniciales y un color estable para cada nombre. */
 export function Crest({ name, club = false, size = 38 }: { name: string; club?: boolean; size?: number }) {
+  const image = club ? clubCrest : crestFor(name);
+  if (image) {
+    // eslint-disable-next-line @next/next/no-img-element -- escudos ya recortados y optimizados (webp de 160 px)
+    return <img src={image} className="crest-img" width={size} height={size} alt="" aria-hidden loading="lazy" decoding="async" />;
+  }
   let hash = 0;
   for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
   const hue = hash % 360;

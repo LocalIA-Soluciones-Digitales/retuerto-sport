@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "sync": "tsx scripts/sync-fvf.ts",
     "sync:rebuild": "tsx scripts/sync-fvf.ts --rebuild",
+    "crests": "tsx scripts/sync-crests.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
