@@ -2503,6 +2503,645 @@
      "score": null
     }
    ]
+  },
+  "13699": {
+   "name": "RETUERTO \"B\"",
+   "competition": "PREFERENTE PJ / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "fixtures": [
+    {
+     "round": 1,
+     "home": "LEIOA \"C\"",
+     "away": "RETUERTO \"B\"",
+     "date": "19-09-2026",
+     "time": "17:30",
+     "score": {
+      "home": 5,
+      "away": 4
+     }
+    },
+    {
+     "round": 2,
+     "home": "RETUERTO \"B\"",
+     "away": "ASTRABUDUAKO \"B\"",
+     "date": "26-09-2026",
+     "time": "12:00",
+     "score": {
+      "home": 1,
+      "away": 1
+     }
+    },
+    {
+     "round": 3,
+     "home": "TRAPAGARAN \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "03-10-2026",
+     "time": "17:45",
+     "score": {
+      "home": 2,
+      "away": 1
+     }
+    },
+    {
+     "round": 4,
+     "home": "RETUERTO \"B\"",
+     "away": "GETXO \"B\"",
+     "date": "10-10-2026",
+     "time": "19:45",
+     "score": {
+      "home": 6,
+      "away": 4
+     }
+    },
+    {
+     "round": 5,
+     "home": "ASKARTZA \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "18-10-2026",
+     "time": "12:30",
+     "score": {
+      "home": 4,
+      "away": 3
+     }
+    },
+    {
+     "round": 6,
+     "home": "RETUERTO \"B\"",
+     "away": "URDULIZ \"A\"",
+     "date": "25-10-2026",
+     "time": "18:30",
+     "score": {
+      "home": 3,
+      "away": 3
+     }
+    },
+    {
+     "round": 7,
+     "home": "BASURTO \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "31-10-2026",
+     "time": "20:00",
+     "score": {
+      "home": 3,
+      "away": 1
+     }
+    },
+    {
+     "round": 8,
+     "home": "RETUERTO \"B\"",
+     "away": "UGERAGA \"A\"",
+     "date": "08-11-2026",
+     "time": "17:00",
+     "score": {
+      "home": 2,
+      "away": 1
+     }
+    },
+    {
+     "round": 9,
+     "home": "UNION SPORT \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "14-11-2026",
+     "time": "15:30",
+     "score": {
+      "home": 1,
+      "away": 2
+     }
+    },
+    {
+     "round": 10,
+     "home": "RETUERTO \"B\"",
+     "away": "SODUPE",
+     "date": "22-11-2026",
+     "time": "10:30",
+     "score": {
+      "home": 8,
+      "away": 1
+     }
+    },
+    {
+     "round": 11,
+     "home": "RETUERTO \"B\"",
+     "away": "ZALLA \"A\"",
+     "date": "29-11-2026",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 12,
+     "home": "PORTUGALETE \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "06-12-2026",
+     "time": "13:00",
+     "score": {
+      "home": 3,
+      "away": 2
+     }
+    },
+    {
+     "round": 13,
+     "home": "RETUERTO \"B\"",
+     "away": "SOMORROSTRO \"A\"",
+     "date": "13-12-2026",
+     "time": "12:45",
+     "score": {
+      "home": 7,
+      "away": 1
+     }
+    },
+    {
+     "round": 14,
+     "home": "GAZTELUETA \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "19-12-2026",
+     "time": "19:00",
+     "score": {
+      "home": 1,
+      "away": 4
+     }
+    },
+    {
+     "round": 15,
+     "home": "RETUERTO \"B\"",
+     "away": "GURUTZETA \"A\"",
+     "date": "02-01-2027",
+     "time": "12:45",
+     "score": null
+    },
+    {
+     "round": 16,
+     "home": "INDAUTXU \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "10-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 17,
+     "home": "RETUERTO \"B\"",
+     "away": "SESTAO RIVER \"A\"",
+     "date": "17-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 18,
+     "home": "RETUERTO \"B\"",
+     "away": "LEIOA \"C\"",
+     "date": "24-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 19,
+     "home": "ASTRABUDUAKO \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "31-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 20,
+     "home": "RETUERTO \"B\"",
+     "away": "TRAPAGARAN \"A\"",
+     "date": "07-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 21,
+     "home": "GETXO \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "14-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 22,
+     "home": "RETUERTO \"B\"",
+     "away": "ASKARTZA \"A\"",
+     "date": "21-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 23,
+     "home": "URDULIZ \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "28-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 24,
+     "home": "RETUERTO \"B\"",
+     "away": "BASURTO \"A\"",
+     "date": "07-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 25,
+     "home": "UGERAGA \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "14-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 26,
+     "home": "RETUERTO \"B\"",
+     "away": "UNION SPORT \"A\"",
+     "date": "21-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 27,
+     "home": "SODUPE",
+     "away": "RETUERTO \"B\"",
+     "date": "04-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 28,
+     "home": "ZALLA \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "11-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 29,
+     "home": "RETUERTO \"B\"",
+     "away": "PORTUGALETE \"B\"",
+     "date": "18-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 30,
+     "home": "SOMORROSTRO \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "25-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 31,
+     "home": "RETUERTO \"B\"",
+     "away": "GAZTELUETA \"A\"",
+     "date": "02-05-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 32,
+     "home": "GURUTZETA \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "09-05-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 33,
+     "home": "RETUERTO \"B\"",
+     "away": "INDAUTXU \"B\"",
+     "date": "16-05-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 34,
+     "home": "SESTAO RIVER \"A\"",
+     "away": "RETUERTO \"B\"",
+     "date": "23-05-2027",
+     "time": null,
+     "score": null
+    }
+   ]
+  },
+  "1807894": {
+   "name": "RETUERTO \"B\"",
+   "competition": "SEGUNDA DIVISIÓN 2A / BIGARREN MAILA",
+   "group": "GRUPO 1",
+   "fixtures": [
+    {
+     "round": 1,
+     "home": "SPORTING DE LUTXANA \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "19-09-2026",
+     "time": "18:45",
+     "score": {
+      "home": 0,
+      "away": 0
+     }
+    },
+    {
+     "round": 2,
+     "home": "RETUERTO \"B\"",
+     "away": "ATLETISMO ORTUELLA",
+     "date": "27-09-2026",
+     "time": "11:30",
+     "score": {
+      "home": 2,
+      "away": 3
+     }
+    },
+    {
+     "round": 3,
+     "home": "UNION SPORT \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "03-10-2026",
+     "time": "17:30",
+     "score": {
+      "home": 2,
+      "away": 1
+     }
+    },
+    {
+     "round": 4,
+     "home": "RETUERTO \"B\"",
+     "away": "SOPUERTA",
+     "date": "11-10-2026",
+     "time": "11:30",
+     "score": {
+      "home": 0,
+      "away": 1
+     }
+    },
+    {
+     "round": 5,
+     "home": "GAZTEAK",
+     "away": "RETUERTO \"B\"",
+     "date": "17-10-2026",
+     "time": "16:30",
+     "score": {
+      "home": 3,
+      "away": 2
+     }
+    },
+    {
+     "round": 6,
+     "home": "RETUERTO \"B\"",
+     "away": "ZAZPI LANDA",
+     "date": "25-10-2026",
+     "time": "11:30",
+     "score": {
+      "home": 1,
+      "away": 5
+     }
+    },
+    {
+     "round": 7,
+     "home": "BASURTO \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "01-11-2026",
+     "time": "13:45",
+     "score": {
+      "home": 2,
+      "away": 0
+     }
+    },
+    {
+     "round": 8,
+     "home": "RETUERTO \"B\"",
+     "away": "BALMASEDA \"B\"",
+     "date": "07-11-2026",
+     "time": "19:15",
+     "score": {
+      "home": 3,
+      "away": 1
+     }
+    },
+    {
+     "round": 9,
+     "home": "TRAPAGARAN \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "14-11-2026",
+     "time": "17:45",
+     "score": {
+      "home": 2,
+      "away": 1
+     }
+    },
+    {
+     "round": 10,
+     "home": "RETUERTO \"B\"",
+     "away": "BEGOÑA \"B\"",
+     "date": "22-11-2026",
+     "time": "12:45",
+     "score": {
+      "home": 2,
+      "away": 1
+     }
+    },
+    {
+     "round": 11,
+     "home": "RETUERTO \"B\"",
+     "away": "ORTUELLA",
+     "date": "29-11-2026",
+     "time": "18:45",
+     "score": {
+      "home": 4,
+      "away": 1
+     }
+    },
+    {
+     "round": 12,
+     "home": "ASTI-LEKU",
+     "away": "RETUERTO \"B\"",
+     "date": "05-12-2026",
+     "time": "19:10",
+     "score": {
+      "home": 4,
+      "away": 1
+     }
+    },
+    {
+     "round": 13,
+     "home": "RETUERTO \"B\"",
+     "away": "KARRANTZA",
+     "date": "13-12-2026",
+     "time": "18:15",
+     "score": {
+      "home": 4,
+      "away": 1
+     }
+    },
+    {
+     "round": 14,
+     "home": "ABANTO \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "19-12-2026",
+     "time": "19:00",
+     "score": {
+      "home": 4,
+      "away": 0
+     }
+    },
+    {
+     "round": 15,
+     "home": "RETUERTO \"B\"",
+     "away": "GURUTZETA \"B\"",
+     "date": "02-01-2027",
+     "time": "18:45",
+     "score": null
+    },
+    {
+     "round": 16,
+     "home": "TRUEBA",
+     "away": "RETUERTO \"B\"",
+     "date": "10-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 17,
+     "home": "RETUERTO \"B\"",
+     "away": "DINAMO SAN JUAN \"B\"",
+     "date": "17-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 18,
+     "home": "RETUERTO \"B\"",
+     "away": "SPORTING DE LUTXANA \"B\"",
+     "date": "24-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 19,
+     "home": "ATLETISMO ORTUELLA",
+     "away": "RETUERTO \"B\"",
+     "date": "31-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 20,
+     "home": "RETUERTO \"B\"",
+     "away": "UNION SPORT \"B\"",
+     "date": "07-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 21,
+     "home": "SOPUERTA",
+     "away": "RETUERTO \"B\"",
+     "date": "13-02-2027",
+     "time": "17:00",
+     "score": null
+    },
+    {
+     "round": 22,
+     "home": "RETUERTO \"B\"",
+     "away": "GAZTEAK",
+     "date": "21-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 23,
+     "home": "ZAZPI LANDA",
+     "away": "RETUERTO \"B\"",
+     "date": "28-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 24,
+     "home": "RETUERTO \"B\"",
+     "away": "BASURTO \"B\"",
+     "date": "07-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 25,
+     "home": "BALMASEDA \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "14-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 26,
+     "home": "RETUERTO \"B\"",
+     "away": "TRAPAGARAN \"B\"",
+     "date": "21-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 27,
+     "home": "BEGOÑA \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "04-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 28,
+     "home": "ORTUELLA",
+     "away": "RETUERTO \"B\"",
+     "date": "11-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 29,
+     "home": "RETUERTO \"B\"",
+     "away": "ASTI-LEKU",
+     "date": "18-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 30,
+     "home": "KARRANTZA",
+     "away": "RETUERTO \"B\"",
+     "date": "25-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 31,
+     "home": "RETUERTO \"B\"",
+     "away": "ABANTO \"B\"",
+     "date": "02-05-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 32,
+     "home": "GURUTZETA \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "09-05-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 33,
+     "home": "RETUERTO \"B\"",
+     "away": "TRUEBA",
+     "date": "16-05-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 34,
+     "home": "DINAMO SAN JUAN \"B\"",
+     "away": "RETUERTO \"B\"",
+     "date": "23-05-2027",
+     "time": null,
+     "score": null
+    }
+   ]
   }
  },
  "standings": {
@@ -2850,6 +3489,350 @@
     ]
    }
   ],
+  "24109531": [
+   {
+    "position": 1,
+    "name": "ABANTO \"B\"",
+    "teamCode": "30062",
+    "points": 37,
+    "played": 14,
+    "won": 12,
+    "drawn": 1,
+    "lost": 1,
+    "for": 40,
+    "against": 17,
+    "form": [
+     "W",
+     "W",
+     "D",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "BASURTO \"B\"",
+    "teamCode": "13049",
+    "points": 31,
+    "played": 15,
+    "won": 9,
+    "drawn": 4,
+    "lost": 2,
+    "for": 35,
+    "against": 19,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "ASTI-LEKU",
+    "teamCode": "14336",
+    "points": 28,
+    "played": 14,
+    "won": 8,
+    "drawn": 4,
+    "lost": 2,
+    "for": 26,
+    "against": 15,
+    "form": [
+     "W",
+     "D",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "TRUEBA",
+    "teamCode": "14780",
+    "points": 27,
+    "played": 14,
+    "won": 8,
+    "drawn": 3,
+    "lost": 3,
+    "for": 41,
+    "against": 27,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "KARRANTZA",
+    "teamCode": "13772",
+    "points": 24,
+    "played": 14,
+    "won": 7,
+    "drawn": 3,
+    "lost": 4,
+    "for": 41,
+    "against": 29,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "ORTUELLA",
+    "teamCode": "13460",
+    "points": 22,
+    "played": 14,
+    "won": 6,
+    "drawn": 4,
+    "lost": 4,
+    "for": 25,
+    "against": 19,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "DINAMO SAN JUAN \"B\"",
+    "teamCode": "13939",
+    "points": 21,
+    "played": 14,
+    "won": 6,
+    "drawn": 3,
+    "lost": 5,
+    "for": 27,
+    "against": 28,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "D"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "UNION SPORT \"B\"",
+    "teamCode": "13098",
+    "points": 20,
+    "played": 14,
+    "won": 6,
+    "drawn": 2,
+    "lost": 6,
+    "for": 20,
+    "against": 18,
+    "form": [
+     "L",
+     "W",
+     "D",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "ZAZPI LANDA",
+    "teamCode": "14833",
+    "points": 19,
+    "played": 14,
+    "won": 5,
+    "drawn": 4,
+    "lost": 5,
+    "for": 24,
+    "against": 18,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "SOPUERTA",
+    "teamCode": "14416",
+    "points": 17,
+    "played": 14,
+    "won": 5,
+    "drawn": 2,
+    "lost": 7,
+    "for": 19,
+    "against": 26,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "SPORTING DE LUTXANA \"B\"",
+    "teamCode": "12849",
+    "points": 17,
+    "played": 15,
+    "won": 4,
+    "drawn": 5,
+    "lost": 6,
+    "for": 20,
+    "against": 34,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "BEGOÑA \"B\"",
+    "teamCode": "13154",
+    "points": 16,
+    "played": 14,
+    "won": 5,
+    "drawn": 1,
+    "lost": 8,
+    "for": 20,
+    "against": 27,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "TRAPAGARAN \"B\"",
+    "teamCode": "14089",
+    "points": 15,
+    "played": 14,
+    "won": 4,
+    "drawn": 3,
+    "lost": 7,
+    "for": 23,
+    "against": 35,
+    "form": [
+     "L",
+     "D",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "BALMASEDA \"B\"",
+    "teamCode": "12745",
+    "points": 14,
+    "played": 14,
+    "won": 3,
+    "drawn": 5,
+    "lost": 6,
+    "for": 16,
+    "against": 24,
+    "form": [
+     "L",
+     "W",
+     "D",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "GAZTEAK",
+    "teamCode": "13898",
+    "points": 13,
+    "played": 14,
+    "won": 4,
+    "drawn": 1,
+    "lost": 9,
+    "for": 25,
+    "against": 34,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "RETUERTO \"B\"",
+    "teamCode": "1807894",
+    "points": 13,
+    "played": 14,
+    "won": 4,
+    "drawn": 1,
+    "lost": 9,
+    "for": 21,
+    "against": 30,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "ATLETISMO ORTUELLA",
+    "teamCode": "15228",
+    "points": 12,
+    "played": 14,
+    "won": 3,
+    "drawn": 3,
+    "lost": 8,
+    "for": 20,
+    "against": 28,
+    "form": [
+     "D",
+     "L",
+     "D",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "GURUTZETA \"B\"",
+    "teamCode": "14127",
+    "points": 10,
+    "played": 14,
+    "won": 3,
+    "drawn": 1,
+    "lost": 10,
+    "for": 23,
+    "against": 38,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "W"
+    ]
+   }
+  ],
   "24153119": [
    {
     "position": 1,
@@ -3190,6 +4173,688 @@
      "L",
      "L",
      "L",
+     "L"
+    ]
+   }
+  ],
+  "24153433": [
+   {
+    "position": 1,
+    "name": "INDAUTXU \"B\"",
+    "teamCode": "30081",
+    "points": 36,
+    "played": 14,
+    "won": 12,
+    "drawn": 0,
+    "lost": 2,
+    "for": 54,
+    "against": 18,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "UGERAGA \"A\"",
+    "teamCode": "14189",
+    "points": 26,
+    "played": 13,
+    "won": 8,
+    "drawn": 2,
+    "lost": 3,
+    "for": 45,
+    "against": 21,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "BASURTO \"A\"",
+    "teamCode": "13047",
+    "points": 25,
+    "played": 13,
+    "won": 8,
+    "drawn": 1,
+    "lost": 4,
+    "for": 29,
+    "against": 23,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "TRAPAGARAN \"A\"",
+    "teamCode": "14093",
+    "points": 24,
+    "played": 13,
+    "won": 7,
+    "drawn": 3,
+    "lost": 3,
+    "for": 28,
+    "against": 12,
+    "form": [
+     "L",
+     "D",
+     "W",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "ASKARTZA \"A\"",
+    "teamCode": "14393",
+    "points": 24,
+    "played": 13,
+    "won": 7,
+    "drawn": 3,
+    "lost": 3,
+    "for": 41,
+    "against": 31,
+    "form": [
+     "D",
+     "L",
+     "D",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "SESTAO RIVER \"A\"",
+    "teamCode": "15146",
+    "points": 24,
+    "played": 13,
+    "won": 7,
+    "drawn": 3,
+    "lost": 3,
+    "for": 37,
+    "against": 27,
+    "form": [
+     "W",
+     "W",
+     "D",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "ASTRABUDUAKO \"B\"",
+    "teamCode": "14794",
+    "points": 21,
+    "played": 13,
+    "won": 6,
+    "drawn": 3,
+    "lost": 4,
+    "for": 22,
+    "against": 20,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "D"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "RETUERTO \"B\"",
+    "teamCode": "13699",
+    "points": 20,
+    "played": 13,
+    "won": 6,
+    "drawn": 2,
+    "lost": 5,
+    "for": 44,
+    "against": 30,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "LEIOA \"C\"",
+    "teamCode": "13271",
+    "points": 19,
+    "played": 13,
+    "won": 5,
+    "drawn": 4,
+    "lost": 4,
+    "for": 37,
+    "against": 37,
+    "form": [
+     "W",
+     "D",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "URDULIZ \"A\"",
+    "teamCode": "15111",
+    "points": 18,
+    "played": 13,
+    "won": 5,
+    "drawn": 3,
+    "lost": 5,
+    "for": 40,
+    "against": 29,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "PORTUGALETE \"B\"",
+    "teamCode": "12692",
+    "points": 17,
+    "played": 13,
+    "won": 5,
+    "drawn": 2,
+    "lost": 6,
+    "for": 25,
+    "against": 37,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "SODUPE",
+    "teamCode": "13418",
+    "points": 16,
+    "played": 13,
+    "won": 4,
+    "drawn": 4,
+    "lost": 5,
+    "for": 29,
+    "against": 35,
+    "form": [
+     "D",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "UNION SPORT \"A\"",
+    "teamCode": "13092",
+    "points": 13,
+    "played": 13,
+    "won": 4,
+    "drawn": 1,
+    "lost": 8,
+    "for": 28,
+    "against": 33,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "GURUTZETA \"A\"",
+    "teamCode": "14119",
+    "points": 12,
+    "played": 14,
+    "won": 3,
+    "drawn": 3,
+    "lost": 8,
+    "for": 18,
+    "against": 28,
+    "form": [
+     "D",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "GAZTELUETA \"A\"",
+    "teamCode": "14588",
+    "points": 11,
+    "played": 14,
+    "won": 3,
+    "drawn": 2,
+    "lost": 9,
+    "for": 22,
+    "against": 48,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "SOMORROSTRO \"A\"",
+    "teamCode": "30082",
+    "points": 5,
+    "played": 13,
+    "won": 1,
+    "drawn": 2,
+    "lost": 10,
+    "for": 14,
+    "against": 66,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "GETXO \"B\"",
+    "teamCode": "13335",
+    "points": 4,
+    "played": 13,
+    "won": 0,
+    "drawn": 4,
+    "lost": 9,
+    "for": 18,
+    "against": 36,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 0,
+    "name": "ZALLA \"A\"",
+    "teamCode": "13199",
+    "points": 0,
+    "played": 0,
+    "won": 0,
+    "drawn": 0,
+    "lost": 0,
+    "for": 0,
+    "against": 0,
+    "form": []
+   }
+  ],
+  "24187141": [
+   {
+    "position": 1,
+    "name": "LEIOA \"B\"",
+    "teamCode": "13261",
+    "points": 40,
+    "played": 14,
+    "won": 13,
+    "drawn": 1,
+    "lost": 0,
+    "for": 53,
+    "against": 12,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "ROMO",
+    "teamCode": "4563",
+    "points": 39,
+    "played": 14,
+    "won": 13,
+    "drawn": 0,
+    "lost": 1,
+    "for": 55,
+    "against": 16,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "ATHLETIC \"B\"",
+    "teamCode": "12622",
+    "points": 35,
+    "played": 15,
+    "won": 11,
+    "drawn": 2,
+    "lost": 2,
+    "for": 54,
+    "against": 19,
+    "form": [
+     "W",
+     "W",
+     "D",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "ABADIÑO \"A\"",
+    "teamCode": "13927",
+    "points": 33,
+    "played": 14,
+    "won": 11,
+    "drawn": 0,
+    "lost": 3,
+    "for": 33,
+    "against": 13,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "GERNIKA \"A\"",
+    "teamCode": "12947",
+    "points": 31,
+    "played": 14,
+    "won": 10,
+    "drawn": 1,
+    "lost": 3,
+    "for": 38,
+    "against": 18,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "RETUERTO \"A\"",
+    "teamCode": "13687",
+    "points": 27,
+    "played": 14,
+    "won": 8,
+    "drawn": 3,
+    "lost": 3,
+    "for": 37,
+    "against": 21,
+    "form": [
+     "D",
+     "L",
+     "D",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "PORTUGALETE \"A\"",
+    "teamCode": "30056",
+    "points": 25,
+    "played": 14,
+    "won": 8,
+    "drawn": 1,
+    "lost": 5,
+    "for": 38,
+    "against": 20,
+    "form": [
+     "W",
+     "L",
+     "D",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "SANTUTXU \"B\"",
+    "teamCode": "12825",
+    "points": 21,
+    "played": 14,
+    "won": 7,
+    "drawn": 0,
+    "lost": 7,
+    "for": 24,
+    "against": 22,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "DANOK BAT \"B\"",
+    "teamCode": "13849",
+    "points": 20,
+    "played": 14,
+    "won": 6,
+    "drawn": 2,
+    "lost": 6,
+    "for": 25,
+    "against": 19,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "INDARTSU \"A\"",
+    "teamCode": "13673",
+    "points": 17,
+    "played": 14,
+    "won": 5,
+    "drawn": 2,
+    "lost": 7,
+    "for": 33,
+    "against": 36,
+    "form": [
+     "W",
+     "D",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "AMOREBIETA \"A\"",
+    "teamCode": "13129",
+    "points": 16,
+    "played": 14,
+    "won": 4,
+    "drawn": 4,
+    "lost": 6,
+    "for": 16,
+    "against": 20,
+    "form": [
+     "W",
+     "W",
+     "D",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "ASTRABUDUAKO \"A\"",
+    "teamCode": "14815",
+    "points": 16,
+    "played": 14,
+    "won": 4,
+    "drawn": 4,
+    "lost": 6,
+    "for": 24,
+    "against": 26,
+    "form": [
+     "L",
+     "L",
+     "D",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "ARENAS \"A\"",
+    "teamCode": "12647",
+    "points": 13,
+    "played": 14,
+    "won": 4,
+    "drawn": 1,
+    "lost": 9,
+    "for": 24,
+    "against": 32,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "GURUTZETA \"A\"",
+    "teamCode": "14132",
+    "points": 10,
+    "played": 14,
+    "won": 2,
+    "drawn": 4,
+    "lost": 8,
+    "for": 15,
+    "against": 40,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "BASKAURI \"A\"",
+    "teamCode": "30182",
+    "points": 8,
+    "played": 14,
+    "won": 2,
+    "drawn": 2,
+    "lost": 10,
+    "for": 19,
+    "against": 50,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "ITURRIGORRI \"A\"",
+    "teamCode": "13032",
+    "points": 7,
+    "played": 14,
+    "won": 1,
+    "drawn": 4,
+    "lost": 9,
+    "for": 20,
+    "against": 35,
+    "form": [
+     "W",
+     "D",
+     "L",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "BIZKERRE",
+    "teamCode": "30131",
+    "points": 4,
+    "played": 14,
+    "won": 1,
+    "drawn": 1,
+    "lost": 12,
+    "for": 15,
+    "against": 54,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "LEKEITIO \"A\"",
+    "teamCode": "14515",
+    "points": 2,
+    "played": 15,
+    "won": 0,
+    "drawn": 2,
+    "lost": 13,
+    "for": 12,
+    "against": 82,
+    "form": [
+     "L",
+     "L",
+     "D",
+     "D",
      "L"
     ]
    }
@@ -5035,13 +6700,15 @@
  "refreshed": {
   "13678": "2026-12-26T18:14:32.844Z",
   "13683": "2026-12-26T18:14:32.844Z",
-  "13687": "2026-12-26T18:14:32.844Z",
+  "13687": "2026-12-26T19:22:11.159Z",
   "13689": "2026-12-26T18:14:32.844Z",
   "13690": "2026-12-26T18:14:32.844Z",
   "13692": "2026-12-26T18:14:32.844Z",
   "13696": "2026-12-26T18:14:32.844Z",
-  "13699": "2026-12-26T18:14:32.844Z",
-  "1807894": "2026-12-26T18:14:32.844Z"
+  "13699": "2026-12-26T19:22:11.159Z",
+  "1807894": "2026-12-26T19:22:11.159Z",
+  "24986412": "2026-12-26T19:22:11.159Z",
+  "25039088": "2026-12-26T19:22:11.159Z"
  },
  "competitions": [
   {
@@ -5249,9 +6916,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-26T18:14:32.844Z",
+ "updatedAt": "2026-12-26T19:22:11.159Z",
  "health": {
-  "lastOk": "2026-12-26T18:14:32.844Z",
+  "lastOk": "2026-12-26T19:22:11.159Z",
   "failures": 0
  }
 }
