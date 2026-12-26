@@ -1,18 +1,18 @@
-import { AnnouncementGrid } from '../components/content';
-import { InstagramBand } from '../components/club-bar';
-import { HomeHero, HomeSection, ResultsStrip, SeasonBoard, headlineMatches } from '../components/home';
-import { MatchWeeks } from '../components/match-tile';
-import { CategoryTiles } from '../components/team-cards';
-import { FavoriteMatches } from '../components/preferences';
-import { TeamJump } from '../components/team-jump';
-import { isExpired } from '../lib/announcements';
-import { crest, heroPhoto } from '../lib/branding';
-import { dayKey } from '../lib/calendar-dates';
-import { getClubData } from '../lib/club';
-import { dateLabel } from '../lib/dates';
-import { weekendMatches } from '../lib/insights';
-import { homeSchedule } from '../lib/schedule';
-import { teamRows } from '../lib/team-rows';
+import { AnnouncementGrid } from '../../components/content';
+import { InstagramBand } from '../../components/club-bar';
+import { HomeHero, HomeSection, ResultsStrip, SeasonBoard, headlineMatches } from '../../components/home';
+import { MatchWeeks } from '../../components/match-tile';
+import { CategoryTiles } from '../../components/team-cards';
+import { FavoriteMatches } from '../../components/preferences';
+import { TeamJump } from '../../components/team-jump';
+import { isExpired } from '../../lib/announcements';
+import { crest, heroPhoto } from '../../lib/branding';
+import { dayKey } from '../../lib/calendar-dates';
+import { getClubData } from '../../lib/club';
+import { dateLabel } from '../../lib/dates';
+import { weekendMatches } from '../../lib/insights';
+import { homeSchedule } from '../../lib/schedule';
+import { teamRows } from '../../lib/team-rows';
 
 export const revalidate = 3600;
 

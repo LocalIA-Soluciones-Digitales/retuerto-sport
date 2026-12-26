@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { CalendarDays, ChevronDown, House, Menu, Shirt, Trophy } from 'lucide-react';
+import { CalendarDays, ChevronDown, CircleUser, House, Menu, Shirt, Trophy } from 'lucide-react';
 import { ClubMark } from './club-mark';
 import styles from './nav.module.css';
 
@@ -15,6 +15,7 @@ const primary = [
   { href: '/clasificaciones', label: 'Clasificaciones', short: 'Tablas', Icon: Trophy, desktop: true, mobile: true },
   { href: '/jugadores', label: 'Jugadores', short: 'Jugadores', Icon: Shirt, desktop: true, mobile: false },
   { href: '/club', label: 'El club', short: 'Club', Icon: House, desktop: true, mobile: false },
+  { href: '/mi-club', label: 'Mi club · acceso', short: 'Mi club', Icon: CircleUser, desktop: true, mobile: false },
 ];
 
 /** Todo lo demás, dentro de «Más». Las marcadas con `mobileOnly` ya están a la vista en ordenador. */
@@ -26,6 +27,8 @@ const secondary = [
   { href: '/anuncios', label: 'Anuncios' },
   { href: '/club', label: 'El club', mobileOnly: true },
   { href: '/ajustes', label: 'Ajustes e instalar la app' },
+  { href: '/mi-club', label: 'Mi club · acceso', mobileOnly: true },
+  { href: '/gestion', label: 'Gestión del club' },
 ];
 
 export function Brand({ crest }: { crest: string | null }) {

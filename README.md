@@ -32,6 +32,11 @@ Sin datos sincronizados la web muestra datos de demostración y un aviso.
 | `/clasificaciones` | Tabla de cada competición, con racha |
 | `/estadisticas` | El club en cifras, rendimiento por equipo y rankings de jugadores (goles, minutos, partidos, titularidades, goles/90, tarjetas) por categoría |
 | `/club`, `/ajustes` | Información institucional; instalar como app, favoritos y tema |
+| `/mi-club` | Portal de familias: citas con fisio, lotería, pagos, tienda, eventos, avisos (requiere acceso) |
+| `/gestion` | Panel del club por perfiles: contabilidad, cobros, fisio, lotería, equipos, instalaciones… (requiere acceso) |
+
+La gestión del club y el portal de familias (Supabase, roles, pagos, puesta en marcha y prueba en local con
+`npm run dev:local`) se explican en [docs/GESTION.md](docs/GESTION.md).
 
 ### App en el móvil
 
@@ -79,7 +84,7 @@ Para cambiar de temporada, actualiza `season` (el estado se reinicia solo al cam
 
 ### Privacidad
 
-Solo se guardan nombres de jugadores de los equipos con estadísticas individuales activadas, y únicamente los del Retuerto (de los rivales no se guarda nada, salvo los diez primeros de la tabla pública de goleadores del grupo). La mayoría de la cantera son menores: activar sus estadísticas individuales (`playerStatsCategories` o `teams.<código>.playerStats`) es una decisión del club que requiere el consentimiento de las familias.
+Solo se guardan nombres de jugadores de los equipos con estadísticas individuales activadas, y únicamente los del Retuerto (de los rivales no se guarda ni se publica ningún dato personal, tampoco de la tabla de goleadores del grupo). La mayoría de la cantera son menores: activar sus estadísticas individuales (`playerStatsCategories` o `teams.<código>.playerStats`) es una decisión del club que requiere el consentimiento de las familias.
 
 ## Anuncios
 

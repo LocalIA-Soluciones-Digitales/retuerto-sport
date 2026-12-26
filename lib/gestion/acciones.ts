@@ -1,0 +1,88 @@
+'use server';
+
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { COOKIE_PERFIL, PERFILES_LOCALES, PGLITE_ACTIVO } from './dev-pglite';
+import { RECURSOS } from './recursos';
+import { mensajeError, rpc } from './rpc';
+import { supabaseUsuario } from './supabase';
+
+// Acciones de servidor del panel y del portal. Todas llaman a Postgres con la
+// sesión de quien las usa: los permisos los comprueba la base de datos.
+
+export interface Resultado<T = unknown> {
+  ok: boolean;
+  data?: T;
+  error?: string;
+}
+
+const TABLAS = new Set<string>([...Object.values(RECURSOS).map(r => r.tabla), 'fisio_citas', 'fisio_notas', 'espacio_reservas', 'entrenamientos', 'asistencia', 'tienda_lineas']);
+
+async function llamar<T>(fn: string, args: Record<string, unknown>): Promise<Resultado<T>> {
+  const { data, error } = await rpc<T>(fn, args);
+  return error ? { ok: false, error: mensajeError(error) } : { ok: true, data: data as T };
+}
+
+export async function listarRecurso<T = Record<string, unknown>>(tabla: string, filtros: Record<string, unknown> = {}): Promise<Resultado<T[]>> {
+  if (!TABLAS.has(tabla)) return { ok: false, error: 'Sección no válida' };
+  return llamar<T[]>('retuerto_admin_listar', { p_tabla: tabla, p_filtros: filtros });
+}
+
+export async function guardarRecurso<T = Record<string, unknown>>(tabla: string, datos: Record<string, unknown>): Promise<Resultado<T>> {
+  if (!TABLAS.has(tabla)) return { ok: false, error: 'Sección no válida' };
+  return llamar<T>('retuerto_admin_guardar', { p_tabla: tabla, p_datos: datos });
+}
+
+export async function borrarRecurso(tabla: string, id: string): Promise<Resultado> {
+  if (!TABLAS.has(tabla)) return { ok: false, error: 'Sección no válida' };
+  return llamar('retuerto_admin_borrar', { p_tabla: tabla, p_id: id });
+}
+
+// RPC concretas del panel y del portal (nunca las de servicio).
+const PERMITIDAS = new Set([
+  'retuerto_ajustes_guardar', 'retuerto_usuarios_guardar', 'retuerto_cuotas_emitir', 'retuerto_asistencia_marcar',
+  'retuerto_instalaciones_repetir', 'retuerto_fisio_agenda', 'retuerto_fisio_ficha', 'retuerto_admin_opciones',
+  'retuerto_portal_huecos', 'retuerto_portal_reservar_cita', 'retuerto_portal_cancelar_cita', 'retuerto_portal_comprar_loteria',
+  'retuerto_portal_pedir_tienda', 'retuerto_portal_inscribir', 'retuerto_portal_cancelar_inscripcion', 'retuerto_portal_notificaciones_leidas',
+  'retuerto_asistencia_resumen',
+]);
+
+export async function accion<T = unknown>(fn: string, args: Record<string, unknown> = {}): Promise<Resultado<T>> {
+  if (!PERMITIDAS.has(fn)) return { ok: false, error: 'Acción no válida' };
+  return llamar<T>(fn, args);
+}
+
+// Acceso -----------------------------------------------------------------------
+const destinoSeguro = (next: unknown) => typeof next === 'string' && /^\/(gestion|mi-club)(\/[\w/-]*)?$/.test(next) ? next : '';
+
+/** Backend local: entra con un perfil de prueba. */
+export async function entrarLocal(form: FormData) {
+  if (!PGLITE_ACTIVO) return;
+  const perfil = PERFILES_LOCALES.find(p => p.clave === form.get('perfil'));
+  if (!perfil) return;
+  (await cookies()).set(COOKIE_PERFIL, perfil.clave, { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 12 });
+  redirect(destinoSeguro(form.get('next')) || (perfil.clave === 'familia' ? '/mi-club' : '/gestion'));
+}
+
+/** Envía el enlace de acceso por email (Supabase Auth, sin contraseñas). */
+export async function enviarEnlace(_: unknown, form: FormData): Promise<{ ok: boolean; mensaje: string }> {
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, mensaje: 'Escribe un email válido.' };
+  const supabase = await supabaseUsuario();
+  if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado. Habla con el club.' };
+  const sitio = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'http://localhost:3000';
+  const next = destinoSeguro(form.get('next'));
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: `${sitio}/auth/confirmar${next ? `?next=${encodeURIComponent(next)}` : ''}`, shouldCreateUser: true },
+  });
+  if (error) return { ok: false, mensaje: error.status === 429 ? 'Has pedido varios enlaces seguidos. Espera un minuto.' : 'No hemos podido enviar el enlace. Inténtalo de nuevo.' };
+  // Mismo mensaje exista o no la ficha: no se revela quién está dado de alta.
+  return { ok: true, mensaje: `Te hemos enviado un enlace a ${email}. Ábrelo en este dispositivo para entrar.` };
+}
+
+export async function salir() {
+  if (PGLITE_ACTIVO) (await cookies()).delete(COOKIE_PERFIL);
+  else await (await supabaseUsuario())?.auth.signOut();
+  redirect('/acceso');
+}

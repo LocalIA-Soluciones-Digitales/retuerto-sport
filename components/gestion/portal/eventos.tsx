@@ -1,0 +1,94 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
+import { Calendar, MapPin, TriangleAlert, Users } from 'lucide-react';
+import { accion } from '@/lib/gestion/acciones';
+import { euros, fechaHora } from '@/lib/gestion/formato';
+import ui from '../ui.module.css';
+import styles from './portal.module.css';
+
+export interface Evento {
+  id: string; titulo: string; descripcion: string | null; tipo: string; inicio: string; fin: string | null; lugar: string | null;
+  precio_centimos: number; plazas: number | null; ocupadas: number; abierta: boolean; equipo_ids: string[];
+}
+export interface Inscripcion { id: string; evento_id: string; jugador_id: string; jugador: string; estado: 'pendiente_pago' | 'confirmada' | 'lista_espera' }
+
+const ESTADO = { pendiente_pago: ['Pendiente de pago', ui.aviso], confirmada: ['Inscrito', ui.ok], lista_espera: ['Lista de espera', ui.info] } as const;
+const RESULTADO = {
+  confirmada: 'Inscripción confirmada.',
+  pendiente_pago: 'Inscripción hecha. Queda confirmada al pagarla.',
+  lista_espera: 'No quedan plazas: queda en lista de espera y os avisaremos si se libera una.',
+} as const;
+
+function FilaJugador({ evento, jugador, inscripcion }: { evento: Evento; jugador: { id: string; nombre: string }; inscripcion?: Inscripcion }) {
+  const router = useRouter();
+  const [abierto, setAbierto] = useState(false);
+  const [obs, setObs] = useState('');
+  const [mensaje, setMensaje] = useState('');
+  const [error, setError] = useState('');
+  const [seguro, setSeguro] = useState(false);
+  const [pendiente, empezar] = useTransition();
+  const id = `${evento.id.slice(0, 8)}-${jugador.id.slice(0, 8)}`;
+
+  const inscribir = () => empezar(async () => {
+    const r = await accion<{ estado: Inscripcion['estado'] }>('retuerto_portal_inscribir', { p_evento_id: evento.id, p_jugador_id: jugador.id, p_observaciones: obs || null });
+    if (!r.ok) return setError(r.error ?? 'No se ha podido inscribir.');
+    setError(''); setAbierto(false); setObs('');
+    setMensaje(RESULTADO[r.data?.estado ?? 'confirmada']);
+    router.refresh();
+  });
+  const cancelar = () => empezar(async () => {
+    const r = await accion('retuerto_portal_cancelar_inscripcion', { p_inscripcion_id: inscripcion!.id });
+    if (!r.ok) return setError(r.error ?? 'No se ha podido cancelar.');
+    setError(''); setSeguro(false); setMensaje('Inscripción cancelada.');
+    router.refresh();
+  });
+
+  return <div className={styles.paso} style={{ gap: 8 }}>
+    <div className={styles.filaEntre}>
+      <strong>{jugador.nombre}</strong>
+      {inscripcion ? <span className={ui.actions}>
+        <span className={`${ui.badge} ${ESTADO[inscripcion.estado][1]}`}>{ESTADO[inscripcion.estado][0]}</span>
+        {inscripcion.estado === 'pendiente_pago' && <Link className={`${ui.btn} ${ui.small}`} href="/mi-club/pagos">Pagar</Link>}
+        {seguro
+          ? <><button className={`${ui.btnDanger} ${ui.small}`} onClick={cancelar} disabled={pendiente}>Sí, cancelar</button>
+              <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setSeguro(false)}>No</button></>
+          : <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setSeguro(true)}>Cancelar</button>}
+      </span> : evento.abierta
+        ? !abierto && <button className={`${ui.btnSec} ${ui.small}`} onClick={() => { setAbierto(true); setMensaje(''); }}>Inscribir</button>
+        : <span className={ui.muted} style={{ fontSize: 14 }}>Inscripción cerrada</span>}
+    </div>
+    {abierto && !inscripcion && <>
+      <div className={ui.field}>
+        <label className={ui.label} htmlFor={`obs-${id}`}>Observaciones (opcional)</label>
+        <textarea id={`obs-${id}`} className={ui.textarea} rows={2} maxLength={500} value={obs} onChange={e => setObs(e.target.value)} placeholder="Alergias, talla de camiseta, quién le recoge…" />
+      </div>
+      <div className={ui.actions}>
+        <button className={ui.btn} onClick={inscribir} disabled={pendiente}>{pendiente ? 'Inscribiendo…' : `Inscribir a ${jugador.nombre}`}</button>
+        <button className={ui.btnGhost} onClick={() => setAbierto(false)}>Cancelar</button>
+      </div>
+    </>}
+    {mensaje && <p className={ui.help} role="status">{mensaje}</p>}
+    {error && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{error}</p>}
+  </div>;
+}
+
+export function TarjetaEvento({ evento: e, jugadores, inscripciones }: { evento: Evento; jugadores: { id: string; nombre: string }[]; inscripciones: Inscripcion[] }) {
+  const libres = e.plazas == null ? null : Math.max(0, e.plazas - e.ocupadas);
+  return <article className={styles.tarjeta}>
+    <div className={styles.filaEntre}>
+      <h3>{e.titulo}</h3>
+      <span className={`${ui.badge} ${e.abierta ? ui.ok : ui.neutro}`}>{e.abierta ? 'Inscripción abierta' : 'Cerrada'}</span>
+    </div>
+    <p className={`${styles.tarjetaMeta} ${styles.metaIconos}`}>
+      <span><Calendar size={15} aria-hidden /> {fechaHora(e.inicio)}</span>
+      {e.lugar && <span><MapPin size={15} aria-hidden /> {e.lugar}</span>}
+      <span><Users size={15} aria-hidden /> {libres == null ? 'Sin límite de plazas' : libres ? `${libres} de ${e.plazas} plazas libres` : 'Completo · lista de espera'}</span>
+    </p>
+    {e.descripcion && <p style={{ fontSize: 15 }}>{e.descripcion}</p>}
+    <p><strong className={styles.precio}>{e.precio_centimos ? euros(e.precio_centimos) : 'Gratis'}</strong>{e.precio_centimos > 0 && <span className={ui.muted}> por jugador</span>}</p>
+    {jugadores.map(j => <FilaJugador key={j.id} evento={e} jugador={j} inscripcion={inscripciones.find(i => i.evento_id === e.id && i.jugador_id === j.id)} />)}
+  </article>;
+}
