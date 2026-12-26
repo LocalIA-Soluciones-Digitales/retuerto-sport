@@ -121,7 +121,7 @@ export function SeasonBoard({ rows, categories, updated }: { rows: TeamRow[]; ca
           <td className={styles.wide}>{row.competition || '–'}</td>
           <td className={styles.num}>{row.played}</td>
           <td className={`${styles.num} ${styles.pts}`}>{row.position ? `${row.position}º` : row.points ?? '–'}</td>
-          <td><span className={styles.form} aria-label={row.form.length ? row.form.map(item => formLabel[item]).join(', ') : 'Sin resultados'}>
+          <td><span className={styles.form} role="img" aria-label={row.form.length ? row.form.map(item => formLabel[item]).join(', ') : 'Sin resultados'}>
             {row.form.map((item, index) => <i key={index} className={styles[`f${item}`]}>{formShort[item]}</i>)}
           </span></td>
           <td className={styles.wide}>{row.next

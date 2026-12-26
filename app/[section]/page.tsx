@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { ClubInfo } from '../../components/club-info';
 import { Families } from '../../components/families';
 import { TeamCards } from '../../components/team-cards';
 import { teamRows } from '../../lib/team-rows';
 import { AnnouncementGrid, FormBadges, Heading, StatTiles } from '../../components/content';
-import { Fixtures, LeagueFilter } from '../../components/filters';
-import { Compare } from '../../components/compare';
+import { LeagueFilter } from '../../components/filters';
 import { CompareFromUrl, FixturesFromUrl } from '../../components/url-state';
 import { InstallGuide } from '../../components/install';
 import { Leaderboards, PlayerDirectory } from '../../components/leaders';
@@ -115,16 +113,14 @@ export default async function Section({ params }: Props) {
   return <>
     {section !== 'club' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
-    {section === 'partidos' && <Suspense fallback={<Fixtures matches={data.matches} teams={data.teams} categories={data.categories} initialResults={false} />}>
-      <FixturesFromUrl matches={data.matches} teams={data.teams} categories={data.categories} />
-    </Suspense>}
+    {section === 'partidos' && <FixturesFromUrl matches={data.matches} teams={data.teams} categories={data.categories} />}
     {section === 'clasificaciones' && <LeagueFilter competitions={data.competitions} tables={data.tables} teams={data.teams} seasons={data.seasons} />}
     {section === 'estadisticas' && <Statistics data={data} />}
     {section === 'familias' && <Families rows={teamRows(data)} categories={data.categories} />}
     {section === 'anuncios' && (data.announcements.length ? <AnnouncementGrid announcements={data.announcements} /> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
-    {section === 'comparar' && <Suspense fallback={<Compare players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} initial={[]} />}><CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} /></Suspense>}
+    {section === 'comparar' && <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />}
     {section === 'club' && <ClubInfo crest={crest?.src ?? null} photo={heroPhoto?.src ?? '/campo.webp'} teamCount={data.teams.length}
       categories={data.categories.filter(category => data.teams.some(team => team.categoryId === category.id)).map(category => category.name)} />}
   </>;

@@ -37,7 +37,7 @@ function TeamCard({ row, category }: { row: TeamRow; category?: string }) {
           : row.points !== undefined
             ? <p className={styles.big}>{row.points}<small>{row.points === 1 ? 'punto' : 'puntos'} · {row.played} PJ</small></p>
             : <p className={styles.big}>–<small>sin jugar</small></p>}
-        <span className={styles.form} aria-label={row.form.length ? `Últimos resultados: ${row.form.map(item => formLabel[item]).join(', ')}` : 'Sin resultados'}>
+        <span className={styles.form} role="img" aria-label={row.form.length ? `Últimos resultados: ${row.form.map(item => formLabel[item]).join(', ')}` : 'Sin resultados'}>
           {row.form.map((item, index) => <i key={index} className={styles[`f${item}`]}>{formShort[item]}</i>)}
         </span>
       </div>
