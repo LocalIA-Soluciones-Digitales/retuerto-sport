@@ -108,6 +108,10 @@ Se pueden crear y editar desde la web de GitHub (*Add file → Create new file*)
 2. Las Actions de GitHub hacen el resto:
    - **Sincronizar datos de la federación** (`.github/workflows/sync-fvf.yml`): los fines de semana cada hora (6:15–21:15 UTC) y entre semana cada 3 horas. Funciona en los servidores de GitHub: no hace falta ningún ordenador encendido. Si hay cambios, hace commit de `data/fvf/` y Vercel vuelve a desplegar. Se puede lanzar a mano desde la pestaña *Actions*.
 
+### Carga inicial acelerada
+
+Al empezar la temporada (o con muchas actas atrasadas) hay cientos de páginas por leer. Si al terminar una ejecución queda trabajo pendiente (grupos sin descubrir, semanas sin recorrer, equipos por actualizar o actas sin leer) y esa ejecución ha avanzado, el workflow lanza otra enseguida en lugar de esperar al horario. Se para solo cuando no queda nada, cuando una ejecución no avanza (por ejemplo, porque la federación ha cortado) o tras 15 ejecuciones seguidas. Cada ejecución sigue respetando las 15 peticiones y los 20 s de pausa.
+
 ### Si la sincronización falla
 
 - La web sigue mostrando los últimos datos buenos. Si llevan más de 36 horas sin actualizarse, muestra un aviso a los visitantes.

@@ -10,10 +10,10 @@
  *
  * Variables opcionales: FVF_DELAY_MS, FVF_MAX_REQUESTS, FVF_USER_AGENT.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { FvfClient } from '../lib/fvf/client';
-import { buildSportsData, emptyState, hoursSinceOk, runSync, STALE_HOURS, type FvfConfig, type SyncState } from '../lib/fvf/sync';
+import { buildSportsData, emptyState, hoursSinceOk, pendingWork, runSync, STALE_HOURS, type FvfConfig, type SyncState } from '../lib/fvf/sync';
 
 const root = process.cwd();
 const configPath = path.join(root, 'config', 'fvf.json');
@@ -58,8 +58,16 @@ async function main() {
       log,
     });
     console.log(`Sincronizando ${config.season.name} (club ${config.clubCode}), pausa de ${delayMs} ms entre peticiones…`);
+    const before = pendingWork(config, state, now);
     await runSync({ client, config, state, now, log, warnings });
+    const after = pendingWork(config, state, now);
     console.log(`Peticiones realizadas: ${client.requests}`);
+    const describe = (p: typeof after) => `${p.groups} grupos, ${p.weeks} semanas, ${p.teams} equipos, ${p.sheets} actas`;
+    console.log(`Pendiente antes: ${describe(before)} · después: ${describe(after)}`);
+    // Carga inicial: si queda trabajo y esta ejecución ha avanzado, GitHub Actions lanza otra enseguida.
+    const catchup = after.total > 0 && after.total < before.total && !state.health?.failures;
+    if (catchup) console.log('Queda carga pendiente y se ha avanzado: se puede lanzar otra ejecución.');
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `catchup=${catchup}\npending=${after.total}\n`);
   }
 
   mkdirSync(dataDir, { recursive: true });

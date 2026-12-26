@@ -233,14 +233,14 @@ async function discoverTeams(ctx: SyncContext) {
  * Un equipo se refresca si nunca se ha descargado, si ha jugado desde la última
  * descarga (según la consulta semanal de horarios) o si han pasado REFRESH_DAYS días.
  */
-function needsRefresh(ctx: SyncContext, team: TeamState): boolean {
-  const last = ctx.state.refreshed?.[team.teamCode];
-  if (!last || !ctx.state.teamPages[team.teamCode] || !ctx.state.standings[team.groupCode ?? '']) return true;
+function needsRefresh(state: SyncState, nowDate: Date, team: TeamState): boolean {
+  const last = state.refreshed?.[team.teamCode];
+  if (!last || !state.teamPages[team.teamCode] || !state.standings[team.groupCode ?? '']) return true;
   const lastTime = new Date(last).getTime();
-  const now = ctx.now.getTime();
+  const now = nowDate.getTime();
   if (now - lastTime > REFRESH_DAYS * DAY) return true;
-  const teams = Object.values(ctx.state.teams);
-  return Object.values(ctx.state.weekMatches).some(row => {
+  const teams = Object.values(state.teams);
+  return Object.values(state.weekMatches).some(row => {
     const when = madridIso(row.date, row.time);
     if (!when) return false;
     const played = new Date(when.iso).getTime() + 2 * 3600_000;
@@ -252,7 +252,7 @@ async function syncTeamData(ctx: SyncContext, statsTeams: Set<string>) {
   const { client, state, config } = ctx;
   state.refreshed ??= {};
   const doneGroups = new Set<string>();
-  const due = Object.values(state.teams).filter(team => team.groupCode && !config.teams[team.teamCode]?.hidden && needsRefresh(ctx, team));
+  const due = Object.values(state.teams).filter(team => team.groupCode && !config.teams[team.teamCode]?.hidden && needsRefresh(state, ctx.now, team));
   ctx.log(due.length ? `Equipos por actualizar: ${due.length}` : 'Ningún equipo ha jugado desde la última actualización.');
   for (const team of due) {
     if (!ctx.freshPages?.has(team.teamCode)) {
@@ -300,12 +300,7 @@ function teamForRow(row: WeekMatch, teams: TeamState[]): { team: TeamState; side
 
 async function syncSheets(ctx: SyncContext, statsTeams: Set<string>) {
   const { client, state } = ctx;
-  const teams = Object.values(state.teams);
-  const pending = Object.values(state.weekMatches)
-    .filter(row => row.score && !state.sheets[row.actaId])
-    .map(row => ({ row, owner: teamForRow(row, teams) }))
-    .filter(({ owner }) => owner && statsTeams.has(owner.team.teamCode))
-    .sort((a, b) => b.row.actaId.localeCompare(a.row.actaId));
+  const pending = pendingSheets(state, statsTeams);
   if (pending.length) ctx.log(`Actas nuevas por leer: ${pending.length}`);
   for (const { row, owner } of pending) {
     const html = await client.get(`NFG_CmpPartido?${P_JORNADA}&CodActa=${row.actaId}&cod_acta=${row.actaId}`);
@@ -317,10 +312,35 @@ async function syncSheets(ctx: SyncContext, statsTeams: Set<string>) {
 }
 
 /** Ejecuta la sincronización completa. Nunca lanza por límite de peticiones: devuelve lo que haya. */
-export async function runSync(ctx: SyncContext): Promise<void> {
-  const statsTeamsFor = () => new Set(Object.values(ctx.state.teams)
-    .filter(team => ctx.config.teams[team.teamCode]?.playerStats ?? ctx.config.playerStatsCategories.includes(categorize(team.prefix, team.competition)))
+function statsTeamsOf(config: FvfConfig, state: SyncState) {
+  return new Set(Object.values(state.teams)
+    .filter(team => config.teams[team.teamCode]?.playerStats ?? config.playerStatsCategories.includes(categorize(team.prefix, team.competition)))
     .map(team => team.teamCode));
+}
+
+function pendingSheets(state: SyncState, statsTeams: Set<string>) {
+  const teams = Object.values(state.teams);
+  return Object.values(state.weekMatches)
+    .filter(row => row.score && !state.sheets[row.actaId])
+    .map(row => ({ row, owner: teamForRow(row, teams) }))
+    .filter(({ owner }) => owner && statsTeams.has(owner.team.teamCode))
+    .sort((a, b) => b.row.actaId.localeCompare(a.row.actaId));
+}
+
+/** Trabajo pendiente de la carga inicial: si queda y avanza, se lanza otra ejecución enseguida. */
+export function pendingWork(config: FvfConfig, state: SyncState, now: Date) {
+  const visible = Object.values(state.teams).filter(team => !config.teams[team.teamCode]?.hidden);
+  const recentFrom = now.getTime() - 8 * DAY;
+  const groups = visible.filter(team => !team.groupCode).length;
+  const weeks = seasonWindows(config.season.start, config.season.end)
+    .filter(window => fromIsoDay(window.end).getTime() < recentFrom && !state.windows[window.start]).length;
+  const teams = visible.filter(team => team.groupCode && needsRefresh(state, now, team)).length;
+  const sheets = pendingSheets(state, statsTeamsOf(config, state)).length;
+  return { groups, weeks, teams, sheets, total: groups + weeks + teams + sheets };
+}
+
+export async function runSync(ctx: SyncContext): Promise<void> {
+  const statsTeamsFor = () => statsTeamsOf(ctx.config, ctx.state);
   const steps: [string, () => Promise<void>][] = [
     ['equipos', () => fetchTeams(ctx)],
     ['semanas recientes', () => syncWindows(ctx, 'recent')],

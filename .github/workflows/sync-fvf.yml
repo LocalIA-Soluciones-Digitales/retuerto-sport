@@ -15,10 +15,15 @@ on:
         description: 'Empezar de cero (volver a descubrir grupos y semanas)'
         type: boolean
         default: false
+      chain:
+        description: 'Uso interno: número de ejecución dentro de una carga encadenada'
+        type: number
+        default: 0
 
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: sync-fvf
@@ -26,6 +31,8 @@ concurrency:
 
 env:
   ALERT_TITLE: 'La sincronización con la federación está fallando'
+  # Máximo de ejecuciones encadenadas seguidas durante la carga inicial (unas 15 × 15 peticiones).
+  MAX_CHAIN: 15
 
 jobs:
   sync:
@@ -41,6 +48,7 @@ jobs:
       - run: npm test
 
       - name: Sincronizar
+        id: sync
         env:
           RESET: ${{ github.event_name == 'workflow_dispatch' && inputs.reset == true }}
         run: |
@@ -69,6 +77,22 @@ jobs:
             sleep 10
           done
           exit 1
+
+      # Carga inicial (principio de temporada, equipos nuevos, muchas actas atrasadas): si queda
+      # trabajo y esta ejecución ha avanzado, se lanza otra al terminar en vez de esperar al horario.
+      # Se para sola cuando no queda nada, cuando una ejecución no avanza o tras MAX_CHAIN seguidas.
+      - name: Seguir con la carga pendiente
+        if: steps.sync.outcome == 'success' && steps.sync.outputs.catchup == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain || 0 }}
+        run: |
+          if [ "$CHAIN" -ge "$MAX_CHAIN" ]; then
+            echo "Límite de $MAX_CHAIN ejecuciones encadenadas: sigue en el horario normal."
+            exit 0
+          fi
+          echo "Quedan ${{ steps.sync.outputs.pending }} tareas: se lanza la ejecución $((CHAIN + 1))."
+          gh workflow run sync-fvf.yml --ref "${{ github.ref_name }}" -f chain=$((CHAIN + 1)) -f reset=false
 
       # Si lleva más de 12 horas sin funcionar: la ejecución sale en rojo (GitHub envía un correo)
       # y se abre una incidencia en el repositorio. Cuando vuelve a funcionar, se cierra sola.

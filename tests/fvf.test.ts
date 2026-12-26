@@ -5,7 +5,7 @@ import {
   parseClubTeams, parseJsArray, parseMatchSheet, parseScorers, parseStandings, parseTeamPage, parseWeekMatches,
 } from '../lib/fvf/parsers';
 import { aggregatePlayers, clubSheetFrom } from '../lib/fvf/players';
-import { buildSportsData, emptyState, hoursSinceOk, seasonWindows, updateHealth, type FvfConfig } from '../lib/fvf/sync';
+import { buildSportsData, emptyState, hoursSinceOk, pendingWork, seasonWindows, updateHealth, type FvfConfig } from '../lib/fvf/sync';
 import { staleHours } from '../lib/freshness';
 import { categorize, nameTeams } from '../lib/fvf/teams';
 import { decodeLatin, madridIso, personName, teamTitle } from '../lib/fvf/text';
@@ -186,4 +186,20 @@ test('la web avisa solo si los datos llevan más de 36 horas sin actualizarse', 
   assert.equal(staleHours(sync, now), null);
   assert.equal(staleHours({ ...sync, updatedAt: '2026-12-24T10:00:00.000Z' }, now), 50);
   assert.equal(staleHours({ ...sync, source: 'demo', updatedAt: '2020-01-01T00:00:00.000Z' }, now), null);
+});
+
+test('cuenta el trabajo pendiente de la carga inicial', () => {
+  const state = emptyState('22');
+  state.teams['1'] = { teamCode: '1', label: 'HC - RETUERTO', prefix: 'HC', fvfName: 'RETUERTO' } as never;
+  const now = new Date('2026-09-20T12:00:00Z');
+  const before = pendingWork(config, state, now);
+  assert.equal(before.groups, 1);
+  assert.ok(before.weeks >= 2);
+  assert.equal(before.total, before.groups + before.weeks + before.teams + before.sheets);
+  for (const window of seasonWindows(config.season.start, config.season.end)) state.windows[window.start] = now.toISOString();
+  state.teams['1'].groupCode = 'G';
+  const after = pendingWork(config, state, now);
+  assert.equal(after.groups, 0);
+  assert.equal(after.weeks, 0);
+  assert.equal(after.teams, 1);
 });
