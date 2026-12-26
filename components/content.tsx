@@ -88,7 +88,7 @@ export function AnnouncementGrid({ announcements }: { announcements: Announcemen
 
 export function FormBadges({ form }: { form?: FormResult[] }) {
   if (!form?.length) return null;
-  return <span className="form" aria-label={`Últimos resultados: ${form.map(item => formLabel[item]).join(', ')}`}>
+  return <span className="form" role="img" aria-label={`Últimos resultados: ${form.map(item => formLabel[item]).join(', ')}`}>
     {form.map((item, index) => <span key={index} className={`form-dot result-${item}`} aria-hidden>{formShort[item]}</span>)}
   </span>;
 }
@@ -107,7 +107,7 @@ export function Standings({ rows, caption }: { rows: Standing[]; caption: string
 }
 
 export function StatTiles({ items }: { items: [label: string, value: string | number, detail?: string][] }) {
-  return <dl className="stat-tiles">{items.map(([label, value, detail]) => <div key={label}><dt>{label}</dt><dd>{value}</dd>{detail && <small>{detail}</small>}</div>)}</dl>;
+  return <dl className="stat-tiles">{items.map(([label, value, detail]) => <div key={label}><dt>{label}</dt><dd>{value}{detail && <small>{detail}</small>}</dd></div>)}</dl>;
 }
 
 export function PlayerTable({ players, caption, teams }: { players: PlayerStat[]; caption: string; teams?: Team[] }) {
