@@ -3142,6 +3142,297 @@
      "score": null
     }
    ]
+  },
+  "24986412": {
+   "name": "SD RETUERTO SPORT 2015 A",
+   "competition": "ALEVIN LIGA R (BIZ) / KIMUAK R LIGA (BIZ)",
+   "group": "GRUPO 3",
+   "fixtures": [
+    {
+     "round": 1,
+     "home": "SD RETUERTO SPORT 2015 A",
+     "away": "LAGUN ARTEA 15A",
+     "date": "24-10-2026",
+     "time": "09:00",
+     "score": {
+      "home": 1,
+      "away": 5
+     }
+    },
+    {
+     "round": 2,
+     "home": "PEÑA GALDAMES ATHLETIC 2015",
+     "away": "SD RETUERTO SPORT 2015 A",
+     "date": "31-10-2026",
+     "time": "09:30",
+     "score": {
+      "home": 7,
+      "away": 1
+     }
+    },
+    {
+     "round": 3,
+     "home": "SD RETUERTO SPORT 2015 A",
+     "away": "BARAKALDO CF 2015IM",
+     "date": "07-11-2026",
+     "time": "10:15",
+     "score": {
+      "home": 2,
+      "away": 4
+     }
+    },
+    {
+     "round": 4,
+     "home": "SESTAO RIVER CLUB 2015 BELTZA",
+     "away": "SD RETUERTO SPORT 2015 A",
+     "date": "14-11-2026",
+     "time": "09:00",
+     "score": {
+      "home": 3,
+      "away": 2
+     }
+    },
+    {
+     "round": 5,
+     "home": "SD RETUERTO SPORT 2015 A",
+     "away": "DANOK BAT 2015 A",
+     "date": "21-11-2026",
+     "time": "11:45",
+     "score": {
+      "home": 1,
+      "away": 8
+     }
+    },
+    {
+     "round": 6,
+     "home": "DEUSTO 15 GORRI",
+     "away": "SD RETUERTO SPORT 2015 A",
+     "date": "28-11-2026",
+     "time": "10:15",
+     "score": {
+      "home": 9,
+      "away": 1
+     }
+    },
+    {
+     "round": 7,
+     "home": "SD RETUERTO SPORT 2015 A",
+     "away": "Loiola Indautxu 15R",
+     "date": "12-12-2026",
+     "time": "11:30",
+     "score": {
+      "home": 1,
+      "away": 5
+     }
+    },
+    {
+     "round": 8,
+     "home": "ROMO FC 2015 IBAIONDO",
+     "away": "SD RETUERTO SPORT 2015 A",
+     "date": "19-12-2026",
+     "time": "09:00",
+     "score": {
+      "home": 1,
+      "away": 2
+     }
+    },
+    {
+     "round": 9,
+     "home": "SD RETUERTO SPORT 2015 A",
+     "away": "",
+     "date": "09-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 10,
+     "home": "SD RETUERTO SPORT 2015 A",
+     "away": "SANTUTXU 15 GORRIA",
+     "date": "16-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 11,
+     "home": "C. PORTUGALETE 2015 HORIA",
+     "away": "SD RETUERTO SPORT 2015 A",
+     "date": "23-01-2027",
+     "time": null,
+     "score": null
+    }
+   ]
+  },
+  "25039088": {
+   "name": "SD RETUERTO SPORT 2016 A",
+   "competition": "ALEVIN LIGA A (BIZ) / KIMUAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "fixtures": [
+    {
+     "round": 1,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "PEÑA GALDAMES ATHLETIC 2016",
+     "date": "24-10-2026",
+     "time": "10:15",
+     "score": {
+      "home": 9,
+      "away": 4
+     }
+    },
+    {
+     "round": 2,
+     "home": "SOMORROSTRO 2016 urdina",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "31-10-2026",
+     "time": "09:30",
+     "score": {
+      "home": 7,
+      "away": 3
+     }
+    },
+    {
+     "round": 3,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "BARAKALDO CF 2016IX",
+     "date": "07-11-2026",
+     "time": "09:00",
+     "score": {
+      "home": 9,
+      "away": 5
+     }
+    },
+    {
+     "round": 4,
+     "home": "CF TRAPAGARAN 2016 T2",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "14-11-2026",
+     "time": "10:45",
+     "score": {
+      "home": 1,
+      "away": 8
+     }
+    },
+    {
+     "round": 5,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "",
+     "date": "21-11-2026",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 6,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "SESTAO RIVER CLUB 2016 BELTZA",
+     "date": "28-11-2026",
+     "time": "09:01",
+     "score": {
+      "home": 5,
+      "away": 4
+     }
+    },
+    {
+     "round": 7,
+     "home": "Asti-Leku 2016 Berdea",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "12-12-2026",
+     "time": "09:00",
+     "score": {
+      "home": 2,
+      "away": 4
+     }
+    },
+    {
+     "round": 8,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "C. PORTUGALETE 2016 BELTZA",
+     "date": "19-12-2026",
+     "time": "09:45",
+     "score": {
+      "home": 5,
+      "away": 6
+     }
+    },
+    {
+     "round": 9,
+     "home": "DINAMO ALEVIN ROMPEOLAS",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "09-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 10,
+     "home": "PEÑA GALDAMES ATHLETIC 2016",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "16-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 11,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "SOMORROSTRO 2016 urdina",
+     "date": "23-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 12,
+     "home": "BARAKALDO CF 2016IX",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "30-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 13,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "CF TRAPAGARAN 2016 T2",
+     "date": "13-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 14,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "",
+     "date": "20-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 15,
+     "home": "SESTAO RIVER CLUB 2016 BELTZA",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "27-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 16,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "Asti-Leku 2016 Berdea",
+     "date": "06-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 17,
+     "home": "C. PORTUGALETE 2016 BELTZA",
+     "away": "SD RETUERTO SPORT 2016 A",
+     "date": "13-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 18,
+     "home": "SD RETUERTO SPORT 2016 A",
+     "away": "DINAMO ALEVIN ROMPEOLAS",
+     "date": "10-04-2027",
+     "time": null,
+     "score": null
+    }
+   ]
   }
  },
  "standings": {
@@ -5930,6 +6221,525 @@
      "L"
     ]
    }
+  ],
+  "25044021": [
+   {
+    "position": 1,
+    "name": "DANOK BAT 2015 A",
+    "teamCode": "24986419",
+    "points": 21,
+    "played": 7,
+    "won": 7,
+    "drawn": 0,
+    "lost": 0,
+    "for": 40,
+    "against": 16,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "SANTUTXU 15 GORRIA",
+    "teamCode": "24986429",
+    "points": 21,
+    "played": 8,
+    "won": 7,
+    "drawn": 0,
+    "lost": 1,
+    "for": 46,
+    "against": 11,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "PEÑA GALDAMES ATHLETIC 2015",
+    "teamCode": "24986427",
+    "points": 15,
+    "played": 7,
+    "won": 5,
+    "drawn": 0,
+    "lost": 2,
+    "for": 50,
+    "against": 20,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "DEUSTO 15 GORRI",
+    "teamCode": "24986421",
+    "points": 15,
+    "played": 7,
+    "won": 5,
+    "drawn": 0,
+    "lost": 2,
+    "for": 46,
+    "against": 19,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "BARAKALDO CF 2015IM",
+    "teamCode": "24986415",
+    "points": 12,
+    "played": 7,
+    "won": 4,
+    "drawn": 0,
+    "lost": 3,
+    "for": 19,
+    "against": 24,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "ROMO FC 2015 IBAIONDO",
+    "teamCode": "24986428",
+    "points": 9,
+    "played": 7,
+    "won": 3,
+    "drawn": 0,
+    "lost": 4,
+    "for": 27,
+    "against": 27,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "Loiola Indautxu 15R",
+    "teamCode": "24986426",
+    "points": 9,
+    "played": 7,
+    "won": 3,
+    "drawn": 0,
+    "lost": 4,
+    "for": 24,
+    "against": 24,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "LAGUN ARTEA 15A",
+    "teamCode": "24986425",
+    "points": 9,
+    "played": 7,
+    "won": 3,
+    "drawn": 0,
+    "lost": 4,
+    "for": 29,
+    "against": 36,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "C. PORTUGALETE 2015 HORIA",
+    "teamCode": "24986436",
+    "points": 3,
+    "played": 7,
+    "won": 1,
+    "drawn": 0,
+    "lost": 6,
+    "for": 13,
+    "against": 36,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "SESTAO RIVER CLUB 2015 BELTZA",
+    "teamCode": "24986437",
+    "points": 3,
+    "played": 8,
+    "won": 1,
+    "drawn": 0,
+    "lost": 7,
+    "for": 12,
+    "against": 62,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "SD RETUERTO SPORT 2015 A",
+    "teamCode": "24986412",
+    "points": 3,
+    "played": 8,
+    "won": 1,
+    "drawn": 0,
+    "lost": 7,
+    "for": 11,
+    "against": 42,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "W"
+    ]
+   }
+  ],
+  "25099367": [
+   {
+    "position": 1,
+    "name": "C. PORTUGALETE 2016 BELTZA",
+    "teamCode": "25039096",
+    "points": 21,
+    "played": 7,
+    "won": 7,
+    "drawn": 0,
+    "lost": 0,
+    "for": 52,
+    "against": 16,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "SD RETUERTO SPORT 2016 A",
+    "teamCode": "25039088",
+    "points": 15,
+    "played": 7,
+    "won": 5,
+    "drawn": 0,
+    "lost": 2,
+    "for": 43,
+    "against": 29,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "BARAKALDO CF 2016IX",
+    "teamCode": "25039098",
+    "points": 15,
+    "played": 7,
+    "won": 5,
+    "drawn": 0,
+    "lost": 2,
+    "for": 38,
+    "against": 23,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "PEÑA GALDAMES ATHLETIC 2016",
+    "teamCode": "25039138",
+    "points": 12,
+    "played": 7,
+    "won": 4,
+    "drawn": 0,
+    "lost": 3,
+    "for": 44,
+    "against": 27,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "Asti-Leku 2016 Berdea",
+    "teamCode": "25039118",
+    "points": 12,
+    "played": 8,
+    "won": 4,
+    "drawn": 0,
+    "lost": 4,
+    "for": 26,
+    "against": 27,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "SESTAO RIVER CLUB 2016 BELTZA",
+    "teamCode": "25039086",
+    "points": 9,
+    "played": 7,
+    "won": 3,
+    "drawn": 0,
+    "lost": 4,
+    "for": 28,
+    "against": 30,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "SOMORROSTRO 2016 urdina",
+    "teamCode": "25039085",
+    "points": 6,
+    "played": 7,
+    "won": 2,
+    "drawn": 0,
+    "lost": 5,
+    "for": 18,
+    "against": 33,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "CF TRAPAGARAN 2016 T2",
+    "teamCode": "25039094",
+    "points": 4,
+    "played": 7,
+    "won": 1,
+    "drawn": 1,
+    "lost": 5,
+    "for": 12,
+    "against": 36,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "DINAMO ALEVIN ROMPEOLAS",
+    "teamCode": "25039132",
+    "points": 1,
+    "played": 7,
+    "won": 0,
+    "drawn": 1,
+    "lost": 6,
+    "for": 8,
+    "against": 48,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "D"
+    ]
+   }
+  ],
+  "25133647": [
+   {
+    "position": 1,
+    "name": "C. PORTUGALETE 2013 HORIBELTZA",
+    "teamCode": "23488219",
+    "points": 16,
+    "played": 6,
+    "won": 5,
+    "drawn": 1,
+    "lost": 0,
+    "for": 13,
+    "against": 3,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "Sestao River Club 2013",
+    "teamCode": "23488224",
+    "points": 16,
+    "played": 7,
+    "won": 5,
+    "drawn": 1,
+    "lost": 1,
+    "for": 25,
+    "against": 12,
+    "form": [
+     "W",
+     "D",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "SD RETUERTO SPORT 2013 B",
+    "teamCode": "25072044",
+    "points": 13,
+    "played": 7,
+    "won": 4,
+    "drawn": 1,
+    "lost": 2,
+    "for": 17,
+    "against": 18,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "DINAMO INFANTIL ARRANTZALE",
+    "teamCode": "25072069",
+    "points": 12,
+    "played": 7,
+    "won": 3,
+    "drawn": 3,
+    "lost": 1,
+    "for": 17,
+    "against": 16,
+    "form": [
+     "D",
+     "L",
+     "W",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "Gurutzeta Inf. 2013",
+    "teamCode": "23488239",
+    "points": 8,
+    "played": 7,
+    "won": 2,
+    "drawn": 2,
+    "lost": 3,
+    "for": 10,
+    "against": 15,
+    "form": [
+     "D",
+     "L",
+     "D",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "Gazteak Infantil 2013 A",
+    "teamCode": "25072062",
+    "points": 3,
+    "played": 7,
+    "won": 1,
+    "drawn": 0,
+    "lost": 6,
+    "for": 14,
+    "against": 22,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "Asti-Leku 2013",
+    "teamCode": "25072076",
+    "points": 0,
+    "played": 7,
+    "won": 0,
+    "drawn": 0,
+    "lost": 7,
+    "for": 8,
+    "against": 18,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   }
   ]
  },
  "scorers": {
@@ -6707,8 +7517,10 @@
   "13696": "2026-12-26T18:14:32.844Z",
   "13699": "2026-12-26T19:22:11.159Z",
   "1807894": "2026-12-26T19:22:11.159Z",
-  "24986412": "2026-12-26T19:22:11.159Z",
-  "25039088": "2026-12-26T19:22:11.159Z"
+  "24986412": "2026-12-26T20:09:00.005Z",
+  "25039088": "2026-12-26T20:09:00.005Z",
+  "25072043": "2026-12-26T20:09:00.005Z",
+  "25072044": "2026-12-26T20:09:00.005Z"
  },
  "competitions": [
   {
@@ -6916,9 +7728,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-26T19:22:11.159Z",
+ "updatedAt": "2026-12-26T20:09:00.005Z",
  "health": {
-  "lastOk": "2026-12-26T19:22:11.159Z",
+  "lastOk": "2026-12-26T20:09:00.005Z",
   "failures": 0
  }
 }
