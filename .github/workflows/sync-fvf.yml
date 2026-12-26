@@ -1,0 +1,48 @@
+name: Sincronizar datos de la federación
+
+on:
+  schedule:
+    # Horas en UTC. Cada ejecución hace como máximo 40 peticiones (ver config/fvf.json);
+    # lo que no dé tiempo se completa en la siguiente.
+    - cron: '30 4 * * *'          # diario
+    - cron: '30 11 * * 1,2'       # lunes y martes, para terminar de recoger la jornada
+    - cron: '0 15,19,22 * * 6,0'  # fines de semana, resultados del día
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: 'Empezar de cero (volver a descubrir grupos y semanas)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-fvf
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Sincronizar
+        run: npm run sync -- ${{ inputs.reset && '--reset' || '' }}
+      - name: Guardar cambios
+        run: |
+          if git diff --quiet -- data/fvf; then
+            echo "Sin cambios en los datos."
+            exit 0
+          fi
+          git config user.name "retuerto-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fvf
+          git commit -m "Datos de la federación: $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push

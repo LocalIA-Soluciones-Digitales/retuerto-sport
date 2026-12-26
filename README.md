@@ -1,0 +1,124 @@
+# Retuerto Sport · web de gestión del club
+
+Web del **SD Retuerto Sport** (Barakaldo) desarrollada por Localia. Muestra los anuncios del club y, para **todos los equipos de la cantera** —del primer equipo a los benjamines—, la agenda de partidos, resultados, clasificaciones y estadísticas por equipo y por jugador.
+
+Los datos deportivos se obtienen automáticamente de la web pública de la **Federación Vizcaína de Fútbol** (plataforma NFG en `fvf-bff.eus`). Los anuncios los escribe el club en Markdown.
+
+Parte de la base [`sd-retuerto-sport`](https://github.com/andonifernandezia-cyber/sd-retuerto-sport) (Next.js App Router, TypeScript, Tailwind, PWA instalable). Se ha retirado la demo de reservas de fisioterapia.
+
+## Desarrollo
+
+Requiere Node.js 22 o superior.
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000
+npm test           # parsers y cálculo de estadísticas, con HTML real de la federación
+npm run lint && npm run typecheck && npm run build
+```
+
+Sin datos sincronizados la web muestra datos de demostración y un aviso.
+
+## Secciones
+
+| Ruta | Contenido |
+| --- | --- |
+| `/` | Anuncios destacados, tus equipos favoritos, resumen del primer equipo, partidos de la semana, últimos resultados y la cantera |
+| `/anuncios` | Comunicados del club (`content/anuncios/*.md`) |
+| `/partidos` | Agenda y resultados de todos los equipos, filtrable por categoría, equipo y casa/fuera (`?estado=resultados&equipo=<slug>`) |
+| `/equipos`, `/equipos/<slug>` | Cantera por categorías; ficha con cifras, calendario, resultados, clasificación, estadísticas de jugadores y goleadores del grupo |
+| `/clasificaciones` | Tabla de cada competición, con racha |
+| `/estadisticas` | El club en cifras, rendimiento por equipo y goleadores del club |
+| `/club`, `/ajustes` | Información institucional; favoritos y tema |
+
+## Datos de la federación
+
+`npm run sync` descarga los datos y genera `data/fvf/season.json` (lo que lee la web) y `data/fvf/state.json` (estado y caché entre ejecuciones). Ambos se versionan en el repositorio.
+
+### Qué se consulta
+
+| Página pública NFG | Para qué |
+| --- | --- |
+| `NFG_LstPartidos_Exe` | Equipos del club en la temporada (código de club `1061`) |
+| `NFG_LstPartidos` (horarios) | Partidos del club semana a semana: hora, campo, código de acta y marcador |
+| `NFG_CmpJornada` + `_Exec` | Códigos de competición y grupo de cada equipo (solo la primera vez) |
+| `NFG_VisCompeticiones_Grupo` | Calendario completo y resultados de cada equipo |
+| `NFG_VisClasificacion` | Clasificación del grupo (con casa/fuera, goles y racha) |
+| `NFG_CMP_Goleadores` | Goleadores del grupo (solo equipos con estadísticas individuales) |
+| `NFG_CmpPartido` (actas) | Convocatorias, titulares, cambios, goles y tarjetas (solo esos equipos) |
+
+Los marcadores se toman solo de las vistas donde la federación los publica en claro (horarios, ficha de equipo y clasificación). En las actas y en la vista por jornada la federación los ofusca y **no se intenta descifrarlos**.
+
+### Uso prudente
+
+La plataforma deja de responder (páginas vacías) si recibe muchas peticiones seguidas. El cliente (`lib/fvf/client.ts`):
+
+- espera `requestDelayMs` (20 s por defecto) entre peticiones y hace como máximo `maxRequestsPerRun` (40) por ejecución;
+- descarga una sola vez las semanas ya cerradas y las actas ya leídas;
+- solo vuelve a pedir la ficha y la clasificación de un equipo si ha jugado desde la última vez (o cada 7 días);
+- si detecta bloqueo, guarda lo obtenido y lo deja para la siguiente ejecución.
+
+Entre semana una ejecución hace 3–5 peticiones; tras una jornada completa, unas 40. La primera carga de la temporada (descubrir grupos y recorrer las semanas anteriores) se completa sola a lo largo de varias ejecuciones. En las pruebas, unas 15 peticiones en 2–3 minutos bastaron para provocar un bloqueo temporal, así que no conviene bajar la pausa. Antes de publicar conviene confirmar con la federación que este uso de sus datos públicos les parece bien.
+
+### Configuración (`config/fvf.json`)
+
+| Clave | Uso |
+| --- | --- |
+| `clubCode` | Código del club en la federación (`1061`) |
+| `season` | Temporada: `fvfCode` es el código NFG (`22` = 2026‑2027); `start`/`end` delimitan las semanas a consultar |
+| `playerStatsCategories` | Categorías con estadísticas individuales. Por defecto solo `senior` |
+| `teams.<código>` | Ajustes por equipo: `name`, `slug`, `playerStats`, `hidden`, y `competitionCode`/`groupCode` si el grupo no se detecta solo |
+
+Para cambiar de temporada, actualiza `season` (el estado se reinicia solo al cambiar `fvfCode`).
+
+### Privacidad
+
+Solo se guardan nombres de jugadores de los equipos con estadísticas individuales activadas, y únicamente los del Retuerto (de los rivales no se guarda nada, salvo los diez primeros de la tabla pública de goleadores del grupo). La mayoría de la cantera son menores: activar sus estadísticas individuales (`playerStatsCategories` o `teams.<código>.playerStats`) es una decisión del club que requiere el consentimiento de las familias.
+
+## Anuncios
+
+Cada anuncio es un archivo `content/anuncios/<slug>.md` con cabecera:
+
+```markdown
+---
+title: Inscripciones para la temporada 2027/28
+date: 2027-05-01
+category: Inscripciones
+pinned: true          # fijado arriba…
+expires: 2027-06-15   # …hasta esta fecha
+teams: [alevin-2016-a]
+draft: false
+excerpt: Resumen opcional para la portada.
+---
+
+Texto en **Markdown**.
+```
+
+Se pueden crear y editar desde la web de GitHub (*Add file → Create new file*); al guardar, Vercel vuelve a publicar. `content/anuncios/_plantilla.md` sirve de modelo. El HTML incrustado y las imágenes en el Markdown se ignoran.
+
+## Despliegue
+
+1. Importa el repositorio en Vercel (preset Next.js, Node 22). Opcional: `NEXT_PUBLIC_SITE_URL` con el dominio final.
+2. Las Actions de GitHub hacen el resto:
+   - **Sincronizar datos de la federación** (`.github/workflows/sync-fvf.yml`): cada día a las 04:30 UTC, lunes y martes también a las 11:30 y los fines de semana a las 15:00, 19:00 y 22:00 UTC. Si hay cambios, hace commit de `data/fvf/` y Vercel vuelve a desplegar. Se puede lanzar a mano desde la pestaña *Actions*.
+   - **CI**: lint, tipos, tests y build en cada pull request.
+
+   El repositorio debe permitir que las Actions escriban (*Settings → Actions → General → Workflow permissions → Read and write*).
+
+## Estructura
+
+```
+app/                 páginas (App Router)
+components/          interfaz
+content/anuncios/    anuncios en Markdown
+config/fvf.json      configuración de la sincronización
+data/fvf/            datos sincronizados (generado)
+lib/fvf/             cliente, parsers y sincronización con la federación
+lib/club.ts          proveedor de datos (federación → demo)
+scripts/sync-fvf.ts  línea de comandos de la sincronización
+tests/               tests con HTML real de la federación (tests/fixtures)
+```
+
+## Escudo y foto
+
+Escudo en `public/escudo-retuerto.{svg,png,jpg}` y foto de cabecera en `public/hero-ibarreta.{webp,jpg}` (o rutas alternativas con `NEXT_PUBLIC_CLUB_CREST_PATH` y `NEXT_PUBLIC_CLUB_HERO_PATH`). `lib/branding.ts` reúne nombre, colores e iconos.

@@ -1,0 +1,457 @@
+import type { Competition, Match, MatchStatus, PlayerStat, Scorer, SportsData, Standing, Table, Team } from '../models';
+import { FvfBudgetError, FvfThrottledError, type FvfClient } from './client';
+import {
+  parseClubTeams, parseJsArray, parseMatchSheet, parseScorers, parseSelect, parseStandings, parseTeamPage, parseWeekMatches,
+  type ClubTeam, type FvfOption, type ScorerRow, type StandingRow, type TeamPage, type WeekMatch,
+} from './parsers';
+import { aggregatePlayers, clubSheetFrom, type ClubSheet } from './players';
+import { categories, categorize, categoryById, nameTeams } from './teams';
+import { clean, fvfDate, key, madridIso, personName, teamTitle, titleCase } from './text';
+
+export interface FvfConfig {
+  clubCode: string;
+  clubNames: string[];
+  season: { id: string; name: string; fvfCode: string; start: string; end: string };
+  playerStatsCategories: string[];
+  requestDelayMs: number;
+  maxRequestsPerRun: number;
+  teams: Record<string, { name?: string; slug?: string; competitionCode?: string; groupCode?: string; playerStats?: boolean; hidden?: boolean }>;
+}
+
+export interface TeamState extends ClubTeam {
+  competition?: string;
+  group?: string;
+  competitionCode?: string;
+  groupCode?: string;
+}
+
+export interface SyncState {
+  seasonCode: string;
+  teams: Record<string, TeamState>;
+  /** Ventanas de 7 días ya cerradas y descargadas (clave: fecha de inicio aaaa-mm-dd). */
+  windows: Record<string, string>;
+  weekMatches: Record<string, WeekMatch>;
+  teamPages: Record<string, TeamPage>;
+  standings: Record<string, StandingRow[]>;
+  scorers: Record<string, ScorerRow[]>;
+  sheets: Record<string, ClubSheet>;
+  /** Última descarga de ficha y clasificación de cada equipo. */
+  refreshed?: Record<string, string>;
+  competitions?: FvfOption[];
+  updatedAt?: string;
+}
+
+export const emptyState = (seasonCode: string): SyncState => ({
+  seasonCode, teams: {}, windows: {}, weekMatches: {}, teamPages: {}, standings: {}, scorers: {}, sheets: {}, refreshed: {},
+});
+
+/** Días tras los que se vuelve a descargar la ficha de un equipo aunque no haya jugado. */
+const REFRESH_DAYS = 7;
+
+const P_JORNADA = 'cod_primaria=1000120';
+const P_HORARIOS = 'cod_primaria=1000121';
+const P_COMPETICIONES = 'cod_primaria=1000123';
+
+const DAY = 86_400_000;
+const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+const fromIsoDay = (value: string) => new Date(`${value}T12:00:00Z`);
+
+/** Ventanas de 7 días (límite de la consulta de horarios) desde el inicio de temporada. */
+export function seasonWindows(start: string, end: string): { start: string; end: string }[] {
+  const windows = [];
+  for (let t = fromIsoDay(start).getTime(); t <= fromIsoDay(end).getTime(); t += 7 * DAY) {
+    windows.push({ start: isoDay(new Date(t)), end: isoDay(new Date(t + 6 * DAY)) });
+  }
+  return windows;
+}
+
+const isRest = (name: string) => /DESCANS|LIBRE|ATSEDEN/.test(key(name));
+
+/** Pistas para equipos con el mismo nombre en varias competiciones. */
+const prefixHints: Record<string, RegExp> = { HI: /^HONOR/, ITB: /TXIKI/, HJT: /\bHJ\b/ };
+
+function candidateScore(team: TeamState, competition: string): number {
+  const comp = key(competition);
+  const prefix = key(team.prefix);
+  if (prefixHints[prefix]?.test(comp)) return 3;
+  if (new RegExp(`\\b${prefix.replace(/\s+/g, '\\s*')}\\b`).test(comp)) return 2;
+  if (categorize(team.prefix) === categorize('', competition)) return 1;
+  return 0;
+}
+
+export interface SyncContext {
+  client: FvfClient;
+  config: FvfConfig;
+  state: SyncState;
+  now: Date;
+  log: (message: string) => void;
+  warnings: string[];
+  /** Fichas de equipo ya descargadas en esta ejecución (durante el descubrimiento). */
+  freshPages?: Set<string>;
+}
+
+async function fetchTeams(ctx: SyncContext) {
+  const { client, config, state } = ctx;
+  const html = await client.get(`NFG_LstPartidos_Exe?${P_HORARIOS}&Sch_Clave_Acceso_Club=${config.clubCode}&Sch_Cod_Temporada=${config.season.fvfCode}`);
+  const teams = parseClubTeams(html);
+  if (!teams.length) { ctx.warnings.push('No se pudo leer la lista de equipos del club; se usa la última conocida.'); return; }
+  for (const team of teams) state.teams[team.teamCode] = { ...state.teams[team.teamCode], ...team };
+  ctx.log(`Equipos del club: ${teams.length}`);
+}
+
+async function fetchWindow(ctx: SyncContext, window: { start: string; end: string }) {
+  const { client, config, state } = ctx;
+  const from = fvfDate(fromIsoDay(window.start));
+  const to = fvfDate(fromIsoDay(window.end));
+  const html = await client.get(
+    `NFG_LstPartidos?${P_HORARIOS}&Consulta=1&Sch_Cod_Temporada=${config.season.fvfCode}&Sch_Clave_Acceso_Club=${config.clubCode}&Club=${config.clubCode}` +
+    `&Sch_Fecha_Desde=${from}&Sch_Fecha_Hasta=${to}&NPcd_PageLines=500`,
+  );
+  if (!html) return false;
+  const rows = parseWeekMatches(html);
+  for (const row of rows) state.weekMatches[row.actaId] = row;
+  ctx.log(`  Semana ${from} → ${to}: ${rows.length} partidos`);
+  return true;
+}
+
+async function syncWindows(ctx: SyncContext, mode: 'recent' | 'backfill') {
+  const { config, state, now } = ctx;
+  const windows = seasonWindows(config.season.start, config.season.end);
+  const recentFrom = now.getTime() - 8 * DAY;
+  const recentTo = now.getTime() + 15 * DAY;
+  for (const window of windows) {
+    const start = fromIsoDay(window.start).getTime();
+    const end = fromIsoDay(window.end).getTime();
+    const isRecent = end >= recentFrom && start <= recentTo;
+    const isClosedPast = end < recentFrom;
+    if (mode === 'recent' && !isRecent) continue;
+    if (mode === 'backfill' && (!isClosedPast || state.windows[window.start])) continue;
+    const ok = await fetchWindow(ctx, window);
+    if (ok && isClosedPast) state.windows[window.start] = now.toISOString();
+  }
+}
+
+async function discoverTeams(ctx: SyncContext) {
+  const { client, config, state } = ctx;
+  const pending = Object.values(state.teams).filter(team => !team.groupCode && !config.teams[team.teamCode]?.hidden);
+  // Overrides manuales.
+  for (const team of pending) {
+    const override = config.teams[team.teamCode];
+    if (override?.groupCode && override.competitionCode) {
+      team.groupCode = override.groupCode;
+      team.competitionCode = override.competitionCode;
+    }
+  }
+  const unresolved = pending.filter(team => !team.groupCode);
+  if (!unresolved.length) return;
+  ctx.log(`Buscando competición y grupo de ${unresolved.length} equipos…`);
+
+  // La página de jornadas fija la temporada en la sesión y trae las competiciones.
+  const page = await client.get(`NFG_CmpJornada?${P_JORNADA}`);
+  const competitions = parseSelect(page, 'competicion');
+  if (competitions.length) state.competitions = competitions;
+  const groupsCache = new Map<string, FvfOption[]>();
+
+  const rows = Object.values(state.weekMatches);
+  for (const team of unresolved) {
+    const name = key(team.fvfName);
+    const pairs = new Map<string, { competition: string; group: string }>();
+    for (const row of rows) {
+      if (key(row.home) === name || key(row.away) === name) pairs.set(`${key(row.competition)}|${key(row.group)}`, { competition: row.competition, group: row.group });
+    }
+    const candidates = [...pairs.values()].sort((a, b) => candidateScore(team, b.competition) - candidateScore(team, a.competition));
+    let resolved = false;
+    for (const candidate of candidates) {
+      const competition = (state.competitions ?? []).find(option => key(option.name) === key(candidate.competition));
+      if (!competition) continue;
+      let groups = groupsCache.get(competition.code);
+      if (!groups) {
+        groups = parseJsArray(await client.get(`NFG_CmpJornada_Exec?${P_JORNADA}&codcompeticion=${competition.code}`, { expectContent: false }), 'grupos');
+        groupsCache.set(competition.code, groups);
+      }
+      const group = groups.find(option => key(option.name) === key(candidate.group));
+      if (!group) continue;
+      const html = await client.get(`NFG_VisCompeticiones_Grupo?${P_COMPETICIONES}&codequipo=${team.teamCode}&codgrupo=${group.code}`, { expectContent: false });
+      const parsed = html ? parseTeamPage(html) : null;
+      if (parsed && parsed.fixtures.length && key(parsed.name) === name) {
+        Object.assign(team, { competition: candidate.competition, group: candidate.group, competitionCode: competition.code, groupCode: group.code });
+        state.teamPages[team.teamCode] = parsed;
+        (ctx.freshPages ??= new Set()).add(team.teamCode);
+        ctx.log(`  ✓ ${team.label} → ${candidate.competition}, ${candidate.group}`);
+        resolved = true;
+        break;
+      }
+    }
+    if (!resolved) {
+      ctx.warnings.push(`No se ha encontrado el grupo de «${team.label}» (código ${team.teamCode}). Puede no haber jugado todavía; si persiste, añade competitionCode y groupCode en config/fvf.json.`);
+    }
+  }
+}
+
+/**
+ * Un equipo se refresca si nunca se ha descargado, si ha jugado desde la última
+ * descarga (según la consulta semanal de horarios) o si han pasado REFRESH_DAYS días.
+ */
+function needsRefresh(ctx: SyncContext, team: TeamState): boolean {
+  const last = ctx.state.refreshed?.[team.teamCode];
+  if (!last || !ctx.state.teamPages[team.teamCode] || !ctx.state.standings[team.groupCode ?? '']) return true;
+  const lastTime = new Date(last).getTime();
+  const now = ctx.now.getTime();
+  if (now - lastTime > REFRESH_DAYS * DAY) return true;
+  const teams = Object.values(ctx.state.teams);
+  return Object.values(ctx.state.weekMatches).some(row => {
+    const when = madridIso(row.date, row.time);
+    if (!when) return false;
+    const played = new Date(when.iso).getTime() + 2 * 3600_000;
+    return played > lastTime && played < now && teamForRow(row, teams)?.team.teamCode === team.teamCode;
+  });
+}
+
+async function syncTeamData(ctx: SyncContext, statsTeams: Set<string>) {
+  const { client, state, config } = ctx;
+  state.refreshed ??= {};
+  const doneGroups = new Set<string>();
+  const due = Object.values(state.teams).filter(team => team.groupCode && !config.teams[team.teamCode]?.hidden && needsRefresh(ctx, team));
+  ctx.log(due.length ? `Equipos por actualizar: ${due.length}` : 'Ningún equipo ha jugado desde la última actualización.');
+  for (const team of due) {
+    if (!ctx.freshPages?.has(team.teamCode)) {
+      const page = await client.get(`NFG_VisCompeticiones_Grupo?${P_COMPETICIONES}&codequipo=${team.teamCode}&codgrupo=${team.groupCode}`);
+      if (page) {
+        const parsed = parseTeamPage(page);
+        if (parsed.fixtures.length) state.teamPages[team.teamCode] = parsed;
+        if (!team.competition) Object.assign(team, { competition: parsed.competition, group: parsed.group });
+      }
+    }
+    if (!doneGroups.has(team.groupCode!)) {
+      doneGroups.add(team.groupCode!);
+      const standings = await client.get(`NFG_VisClasificacion?${P_JORNADA}&codcompeticion=${team.competitionCode}&codgrupo=${team.groupCode}`, { expectContent: false });
+      const rows = standings ? parseStandings(standings) : [];
+      if (rows.length) state.standings[team.groupCode!] = rows;
+      if (statsTeams.has(team.teamCode)) {
+        const scorers = await client.get(`NFG_CMP_Goleadores?${P_JORNADA}&codcompeticion=${team.competitionCode}&codtemporada=${config.season.fvfCode}&codgrupo=${team.groupCode}`, { expectContent: false });
+        const parsed = scorers ? parseScorers(scorers) : [];
+        if (parsed.length) {
+          // Se guardan los 10 primeros del grupo y todos los del Retuerto; nada más.
+          const clubKey = key(team.fvfName);
+          state.scorers[team.groupCode!] = parsed.filter((row, index) => index < 10 || key(row.club) === clubKey);
+        }
+      }
+    }
+    state.refreshed[team.teamCode] = ctx.now.toISOString();
+    ctx.log(`  ${team.label}: calendario, clasificación${statsTeams.has(team.teamCode) ? ' y goleadores' : ''}`);
+  }
+}
+
+/** Asocia una fila de horarios al equipo del club que la juega. */
+function teamForRow(row: WeekMatch, teams: TeamState[]): { team: TeamState; side: 'home' | 'away' } | null {
+  const sides = (team: TeamState) => key(row.home) === key(team.fvfName) ? 'home' : key(row.away) === key(team.fvfName) ? 'away' : null;
+  const exact = teams.filter(team => team.competition && key(team.competition) === key(row.competition) && key(team.group ?? '') === key(row.group) && sides(team));
+  let pool = exact.length ? exact : teams.filter(team => !team.competition && sides(team));
+  if (pool.length > 1) {
+    // Varios equipos con el mismo nombre (RETUERTO "B" en aficionados, juveniles y cadetes): decide la competición.
+    const scored = pool.map(team => ({ team, score: candidateScore(team, row.competition) })).sort((a, b) => b.score - a.score);
+    pool = scored[0].score > scored[1].score ? [scored[0].team] : [];
+  }
+  if (pool.length !== 1) return null;
+  const side = sides(pool[0]);
+  return side ? { team: pool[0], side } : null;
+}
+
+async function syncSheets(ctx: SyncContext, statsTeams: Set<string>) {
+  const { client, state } = ctx;
+  const teams = Object.values(state.teams);
+  const pending = Object.values(state.weekMatches)
+    .filter(row => row.score && !state.sheets[row.actaId])
+    .map(row => ({ row, owner: teamForRow(row, teams) }))
+    .filter(({ owner }) => owner && statsTeams.has(owner.team.teamCode))
+    .sort((a, b) => b.row.actaId.localeCompare(a.row.actaId));
+  if (pending.length) ctx.log(`Actas nuevas por leer: ${pending.length}`);
+  for (const { row, owner } of pending) {
+    const html = await client.get(`NFG_CmpPartido?${P_JORNADA}&CodActa=${row.actaId}&cod_acta=${row.actaId}`);
+    if (!html || !owner) continue;
+    const sheet = parseMatchSheet(html, row.actaId);
+    if (!sheet.home.starters.length && !sheet.away.starters.length) continue;
+    state.sheets[row.actaId] = clubSheetFrom(sheet, owner.side, owner.team.teamCode);
+  }
+}
+
+/** Ejecuta la sincronización completa. Nunca lanza por límite de peticiones: devuelve lo que haya. */
+export async function runSync(ctx: SyncContext): Promise<void> {
+  const statsTeamsFor = () => new Set(Object.values(ctx.state.teams)
+    .filter(team => ctx.config.teams[team.teamCode]?.playerStats ?? ctx.config.playerStatsCategories.includes(categorize(team.prefix, team.competition)))
+    .map(team => team.teamCode));
+  const steps: [string, () => Promise<void>][] = [
+    ['equipos', () => fetchTeams(ctx)],
+    ['semanas recientes', () => syncWindows(ctx, 'recent')],
+    ['grupos', () => discoverTeams(ctx)],
+    ['calendarios y clasificaciones', () => syncTeamData(ctx, statsTeamsFor())],
+    ['actas', () => syncSheets(ctx, statsTeamsFor())],
+    ['semanas anteriores', () => syncWindows(ctx, 'backfill')],
+  ];
+  for (const [name, step] of steps) {
+    try {
+      ctx.log(`— ${name}`);
+      await step();
+    } catch (error) {
+      if (error instanceof FvfBudgetError || error instanceof FvfThrottledError) {
+        ctx.warnings.push(`Sincronización parcial (${name}): ${error.message}`);
+        ctx.log(`! ${error.message}`);
+        break;
+      }
+      throw error;
+    }
+  }
+  ctx.state.updatedAt = ctx.now.toISOString();
+}
+
+function prettyCompetition(name: string) {
+  const spanish = clean(name.split(' / ')[0]);
+  return titleCase(spanish).replace(/\b([123]|H|P)([a-z]{1,2})\b/gi, (match) => match.toUpperCase()).replace(/\(biz\)/i, '').trim();
+}
+
+function statusFor(date: string | null, score: unknown, resultText: string, now: Date): MatchStatus {
+  if (score) return 'finished';
+  if (resultText && /APL|SUSP|APLAZ|ETEN/i.test(resultText)) return 'postponed';
+  if (!date) return 'pending';
+  return new Date(date).getTime() < now.getTime() - 3 * 3600_000 ? 'pending' : 'scheduled';
+}
+
+/** Construye el JSON que consume la web a partir del estado sincronizado. */
+export function buildSportsData(config: FvfConfig, state: SyncState, warnings: string[], now: Date): SportsData {
+  const visible = Object.values(state.teams).filter(team => !config.teams[team.teamCode]?.hidden);
+  const withCategory = visible.map(team => ({ ...team, categoryId: categorize(team.prefix, team.competition) }));
+  const naming = nameTeams(withCategory, config.clubNames, config.teams);
+  const statsCategories = new Set(config.playerStatsCategories);
+
+  // Partidos: calendario completo de la ficha de equipo + datos de la consulta de horarios.
+  const rowsByTeam = new Map<string, { row: WeekMatch; side: 'home' | 'away' }[]>();
+  for (const row of Object.values(state.weekMatches)) {
+    const owner = teamForRow(row, visible);
+    if (!owner) continue;
+    const list = rowsByTeam.get(owner.team.teamCode) ?? [];
+    list.push({ row, side: owner.side });
+    rowsByTeam.set(owner.team.teamCode, list);
+  }
+
+  const competitions = new Map<string, Competition>();
+  const teams: Team[] = [];
+  for (const team of withCategory) {
+    const page = state.teamPages[team.teamCode];
+    const firstRow = rowsByTeam.get(team.teamCode)?.[0]?.row;
+    const competitionName = team.competition ?? page?.competition ?? firstRow?.competition ?? '';
+    const groupName = team.group ?? page?.group ?? firstRow?.group ?? '';
+    const competitionId = team.groupCode ?? `sin-grupo-${team.teamCode}`;
+    if (!competitions.has(competitionId)) {
+      competitions.set(competitionId, {
+        id: competitionId,
+        name: competitionName ? prettyCompetition(competitionName) : 'Competición por confirmar',
+        groupName: titleCase(groupName),
+        categoryId: team.categoryId,
+        seasonId: config.season.id,
+        ...(team.groupCode && team.competitionCode ? { fvf: { competitionCode: team.competitionCode, groupCode: team.groupCode } } : {}),
+      });
+    }
+    const names = naming.get(team.teamCode)!;
+    teams.push({
+      id: names.slug, name: names.name, fvfName: team.fvfName, categoryId: team.categoryId, competitionId,
+      playerStats: config.teams[team.teamCode]?.playerStats ?? statsCategories.has(team.categoryId),
+      fvf: { teamCode: team.teamCode },
+    });
+  }
+  const teamByCode = new Map(teams.map(team => [team.fvf!.teamCode, team]));
+  const updatedAt = state.updatedAt ?? now.toISOString();
+  const matches: Match[] = [];
+
+  for (const team of visible) {
+    const out = teamByCode.get(team.teamCode)!;
+    const rows = rowsByTeam.get(team.teamCode) ?? [];
+    const clubKey = key(team.fvfName);
+    const page = state.teamPages[team.teamCode];
+    const used = new Set<string>();
+    const fixtures = page?.fixtures ?? [];
+    for (const fixture of fixtures) {
+      if (isRest(fixture.home) || isRest(fixture.away)) continue;
+      const clubSide = key(fixture.home) === clubKey ? 'home' : 'away';
+      const opponent = key(clubSide === 'home' ? fixture.away : fixture.home);
+      const row = rows.find(({ row }) => row.round === fixture.round && (key(row.home) === opponent || key(row.away) === opponent))?.row;
+      if (row) used.add(row.actaId);
+      const when = fixture.date ? madridIso(fixture.date, fixture.time ?? row?.time) : row ? madridIso(row.date, row.time) : null;
+      const score = fixture.score ?? row?.score ?? undefined;
+      matches.push({
+        id: row?.actaId ?? `${out.id}-j${fixture.round}`,
+        teamId: out.id, competitionId: out.competitionId, round: fixture.round,
+        date: when?.iso ?? null, ...(when?.timeTbd ? { timeTbd: true } : {}),
+        home: teamTitle(fixture.home), away: teamTitle(fixture.away), clubSide,
+        venue: row?.venue ? titleCase(row.venue) : 'Por confirmar',
+        status: statusFor(when?.iso ?? null, score, row?.resultText ?? '', now),
+        ...(score ? { score } : {}),
+        ...(row ? { externalId: row.actaId } : {}),
+        source: 'Federación Vizcaína de Fútbol', updatedAt, confirmation: 'confirmed',
+      });
+    }
+    // Partidos que solo aparecen en horarios (copas, equipos sin ficha resuelta…).
+    for (const { row, side } of rows) {
+      if (used.has(row.actaId) || isRest(row.home) || isRest(row.away)) continue;
+      if (page && key(row.competition) === key(page.competition) && key(row.group) === key(page.group)) continue;
+      const when = madridIso(row.date, row.time);
+      matches.push({
+        id: row.actaId, teamId: out.id, competitionId: out.competitionId, round: row.round,
+        date: when?.iso ?? null, ...(when?.timeTbd ? { timeTbd: true } : {}),
+        home: teamTitle(row.home), away: teamTitle(row.away), clubSide: side,
+        venue: row.venue ? titleCase(row.venue) : 'Por confirmar',
+        status: statusFor(when?.iso ?? null, row.score, row.resultText, now),
+        ...(row.score ? { score: row.score } : {}),
+        externalId: row.actaId, source: 'Federación Vizcaína de Fútbol', updatedAt, confirmation: 'confirmed',
+      });
+    }
+  }
+
+  const tables: Table[] = [];
+  for (const [groupCode, rows] of Object.entries(state.standings)) {
+    if (!competitions.has(groupCode)) continue;
+    tables.push({
+      competitionId: groupCode, updatedAt,
+      rows: rows.map((row): Standing => {
+        const team = row.teamCode ? teamByCode.get(row.teamCode) : undefined;
+        return {
+          position: row.position, club: teamTitle(row.name), ...(team ? { teamId: team.id } : {}),
+          played: row.played, won: row.won, drawn: row.drawn, lost: row.lost,
+          for: row.for ?? 0, against: row.against ?? 0, points: row.points,
+          ...(row.form.length ? { form: row.form } : {}),
+        };
+      }),
+    });
+  }
+
+  const scorers: Scorer[] = [];
+  for (const [groupCode, rows] of Object.entries(state.scorers)) {
+    const groupTeams = teams.filter(team => team.competitionId === groupCode && team.playerStats);
+    if (!groupTeams.length) continue;
+    for (const row of rows) {
+      const team = groupTeams.find(item => key(item.fvfName) === key(row.club));
+      scorers.push({
+        competitionId: groupCode, name: personName(row.name),
+        club: teamTitle(row.club), ...(team ? { teamId: team.id } : {}), played: row.played, goals: row.goals, penalties: row.penalties,
+      });
+    }
+  }
+
+  const players: PlayerStat[] = [];
+  for (const team of teams.filter(item => item.playerStats)) {
+    const sheets = Object.values(state.sheets).filter(sheet => sheet.teamCode === team.fvf!.teamCode);
+    if (sheets.length) players.push(...aggregatePlayers(team.id, sheets, categoryById(team.categoryId).matchMinutes));
+  }
+
+  const usedCategories = new Set(teams.map(team => team.categoryId));
+  return {
+    sync: { source: 'fvf', updatedAt, seasonId: config.season.id, warnings },
+    seasons: [{ id: config.season.id, name: config.season.name, fvfCode: config.season.fvfCode }],
+    categories: categories.filter(category => usedCategories.has(category.id)).map(({ id, name, order }) => ({ id, name, order })),
+    competitions: [...competitions.values()],
+    teams: teams.sort((a, b) => categoryById(a.categoryId).order - categoryById(b.categoryId).order
+      || Number(b.name === 'Primer equipo') - Number(a.name === 'Primer equipo')
+      || a.name.localeCompare(b.name, 'es', { numeric: true })),
+    matches: matches.sort((a, b) => (a.date ?? '\uffff').localeCompare(b.date ?? '\uffff')),
+    tables, scorers, players,
+  };
+}

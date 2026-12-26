@@ -1,0 +1,18 @@
+{
+  "$comment": "Configuración de la sincronización con la Federación Vizcaína de Fútbol. Ver README, sección «Datos de la federación».",
+  "clubCode": "1061",
+  "clubNames": ["SD RETUERTO SPORT", "RETUERTO SPORT", "RETUERTO"],
+  "season": {
+    "id": "2026-27",
+    "name": "2026/27",
+    "fvfCode": "22",
+    "start": "2026-08-24",
+    "end": "2027-06-30"
+  },
+  "playerStatsCategories": ["senior"],
+  "requestDelayMs": 20000,
+  "maxRequestsPerRun": 40,
+  "teams": {
+    "13678": { "name": "Primer equipo", "slug": "primer-equipo" }
+  }
+}
