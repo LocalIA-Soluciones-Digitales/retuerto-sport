@@ -1,0 +1,78 @@
+.groups { display: grid; gap: clamp(44px, 5vw, 68px); }
+
+/* Accesos rápidos a cada categoría */
+.jump { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 10px 0; margin-bottom: -20px; }
+@media (min-width: 900px) { .jump { position: sticky; top: 62px; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); } }
+.jump::-webkit-scrollbar { display: none; }
+.jump a {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px 0 16px;
+  border: 1px solid var(--line); border-radius: 99px !important; background: var(--surface);
+  font-size: 14px; font-weight: 700; color: var(--text); transition: border-color .2s, background .2s;
+}
+.jump a:hover { border-color: var(--cat); }
+.jump a span { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 99px !important; background: var(--cat); color: #fff; font-size: 12px; }
+
+.group { display: grid; gap: 18px; scroll-margin-top: 130px; }
+.groupHead { display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 3px solid var(--cat); }
+.groupHead h2 { font-family: var(--font-display), sans-serif; font-size: clamp(32px, 3.8vw, 48px); font-weight: 800; text-transform: uppercase; line-height: 1; color: var(--text); }
+.groupHead p { color: var(--muted); font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+
+/* Tarjeta de equipo */
+.card.card {
+  position: relative; display: grid; gap: 14px; padding: 18px 18px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px !important; overflow: hidden;
+  color: var(--text); box-shadow: 0 1px 2px rgb(30 10 20 / .05);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease, border-color .25s;
+}
+.card.card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--cat); }
+.card.card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgb(30 10 20 / .5); border-color: color-mix(in srgb, var(--cat) 45%, var(--line)); }
+
+.top { display: flex; justify-content: space-between; gap: 14px; }
+.title { min-width: 0; }
+.title h3 { font-family: var(--font-display), sans-serif; font-size: 28px; font-weight: 800; text-transform: uppercase; line-height: 1; }
+.title p { margin-top: 5px; font-size: 13px; color: var(--muted); }
+.score { flex: none; display: grid; justify-items: end; align-content: start; padding: 6px 12px; border-radius: 8px !important; background: color-mix(in srgb, var(--cat) 10%, transparent); }
+.score b { font-family: var(--font-display), sans-serif; font-size: 32px; font-weight: 800; line-height: 1; color: var(--cat); }
+.score small { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+.stats { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.stats b { color: var(--text); font-weight: 800; }
+.form { display: inline-flex; gap: 4px; }
+.form i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px !important; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; }
+.form em { font-style: normal; }
+.fW, .rW { background: #1f8a4c; }
+.fD, .rD { background: #8d878b; }
+.fL, .rL { background: #c8102e; }
+
+.matches { margin: 0; display: grid; border-top: 1px solid var(--line); }
+.matches > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.matches dt { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.matches dd { margin: 0; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; }
+.rival { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result { margin-left: auto; flex: none; padding: 3px 8px; border-radius: 5px !important; color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+.date { margin-left: auto; flex: none; font-size: 12px; color: var(--muted); }
+.none { color: var(--muted); font-size: 13px; }
+
+.more { display: inline-flex; align-items: center; gap: 6px; justify-self: end; font-size: 13px; font-weight: 800; color: var(--red); }
+.more svg { transition: transform .2s ease; }
+.card.card:hover .more svg { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) { .card.card, .more svg { transition: none; } .card.card:hover { transform: none; } }
+
+/* Categorías en la portada */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.tile.tile {
+  position: relative; display: grid; align-content: start; gap: 8px; min-height: 210px; padding: 20px;
+  border-radius: 12px !important; overflow: hidden; color: #fff;
+  background: linear-gradient(150deg, var(--cat), color-mix(in srgb, var(--cat) 62%, #12090e));
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+}
+.tile.tile::after { content: ''; position: absolute; right: -30px; bottom: -40px; width: 170px; height: 170px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .12) 0 14px, transparent 14px 28px); transform: skewX(-14deg); transition: transform .4s ease; }
+.tile.tile:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--cat) 80%, #000); }
+.tile.tile:hover::after { transform: skewX(-14deg) translateX(-16px); }
+.tileCount { font-family: var(--font-display), sans-serif; font-size: 46px; font-weight: 800; line-height: 1; }
+.tileCount small { margin-left: 6px; font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.tile h3 { font-family: var(--font-display), sans-serif; font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1; }
+.tile p { position: relative; z-index: 1; font-size: 13px; line-height: 1.45; opacity: .9; }
+.tileFoot { position: relative; z-index: 1; margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }

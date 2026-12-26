@@ -1133,3 +1133,42 @@ select { border-radius: 0; }
 @media (min-width: 700px) {
   .agenda-day li { grid-template-columns: 60px 150px minmax(0, 1fr) 150px 96px; }
 }
+
+/* ==========================================================================
+   Web clara: cabecera blanca y cabeceras de sección luminosas con rayas
+   rojiblancas animadas.
+   ========================================================================== */
+.header { background: var(--surface) !important; color: var(--text); border-bottom: 1px solid var(--line); }
+html.scrolled .header { box-shadow: 0 10px 30px -20px rgb(30 10 20 / .45); }
+.brand strong { color: var(--text); }
+.brand small { color: var(--red); }
+.brand-mark img { filter: none; }
+.header :focus-visible, .navigation :focus-visible { outline-color: var(--red); }
+
+.page-intro {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(44px, 6vw, 84px) var(--gutter) clamp(40px, 5vw, 64px);
+  background: radial-gradient(120% 140% at 0% 0%, #fff 0%, var(--paper, #faf6f0) 55%, var(--tint) 100%);
+  border-bottom: 1px solid var(--line); color: var(--text);
+}
+.page-intro::before {
+  content: ''; position: absolute; z-index: -1; top: -20%; bottom: -20%; right: -4%; width: min(48%, 640px);
+  background: repeating-linear-gradient(90deg, var(--brand-action) 0 46px, transparent 46px 92px);
+  transform: skewX(-16deg); opacity: .9;
+  -webkit-mask: linear-gradient(90deg, transparent 0%, #000 45%); mask: linear-gradient(90deg, transparent 0%, #000 45%);
+  animation: intro-stripes 1.1s cubic-bezier(.2, .8, .2, 1) both;
+}
+.page-intro::after {
+  content: ''; position: absolute; z-index: -1; left: var(--gutter); bottom: 0; width: 120px; height: 5px; background: var(--brand-action);
+  animation: intro-line .9s .2s cubic-bezier(.2, .8, .2, 1) both; transform-origin: left;
+}
+.page-intro h1 { color: var(--text); animation: intro-up .7s cubic-bezier(.2, .8, .2, 1) both; }
+.page-intro p { color: var(--muted); animation: intro-up .7s .08s cubic-bezier(.2, .8, .2, 1) both; }
+.page-intro .star { color: var(--text); }
+.page-intro .star:hover, .page-intro .star[aria-pressed=true] { background: var(--tint); color: var(--red); }
+@keyframes intro-stripes { from { opacity: 0; transform: skewX(-16deg) translateX(80px); } }
+@keyframes intro-line { from { transform: scaleX(0); } }
+@keyframes intro-up { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 699px) { .page-intro::before { width: 60%; opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .page-intro::before, .page-intro::after, .page-intro h1, .page-intro p { animation: none; } }
+

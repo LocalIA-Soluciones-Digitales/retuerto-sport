@@ -4,20 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import styles from './match-calendar.module.css';
 
-const zone = 'Europe/Madrid';
-const keyFormat = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
-
-/** Día (AAAA-MM-DD) de una fecha ISO en hora de Madrid. */
-export const dayKey = (iso: string) => keyFormat.format(new Date(iso));
-
-/** Fecha de calendario sin hora, en UTC a mediodía para que no salte de día. */
-const fromKey = (key: string) => new Date(`${key}T12:00:00Z`);
-const toKey = (date: Date) => date.toISOString().slice(0, 10);
-const addDays = (key: string, days: number) => { const date = fromKey(key); date.setUTCDate(date.getUTCDate() + days); return toKey(date); };
-
-/** Lunes de la semana de un día. */
-export const weekStart = (key: string) => addDays(key, -((fromKey(key).getUTCDay() + 6) % 7));
-export { addDays };
+import { addDays, fromKey, toKey, weekStart } from '../lib/calendar-dates';
 
 const monthLabel = (year: number, month: number) =>
   new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month, 1, 12)));

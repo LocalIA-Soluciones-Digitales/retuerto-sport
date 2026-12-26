@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { MatchList, Standings } from './content';
-import { addDays, dayKey, MatchCalendar, weekStart } from './match-calendar';
+import { Standings } from './content';
+import { MatchWeeks } from './match-tile';
+import { MatchCalendar } from './match-calendar';
+import { addDays, dayKey, weekStart } from '../lib/calendar-dates';
 import styles from './fixtures.module.css';
 import type { Category, Competition, Match, Season, Table, Team } from '../lib/models';
 
@@ -74,7 +76,7 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
       </div>
       {from && !visible.length
         ? <p className="empty">No hay partidos {range === 'day' ? 'ese día' : 'esa semana'}. Prueba con otra fecha en el calendario.</p>
-        : <MatchList matches={visible} teams={teams} />}
+        : <MatchWeeks matches={visible} teams={teams} categories={categories} today={today} newestFirst={!from && mode === 'results'} />}
     </div>
   </div>;
 }

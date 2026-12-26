@@ -3,7 +3,9 @@ import { AnnouncementGrid, FormBadges } from '../components/content';
 import { ClubMark } from '../components/club-mark';
 import { InstagramBand } from '../components/club-bar';
 import { ArrowLink, Band } from '../components/editorial';
-import { FixtureBoard, TeamBoard } from '../components/home-board';
+import { MatchWeeks } from '../components/match-tile';
+import { CategoryTiles } from '../components/team-cards';
+import { dayKey } from '../lib/calendar-dates';
 import boardStyles from '../components/home-board.module.css';
 import { Countdown } from '../components/live';
 import { FavoriteMatches } from '../components/preferences';
@@ -16,7 +18,7 @@ import { timeline, weekendMatches } from '../lib/insights';
 import { clubPlayers, leaderboard, playerUrl } from '../lib/players';
 import { homeSchedule } from '../lib/schedule';
 import { teamRows } from '../lib/team-rows';
-import { teamStats } from '../lib/stats';
+import { resultFor, teamStats } from '../lib/stats';
 
 export const revalidate = 3600;
 
@@ -24,7 +26,7 @@ export default async function Home() {
   const data = await getClubData();
   const { matches, teams, announcements, tables, categories, competitions } = data;
   const scorers = leaderboard(clubPlayers(data), player => player.total.goals, 5);
-  const { upcoming } = homeSchedule(matches);
+  const { upcoming, recent } = homeSchedule(matches);
   const weekend = weekendMatches(matches);
   const agenda = weekend.length ? weekend : upcoming.slice(0, 8);
   const atHome = agenda.filter(match => match.clubSide === 'home').length;
@@ -42,7 +44,8 @@ export default async function Home() {
   const heroImage = heroPhoto?.src ?? '/campo.webp';
 
   const rows = teamRows(data);
-
+  const today = dayKey(new Date().toISOString());
+  const recentWins = recent.filter(match => resultFor(match) === 'W').length;
 
   return <>
     <section className={`hero-full ${boardStyles.heroCompact}`} style={{ '--hero-photo': `url("${heroImage}")` } as React.CSSProperties}>
@@ -63,18 +66,23 @@ export default async function Home() {
       </div>
     </section>
 
-    <Band align="left" eyebrow={agenda.length ? `${agenda.length} partidos · ${atHome} en casa` : 'Agenda'} title="Esta" accent="semana"
-      action={{ href: '/partidos', label: 'Agenda completa' }} className={boardStyles.band}>
+    <Band align="left" eyebrow={agenda.length ? `${agenda.length} partidos · ${atHome} en casa` : 'Agenda'} title="Próximos" accent="partidos"
+      action={{ href: '/partidos', label: 'Calendario completo' }} className={boardStyles.band}>
       <FavoriteMatches matches={upcoming} teams={teams} />
-      <FixtureBoard matches={agenda} teams={teams} categories={categories} />
+      <MatchWeeks matches={agenda} teams={teams} categories={categories} today={today} headings={false} />
     </Band>
 
-    <Band tone="paper" align="left" eyebrow={`Temporada ${season} · ${teams.length} equipos`} title="Todos" accent="los equipos"
-      action={{ href: '/clasificaciones', label: 'Clasificaciones' }} className={boardStyles.band}>
-      <TeamBoard rows={rows} categories={categories} />
+    {recent.length > 0 && <Band tone="paper" align="left" eyebrow={`${recent.length} partidos · ${recentWins} victorias`} title="Últimos" accent="resultados"
+      action={{ href: '/partidos?estado=resultados', label: 'Todos los resultados' }} className={boardStyles.band}>
+      <MatchWeeks matches={recent} teams={teams} categories={categories} today={today} headings={false} newestFirst />
+    </Band>}
+
+    <Band align="left" eyebrow={`Temporada ${season} · ${teams.length} equipos`} title="Nuestros" accent="equipos"
+      action={{ href: '/equipos', label: 'Todos los equipos' }} className={boardStyles.band}>
+      <CategoryTiles rows={rows} categories={categories} />
     </Band>
 
-    {firstTeam && <Band tone="dark" align="left" eyebrow={[firstCompetition?.name, firstCompetition?.groupName].filter(Boolean).join(' · ')} title={firstTeam.name} accent="jornada a jornada"
+    {firstTeam && <Band tone="paper" align="left" eyebrow={[firstCompetition?.name, firstCompetition?.groupName].filter(Boolean).join(' · ')} title={firstTeam.name} accent="jornada a jornada"
       action={{ href: `/equipos/${firstTeam.id}`, label: 'Ver el equipo' }} className={boardStyles.band}>
       <div className="first-team">
         <div className="first-team-summary">

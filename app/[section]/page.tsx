@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClubInfo } from '../../components/club-info';
-import { TeamBoard } from '../../components/home-board';
+import { TeamCards } from '../../components/team-cards';
 import { teamRows } from '../../lib/team-rows';
 import { AnnouncementGrid, FormBadges, Heading, StatTiles } from '../../components/content';
 import { Fixtures, LeagueFilter } from '../../components/filters';
@@ -111,7 +111,7 @@ export default async function Section({ params, searchParams }: Props) {
   const rows = section === 'jugadores' || section === 'comparar' ? playerRows(clubPlayers(data)) : [];
   return <>
     {section !== 'club' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
-    {section === 'equipos' && (data.teams.length ? <TeamBoard rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
+    {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
     {section === 'partidos' && <Fixtures key={`${initialResults}-${initialTeam}`} matches={data.matches} teams={data.teams} categories={data.categories} initialResults={initialResults} initialTeam={initialTeam} />}
     {section === 'clasificaciones' && <LeagueFilter competitions={data.competitions} tables={data.tables} teams={data.teams} seasons={data.seasons} />}
     {section === 'estadisticas' && <Statistics data={data} />}

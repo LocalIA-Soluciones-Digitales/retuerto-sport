@@ -1,0 +1,47 @@
+/* Semanas y días */
+.weeks { display: grid; gap: clamp(40px, 5vw, 64px); }
+.week { display: grid; gap: 26px; }
+.weekHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-bottom: 14px; border-bottom: 3px solid var(--brand-action); }
+.weekHead h2 { font-family: var(--font-display), sans-serif; font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; text-transform: uppercase; line-height: 1; }
+.weekRange { color: var(--muted); font-size: 15px; }
+.weekRange::first-letter { text-transform: uppercase; }
+.weekMeta { margin-left: auto; font-size: 14px; color: var(--muted); }
+.weekMeta b { color: var(--text); font-weight: 800; }
+.day { display: grid; gap: 12px; }
+.dayTitle { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+.dayTitle::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.dayTitle span { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px !important; background: var(--tint); color: var(--red); font-size: 11px; letter-spacing: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+
+/* Tarjeta de partido */
+.tile.tile {
+  display: grid; gap: 12px; padding: 14px 16px 12px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--cat, var(--brand-action));
+  border-radius: 10px !important; box-shadow: 0 1px 2px rgb(30 10 20 / .05);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+}
+.tile.tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgb(30 10 20 / .45); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.team { display: grid; gap: 1px; min-width: 0; }
+.team small { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cat, var(--muted)); }
+.team strong { font-size: 15px; font-weight: 800; color: var(--text); }
+.team:hover strong { color: var(--red); }
+.when { flex: none; font-family: var(--font-display), sans-serif; font-size: 20px; font-weight: 700; line-height: 1.1; color: var(--text); }
+
+.sides { display: grid; gap: 8px; }
+.side { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; color: var(--text); }
+.own .name { font-weight: 800; }
+.goals { min-width: 30px; text-align: right; font-family: var(--font-display), sans-serif; font-size: 26px; font-weight: 800; line-height: 1; color: var(--text); }
+
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.venue { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.venue svg { flex: none; }
+.badge { flex: none; padding: 3px 9px; border-radius: 99px !important; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.home { background: var(--tint); color: var(--red); border-color: transparent; }
+.rW { background: #e3f4ea; color: #12673a; border-color: transparent; }
+.rD { background: #ececee; color: #4f4a50; border-color: transparent; }
+.rL { background: #fbe3e7; color: #a00d2c; border-color: transparent; }
+.postponed { background: #fff1d6; color: #8a5a00; border-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) { .tile.tile { transition: none; } .tile.tile:hover { transform: none; } }
