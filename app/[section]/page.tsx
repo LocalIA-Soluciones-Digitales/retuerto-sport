@@ -14,6 +14,7 @@ import { clubPlayers, playerRows } from '../../lib/players';
 import { crest, heroPhoto } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
 import type { ClubData } from '../../lib/models';
+import { pageMetadata } from '../../lib/site';
 import { average, percent, teamStats } from '../../lib/stats';
 import { FactCards, Podiums, ResultBar, ResultsHeatmap } from '../../components/visual';
 import { funFacts, podiums, teamSummaries, timeline } from '../../lib/insights';
@@ -44,9 +45,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { section } = await params;
   const [title, description] = getPage(section);
-  // Listado de jugadores y comparador: fuera de los buscadores.
-  const robots = section === 'jugadores' || section === 'comparar' ? { index: false, follow: false } : undefined;
-  return { title, description, ...(robots ? { robots } : {}) };
+  // Listado de jugadores y comparador: fuera de los buscadores; Ajustes depende del dispositivo.
+  const robots = section === 'jugadores' || section === 'comparar' ? { index: false, follow: false }
+    : section === 'ajustes' ? { index: false, follow: true } : undefined;
+  return { ...pageMetadata({ title, description, path: `/${section}` }), ...(robots ? { robots } : {}) };
 }
 
 function Statistics({ data }: { data: ClubData }) {
