@@ -4,6 +4,7 @@ import { addDays, dayKey, keyLabel, weekLabel, weekStart } from '../lib/calendar
 import { dateLabel } from '../lib/dates';
 import { categoryColor } from '../lib/insights';
 import type { Category, Match, Team } from '../lib/models';
+import { byDate } from '../lib/schedule';
 import { formLabel, resultFor } from '../lib/stats';
 import { Crest } from './players';
 import styles from './match-tile.module.css';
@@ -21,7 +22,7 @@ export function MatchTile({ match, team, category }: { match: Match; team?: Team
   return <article data-reveal className={styles.tile} style={team ? { '--cat': categoryColor[team.categoryId] } as React.CSSProperties : undefined}>
     <header className={styles.head}>
       {team ? <Link href={`/equipos/${team.id}`} className={styles.team}><small>{category}</small><strong>{team.name}</strong></Link> : <span />}
-      <span className={styles.when}>{match.status === 'finished' ? `Jornada ${match.round}` : time}</span>
+      <span className={styles.when}>{match.status === 'finished' || match.status === 'pending' ? `Jornada ${match.round}` : time}</span>
     </header>
     <div className={styles.sides}>
       {side(match.home, match.clubSide === 'home', match.score?.home)}
@@ -33,7 +34,9 @@ export function MatchTile({ match, team, category }: { match: Match; team?: Team
         ? <span className={`${styles.badge} ${styles[`r${result}`]}`}>{formLabel[result]}</span>
         : match.status === 'postponed'
           ? <span className={`${styles.badge} ${styles.postponed}`}>Aplazado</span>
-          : <span className={match.clubSide === 'home' ? `${styles.badge} ${styles.home}` : styles.badge}>{match.clubSide === 'home' ? 'En casa' : 'Fuera'}</span>}
+          : match.status === 'pending' && match.date
+            ? <span className={`${styles.badge} ${styles.postponed}`} title="La federación todavía no ha publicado el resultado">Sin resultado</span>
+            : <span className={match.clubSide === 'home' ? `${styles.badge} ${styles.home}` : styles.badge}>{match.clubSide === 'home' ? 'En casa' : 'Fuera'}</span>}
     </footer>
   </article>;
 }
@@ -75,7 +78,7 @@ export function MatchWeeks({ matches, teams, categories, today, newestFirst = fa
         {[...days].sort(([a], [b]) => order(a, b)).map(([day, dayMatches]) => <div key={day} className={styles.day}>
           <h3 className={styles.dayTitle}>{day === 'sin-fecha' ? 'Sin fecha' : keyLabel(day, { weekday: 'long', day: 'numeric', month: 'long' })}<span>{dayMatches.length}</span></h3>
           <div className={styles.grid}>
-            {dayMatches.sort((a, b) => (a.date ?? '').localeCompare(b.date ?? '')).map(match => {
+            {dayMatches.sort(byDate).map(match => {
               const team = teams.find(item => item.id === match.teamId);
               return <MatchTile key={match.id} match={match} team={team} category={categoryName(team)} />;
             })}

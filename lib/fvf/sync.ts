@@ -444,7 +444,7 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
         id: row?.actaId ?? `${out.id}-j${fixture.round}`,
         teamId: out.id, competitionId: out.competitionId, round: fixture.round,
         date: when?.iso ?? null, ...(when?.timeTbd ? { timeTbd: true } : {}),
-        home: teamTitle(fixture.home), away: teamTitle(fixture.away), clubSide,
+        home: fixture.home ? teamTitle(fixture.home) : 'Rival por confirmar', away: fixture.away ? teamTitle(fixture.away) : 'Rival por confirmar', clubSide,
         venue: row?.venue ? titleCase(row.venue) : 'Por confirmar',
         status: statusFor(when?.iso ?? null, score, row?.resultText ?? '', now),
         ...(score ? { score } : {}),

@@ -4,6 +4,7 @@ import { cache } from 'react';
 import { readAnnouncements } from './announcements';
 import { demoData } from './demo';
 import type { ClubData, ClubDataProvider, SportsData } from './models';
+import { withLiveStatus } from './schedule';
 
 const seasonFile = path.join(process.cwd(), 'data', 'fvf', 'season.json');
 
@@ -18,5 +19,7 @@ const fvfProvider: ClubDataProvider = {
 
 export const getClubData = cache(async (): Promise<ClubData> => {
   const sports = await fvfProvider.read();
-  return { ...sports, announcements: readAnnouncements() };
+  // El estado de cada partido se recalcula con la hora actual: si la sincronización se retrasa,
+  // un partido ya jugado no debe seguir apareciendo como «próximo».
+  return { ...sports, matches: withLiveStatus(sports.matches), announcements: readAnnouncements() };
 });

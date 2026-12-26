@@ -82,7 +82,7 @@ button, select { cursor: pointer; }
 .secondary { border: 1px solid #ffffff6b; background: #250b1aa1; color: var(--brand-white); }
 .secondary:hover { background: #572238; }
 .block { margin-top: 29px; }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; margin-bottom: 12px; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 9px; margin-bottom: 12px; }
 .section-heading h2, .panel h2 { font-size: clamp(20px,4vw,27px); font-weight: 850; letter-spacing: -.045em; }
 .section-heading a, .read-more, .back, .standings-link { color: var(--red); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; }
 .section-heading a:hover, .read-more:hover, .back:hover, .standings-link:hover, .panel p a:hover { text-decoration: underline; }

@@ -22,6 +22,7 @@ const secondary = [
   { href: '/jugadores', label: 'Jugadores', mobileOnly: true },
   { href: '/estadisticas', label: 'Estadísticas' },
   { href: '/comparar', label: 'Comparar jugadores' },
+  { href: '/familias', label: 'Familias' },
   { href: '/anuncios', label: 'Anuncios' },
   { href: '/club', label: 'El club', mobileOnly: true },
   { href: '/ajustes', label: 'Ajustes e instalar la app' },

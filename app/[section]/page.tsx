@@ -1,11 +1,14 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { ClubInfo } from '../../components/club-info';
+import { Families } from '../../components/families';
 import { TeamCards } from '../../components/team-cards';
 import { teamRows } from '../../lib/team-rows';
 import { AnnouncementGrid, FormBadges, Heading, StatTiles } from '../../components/content';
 import { Fixtures, LeagueFilter } from '../../components/filters';
 import { Compare } from '../../components/compare';
+import { CompareFromUrl, FixturesFromUrl } from '../../components/url-state';
 import { InstallGuide } from '../../components/install';
 import { Leaderboards, PlayerDirectory } from '../../components/leaders';
 import { SettingsPanel } from '../../components/preferences';
@@ -27,11 +30,12 @@ const pages = {
   estadisticas: ['Estadísticas', 'Rendimiento de los equipos y de los jugadores del club esta temporada.'],
   jugadores: ['Jugadores', 'Todos los jugadores del club con su ficha y sus números de la temporada.'],
   comparar: ['Comparar jugadores', 'Elige hasta tres jugadores y compara sus estadísticas cara a cara.'],
+  familias: ['Familias', 'Cuándo y dónde juega cada equipo, cómo tener sus partidos en el móvil y con quién hablar en el club.'],
   club: ['El club', 'Sociedad Deportiva Retuerto Sport · Barakaldo, Bizkaia'],
   ajustes: ['Ajustes', 'Personaliza la web en este dispositivo.'],
 } as const;
 
-type Props = { params: Promise<{ section: string }>; searchParams: Promise<{ estado?: string | string[]; equipo?: string | string[]; j?: string | string[] }> };
+type Props = { params: Promise<{ section: string }> };
 function getPage(section: string) {
   if (!Object.hasOwn(pages, section)) notFound();
   return pages[section as keyof typeof pages];
@@ -100,25 +104,24 @@ function Statistics({ data }: { data: ClubData }) {
   </>;
 }
 
-export default async function Section({ params, searchParams }: Props) {
+export default async function Section({ params }: Props) {
   const { section } = await params;
   const [title, description] = getPage(section);
   const data = await getClubData();
-  const query = await searchParams;
-  const initialResults = section === 'partidos' && query.estado === 'resultados';
-  const initialTeam = section === 'partidos' && typeof query.equipo === 'string' ? query.equipo : '';
-  const initialCompare = section === 'comparar' && typeof query.j === 'string' ? query.j.split(',').filter(Boolean) : [];
   const rows = section === 'jugadores' || section === 'comparar' ? playerRows(clubPlayers(data)) : [];
   return <>
     {section !== 'club' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
-    {section === 'partidos' && <Fixtures key={`${initialResults}-${initialTeam}`} matches={data.matches} teams={data.teams} categories={data.categories} initialResults={initialResults} initialTeam={initialTeam} />}
+    {section === 'partidos' && <Suspense fallback={<Fixtures matches={data.matches} teams={data.teams} categories={data.categories} initialResults={false} />}>
+      <FixturesFromUrl matches={data.matches} teams={data.teams} categories={data.categories} />
+    </Suspense>}
     {section === 'clasificaciones' && <LeagueFilter competitions={data.competitions} tables={data.tables} teams={data.teams} seasons={data.seasons} />}
     {section === 'estadisticas' && <Statistics data={data} />}
-    {section === 'anuncios' && <AnnouncementGrid announcements={data.announcements} />}
+    {section === 'familias' && <Families rows={teamRows(data)} categories={data.categories} />}
+    {section === 'anuncios' && (data.announcements.length ? <AnnouncementGrid announcements={data.announcements} /> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
-    {section === 'comparar' && <Compare key={initialCompare.join(',')} players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} initial={initialCompare} />}
+    {section === 'comparar' && <Suspense fallback={<Compare players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} initial={[]} />}><CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} /></Suspense>}
     {section === 'club' && <ClubInfo crest={crest?.src ?? null} photo={heroPhoto?.src ?? '/campo.webp'} teamCount={data.teams.length}
       categories={data.categories.filter(category => data.teams.some(team => team.categoryId === category.id)).map(category => category.name)} />}
   </>;

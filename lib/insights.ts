@@ -1,4 +1,5 @@
 import type { CategoryId, ClubData, FormResult, Match, Team } from './models';
+import { byDate, isUpcoming } from './schedule';
 import { goalsOf, resultFor, teamStats, type TeamStats } from './stats';
 
 /**
@@ -21,7 +22,7 @@ export const categoryColor: Record<CategoryId, string> = {
 
 export const finishedOf = (matches: Match[]) => matches
   .filter(match => match.status === 'finished' && match.score)
-  .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
+  .sort(byDate);
 
 export interface TimelinePoint {
   match: Match;
@@ -174,9 +175,7 @@ export function funFacts(data: Pick<ClubData, 'teams' | 'matches'>): Fact[] {
 
 /** Partidos del próximo fin de semana (o de los próximos 7 días si no hay). */
 export function weekendMatches(matches: Match[], now = Date.now()) {
-  const upcoming = matches
-    .filter(match => match.status !== 'finished' && match.date && new Date(match.date).getTime() >= now - 3 * 3600_000)
-    .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
+  const upcoming = matches.filter(match => isUpcoming(match, now)).sort(byDate);
   if (!upcoming.length) return [];
   const first = new Date(upcoming[0].date!).getTime();
   return upcoming.filter(match => new Date(match.date!).getTime() < first + 4 * 86_400_000);

@@ -1,0 +1,48 @@
+/* Página «Familias» y selector «¿Cuándo juega tu equipo?». Solo usa los tokens del club (globals.css). */
+
+.jump { display: grid; gap: 8px; max-width: 520px; }
+.jump label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.jumpRow { display: flex; gap: 10px; align-items: stretch; }
+.jumpRow select { flex: 1; min-width: 0; }
+.jumpRow button { flex: none; justify-content: center; }
+
+.page { display: grid; gap: clamp(32px, 6vw, 56px); padding-bottom: 24px; }
+.lead { max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+
+.steps { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); counter-reset: step; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.steps li { background: var(--bg); padding: 20px 18px 22px 0; list-style: none; counter-increment: step; }
+@media (min-width: 768px) { .steps li { padding: 22px 22px 24px; } .steps li:first-child { padding-left: 0; } }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display), sans-serif; font-size: 2rem; font-weight: 800; color: var(--red); line-height: 1; margin-bottom: 8px; }
+.steps h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.steps p { margin: 0; color: var(--muted); }
+
+.section h2 { margin: 0 0 6px; }
+.section > p { margin: 0 0 18px; color: var(--muted); max-width: 62ch; }
+
+.categories { display: grid; gap: 28px; }
+.category h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; }
+.category h3::before { content: ''; width: 14px; height: 14px; background: var(--cat, var(--red)); flex: none; }
+.teams { display: grid; gap: 10px; padding: 0; margin: 0; }
+@media (min-width: 640px) { .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .teams { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.team { list-style: none; border: 1px solid var(--line); border-left: 4px solid var(--cat, var(--red)); background: var(--surface); padding: 14px 14px 12px; display: grid; gap: 8px; }
+.team h4 { margin: 0; font-size: 1.05rem; }
+.team h4 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.team h4 a:hover { text-decoration: underline; }
+.next { margin: 0; font-size: .95rem; }
+.next b { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.none { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; }
+.actions a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; font-size: .9rem; color: var(--red); }
+
+.info { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+@media (min-width: 768px) { .info { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.info > div { background: var(--bg); padding: 20px 0; }
+@media (min-width: 768px) { .info > div { padding: 22px 22px 22px 0; } .info > div:nth-child(even) { padding-left: 22px; } }
+.info h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.info p { margin: 0 0 8px; color: var(--muted); }
+.info dl { margin: 0; display: grid; gap: 6px; }
+.info dt { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.info dd { margin: 0 0 6px; font-weight: 700; }
+.info a { color: var(--red); font-weight: 700; }

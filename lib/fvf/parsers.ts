@@ -237,13 +237,17 @@ export function parseTeamPage(html: string): TeamPage {
     const round = clean($(cells[0]).text());
     if (!/^\d+$/.test(round)) return;
     const lines = $(cells[1]).find('h5').toArray().map(h5 => clean($(h5).text()));
-    if (lines.length < 2) return;
-    const when = lines[2] ?? '';
+    // La línea de fecha se reconoce por su formato, no por su posición: si la federación omite
+    // un equipo (rival sin asignar), la fecha no debe tomarse por el nombre del rival.
+    const datePattern = /^\d{2}-\d{2}-\d{4}/;
+    const when = lines.find(line => datePattern.test(line)) ?? '';
+    const sides = lines.filter(line => line && !datePattern.test(line));
+    if (!sides.length || (sides.length < 2 && !when)) return;
     const bold = $(cells[2]).find('b').toArray().map(b => clean($(b).text()));
     const score = bold.length === 2 && bold.every(value => /^\d+$/.test(value)) ? { home: Number(bold[0]), away: Number(bold[1]) } : null;
     fixtures.push({
       round: Number(round),
-      home: lines[0], away: lines[1],
+      home: sides[0], away: sides[1] ?? '',
       date: when.match(/\d{2}-\d{2}-\d{4}/)?.[0] ?? null,
       time: when.match(/\d{1,2}:\d{2}/)?.[0] ?? null,
       score,

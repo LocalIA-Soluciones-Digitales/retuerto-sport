@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         </nav>
         <div className="footer-links">
           <p className="footer-label">El club</p>
-          <Link href="/club">Información y contacto</Link><Link href="/ajustes">Instalar la app</Link>
+          <Link href="/club">Información y contacto</Link><Link href="/familias">Familias</Link><Link href="/ajustes">Instalar la app</Link>
         </div>
       </div>
       <div className="shell footer-bottom">

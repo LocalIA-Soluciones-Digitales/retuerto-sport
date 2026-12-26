@@ -11,6 +11,7 @@ import { dateLabel } from '../../../lib/dates';
 import { categories as categoryInfo } from '../../../lib/fvf/teams';
 import type { ClubData, Team } from '../../../lib/models';
 import { appearanceRows, clubPlayers, derived, goalBuckets, type ClubPlayer } from '../../../lib/players';
+import { byDate, isFinished, isUpcoming, undated } from '../../../lib/schedule';
 import { average, formLabel, goalsOf, resultFor, teamStats } from '../../../lib/stats';
 
 export const revalidate = 3600;
@@ -129,8 +130,13 @@ export default async function Detail({ params }: Props) {
   const { data, team } = item;
   const competition = data.competitions.find(row => row.id === team.competitionId);
   const matches = data.matches.filter(match => match.teamId === team.id);
-  const finished = matches.filter(match => match.status === 'finished').sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
-  const pending = matches.filter(match => match.status !== 'finished').sort((a, b) => (a.date ?? '\uffff').localeCompare(b.date ?? '\uffff'));
+  const finished = matches.filter(isFinished).sort((a, b) => byDate(b, a));
+  // Por jugar (con fecha futura) y, al final, los que aún no tienen fecha. Nunca partidos ya pasados.
+  const pending = matches.filter(match => isUpcoming(match) || undated(match)).sort(byDate);
+  const next = pending.find(match => isUpcoming(match));
+  const later = pending.filter(match => match !== next);
+  // Ya pasados sin marcador: pendientes de que la federación publique el resultado, o aplazados.
+  const noResult = matches.filter(match => !isFinished(match) && !pending.includes(match)).sort((a, b) => byDate(b, a));
   const stats = teamStats(matches);
   const table = data.tables.find(row => row.competitionId === team.competitionId);
   const row = table?.rows.find(entry => entry.teamId === team.id);
@@ -186,9 +192,10 @@ export default async function Detail({ params }: Props) {
       <BadgeList items={medals} empty="Todavía no hay logros. ¡El primero está a la vuelta de la esquina!" />
     </section>}
 
-    {pending[0] && <section className="block"><Heading title="Próximo partido" /><div className="match-grid"><MatchCard match={pending[0]} showTeam={false} /></div></section>}
-    <section className="block anchor" id="partidos"><Heading title="Resultados" href={`/partidos?estado=resultados&equipo=${team.id}`} action="Ver en la agenda" /><MatchGrid matches={finished} teams={data.teams} showTeam={false} empty="Todavía no hay resultados." /></section>
-    <section className="block"><Heading title="Calendario" />{pending.length > 1 ? <MatchList matches={pending.slice(1)} teams={[]} /> : <p className="empty">No quedan partidos por jugar.</p>}</section>
+    {next && <section className="block"><Heading title="Próximo partido" /><div className="match-grid"><MatchCard match={next} showTeam={false} /></div></section>}
+    <section className="block anchor" id="partidos"><Heading title="Resultados" href={`/partidos?estado=resultados&equipo=${team.id}`} action="Ver en la agenda" /><MatchGrid matches={finished} teams={data.teams} showTeam={false} empty="Todavía no hay resultados." />
+      {noResult.length > 0 && <><h3 className="panel-title block-sm">Sin resultado publicado</h3><p className="note">Partidos ya pasados de los que la federación todavía no ha publicado el marcador (o que se aplazaron). Se actualizan solos.</p><MatchList matches={noResult} teams={[]} /></>}</section>
+    <section className="block"><Heading title="Calendario" />{later.length ? <MatchList matches={later} teams={[]} /> : <p className="empty">{next ? 'No hay más partidos publicados por ahora.' : 'No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana.'}</p>}</section>
 
     {team.playerStats && <section className="block anchor" id="plantilla">
       <Heading title="Plantilla" href={players.length > 1 ? `/comparar?j=${players.slice(0, 2).map(player => player.playerId).join(',')}` : undefined} action="Comparar jugadores" />

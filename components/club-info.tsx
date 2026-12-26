@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ClubMark } from './club-mark';
 import styles from './club-info.module.css';
@@ -24,7 +25,16 @@ const links = [
   ['X', 'https://x.com/SDRetuertoSport'],
 ] as const;
 
-const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Campo+de+f%C3%BAtbol+de+Ibarreta+Jose+Vara+Kalea+2+Barakaldo';
+export const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Campo+de+f%C3%BAtbol+de+Ibarreta+Jose+Vara+Kalea+2+Barakaldo';
+
+/** Contacto institucional publicado por el club en sdretuertosport.es (teléfonos por área, no personales). */
+export const clubContact = {
+  hours: 'De lunes a viernes, de 18:00 a 20:00',
+  email: 'retuertosport@hotmail.com',
+  federated: { label: '665 71 05 82', href: 'tel:+34665710582' },
+  school: { label: '688 61 71 90', href: 'tel:+34688617190' },
+  form: 'https://www.sdretuertosport.es/contacto',
+} as const;
 
 export function ClubInfo({ crest, photo, teamCount, categories }: { crest: string | null; photo: string; teamCount: number; categories: string[] }) {
   const years = new Date().getFullYear() - 1923;
@@ -98,14 +108,14 @@ export function ClubInfo({ crest, photo, teamCount, categories }: { crest: strin
       <div className={styles.sectionHead}>
         <p className={styles.kicker}>04 · Contacto</p>
         <h2 id="contacto">Habla <em>con el club</em></h2>
-        <p className={styles.sectionLead}>Atención de lunes a viernes, de 18:00 a 20:00.</p>
+        <p className={styles.sectionLead}>Atención {clubContact.hours.toLowerCase()}. ¿Tienes un hijo o hija en el club? Mira la <Link href="/familias">guía para familias</Link>.</p>
       </div>
       <div className={styles.contact}>
         <dl className={styles.specs}>
-          <div><dt>Correo</dt><dd><a href="mailto:retuertosport@hotmail.com">retuertosport@hotmail.com</a></dd></div>
-          <div><dt>Fútbol federado</dt><dd><a href="tel:+34665710582">665 71 05 82</a></dd></div>
-          <div><dt>Fútbol escolar</dt><dd><a href="tel:+34688617190">688 61 71 90</a></dd></div>
-          <div><dt>Formulario</dt><dd><a href="https://www.sdretuertosport.es/contacto">sdretuertosport.es/contacto</a></dd></div>
+          <div><dt>Correo</dt><dd><a href={`mailto:${clubContact.email}`}>{clubContact.email}</a></dd></div>
+          <div><dt>Fútbol federado</dt><dd><a href={clubContact.federated.href}>{clubContact.federated.label}</a></dd></div>
+          <div><dt>Fútbol escolar</dt><dd><a href={clubContact.school.href}>{clubContact.school.label}</a></dd></div>
+          <div><dt>Formulario</dt><dd><a href={clubContact.form}>sdretuertosport.es/contacto</a></dd></div>
         </dl>
         <ul className={styles.links}>
           {links.map(([name, url]) => <li key={name}><a href={url}>{name}<ArrowUpRight size={18} aria-hidden /></a></li>)}

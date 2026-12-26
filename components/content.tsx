@@ -9,6 +9,9 @@ import { playerUrl } from '../lib/players';
 import { categoryColor } from '../lib/insights';
 
 export const statusNames = { scheduled: 'Programado', postponed: 'Aplazado', finished: 'Finalizado', pending: 'Pendiente' };
+/** «Pendiente» puede ser «sin fecha» o «jugado, sin resultado publicado»: se distingue para no confundir. */
+export const statusLabel = (match: Match) =>
+  match.status === 'pending' ? (match.date ? 'Sin resultado' : 'Fecha por fijar') : statusNames[match.status];
 
 export function Heading({ title, href, action, as: Tag = 'h2' }: { title: string; href?: string; action?: string; as?: 'h2' | 'h3' }) {
   return <div className="section-heading"><Tag>{title}</Tag>{href && <Link href={href}>{action} <ArrowRight size={15} /></Link>}</div>;
@@ -26,7 +29,7 @@ export function MatchCard({ match, team, showTeam = true }: { match: Match; team
   return <article className="match-card">
     <div className="match-meta">
       <span style={team ? { '--cat': categoryColor[team.categoryId] } as React.CSSProperties : undefined}>{showTeam && team ? <Link href={`/equipos/${team.id}`}><span className="cat-dot" />{team.name}</Link> : null}{showTeam && team ? ' · ' : ''}Jornada {match.round}</span>
-      {result ? <span className={`status result-${result}`}>{formLabel[result]}</span> : <span className={`status ${match.status}`}>{statusNames[match.status]}</span>}
+      {result ? <span className={`status result-${result}`}>{formLabel[result]}</span> : <span className={`status ${match.status}`}>{statusLabel(match)}</span>}
     </div>
     <div className="match-main">
       <div className="side"><Crest name={match.home} club={match.clubSide === 'home'} size={42} /><strong>{match.home}</strong><small>Local</small></div>
@@ -64,7 +67,7 @@ export function MatchList({ matches, teams }: { matches: Match[]; teams: Team[] 
           <span className={match.clubSide === 'away' ? 'agenda-side away club-name' : 'agenda-side away'}><Crest name={match.away} club={match.clubSide === 'away'} size={30} /><span>{match.away}</span></span>
         </span>
         <span className="agenda-venue">{match.venue}</span>
-        {result ? <span className={`form-dot result-${result}`} title={formLabel[result]}>{formShort[result]}</span> : <span className={`status ${match.status}`}>{statusNames[match.status]}</span>}
+        {result ? <span className={`form-dot result-${result}`} title={formLabel[result]}>{formShort[result]}</span> : <span className={`status ${match.status}`}>{statusLabel(match)}</span>}
       </li>;
     })}</ul>
   </section>)}</div>;

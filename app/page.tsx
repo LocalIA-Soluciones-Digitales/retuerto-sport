@@ -9,6 +9,7 @@ import { dayKey } from '../lib/calendar-dates';
 import boardStyles from '../components/home-board.module.css';
 import { Countdown } from '../components/live';
 import { FavoriteMatches } from '../components/preferences';
+import { TeamJump } from '../components/team-jump';
 import { Dorsal } from '../components/players';
 import { CalendarButton, MatchdayCard, PointsChart, ResultBar, SeasonStrip } from '../components/visual';
 import { isExpired } from '../lib/announcements';
@@ -68,8 +69,11 @@ export default async function Home() {
 
     <Band align="left" eyebrow={agenda.length ? `${agenda.length} partidos · ${atHome} en casa` : 'Agenda'} title="Próximos" accent="partidos"
       action={{ href: '/partidos', label: 'Calendario completo' }} className={boardStyles.band}>
+      <TeamJump teams={teams.map(({ id, name, categoryId }) => ({ id, name, categoryId }))} categories={categories} />
       <FavoriteMatches matches={upcoming} teams={teams} />
-      <MatchWeeks matches={agenda} teams={teams} categories={categories} today={today} headings={false} />
+      {agenda.length
+        ? <MatchWeeks matches={agenda} teams={teams} categories={categories} today={today} headings={false} />
+        : <p className="empty">No hay partidos publicados para los próximos días. La federación suele publicar los horarios a mitad de semana.</p>}
     </Band>
 
     {recent.length > 0 && <Band tone="paper" align="left" eyebrow={`${recent.length} partidos · ${recentWins} victorias`} title="Últimos" accent="resultados"
