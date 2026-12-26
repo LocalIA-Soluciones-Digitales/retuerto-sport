@@ -1,4 +1,4 @@
-.topbar { display: none; background: var(--brand-action); color: #ffe3ea; font-size: 12.5px; }
+.topbar { display: none; background: var(--club-ink); color: #f6dfe5; font-size: 12.5px; }
 .topInner { display: flex; align-items: center; gap: 22px; min-height: 36px; padding-inline: var(--gutter); }
 .topInner > span, .topInner > a { display: inline-flex; align-items: center; gap: 7px; }
 .topInner a:hover { color: #fff; }
@@ -24,7 +24,7 @@
   .cta { justify-self: end; }
 }
 
-.instagram { margin: clamp(40px, 5vw, 72px) calc(-1 * var(--gutter)) -52px; background: linear-gradient(120deg, #4c1a2b, #8a0f2c 55%, #bb1037); color: #fff; }
+.instagram { margin: clamp(40px, 5vw, 72px) calc(-1 * var(--gutter)) -52px; background: linear-gradient(110deg, var(--club-ink), var(--club-deep) 50%, var(--club)); color: #fff; }
 .instaInner { display: grid; gap: 16px; align-items: center; padding: clamp(36px, 5vw, 56px) var(--gutter); }
 .instaTitle { font-family: var(--font-display), sans-serif; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; text-transform: uppercase; line-height: 1; margin-bottom: 6px; }
 .instaInner p:not(.instaTitle) { color: #f3dbe3; }

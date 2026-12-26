@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Barlow_Condensed, Inter } from 'next/font/google';
+import { Big_Shoulders, Inter } from 'next/font/google';
 import Link from 'next/link';
 import { CloudOff, FlaskConical } from 'lucide-react';
 import { Brand, Nav } from '../components/nav';
@@ -13,7 +13,7 @@ import { dateLabel } from '../lib/dates';
 import { staleHours } from '../lib/freshness';
 import './globals.css';
 
-const display = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+const display = Big_Shoulders({ subsets: ['latin'], weight: 'variable', axes: ['opsz'], variable: '--font-display', display: 'swap', adjustFontFallback: false });
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {

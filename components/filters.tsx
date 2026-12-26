@@ -97,8 +97,11 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
           <button aria-pressed={mode === 'upcoming'} onClick={() => setMode('upcoming')}>Próximos</button>
           <button aria-pressed={mode === 'results'} onClick={() => setMode('results')}>Resultados</button>
         </div>}
+      <div className={styles.pills} role="group" aria-label="Categoría">
+        {[{ id: '', name: 'Todas' }, ...categories].map(item => <button key={item.id || 'all'} type="button" aria-pressed={category === item.id}
+          onClick={() => { setCategory(item.id); setTeam(''); }}>{item.name}</button>)}
+      </div>
       <div className="filters">
-        <label>Categoría<select value={category} onChange={event => { setCategory(event.target.value); setTeam(''); }}><option value="">Todas</option>{categories.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <label>Equipo<select value={team} onChange={event => setTeam(event.target.value)}><option value="">Todos</option>{eligible.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <label>Campo<select value={where} onChange={event => setWhere(event.target.value)}><option value="">Casa y fuera</option><option value="home">En casa</option><option value="away">Fuera</option></select></label>
       </div>

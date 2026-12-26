@@ -1172,3 +1172,41 @@ html.scrolled .header { box-shadow: 0 10px 30px -20px rgb(30 10 20 / .45); }
 @media (max-width: 699px) { .page-intro::before { width: 60%; opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .page-intro::before, .page-intro::after, .page-intro h1, .page-intro p { animation: none; } }
 
+
+/* ==========================================================================
+   Estilo de club: cabecera roja, fondo gris claro, tarjetas blancas con borde
+   fino, barras de día en granate y cabeceras de página en rojo con rayas.
+   ========================================================================== */
+:root {
+  --club: #b4102f; --club-deep: #7a0a24; --club-ink: #3a0512;
+  --row-hover: #fbf5f7;
+  --bg: #f3f1f2; --line: #e4dee1;
+}
+[data-theme=dark] { --row-hover: #2a2026; }
+body { font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
+
+/* Cabecera */
+.header { background: var(--club) !important; border-bottom: 0 !important; color: #fff; }
+html.scrolled .header { box-shadow: 0 10px 30px -18px rgb(58 5 18 / .8); }
+.header .brand strong { color: #fff; font-size: 22px; letter-spacing: .02em; }
+.header .brand small { color: rgb(255 255 255 / .78); }
+.header .brand-mark img { filter: drop-shadow(0 2px 4px rgb(0 0 0 / .3)); }
+.header :focus-visible { outline-color: #fff; }
+
+/* Cabeceras de las páginas interiores: granate con rayas claras */
+.page-intro {
+  background: linear-gradient(100deg, var(--club-ink) 0%, var(--club-deep) 55%, var(--club) 100%) !important;
+  border-bottom: 0; color: #fff;
+}
+.page-intro::before { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .09) 0 46px, transparent 46px 92px) !important; opacity: 1 !important; }
+.page-intro::after { background: #fff !important; }
+.page-intro h1, .page-intro .star { color: #fff !important; }
+.page-intro p { color: rgb(255 255 255 / .85) !important; }
+.page-intro a { color: #fff; }
+.page-intro .star:hover, .page-intro .star[aria-pressed=true] { background: rgb(255 255 255 / .16) !important; color: #fff !important; }
+
+/* Titulares más rotundos */
+.band-title, .page-intro h1, .section-heading h2, .panel h2, .player-hero h1, .article h1 { font-weight: 800; letter-spacing: 0; }
+
+/* Pie */
+.footer { background: var(--club-ink) !important; }

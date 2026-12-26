@@ -39,3 +39,14 @@
 .more button { border: 2px solid var(--text); background: transparent; color: var(--text); cursor: pointer; }
 .more button:hover { border-color: var(--red); color: var(--red); }
 .moreCount { font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* Categorías en pastillas, como accesos rápidos */
+.pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px 0 4px; padding-bottom: 2px; }
+.pills::-webkit-scrollbar { display: none; }
+.pills button {
+  flex: none; min-height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px !important;
+  background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.pills button:hover { border-color: var(--club-deep); }
+.pills button[aria-pressed=true] { background: var(--club-deep); border-color: var(--club-deep); color: #fff; }
