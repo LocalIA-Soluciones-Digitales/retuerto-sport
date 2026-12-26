@@ -3433,6 +3433,178 @@
      "score": null
     }
    ]
+  },
+  "25175489": {
+   "name": "SD RETUERTO SPORT 2015 B",
+   "competition": "ALEVIN LIGA D (BIZ) / KIMUAK D LIGA (BIZ)",
+   "group": "GRUPO 4",
+   "fixtures": [
+    {
+     "round": 1,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "KANPAZAR ESKOLA",
+     "date": "31-10-2026",
+     "time": "10:18",
+     "score": {
+      "home": 7,
+      "away": 3
+     }
+    },
+    {
+     "round": 2,
+     "home": "SANTURTZI ALEVIN 2015 D",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "07-11-2026",
+     "time": "12:30",
+     "score": {
+      "home": 5,
+      "away": 3
+     }
+    },
+    {
+     "round": 3,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "SOMORROSTRO 2015 URDINA",
+     "date": "14-11-2026",
+     "time": "10:15",
+     "score": {
+      "home": 5,
+      "away": 1
+     }
+    },
+    {
+     "round": 4,
+     "home": "BEGOÑAKO URDINA",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "21-11-2026",
+     "time": "11:30",
+     "score": {
+      "home": 0,
+      "away": 7
+     }
+    },
+    {
+     "round": 5,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "Gazteak Alevin 2015 Zuria",
+     "date": "28-11-2026",
+     "time": "10:15",
+     "score": {
+      "home": 9,
+      "away": 1
+     }
+    },
+    {
+     "round": 6,
+     "home": "CD MONTEFUERTE 15 GORRIA",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "12-12-2026",
+     "time": "10:15",
+     "score": {
+      "home": 1,
+      "away": 5
+     }
+    },
+    {
+     "round": 7,
+     "home": "SOPUERTA SPORT",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "19-12-2026",
+     "time": "09:45",
+     "score": {
+      "home": 3,
+      "away": 4
+     }
+    },
+    {
+     "round": 8,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "Asti-Leku 2015 Beltza",
+     "date": "16-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 9,
+     "home": "GALLARTA 2015",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "23-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 10,
+     "home": "KANPAZAR ESKOLA",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "30-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 11,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "SANTURTZI ALEVIN 2015 D",
+     "date": "13-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 12,
+     "home": "SOMORROSTRO 2015 URDINA",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "20-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 13,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "BEGOÑAKO URDINA",
+     "date": "27-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 14,
+     "home": "Gazteak Alevin 2015 Zuria",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "06-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 15,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "CD MONTEFUERTE 15 GORRIA",
+     "date": "13-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 16,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "SOPUERTA SPORT",
+     "date": "10-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 17,
+     "home": "Asti-Leku 2015 Beltza",
+     "away": "SD RETUERTO SPORT 2015 B",
+     "date": "17-04-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 18,
+     "home": "SD RETUERTO SPORT 2015 B",
+     "away": "GALLARTA 2015",
+     "date": "24-04-2027",
+     "time": null,
+     "score": null
+    }
+   ]
   }
  },
  "standings": {
@@ -6433,6 +6605,160 @@
     ]
    }
   ],
+  "25097876": [
+   {
+    "position": 1,
+    "name": "ARRONTEGI 2014",
+    "teamCode": "25072079",
+    "points": 16,
+    "played": 8,
+    "won": 5,
+    "drawn": 1,
+    "lost": 2,
+    "for": 24,
+    "against": 9,
+    "form": [
+     "D",
+     "L",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "SD RETUERTO SPORT 2014 B",
+    "teamCode": "25072043",
+    "points": 16,
+    "played": 8,
+    "won": 5,
+    "drawn": 1,
+    "lost": 2,
+    "for": 17,
+    "against": 8,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "D"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "SPORTING DE LUTXANA 14 GORRIA",
+    "teamCode": "25072041",
+    "points": 14,
+    "played": 8,
+    "won": 4,
+    "drawn": 2,
+    "lost": 2,
+    "for": 16,
+    "against": 13,
+    "form": [
+     "D",
+     "W",
+     "L",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "Gurutzeta Inf. 2014",
+    "teamCode": "25072061",
+    "points": 12,
+    "played": 8,
+    "won": 3,
+    "drawn": 3,
+    "lost": 2,
+    "for": 15,
+    "against": 12,
+    "form": [
+     "W",
+     "D",
+     "L",
+     "D",
+     "D"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "DOSA Infantil",
+    "teamCode": "25099193",
+    "points": 10,
+    "played": 8,
+    "won": 3,
+    "drawn": 1,
+    "lost": 4,
+    "for": 17,
+    "against": 18,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "DINAMO INFANTIL ROMPEOLAS",
+    "teamCode": "25072068",
+    "points": 8,
+    "played": 8,
+    "won": 2,
+    "drawn": 2,
+    "lost": 4,
+    "for": 10,
+    "against": 19,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "D",
+     "L"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "Asti-Leku 2014",
+    "teamCode": "25072075",
+    "points": 7,
+    "played": 8,
+    "won": 2,
+    "drawn": 1,
+    "lost": 5,
+    "for": 10,
+    "against": 18,
+    "form": [
+     "L",
+     "D",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "Ibarsusi 14 berdea",
+    "teamCode": "25142889",
+    "points": 6,
+    "played": 8,
+    "won": 1,
+    "drawn": 3,
+    "lost": 4,
+    "for": 11,
+    "against": 23,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "D",
+     "L"
+    ]
+   }
+  ],
   "25099367": [
    {
     "position": 1,
@@ -6732,6 +7058,198 @@
     "lost": 7,
     "for": 8,
     "against": 18,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   }
+  ],
+  "25195768": [
+   {
+    "position": 1,
+    "name": "SD RETUERTO SPORT 2015 B",
+    "teamCode": "25175489",
+    "points": 18,
+    "played": 7,
+    "won": 6,
+    "drawn": 0,
+    "lost": 1,
+    "for": 40,
+    "against": 14,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "SOPUERTA SPORT",
+    "teamCode": "25175483",
+    "points": 16,
+    "played": 7,
+    "won": 5,
+    "drawn": 1,
+    "lost": 1,
+    "for": 52,
+    "against": 20,
+    "form": [
+     "W",
+     "D",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "Asti-Leku 2015 Beltza",
+    "teamCode": "25175538",
+    "points": 16,
+    "played": 7,
+    "won": 5,
+    "drawn": 1,
+    "lost": 1,
+    "for": 27,
+    "against": 19,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "KANPAZAR ESKOLA",
+    "teamCode": "23577252",
+    "points": 13,
+    "played": 7,
+    "won": 4,
+    "drawn": 1,
+    "lost": 2,
+    "for": 39,
+    "against": 19,
+    "form": [
+     "W",
+     "D",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "Gazteak Alevin 2015 Zuria",
+    "teamCode": "25175517",
+    "points": 13,
+    "played": 7,
+    "won": 4,
+    "drawn": 1,
+    "lost": 2,
+    "for": 33,
+    "against": 24,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "SANTURTZI ALEVIN 2015 D",
+    "teamCode": "25175552",
+    "points": 7,
+    "played": 6,
+    "won": 2,
+    "drawn": 1,
+    "lost": 3,
+    "for": 22,
+    "against": 28,
+    "form": [
+     "L",
+     "D",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "GALLARTA 2015",
+    "teamCode": "23577279",
+    "points": 7,
+    "played": 7,
+    "won": 2,
+    "drawn": 1,
+    "lost": 4,
+    "for": 14,
+    "against": 30,
+    "form": [
+     "L",
+     "D",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "SOMORROSTRO 2015 URDINA",
+    "teamCode": "23577296",
+    "points": 3,
+    "played": 6,
+    "won": 1,
+    "drawn": 0,
+    "lost": 5,
+    "for": 8,
+    "against": 24,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "CD MONTEFUERTE 15 GORRIA",
+    "teamCode": "25214962",
+    "points": 3,
+    "played": 5,
+    "won": 1,
+    "drawn": 0,
+    "lost": 4,
+    "for": 7,
+    "against": 26,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "BEGOÑAKO URDINA",
+    "teamCode": "25175534",
+    "points": 0,
+    "played": 7,
+    "won": 0,
+    "drawn": 0,
+    "lost": 7,
+    "for": 11,
+    "against": 49,
     "form": [
      "L",
      "L",
@@ -7519,8 +8037,11 @@
   "1807894": "2026-12-26T19:22:11.159Z",
   "24986412": "2026-12-26T20:09:00.005Z",
   "25039088": "2026-12-26T20:09:00.005Z",
-  "25072043": "2026-12-26T20:09:00.005Z",
-  "25072044": "2026-12-26T20:09:00.005Z"
+  "25072043": "2026-12-26T21:54:56.961Z",
+  "25072044": "2026-12-26T21:54:56.961Z",
+  "25175489": "2026-12-26T21:54:56.961Z",
+  "25186608": "2026-12-26T21:54:56.961Z",
+  "25195704": "2026-12-26T21:54:56.961Z"
  },
  "competitions": [
   {
@@ -7728,10 +8249,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-26T20:09:00.005Z",
+ "updatedAt": "2026-12-26T21:54:56.961Z",
  "health": {
-  "lastOk": "2026-12-26T19:22:11.159Z",
-  "failures": 2,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2026-12-26T21:54:56.961Z",
+  "failures": 0
  }
 }
