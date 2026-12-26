@@ -59,12 +59,12 @@ Los marcadores se toman solo de las vistas donde la federación los publica en c
 
 La plataforma deja de responder (páginas vacías) si recibe muchas peticiones seguidas. El cliente (`lib/fvf/client.ts`):
 
-- espera `requestDelayMs` (20 s por defecto) entre peticiones y hace como máximo `maxRequestsPerRun` (40) por ejecución;
+- espera `requestDelayMs` (20 s por defecto) entre peticiones y hace como máximo `maxRequestsPerRun` (15) por ejecución, por debajo del límite observado;
 - descarga una sola vez las semanas ya cerradas y las actas ya leídas;
 - solo vuelve a pedir la ficha y la clasificación de un equipo si ha jugado desde la última vez (o cada 7 días);
 - si detecta bloqueo, guarda lo obtenido y lo deja para la siguiente ejecución.
 
-Entre semana una ejecución hace 3–5 peticiones; tras una jornada completa, unas 40. La primera carga de la temporada (descubrir grupos y recorrer las semanas anteriores) se completa sola a lo largo de varias ejecuciones. En las pruebas, unas 15 peticiones en 2–3 minutos bastaron para provocar un bloqueo temporal, así que no conviene bajar la pausa. Antes de publicar conviene confirmar con la federación que este uso de sus datos públicos les parece bien.
+Entre semana una ejecución hace 3–5 peticiones; tras una jornada completa hacen falta varias ejecuciones seguidas de 15, por eso los fines de semana se ejecuta cada hora. La primera carga de la temporada (descubrir grupos y recorrer las semanas anteriores) se completa sola a lo largo de varias ejecuciones. En las pruebas, unas 15 peticiones en 2–3 minutos bastaron para provocar un bloqueo temporal, así que no conviene bajar la pausa. Antes de publicar conviene confirmar con la federación que este uso de sus datos públicos les parece bien.
 
 ### Configuración (`config/fvf.json`)
 
@@ -106,7 +106,15 @@ Se pueden crear y editar desde la web de GitHub (*Add file → Create new file*)
 
 1. Importa el repositorio en Vercel (preset Next.js, Node 22). Opcional: `NEXT_PUBLIC_SITE_URL` con el dominio final.
 2. Las Actions de GitHub hacen el resto:
-   - **Sincronizar datos de la federación** (`.github/workflows/sync-fvf.yml`): cada día a las 04:30 UTC, lunes y martes también a las 11:30 y los fines de semana a las 15:00, 19:00 y 22:00 UTC. Si hay cambios, hace commit de `data/fvf/` y Vercel vuelve a desplegar. Se puede lanzar a mano desde la pestaña *Actions*.
+   - **Sincronizar datos de la federación** (`.github/workflows/sync-fvf.yml`): los fines de semana cada hora (6:15–21:15 UTC) y entre semana cada 3 horas. Funciona en los servidores de GitHub: no hace falta ningún ordenador encendido. Si hay cambios, hace commit de `data/fvf/` y Vercel vuelve a desplegar. Se puede lanzar a mano desde la pestaña *Actions*.
+
+### Si la sincronización falla
+
+- La web sigue mostrando los últimos datos buenos. Si llevan más de 36 horas sin actualizarse, muestra un aviso a los visitantes.
+- Cada ejecución guarda en `data/fvf/state.json` (`health`) la última sincronización correcta, los fallos seguidos y el último error (`npm run sync -- --check` lo muestra).
+- Si pasan más de 12 horas sin una sincronización correcta, la ejecución sale en rojo (GitHub envía un correo a quien configuró la tarea) y se abre una incidencia «La sincronización con la federación está fallando» con el error. Se cierra sola cuando vuelve a funcionar.
+- Si el error dice que la federación ha cambiado el formato de su web, hay que adaptar `lib/fvf/parsers.ts`.
+- GitHub desactiva las tareas programadas tras 60 días sin actividad; la sincronización hace commit en cada ejecución con cambios y, si no hay ninguno en 30 días, un commit vacío para mantenerse activa.
    - **CI**: lint, tipos, tests y build en cada pull request.
 
    El repositorio debe permitir que las Actions escriban (*Settings → Actions → General → Workflow permissions → Read and write*).

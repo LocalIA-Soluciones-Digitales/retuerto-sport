@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { FlaskConical } from 'lucide-react';
+import { CloudOff, FlaskConical } from 'lucide-react';
 import { Brand, Nav } from '../components/nav';
 import { InstallBanner } from '../components/install';
 import { ClientInit } from '../components/preferences';
 import { clubName, crest, description, iconPath, shortName, themeColor } from '../lib/branding';
 import { getClubData } from '../lib/club';
 import { dateLabel } from '../lib/dates';
+import { staleHours } from '../lib/freshness';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -27,11 +28,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor, viewportFit: 'cover', width: 'device-width', initialScale: 1 };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { sync } = await getClubData();
+  const stale = staleHours(sync);
   return <html lang="es"><body>
     <a className="skip" href="#contenido">Saltar al contenido</a>
     <header className="header"><div className="shell header-inner"><Brand crest={crest?.src ?? null} /><Nav /></div></header>
     <main className="shell main" id="contenido">
       {sync.source === 'demo' && <aside className="demo"><FlaskConical size={15} aria-hidden /><span><strong>Modo demostración.</strong> Los datos deportivos son ficticios hasta la primera sincronización con la federación (<code>npm run sync</code>).</span></aside>}
+      {stale !== null && <aside className="demo"><CloudOff size={15} aria-hidden /><span><strong>Datos sin actualizar.</strong> La última actualización desde la federación fue el {dateLabel(sync.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}. Los resultados más recientes pueden faltar; se actualizará solo en cuanto vuelva a funcionar.</span></aside>}
       {children}
     </main>
     <footer className="footer pt-5"><div className="shell"><strong>SD RETUERTO SPORT</strong><span>Barakaldo, Bizkaia</span>

@@ -5,7 +5,8 @@ import {
   parseClubTeams, parseJsArray, parseMatchSheet, parseScorers, parseStandings, parseTeamPage, parseWeekMatches,
 } from '../lib/fvf/parsers';
 import { aggregatePlayers, clubSheetFrom } from '../lib/fvf/players';
-import { buildSportsData, emptyState, seasonWindows, type FvfConfig } from '../lib/fvf/sync';
+import { buildSportsData, emptyState, hoursSinceOk, seasonWindows, updateHealth, type FvfConfig } from '../lib/fvf/sync';
+import { staleHours } from '../lib/freshness';
 import { categorize, nameTeams } from '../lib/fvf/teams';
 import { decodeLatin, madridIso, personName, teamTitle } from '../lib/fvf/text';
 
@@ -160,4 +161,29 @@ test('construye los datos de la web a partir del estado', () => {
   assert.equal(data.tables[0].rows.find(row => row.teamId === 'primer-equipo')?.position, 6);
   assert.equal(data.scorers.filter(scorer => scorer.teamId === 'primer-equipo').length, 11);
   assert.equal(data.players.length, 19);
+});
+
+test('lleva la cuenta de fallos y de la última sincronización correcta', () => {
+  const state = emptyState('22');
+  state.updatedAt = '2026-12-20T10:00:00.000Z';
+  const t1 = new Date('2026-12-26T10:00:00.000Z');
+  // Sin historial: parte de la última actualización conocida.
+  let health = updateHealth(state, false, 'La federación no ha respondido', t1);
+  assert.deepEqual(health, { lastOk: '2026-12-20T10:00:00.000Z', failures: 1, lastError: 'La federación no ha respondido' });
+  assert.equal(state.updatedAt, '2026-12-20T10:00:00.000Z');
+  health = updateHealth(state, false, undefined, new Date('2026-12-26T13:00:00.000Z'));
+  assert.equal(health.failures, 2);
+  assert.equal(hoursSinceOk(health, new Date('2026-12-26T13:00:00.000Z')), 147);
+  health = updateHealth(state, true, undefined, new Date('2026-12-26T16:00:00.000Z'));
+  assert.deepEqual(health, { lastOk: '2026-12-26T16:00:00.000Z', failures: 0 });
+  assert.equal(state.updatedAt, '2026-12-26T16:00:00.000Z');
+  assert.equal(hoursSinceOk(undefined, t1), Infinity);
+});
+
+test('la web avisa solo si los datos llevan más de 36 horas sin actualizarse', () => {
+  const now = Date.parse('2026-12-26T12:00:00.000Z');
+  const sync = { source: 'fvf' as const, seasonId: '2026-27', warnings: [], updatedAt: '2026-12-25T12:00:00.000Z' };
+  assert.equal(staleHours(sync, now), null);
+  assert.equal(staleHours({ ...sync, updatedAt: '2026-12-24T10:00:00.000Z' }, now), 50);
+  assert.equal(staleHours({ ...sync, source: 'demo', updatedAt: '2020-01-01T00:00:00.000Z' }, now), null);
 });

@@ -38,7 +38,37 @@ export interface SyncState {
   /** Última descarga de ficha y clasificación de cada equipo. */
   refreshed?: Record<string, string>;
   competitions?: FvfOption[];
+  /** Última sincronización correcta (la federación respondió y su web se pudo leer). */
   updatedAt?: string;
+  health?: SyncHealth;
+}
+
+/** Salud de la sincronización, para avisar si deja de funcionar. */
+export interface SyncHealth {
+  /** Última vez que la federación respondió y se pudo leer su web. */
+  lastOk?: string;
+  /** Ejecuciones seguidas que han fallado. */
+  failures: number;
+  lastError?: string;
+}
+
+/** Horas sin sincronizar bien a partir de las que se avisa. */
+export const STALE_HOURS = 12;
+
+/** Actualiza la salud tras una ejecución. Función pura para poder probarla. */
+export function updateHealth(state: SyncState, ok: boolean, error: string | undefined, now: Date): SyncHealth {
+  const previous = state.health ?? { failures: 0, lastOk: state.updatedAt };
+  const health: SyncHealth = ok
+    ? { lastOk: now.toISOString(), failures: 0 }
+    : { lastOk: previous.lastOk, failures: previous.failures + 1, lastError: error ?? 'Error desconocido' };
+  state.health = health;
+  if (ok) state.updatedAt = now.toISOString();
+  return health;
+}
+
+/** Horas desde la última sincronización correcta (Infinity si nunca ha ido bien). */
+export function hoursSinceOk(health: SyncHealth | undefined, now: Date): number {
+  return health?.lastOk ? (now.getTime() - Date.parse(health.lastOk)) / 3_600_000 : Infinity;
 }
 
 export const emptyState = (seasonCode: string): SyncState => ({
@@ -88,13 +118,23 @@ export interface SyncContext {
   warnings: string[];
   /** Fichas de equipo ya descargadas en esta ejecución (durante el descubrimiento). */
   freshPages?: Set<string>;
+  /** La lista de equipos se ha leído bien: la federación responde y su formato no ha cambiado. */
+  reachable?: boolean;
+  failure?: string;
 }
 
 async function fetchTeams(ctx: SyncContext) {
   const { client, config, state } = ctx;
   const html = await client.get(`NFG_LstPartidos_Exe?${P_HORARIOS}&Sch_Clave_Acceso_Club=${config.clubCode}&Sch_Cod_Temporada=${config.season.fvfCode}`);
   const teams = parseClubTeams(html);
-  if (!teams.length) { ctx.warnings.push('No se pudo leer la lista de equipos del club; se usa la última conocida.'); return; }
+  if (!teams.length) {
+    ctx.failure = html
+      ? 'La federación responde pero no se encuentra la lista de equipos: puede que haya cambiado el formato de su web.'
+      : 'La federación no ha respondido a la consulta de equipos.';
+    ctx.warnings.push('No se pudo leer la lista de equipos del club; se usa la última conocida.');
+    return;
+  }
+  ctx.reachable = true;
   for (const team of teams) state.teams[team.teamCode] = { ...state.teams[team.teamCode], ...team };
   ctx.log(`Equipos del club: ${teams.length}`);
 }
@@ -298,12 +338,13 @@ export async function runSync(ctx: SyncContext): Promise<void> {
       if (error instanceof FvfBudgetError || error instanceof FvfThrottledError) {
         ctx.warnings.push(`Sincronización parcial (${name}): ${error.message}`);
         ctx.log(`! ${error.message}`);
+        if (!ctx.reachable) ctx.failure = error.message;
         break;
       }
       throw error;
     }
   }
-  ctx.state.updatedAt = ctx.now.toISOString();
+  updateHealth(ctx.state, Boolean(ctx.reachable), ctx.failure, ctx.now);
 }
 
 function prettyCompetition(name: string) {
@@ -446,7 +487,7 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
 
   const usedCategories = new Set(teams.map(team => team.categoryId));
   return {
-    sync: { source: 'fvf', updatedAt, seasonId: config.season.id, warnings },
+    sync: { source: 'fvf', updatedAt, seasonId: config.season.id, warnings, failures: state.health?.failures ?? 0 },
     seasons: [{ id: config.season.id, name: config.season.name, fvfCode: config.season.fvfCode }],
     categories: categories.filter(category => usedCategories.has(category.id)).map(({ id, name, order }) => ({ id, name, order })),
     competitions: [...competitions.values()],

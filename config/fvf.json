@@ -11,7 +11,7 @@
   },
   "playerStatsCategories": ["senior", "juvenil", "cadete", "infantil", "alevin", "benjamin"],
   "requestDelayMs": 20000,
-  "maxRequestsPerRun": 40,
+  "maxRequestsPerRun": 15,
   "teams": {
     "13678": { "name": "Primer equipo", "slug": "primer-equipo" }
   }

@@ -2,9 +2,13 @@ name: Sincronizar datos de la federación
 
 on:
   schedule:
-    # Horas en UTC. Cada ejecución hace como máximo 40 peticiones (ver config/fvf.json) y
-    # solo pide lo que ha cambiado; la carga inicial de la temporada se reparte entre ejecuciones.
-    - cron: '15 5-21/2 * * *'
+    # Horas en UTC (en España, +1 h en invierno y +2 h en verano).
+    # Fines de semana, cuando se juega: cada hora de 6:15 a 21:15 UTC.
+    - cron: '15 6-21 * * 0,6'
+    # Entre semana: cada 3 horas (6:15, 9:15, 12:15, 15:15, 18:15 y 21:15 UTC).
+    - cron: '15 6-21/3 * * 1-5'
+    # Cada ejecución hace como máximo 15 peticiones (config/fvf.json), con 20 s de pausa,
+    # para no llegar nunca al límite de la federación. Solo se pide lo que ha cambiado.
   workflow_dispatch:
     inputs:
       reset:
@@ -14,15 +18,19 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: sync-fvf
   cancel-in-progress: false
 
+env:
+  ALERT_TITLE: 'La sincronización con la federación está fallando'
+
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,19 +39,59 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+
       - name: Sincronizar
         env:
           RESET: ${{ github.event_name == 'workflow_dispatch' && inputs.reset == true }}
         run: |
           if [ "$RESET" = "true" ]; then npm run sync -- --reset; else npm run sync; fi
+
+      # Se guarda también cuando la sincronización falla, para conservar el contador de fallos.
       - name: Guardar cambios
+        if: success() || failure()
         run: |
-          if git diff --quiet -- data/fvf; then
+          git config user.name "retuerto-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/fvf; then
+            git add data/fvf
+            git commit -m "Datos de la federación: $(date -u +'%Y-%m-%d %H:%M') UTC"
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then
+            # GitHub desactiva las tareas programadas tras 60 días sin actividad en el repositorio
+            # (por ejemplo en verano, sin partidos). Un commit vacío al mes lo evita.
+            git commit --allow-empty -m "Mantener activa la sincronización automática"
+          else
             echo "Sin cambios en los datos."
             exit 0
           fi
-          git config user.name "retuerto-sync[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fvf
-          git commit -m "Datos de la federación: $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git push
+          # Si alguien ha subido cambios mientras tanto, se integran antes de subir.
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push --quiet && exit 0
+            sleep 10
+          done
+          exit 1
+
+      # Si lleva más de 12 horas sin funcionar: la ejecución sale en rojo (GitHub envía un correo)
+      # y se abre una incidencia en el repositorio. Cuando vuelve a funcionar, se cierra sola.
+      - name: Comprobar salud y avisar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          issue=$(gh issue list --state open --search "\"$ALERT_TITLE\" in:title" --json number --jq '.[0].number // empty' || true)
+          if report=$(npm run --silent sync -- --check 2>&1); then
+            echo "$report"
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "La sincronización vuelve a funcionar. $report"
+            fi
+          else
+            echo "$report"
+            body=$(printf '%s\n\n%s\n%s' \
+              "La web sigue mostrando los últimos datos buenos, pero no se están actualizando." \
+              '```' "$report" )
+            body=$(printf '%s\n```\n\nEjecución: %s\n\nQué revisar: si la web de la federación funciona; si el error dice que ha cambiado el formato, hay que adaptar el lector (lib/fvf/parsers.ts). Esta incidencia se cierra sola cuando vuelva a funcionar.' \
+              "$body" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
+            if [ -z "$issue" ]; then
+              gh issue create --title "$ALERT_TITLE" --body "$body"
+            fi
+            exit 1
+          fi

@@ -138,6 +138,8 @@ export interface SyncInfo {
   updatedAt: string;
   seasonId: string;
   warnings: string[];
+  /** Ejecuciones seguidas de la sincronización que han fallado. */
+  failures?: number;
 }
 
 export interface SportsData {
