@@ -1,23 +1,34 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef } from 'react';
-import { ClubMark } from './club-mark';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { BarChart3, CalendarDays, Ellipsis, GitCompareArrows, House, Info, Megaphone, Settings, Shirt, Trophy, Users } from 'lucide-react';
+import { CalendarDays, ChevronDown, House, Menu, Shirt, Trophy } from 'lucide-react';
+import { ClubMark } from './club-mark';
+import styles from './nav.module.css';
 
-const links = [
-  ['/', 'Inicio', House], ['/partidos', 'Partidos', CalendarDays], ['/equipos', 'Equipos', Users],
-  ['/jugadores', 'Jugadores', Shirt], ['/estadisticas', 'Estadísticas', BarChart3],
-] as const;
+/** Secciones principales: las que se ven siempre. En móvil, la barra inferior usa el icono y la etiqueta corta. */
+const primary = [
+  { href: '/', label: 'Inicio', short: 'Inicio', Icon: House, desktop: false, mobile: true },
+  { href: '/partidos', label: 'Partidos', short: 'Partidos', Icon: CalendarDays, desktop: true, mobile: true },
+  { href: '/equipos', label: 'Equipos', short: 'Equipos', Icon: Shirt, desktop: true, mobile: true },
+  { href: '/clasificaciones', label: 'Clasificaciones', short: 'Tablas', Icon: Trophy, desktop: true, mobile: true },
+  { href: '/jugadores', label: 'Jugadores', short: 'Jugadores', Icon: Shirt, desktop: true, mobile: false },
+  { href: '/club', label: 'El club', short: 'Club', Icon: House, desktop: true, mobile: false },
+];
 
-const secondaryLinks = [
-  ['/anuncios', 'Anuncios', Megaphone], ['/clasificaciones', 'Clasificaciones', Trophy], ['/comparar', 'Comparar', GitCompareArrows],
-  ['/club', 'El club', Info], ['/ajustes', 'Ajustes', Settings],
-] as const;
+/** Todo lo demás, dentro de «Más». Las marcadas con `mobileOnly` ya están a la vista en ordenador. */
+const secondary = [
+  { href: '/jugadores', label: 'Jugadores', mobileOnly: true },
+  { href: '/estadisticas', label: 'Estadísticas' },
+  { href: '/comparar', label: 'Comparar jugadores' },
+  { href: '/anuncios', label: 'Anuncios' },
+  { href: '/club', label: 'El club', mobileOnly: true },
+  { href: '/ajustes', label: 'Ajustes e instalar la app' },
+];
 
 export function Brand({ crest }: { crest: string | null }) {
-  return <Link href="/" className="brand">
+  return <Link href="/" className="brand" aria-label="Retuerto Sport, inicio">
     <ClubMark crest={crest} />
     <span><strong>RETUERTO SPORT</strong><small>BARAKALDO · BIZKAIA</small></span>
   </Link>;
@@ -26,29 +37,48 @@ export function Brand({ crest }: { crest: string | null }) {
 export function Nav() {
   const pathname = usePathname();
   const more = useRef<HTMLDetailsElement>(null);
-  const summary = useRef<HTMLElement>(null);
-  const isActive = (path: string) => pathname === path || (path !== '/' && pathname.startsWith(path + '/'));
+  const isActive = (path: string) => path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(path + '/');
+  const moreActive = secondary.some(item => isActive(item.href));
+  const close = () => { if (more.current) more.current.open = false; };
 
-  function renderLink([path, label, Icon]: typeof links[number] | typeof secondaryLinks[number]) {
-    return <Link key={path} href={path} title={label} aria-current={isActive(path) ? 'page' : undefined}
-      onClick={() => { if (more.current) more.current.open = false; }}>
-      <Icon size={18} aria-hidden /><span>{label}</span>
-    </Link>;
-  }
+  // Cierra «Más» al cambiar de página, al pulsar fuera o con Escape.
+  useEffect(close, [pathname]);
+  useEffect(() => {
+    const onPointer = (event: PointerEvent) => { if (more.current?.open && !more.current.contains(event.target as Node)) close(); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !more.current?.open) return;
+      close();
+      more.current.querySelector('summary')?.focus();
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
+  }, []);
 
-  return <nav className="navigation" aria-label="Navegación principal">
-    {links.map(renderLink)}
-    <div className="nav-secondary">{secondaryLinks.map(renderLink)}</div>
-    <details ref={more} className="nav-more" onKeyDown={event => {
-      if (event.key === 'Escape' && more.current?.open) {
-        more.current.open = false;
-        summary.current?.focus();
-      }
-    }}>
-      <summary ref={summary} className={secondaryLinks.some(([path]) => isActive(path)) ? 'nav-more-active' : undefined}>
-        <Ellipsis size={18} aria-hidden /><span>Más</span>
-      </summary>
-      <div className="nav-more-links">{secondaryLinks.map(renderLink)}</div>
-    </details>
+  return <nav className={styles.nav} aria-label="Navegación principal">
+    <ul className={styles.list}>
+      {primary.map(({ href, label, short, Icon, desktop, mobile }) =>
+        <li key={href} className={[desktop ? '' : styles.mobileOnly, mobile ? '' : styles.desktopOnly].join(' ')}>
+          <Link href={href} className={styles.link} aria-current={isActive(href) ? 'page' : undefined}>
+            <Icon className={styles.icon} size={20} aria-hidden />
+            <span className={styles.labelLong}>{label}</span><span className={styles.labelShort}>{short}</span>
+          </Link>
+        </li>)}
+      <li>
+        <details ref={more} className={styles.more}>
+          <summary className={styles.link} data-active={moreActive || undefined}>
+            <Menu className={styles.icon} size={20} aria-hidden />
+            <span>Más</span><ChevronDown className={styles.chevron} size={15} aria-hidden />
+          </summary>
+          <div className={styles.panel}>
+            <p className={styles.panelTitle}>Más secciones</p>
+            <ul>{secondary.map(({ href, label, mobileOnly }) =>
+              <li key={href} className={mobileOnly ? styles.mobileOnly : undefined}>
+                <Link href={href} aria-current={isActive(href) ? 'page' : undefined} onClick={close}>{label}</Link>
+              </li>)}</ul>
+          </div>
+        </details>
+      </li>
+    </ul>
   </nav>;
 }

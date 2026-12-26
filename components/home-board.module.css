@@ -1,0 +1,116 @@
+/* Agenda y cuadro de equipos de la portada: filas con filetes, sin tarjetas. */
+.empty { color: var(--muted); }
+.rows { list-style: none; margin: 0; padding: 0; }
+
+/* Etiqueta de equipo: barra de color de la categoría + categoría + nombre */
+.team {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding-left: 12px; border-left: 3px solid var(--cat);
+}
+.team small, .groupTitle, .boardHead, .dayTitle, .home, .away {
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+.team small { color: var(--muted); }
+.team strong { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.25; }
+.team:hover strong { color: var(--red); }
+
+/* ---------- Agenda ---------- */
+.fixtures { display: grid; gap: 36px; }
+.dayTitle { padding-bottom: 12px; border-bottom: 2px solid var(--text); color: var(--text); }
+.fixture {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px 16px; align-items: center;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.time { font-family: var(--font-display, Georgia, serif); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.rival { grid-column: 2; display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--text); }
+.rivalName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home, .away { flex: none; padding: 3px 7px; font-size: 10px; }
+.home { background: var(--brand-action, #bb1037); color: #fff; }
+.away { border: 1px solid var(--line); color: var(--muted); }
+.venue { grid-column: 2; font-size: 13px; color: var(--muted); }
+
+/* ---------- Cuadro de equipos ---------- */
+.board { border-top: 2px solid var(--text); }
+.boardHead { display: none; }
+.group + .group { margin-top: 8px; }
+.groupTitle {
+  display: flex; align-items: center; gap: 10px;
+  padding: 26px 0 12px; border-bottom: 1px solid var(--line); color: var(--text);
+}
+.groupTitle small { margin-left: auto; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.swatch { width: 14px; height: 14px; background: var(--cat); }
+
+.teamRow {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center;
+  padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--text);
+  transition: background .2s ease;
+}
+.teamRow:hover { background: color-mix(in srgb, var(--cat) 7%, transparent); }
+.teamCell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.teamCell strong { font-size: 17px; font-weight: 700; }
+.teamCell small { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teamRow:hover .teamCell strong { color: var(--red); }
+
+.position { display: flex; flex-direction: column; align-items: flex-end; font-family: var(--font-display, Georgia, serif); font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.position sup { font-size: .45em; vertical-align: top; }
+.position small { margin-top: 4px; font-family: var(--font-sans, system-ui), sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); }
+
+.form { grid-column: 1 / -1; display: flex; gap: 4px; align-items: center; }
+.form i { width: 18px; height: 6px; }
+.fW, .rW { background: #1f8a4c; }
+.fD, .rD { background: #9a8f95; }
+.fL, .rL { background: #c8102e; }
+.form small, .last small, .next small { font-size: 12px; color: var(--muted); }
+
+.last, .next { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; }
+.last { grid-column: 1; }
+.next { grid-column: 1 / -1; flex-direction: column; align-items: flex-start; gap: 1px; }
+.last > span, .next > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.last b { flex: none; padding: 3px 7px; color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+.go { display: none; color: var(--red); }
+.cellLabel { flex: none; width: 62px; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.next { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 1px 8px; }
+.next .cellLabel { grid-row: span 2; align-self: start; padding-top: 3px; }
+
+@media (min-width: 760px) {
+  .fixture { grid-template-columns: 72px minmax(180px, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr); padding: 18px 0; }
+  .rival, .venue { grid-column: auto; }
+  .venue { text-align: right; }
+}
+
+@media (min-width: 1000px) {
+  .boardHead, .teamRow { grid-template-columns: minmax(0, 2.2fr) 80px 130px minmax(0, 1.5fr) minmax(0, 1.7fr) 24px; gap: 24px; }
+  .boardHead { display: grid; padding: 12px 0; color: var(--muted); font-size: 10px; border-bottom: 1px solid var(--line); }
+  .teamRow { padding: 18px 0; }
+  .form, .last, .next { grid-column: auto; }
+  .cellLabel { display: none; }
+  .next { display: flex; }
+  .position { align-items: flex-start; }
+  .go { display: block; transition: transform .2s ease; }
+  .teamRow:hover .go { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teamRow, .go { transition: none; }
+}
+
+/* ---------- Franjas de la portada ---------- */
+.heroCompact { min-height: min(78svh, 760px) !important; }
+.heroCompact :global(.hero-full-inner) { padding-bottom: clamp(48px, 8vh, 88px) !important; }
+
+.band :global(.band-inner) { max-width: 1320px; margin-inline: auto; }
+.band :global(.band-head) {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; align-items: end;
+  max-width: none; margin: 0 0 clamp(28px, 4vw, 48px); text-align: left;
+}
+.band :global(.band-title) { font-size: clamp(34px, 4.4vw, 60px); }
+.band :global(.band-title em) { display: inline; }
+.band :global(.band-eyebrow) { margin-bottom: 12px; }
+.band :global(.band-head .arrow-link) { margin-top: 20px; justify-self: start; }
+.band :global(.band-watermark) { display: none; }
+@media (min-width: 760px) {
+  .band :global(.band-head) { grid-template-columns: minmax(0, 1fr) auto; }
+  .band :global(.band-head > :not(.arrow-link)) { grid-column: 1; }
+  .band :global(.band-head .arrow-link) { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: end; }
+}
