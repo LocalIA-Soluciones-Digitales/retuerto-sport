@@ -1,9 +1,12 @@
 {
  "sync": {
   "source": "fvf",
-  "updatedAt": "2026-12-26T14:37:54.348Z",
+  "updatedAt": "2026-12-26T14:56:24.029Z",
   "seasonId": "2026-27",
-  "warnings": []
+  "warnings": [
+   "No se ha encontrado el grupo de «HC - RETUERTO \"A\"» (código 13687). Puede no haber jugado todavía; si persiste, añade competitionCode y groupCode en config/fvf.json.",
+   "Sincronización parcial (grupos): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  ]
  },
  "seasons": [
   {
@@ -397,7 +400,7 @@
     "away": 0
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -416,7 +419,7 @@
     "away": 4
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -435,7 +438,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -454,7 +457,7 @@
     "away": 3
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -473,7 +476,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -492,7 +495,7 @@
     "away": 3
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -511,7 +514,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -530,7 +533,7 @@
     "away": 3
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -549,7 +552,7 @@
     "away": 0
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -568,7 +571,7 @@
     "away": 4
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -587,7 +590,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -606,7 +609,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -625,7 +628,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -644,7 +647,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -663,7 +666,7 @@
     "away": 1
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -682,7 +685,7 @@
     "away": 0
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -701,7 +704,7 @@
     "away": 4
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -720,7 +723,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -739,7 +742,7 @@
     "away": 0
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -758,7 +761,7 @@
     "away": 0
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -777,7 +780,7 @@
     "away": 1
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -796,7 +799,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -815,71 +818,11 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "10058084",
-   "teamId": "juvenil-b",
-   "competitionId": "sin-grupo-13699",
-   "round": 13,
-   "date": "2026-12-13T12:45:00+01:00",
-   "home": "Retuerto \"B\"",
-   "away": "Somorrostro \"A\"",
-   "clubSide": "home",
-   "venue": "Ibarreta",
-   "status": "finished",
-   "score": {
-    "home": 7,
-    "away": 1
-   },
-   "externalId": "10058084",
-   "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
-   "confirmation": "confirmed"
-  },
-  {
-   "id": "10096876",
-   "teamId": "infantil-2014-b",
-   "competitionId": "sin-grupo-25072043",
-   "round": 7,
-   "date": "2026-12-13T13:00:00+01:00",
-   "home": "Dosa Infantil",
-   "away": "SD Retuerto Sport 2014 B",
-   "clubSide": "away",
-   "venue": "P.m. Lasesarre",
-   "status": "finished",
-   "score": {
-    "home": 0,
-    "away": 1
-   },
-   "externalId": "10096876",
-   "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
-   "confirmation": "confirmed"
-  },
-  {
-   "id": "10056744",
-   "teamId": "aficionado-b",
-   "competitionId": "sin-grupo-1807894",
-   "round": 13,
-   "date": "2026-12-13T18:15:00+01:00",
-   "home": "Retuerto \"B\"",
-   "away": "Karrantza",
-   "clubSide": "home",
-   "venue": "Ibarreta",
-   "status": "finished",
-   "score": {
-    "home": 4,
-    "away": 1
-   },
-   "externalId": "10056744",
-   "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
-   "confirmation": "confirmed"
-  },
-  {
-   "id": "10056138",
+   "id": "primer-equipo-j13",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
    "round": 13,
@@ -887,15 +830,14 @@
    "home": "Gallarta",
    "away": "Retuerto",
    "clubSide": "away",
-   "venue": "San Miguel-Gallarta",
+   "venue": "Por confirmar",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 2
    },
-   "externalId": "10056138",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -915,7 +857,7 @@
    },
    "externalId": "10086926",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -935,7 +877,7 @@
    },
    "externalId": "10103303",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -955,7 +897,7 @@
    },
    "externalId": "10096519",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -975,7 +917,7 @@
    },
    "externalId": "10106369",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -995,7 +937,7 @@
    },
    "externalId": "10061602",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1015,7 +957,7 @@
    },
    "externalId": "10106813",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1035,7 +977,7 @@
    },
    "externalId": "10086332",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1055,7 +997,7 @@
    },
    "externalId": "10106965",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1075,7 +1017,7 @@
    },
    "externalId": "10115823",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1095,7 +1037,7 @@
    },
    "externalId": "10057794",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1115,7 +1057,7 @@
    },
    "externalId": "10056147",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1135,7 +1077,7 @@
    },
    "externalId": "10058094",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1155,7 +1097,7 @@
    },
    "externalId": "10056754",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1175,7 +1117,7 @@
    },
    "externalId": "10096879",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1195,7 +1137,7 @@
    },
    "externalId": "10094862",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1215,7 +1157,7 @@
    },
    "externalId": "10061302",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1235,7 +1177,7 @@
    },
    "externalId": "10062189",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1251,7 +1193,7 @@
    "status": "scheduled",
    "externalId": "10061611",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1267,7 +1209,7 @@
    "status": "scheduled",
    "externalId": "10058103",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1283,7 +1225,7 @@
    "status": "scheduled",
    "externalId": "10056763",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1299,7 +1241,7 @@
    "status": "scheduled",
    "externalId": "10056155",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1315,7 +1257,7 @@
    "status": "scheduled",
    "externalId": "10057802",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1331,7 +1273,7 @@
    "status": "scheduled",
    "externalId": "10062196",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1347,7 +1289,7 @@
    "status": "scheduled",
    "externalId": "10061310",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1364,7 +1306,7 @@
    "status": "scheduled",
    "externalId": "10086337",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1381,7 +1323,7 @@
    "status": "scheduled",
    "externalId": "10091030",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1398,7 +1340,7 @@
    "status": "scheduled",
    "externalId": "10096523",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1415,7 +1357,7 @@
    "status": "scheduled",
    "externalId": "10096884",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1432,7 +1374,7 @@
    "status": "scheduled",
    "externalId": "10094867",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1449,7 +1391,7 @@
    "status": "scheduled",
    "externalId": "10056164",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1466,7 +1408,7 @@
    "status": "scheduled",
    "externalId": "10062204",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1483,7 +1425,7 @@
    "status": "scheduled",
    "externalId": "10061319",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1500,7 +1442,7 @@
    "status": "scheduled",
    "externalId": "10057811",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1517,7 +1459,7 @@
    "status": "scheduled",
    "externalId": "10061621",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1534,7 +1476,7 @@
    "status": "scheduled",
    "externalId": "10058113",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1551,7 +1493,7 @@
    "status": "scheduled",
    "externalId": "10056773",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1567,7 +1509,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1583,7 +1525,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1599,7 +1541,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1615,7 +1557,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1631,7 +1573,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1647,7 +1589,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1663,7 +1605,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1679,7 +1621,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1695,7 +1637,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1711,7 +1653,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1727,7 +1669,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1743,7 +1685,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1759,7 +1701,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1775,7 +1717,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1791,7 +1733,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1807,7 +1749,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1823,7 +1765,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1839,7 +1781,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1855,7 +1797,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1871,7 +1813,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1887,7 +1829,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1903,7 +1845,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1919,7 +1861,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1935,7 +1877,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1951,7 +1893,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1967,7 +1909,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1983,7 +1925,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -1999,7 +1941,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -2014,7 +1956,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -2030,7 +1972,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -2046,7 +1988,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -2062,7 +2004,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -2078,7 +2020,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   },
   {
@@ -2094,782 +2036,11 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
+   "updatedAt": "2026-12-26T14:56:24.029Z",
    "confirmation": "confirmed"
   }
  ],
- "tables": [
-  {
-   "competitionId": "24106729",
-   "updatedAt": "2026-12-26T14:37:54.348Z",
-   "rows": [
-    {
-     "position": 1,
-     "club": "Ugeraga",
-     "played": 14,
-     "won": 11,
-     "drawn": 2,
-     "lost": 1,
-     "for": 57,
-     "against": 12,
-     "points": 35,
-     "form": [
-      "W",
-      "W",
-      "W",
-      "W",
-      "W"
-     ]
-    },
-    {
-     "position": 2,
-     "club": "Union Sport",
-     "played": 14,
-     "won": 11,
-     "drawn": 0,
-     "lost": 3,
-     "for": 39,
-     "against": 15,
-     "points": 33,
-     "form": [
-      "W",
-      "W",
-      "W",
-      "W",
-      "W"
-     ]
-    },
-    {
-     "position": 3,
-     "club": "Gallarta",
-     "played": 14,
-     "won": 9,
-     "drawn": 4,
-     "lost": 1,
-     "for": 28,
-     "against": 17,
-     "points": 31,
-     "form": [
-      "W",
-      "W",
-      "W",
-      "D",
-      "W"
-     ]
-    },
-    {
-     "position": 4,
-     "club": "Loiu",
-     "played": 14,
-     "won": 9,
-     "drawn": 1,
-     "lost": 4,
-     "for": 27,
-     "against": 18,
-     "points": 28,
-     "form": [
-      "L",
-      "W",
-      "W",
-      "W",
-      "D"
-     ]
-    },
-    {
-     "position": 5,
-     "club": "Gurutzeta",
-     "played": 14,
-     "won": 8,
-     "drawn": 2,
-     "lost": 4,
-     "for": 19,
-     "against": 13,
-     "points": 26,
-     "form": [
-      "W",
-      "W",
-      "L",
-      "D",
-      "W"
-     ]
-    },
-    {
-     "position": 6,
-     "club": "Retuerto",
-     "teamId": "primer-equipo",
-     "played": 14,
-     "won": 7,
-     "drawn": 4,
-     "lost": 3,
-     "for": 32,
-     "against": 18,
-     "points": 25,
-     "form": [
-      "D",
-      "L",
-      "W",
-      "D",
-      "D"
-     ]
-    },
-    {
-     "position": 7,
-     "club": "Zorroza",
-     "played": 13,
-     "won": 7,
-     "drawn": 4,
-     "lost": 2,
-     "for": 29,
-     "against": 16,
-     "points": 25,
-     "form": [
-      "W",
-      "W",
-      "L",
-      "D",
-      "W"
-     ]
-    },
-    {
-     "position": 8,
-     "club": "Askartza",
-     "played": 14,
-     "won": 7,
-     "drawn": 2,
-     "lost": 5,
-     "for": 30,
-     "against": 22,
-     "points": 23,
-     "form": [
-      "L",
-      "W",
-      "L",
-      "W",
-      "L"
-     ]
-    },
-    {
-     "position": 9,
-     "club": "Galea",
-     "played": 14,
-     "won": 5,
-     "drawn": 4,
-     "lost": 5,
-     "for": 23,
-     "against": 22,
-     "points": 19,
-     "form": [
-      "L",
-      "D",
-      "W",
-      "D",
-      "D"
-     ]
-    },
-    {
-     "position": 10,
-     "club": "Trapagaran",
-     "played": 14,
-     "won": 6,
-     "drawn": 1,
-     "lost": 7,
-     "for": 18,
-     "against": 24,
-     "points": 19,
-     "form": [
-      "W",
-      "D",
-      "W",
-      "L",
-      "L"
-     ]
-    },
-    {
-     "position": 11,
-     "club": "Arrontegi",
-     "played": 14,
-     "won": 4,
-     "drawn": 6,
-     "lost": 4,
-     "for": 24,
-     "against": 24,
-     "points": 18,
-     "form": [
-      "W",
-      "D",
-      "L",
-      "D",
-      "D"
-     ]
-    },
-    {
-     "position": 12,
-     "club": "Berango",
-     "played": 14,
-     "won": 5,
-     "drawn": 1,
-     "lost": 8,
-     "for": 17,
-     "against": 20,
-     "points": 16,
-     "form": [
-      "L",
-      "D",
-      "L",
-      "W",
-      "W"
-     ]
-    },
-    {
-     "position": 13,
-     "club": "Gazteluzarra",
-     "played": 13,
-     "won": 4,
-     "drawn": 3,
-     "lost": 6,
-     "for": 17,
-     "against": 27,
-     "points": 15,
-     "form": [
-      "L",
-      "D",
-      "D",
-      "L",
-      "L"
-     ]
-    },
-    {
-     "position": 14,
-     "club": "Larramendi",
-     "played": 14,
-     "won": 2,
-     "drawn": 5,
-     "lost": 7,
-     "for": 13,
-     "against": 29,
-     "points": 11,
-     "form": [
-      "L",
-      "L",
-      "W",
-      "D",
-      "L"
-     ]
-    },
-    {
-     "position": 15,
-     "club": "Aranguren",
-     "played": 14,
-     "won": 2,
-     "drawn": 2,
-     "lost": 10,
-     "for": 15,
-     "against": 34,
-     "points": 8,
-     "form": [
-      "L",
-      "L",
-      "L",
-      "L",
-      "W"
-     ]
-    },
-    {
-     "position": 16,
-     "club": "Acero",
-     "played": 14,
-     "won": 2,
-     "drawn": 2,
-     "lost": 10,
-     "for": 12,
-     "against": 42,
-     "points": 8,
-     "form": [
-      "L",
-      "L",
-      "D",
-      "L",
-      "L"
-     ]
-    },
-    {
-     "position": 17,
-     "club": "Plentzia",
-     "played": 14,
-     "won": 2,
-     "drawn": 0,
-     "lost": 12,
-     "for": 10,
-     "against": 37,
-     "points": 6,
-     "form": [
-      "W",
-      "L",
-      "L",
-      "L",
-      "L"
-     ]
-    },
-    {
-     "position": 18,
-     "club": "Arraultzaldeon",
-     "played": 14,
-     "won": 1,
-     "drawn": 3,
-     "lost": 10,
-     "for": 12,
-     "against": 32,
-     "points": 6,
-     "form": [
-      "L",
-      "D",
-      "L",
-      "L",
-      "L"
-     ]
-    }
-   ]
-  }
- ],
- "scorers": [
-  {
-   "competitionId": "24106729",
-   "name": "Aitor Alonso Calvo",
-   "club": "Ugeraga",
-   "played": 14,
-   "goals": 20,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Endika Patiño Landaluce",
-   "club": "Zorroza",
-   "played": 12,
-   "goals": 9,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Jon Vadillo Jimenez",
-   "club": "Union Sport",
-   "played": 12,
-   "goals": 8,
-   "penalties": 1
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Ekaitz Correa Fernandez",
-   "club": "Gurutzeta",
-   "played": 13,
-   "goals": 8,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Ekain Gorostola Vallis",
-   "club": "Ugeraga",
-   "played": 14,
-   "goals": 8,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Asier Arguello de Asumendi",
-   "club": "Loiu",
-   "played": 14,
-   "goals": 8,
-   "penalties": 2
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Gaizka Luis Cejudo",
-   "club": "Union Sport",
-   "played": 13,
-   "goals": 7,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Xabier Merino Aranguren",
-   "club": "Ugeraga",
-   "played": 14,
-   "goals": 7,
-   "penalties": 1
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Markel Zabala Caro",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 10,
-   "goals": 6,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Jon Gutierrez Cantero",
-   "club": "Galea",
-   "played": 12,
-   "goals": 6,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Amar Narro Perez",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 11,
-   "goals": 4,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Izan Silva Garcia",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 12,
-   "goals": 4,
-   "penalties": 3
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Aimar Yarto Vega",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 13,
-   "goals": 4,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Mikel A Sarramian Olmos",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 7,
-   "goals": 3,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Eneko Hurtado Herrero",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 11,
-   "goals": 3,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Aner Peral Rasines",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 9,
-   "goals": 2,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Jagoba Gonzalez Baranda",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 9,
-   "goals": 2,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Ibai Seisas Fonseca",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 12,
-   "goals": 2,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Ander Badiola Villalba",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 6,
-   "goals": 1,
-   "penalties": 0
-  },
-  {
-   "competitionId": "24106729",
-   "name": "Asier Manzano Perez",
-   "club": "Retuerto",
-   "teamId": "primer-equipo",
-   "played": 9,
-   "goals": 1,
-   "penalties": 0
-  }
- ],
- "players": [
-  {
-   "teamId": "primer-equipo",
-   "playerId": "72923",
-   "name": "Aimar Yarto Vega",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 90,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "400165",
-   "name": "Ander Perez Valtierra",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 90,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 1,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "69070",
-   "name": "Asier Manzano Perez",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 90,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 1,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "60132",
-   "name": "Harkaitz Lekue Ponton",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 90,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "65083",
-   "name": "Iker Silban Itziar",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 90,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "67942",
-   "name": "Jagoba Gonzalez Baranda",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 90,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "62664",
-   "name": "Unai Izquierdo Blanco",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 90,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "63090",
-   "name": "Izan Silva Garcia",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 82,
-   "goals": 1,
-   "penaltyGoals": 1,
-   "ownGoals": 0,
-   "yellow": 1,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "68755",
-   "name": "Amar Narro Perez",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 55,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "152313",
-   "name": "Ruben Saidani Ibañez",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 55,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "63100",
-   "name": "Aner Peral Rasines",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 46,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "74007",
-   "name": "Ibai Seisas Fonseca",
-   "called": 1,
-   "starts": 0,
-   "subIn": 1,
-   "minutes": 44,
-   "goals": 1,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "76969",
-   "name": "Markel Zabala Caro",
-   "called": 1,
-   "starts": 0,
-   "subIn": 1,
-   "minutes": 35,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "555091",
-   "name": "Walid El Malki Arbaoui",
-   "called": 1,
-   "starts": 0,
-   "subIn": 1,
-   "minutes": 35,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "61742",
-   "name": "Aitor Casamayor Gonzalez",
-   "called": 1,
-   "starts": 0,
-   "subIn": 1,
-   "minutes": 8,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "62697",
-   "name": "Diego Pose Couso",
-   "called": 1,
-   "starts": 0,
-   "subIn": 0,
-   "minutes": 0,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "62931",
-   "name": "Iker Perez Carretero",
-   "called": 1,
-   "starts": 0,
-   "subIn": 0,
-   "minutes": 0,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "70256",
-   "name": "Mario Miguel Perez",
-   "called": 1,
-   "starts": 0,
-   "subIn": 0,
-   "minutes": 0,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  },
-  {
-   "teamId": "primer-equipo",
-   "playerId": "25230205",
-   "name": "Santiago Rafael Martinez Palma",
-   "called": 1,
-   "starts": 0,
-   "subIn": 0,
-   "minutes": 0,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0
-  }
- ]
+ "tables": [],
+ "scorers": [],
+ "players": []
 }
