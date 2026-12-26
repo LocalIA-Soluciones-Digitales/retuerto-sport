@@ -26,10 +26,16 @@ Sin datos sincronizados la web muestra datos de demostración y un aviso.
 | `/` | Anuncios destacados, tus equipos favoritos, resumen del primer equipo, partidos de la semana, últimos resultados y la cantera |
 | `/anuncios` | Comunicados del club (`content/anuncios/*.md`) |
 | `/partidos` | Agenda y resultados de todos los equipos, filtrable por categoría, equipo y casa/fuera (`?estado=resultados&equipo=<slug>`) |
-| `/equipos`, `/equipos/<slug>` | Cantera por categorías; ficha con cifras, calendario, resultados, clasificación, estadísticas de jugadores y goleadores del grupo |
+| `/equipos`, `/equipos/<slug>` | Cantera por categorías; ficha con cifras, calendario, resultados, plantilla (líderes, jugadores, goles por tramo), clasificación y goleadores del grupo |
+| `/jugadores`, `/jugadores/<id>` | Buscador de jugadores por nombre y categoría; ficha con partidos, minutos, goles, cada cuánto marca, tarjetas y partido a partido |
+| `/comparar?j=<id>,<id>` | Comparador de hasta 3 jugadores, de cualquier equipo |
 | `/clasificaciones` | Tabla de cada competición, con racha |
-| `/estadisticas` | El club en cifras, rendimiento por equipo y goleadores del club |
-| `/club`, `/ajustes` | Información institucional; favoritos y tema |
+| `/estadisticas` | El club en cifras, rendimiento por equipo y rankings de jugadores (goles, minutos, partidos, titularidades, goles/90, tarjetas) por categoría |
+| `/club`, `/ajustes` | Información institucional; instalar como app, favoritos y tema |
+
+### App en el móvil
+
+La web es una PWA: en Android (Chrome) aparece un aviso con el botón **Instalar**; en iPhone (Safari) el aviso explica *Compartir → Añadir a pantalla de inicio*. En **Ajustes** hay una guía para los dos sistemas. Instalada se abre a pantalla completa, con accesos directos (Partidos, Resultados, Clasificaciones, Jugadores) y funciona sin conexión con lo último que se consultó (`public/sw.js`).
 
 ## Datos de la federación
 

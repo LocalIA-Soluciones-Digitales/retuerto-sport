@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClubInfo } from '../../components/club-info';
-import { AnnouncementGrid, FormBadges, Heading, PlayerTable, StatTiles, TeamCard } from '../../components/content';
+import { AnnouncementGrid, FormBadges, Heading, StatTiles, TeamCard } from '../../components/content';
 import { ClubMark } from '../../components/club-mark';
 import { Fixtures, LeagueFilter } from '../../components/filters';
+import { Compare } from '../../components/compare';
+import { InstallGuide } from '../../components/install';
+import { Leaderboards, PlayerDirectory } from '../../components/leaders';
 import { SettingsPanel } from '../../components/preferences';
+import { clubPlayers, playerRows } from '../../lib/players';
 import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
 import type { ClubData } from '../../lib/models';
@@ -18,11 +22,13 @@ const pages = {
   equipos: ['Equipos', 'Toda la cantera del Retuerto Sport, por categorías.'],
   clasificaciones: ['Clasificaciones', 'La tabla de cada competición en la que juega el club.'],
   estadisticas: ['Estadísticas', 'Rendimiento de los equipos y de los jugadores del club esta temporada.'],
+  jugadores: ['Jugadores', 'Todos los jugadores del club con su ficha y sus números de la temporada.'],
+  comparar: ['Comparar jugadores', 'Elige hasta tres jugadores y compara sus estadísticas cara a cara.'],
   club: ['El club', 'Sociedad Deportiva Retuerto Sport · Barakaldo, Bizkaia'],
   ajustes: ['Ajustes', 'Personaliza la web en este dispositivo.'],
 } as const;
 
-type Props = { params: Promise<{ section: string }>; searchParams: Promise<{ estado?: string | string[]; equipo?: string | string[] }> };
+type Props = { params: Promise<{ section: string }>; searchParams: Promise<{ estado?: string | string[]; equipo?: string | string[]; j?: string | string[] }> };
 function getPage(section: string) {
   if (!Object.hasOwn(pages, section)) notFound();
   return pages[section as keyof typeof pages];
@@ -42,8 +48,6 @@ function Statistics({ data }: { data: ClubData }) {
     const row = data.tables.find(table => table.competitionId === team.competitionId)?.rows.find(item => item.teamId === team.id);
     return { team, stats, row };
   });
-  const players = data.players;
-  const scorers = [...players].filter(player => player.goals > 0).sort((a, b) => b.goals - a.goals || a.minutes - b.minutes).slice(0, 15);
   const statsTeams = data.teams.filter(team => team.playerStats);
   return <>
     <section className="block">
@@ -71,11 +75,11 @@ function Statistics({ data }: { data: ClubData }) {
       </table></div>
     </section>
     <section className="block">
-      <Heading title="Goleadores del club" />
+      <Heading title="Rankings de jugadores" href="/comparar" action="Comparar jugadores" />
       {statsTeams.length
-        ? <PlayerTable players={scorers} teams={data.teams} caption={`Goleadores · ${statsTeams.map(team => team.name).join(', ')}`} />
+        ? <Leaderboards players={playerRows(clubPlayers(data))} categories={data.categories} />
         : <p className="empty">Las estadísticas individuales no están activadas para ningún equipo.</p>}
-      <p className="note">Estadísticas individuales calculadas a partir de las actas oficiales. Por privacidad, solo se publican las de {statsTeams.length ? statsTeams.map(team => team.name).join(', ') : 'los equipos que el club autorice'}; los minutos son aproximados.</p>
+      <p className="note">Estadísticas individuales calculadas a partir de las actas oficiales de la federación; los minutos son aproximados.</p>
     </section>
   </>;
 }
@@ -87,6 +91,8 @@ export default async function Section({ params, searchParams }: Props) {
   const query = await searchParams;
   const initialResults = section === 'partidos' && query.estado === 'resultados';
   const initialTeam = section === 'partidos' && typeof query.equipo === 'string' ? query.equipo : '';
+  const initialCompare = section === 'comparar' && typeof query.j === 'string' ? query.j.split(',').filter(Boolean) : [];
+  const rows = section === 'jugadores' || section === 'comparar' ? playerRows(clubPlayers(data)) : [];
   return <>
     <div className={section === 'club' ? 'page-intro club-intro' : 'page-intro'}>
       {section === 'club' && <ClubMark crest={crest?.src ?? null} size={52} />}
@@ -106,7 +112,9 @@ export default async function Section({ params, searchParams }: Props) {
     {section === 'clasificaciones' && <LeagueFilter competitions={data.competitions} tables={data.tables} teams={data.teams} seasons={data.seasons} />}
     {section === 'estadisticas' && <Statistics data={data} />}
     {section === 'anuncios' && <AnnouncementGrid announcements={data.announcements} />}
-    {section === 'ajustes' && <SettingsPanel teams={data.teams} />}
+    {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
+    {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
+    {section === 'comparar' && <Compare key={initialCompare.join(',')} players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} initial={initialCompare} />}
     {section === 'club' && <ClubInfo />}
   </>;
 }

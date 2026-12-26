@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { FlaskConical } from 'lucide-react';
 import { Brand, Nav } from '../components/nav';
+import { InstallBanner } from '../components/install';
 import { ClientInit } from '../components/preferences';
 import { clubName, crest, description, iconPath, shortName, themeColor } from '../lib/branding';
 import { getClubData } from '../lib/club';
@@ -19,10 +20,11 @@ export const metadata: Metadata = {
     description,
     images: [{ url: iconPath('icon-512.png'), width: 512, height: 512, alt: crest ? `Escudo de ${clubName}` : `Icono de ${clubName}` }],
   },
-  appleWebApp: { capable: true, title: shortName },
+  appleWebApp: { capable: true, title: shortName, statusBarStyle: 'black-translucent' },
+  formatDetection: { telephone: false },
   icons: { icon: iconPath('favicon.png'), apple: iconPath('apple-touch-icon.png') },
 };
-export const viewport: Viewport = { themeColor };
+export const viewport: Viewport = { themeColor, viewportFit: 'cover', width: 'device-width', initialScale: 1 };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { sync } = await getClubData();
   return <html lang="es"><body>
@@ -35,6 +37,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <footer className="footer pt-5"><div className="shell"><strong>SD RETUERTO SPORT</strong><span>Barakaldo, Bizkaia</span>
       {sync.source === 'fvf' && <span className="footer-source">Datos deportivos: <a href="https://www.fvf-bff.eus/pnfg/NPcd/NFG_CmpJornada?cod_primaria=1000120">Federación Vizcaína de Fútbol</a> · actualizados el {dateLabel(sync.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}</span>}
     </div></footer>
+    <InstallBanner icon={iconPath('icon-192.png')} />
     <ClientInit />
   </body></html>;
 }

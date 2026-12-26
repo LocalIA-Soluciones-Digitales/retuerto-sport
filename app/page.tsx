@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BarChart3, CalendarDays, MapPin, Trophy } from 'lucide-react';
+import { ArrowRight, BarChart3, CalendarCheck, CalendarDays, MapPin, Shirt, Trophy } from 'lucide-react';
 import { AnnouncementGrid, FormBadges, Heading, MatchCard, MatchGrid, MatchList, TeamCard } from '../components/content';
 import { ClubMark } from '../components/club-mark';
 import { FavoriteMatches } from '../components/preferences';
@@ -7,11 +7,15 @@ import { isExpired } from '../lib/announcements';
 import { crest, heroPhoto } from '../lib/branding';
 import { getClubData } from '../lib/club';
 import { homeSchedule } from '../lib/schedule';
+import { clubPlayers, leaderboard, playerUrl } from '../lib/players';
+import { Dorsal } from '../components/players';
 
 export const revalidate = 3600;
 
 export default async function Home() {
-  const { matches, teams, announcements, tables, categories, competitions } = await getClubData();
+  const data = await getClubData();
+  const { matches, teams, announcements, tables, categories, competitions } = data;
+  const scorers = leaderboard(clubPlayers(data), player => player.total.goals, 5);
   const { upcoming, nextWeek, agenda, recent } = homeSchedule(matches);
 
   const firstTeam = teams.find(team => team.id === 'primer-equipo') ?? teams[0];
@@ -33,6 +37,13 @@ export default async function Home() {
       </div>
     </section>
 
+    <nav className="quick" aria-label="Accesos rápidos">
+      <Link href="/partidos"><CalendarDays size={22} aria-hidden /><span>Agenda</span></Link>
+      <Link href="/partidos?estado=resultados"><CalendarCheck size={22} aria-hidden /><span>Resultados</span></Link>
+      <Link href="/clasificaciones"><Trophy size={22} aria-hidden /><span>Clasificación</span></Link>
+      <Link href="/jugadores"><Shirt size={22} aria-hidden /><span>Jugadores</span></Link>
+    </nav>
+
     {featured.length > 0 && <section className="block"><Heading title="Anuncios" href="/anuncios" action="Todos los anuncios" /><AnnouncementGrid announcements={featured} /></section>}
 
     <FavoriteMatches matches={upcoming} teams={teams} />
@@ -52,8 +63,20 @@ export default async function Home() {
       </div>
     </section>}
 
-    <section className="block"><Heading title={nextWeek.length ? 'Partidos de esta semana' : 'Próximos partidos'} href="/partidos" action="Agenda completa" /><MatchList matches={agenda} teams={teams} /></section>
-    <section className="block"><Heading title="Últimos resultados" href="/partidos?estado=resultados" action="Todos los resultados" /><MatchGrid matches={recent} teams={teams} empty="Todavía no hay resultados." /></section>
+    <div className="home-columns">
+      <section className="block"><Heading title={nextWeek.length ? 'Partidos de esta semana' : 'Próximos partidos'} href="/partidos" action="Agenda completa" /><MatchList matches={agenda} teams={teams} /></section>
+      <div>
+        <section className="block"><Heading title="Últimos resultados" href="/partidos?estado=resultados" action="Todos" /><div className="stack"><MatchGrid matches={recent} teams={teams} empty="Todavía no hay resultados." /></div></section>
+        {scorers.length > 0 && <section className="block"><Heading title="Goleadores del club" href="/estadisticas" action="Rankings" />
+          <ol className="ranking panel">{scorers.map((player, index) => <li key={player.id}>
+            <span className={index < 3 ? `rank rank-${index + 1}` : 'rank'}>{index + 1}</span>
+            <Link href={playerUrl(player.id)} className="ranking-name"><strong>{player.name}</strong><small>{player.team.name}</small></Link>
+            <Dorsal number={player.number} />
+            <span className="ranking-value">{player.total.goals}<small> goles</small></span>
+          </li>)}</ol>
+        </section>}
+      </div>
+    </div>
 
     <section className="block"><Heading title="Nuestros equipos" href="/equipos" action="Ver la cantera" />
       {categories.map(category => {

@@ -1,9 +1,11 @@
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, MapPin, Megaphone, Pin, Shield, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, MapPin, Megaphone, Pin, Users } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
 import type { Announcement, FormResult, Match, PlayerStat, Scorer, Standing, Team } from '../lib/models';
 import { formLabel, formShort, resultFor } from '../lib/stats';
 import { Favorite } from './preferences';
+import { Crest } from './players';
+import { playerUrl } from '../lib/players';
 
 export const statusNames = { scheduled: 'Programado', postponed: 'Aplazado', finished: 'Finalizado', pending: 'Pendiente' };
 
@@ -26,9 +28,9 @@ export function MatchCard({ match, team, showTeam = true }: { match: Match; team
       {result ? <span className={`status result-${result}`}>{formLabel[result]}</span> : <span className={`status ${match.status}`}>{statusNames[match.status]}</span>}
     </div>
     <div className="match-main">
-      <div className="side"><span className={match.clubSide === 'home' ? 'ball club-ball' : 'ball'}><Shield size={19} /></span><strong>{match.home}</strong><small>Local</small></div>
+      <div className="side"><Crest name={match.home} club={match.clubSide === 'home'} size={42} /><strong>{match.home}</strong><small>Local</small></div>
       <div className="score">{match.score ? `${match.score.home} – ${match.score.away}` : 'VS'}</div>
-      <div className="side"><span className={match.clubSide === 'away' ? 'ball club-ball' : 'ball'}><Shield size={19} /></span><strong>{match.away}</strong><small>Visitante</small></div>
+      <div className="side"><Crest name={match.away} club={match.clubSide === 'away'} size={42} /><strong>{match.away}</strong><small>Visitante</small></div>
     </div>
     <div className="match-footer"><span><CalendarDays size={14} />{matchDate(match)}</span><span><MapPin size={14} />{match.venue}</span></div>
   </article>;
@@ -106,7 +108,7 @@ export function PlayerTable({ players, caption, teams }: { players: PlayerStat[]
   return <div className="table-wrap" tabIndex={0} role="region" aria-label={caption}><table><caption>{caption}</caption>
     <thead><tr>{columns.map(([short, full]) => <th key={short} scope="col" title={full}>{short}</th>)}</tr></thead>
     <tbody>{players.map(player => <tr key={`${player.teamId}-${player.playerId}`}>
-      <th scope="row">{player.name}</th>
+      <th scope="row"><Link href={playerUrl(player.playerId)}>{player.name}</Link></th>
       {teams && <td><Link href={`/equipos/${player.teamId}`}>{teams.find(team => team.id === player.teamId)?.name}</Link></td>}
       <td>{player.called}</td><td>{player.starts}</td><td>{player.subIn}</td><td>{player.minutes}</td><td><strong>{player.goals}</strong></td><td>{player.penaltyGoals}</td>
       <td>{player.yellow ? <span className="card yellow">{player.yellow}</span> : 0}</td><td>{player.red ? <span className="card red">{player.red}</span> : 0}</td>

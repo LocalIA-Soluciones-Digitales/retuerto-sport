@@ -4,15 +4,15 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { ClubMark } from './club-mark';
 import { usePathname } from 'next/navigation';
-import { BarChart3, CalendarDays, Ellipsis, House, Info, Megaphone, Settings, Trophy, Users } from 'lucide-react';
+import { BarChart3, CalendarDays, Ellipsis, GitCompareArrows, House, Info, Megaphone, Settings, Shirt, Trophy, Users } from 'lucide-react';
 
 const links = [
-  ['/', 'Inicio', House], ['/anuncios', 'Anuncios', Megaphone], ['/partidos', 'Partidos', CalendarDays],
-  ['/equipos', 'Equipos', Users], ['/estadisticas', 'Estadísticas', BarChart3],
+  ['/', 'Inicio', House], ['/partidos', 'Partidos', CalendarDays], ['/equipos', 'Equipos', Users],
+  ['/jugadores', 'Jugadores', Shirt], ['/estadisticas', 'Estadísticas', BarChart3],
 ] as const;
 
 const secondaryLinks = [
-  ['/clasificaciones', 'Clasificaciones', Trophy],
+  ['/anuncios', 'Anuncios', Megaphone], ['/clasificaciones', 'Clasificaciones', Trophy], ['/comparar', 'Comparar', GitCompareArrows],
   ['/club', 'El club', Info], ['/ajustes', 'Ajustes', Settings],
 ] as const;
 
@@ -30,7 +30,7 @@ export function Nav() {
   const isActive = (path: string) => pathname === path || (path !== '/' && pathname.startsWith(path + '/'));
 
   function renderLink([path, label, Icon]: typeof links[number] | typeof secondaryLinks[number]) {
-    return <Link key={path} href={path} aria-current={isActive(path) ? 'page' : undefined}
+    return <Link key={path} href={path} title={label} aria-current={isActive(path) ? 'page' : undefined}
       onClick={() => { if (more.current) more.current.open = false; }}>
       <Icon size={18} aria-hidden /><span>{label}</span>
     </Link>;

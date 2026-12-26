@@ -4,7 +4,7 @@ import path from 'node:path';
 export const clubName = 'SD Retuerto Sport';
 export const shortName = 'Retuerto Sport';
 export const description = 'Sigue a los equipos de la SD Retuerto Sport de Barakaldo.';
-export const themeColor = '#a80929';
+export const themeColor = '#210d17';
 export const backgroundColor = '#f7f6f7';
 
 function findPublicImage(src: string) {

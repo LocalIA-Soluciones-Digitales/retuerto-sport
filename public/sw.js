@@ -1,16 +1,48 @@
-const CACHE = 'retuerto-offline-v1';
+// Service worker: la app funciona sin conexión con lo último que se vio.
+const VERSION = 'v2';
+const PAGES = `retuerto-pages-${VERSION}`;
+const ASSETS = `retuerto-assets-${VERSION}`;
 const OFFLINE = '/offline.html';
+const PRECACHE = [OFFLINE, '/', '/partidos', '/equipos', '/clasificaciones'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.add(OFFLINE)));
+  event.waitUntil(caches.open(PAGES).then(cache => Promise.allSettled(PRECACHE.map(url => cache.add(url)))).then(() => self.skipWaiting()));
 });
+
 self.addEventListener('activate', event => {
   event.waitUntil(Promise.all([
-    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('retuerto-offline-') && key !== CACHE).map(key => caches.delete(key)))),
+    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('retuerto-') && key !== PAGES && key !== ASSETS).map(key => caches.delete(key)))),
     self.clients.claim(),
   ]));
 });
+
+async function networkFirst(request) {
+  const cache = await caches.open(PAGES);
+  try {
+    const response = await fetch(request);
+    if (response.ok && response.type === 'basic') cache.put(request, response.clone());
+    return response;
+  } catch {
+    return (await cache.match(request, { ignoreSearch: true })) || (await cache.match(OFFLINE)) || Response.error();
+  }
+}
+
+async function cacheFirst(request) {
+  const cache = await caches.open(ASSETS);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) cache.put(request, response.clone());
+  return response;
+}
+
 self.addEventListener('fetch', event => {
-  if (event.request.mode !== 'navigate') return;
-  event.respondWith(fetch(event.request).catch(async () => (await caches.match(OFFLINE)) || Response.error()));
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (request.mode === 'navigate') return event.respondWith(networkFirst(request));
+  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/club-icons/') || /\.(png|jpe?g|webp|svg|woff2?)$/.test(url.pathname)) {
+    event.respondWith(cacheFirst(request));
+  }
 });
