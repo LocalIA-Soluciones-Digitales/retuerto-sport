@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FlaskConical, LogOut, TriangleAlert } from 'lucide-react';
+import { CalendarHeart, CreditCard, FlaskConical, IdCard, LayoutDashboard, LogOut, Ticket, TriangleAlert } from 'lucide-react';
 import { AccesoForm } from '@/components/gestion/acceso-form';
 import ui from '@/components/gestion/ui.module.css';
 import { entrarLocal, salir } from '@/lib/gestion/acciones';
@@ -23,8 +23,9 @@ type Props = { searchParams: Promise<{ next?: string; error?: string }> };
 export default async function Acceso({ searchParams }: Props) {
   const { next = '', error } = await searchParams;
   const sesion = await obtenerSesion();
-  return <div className={styles.wrap}>
-    <div className="page-intro"><div><h1>Acceso</h1><p>Familias: citas con fisio, lotería, pagos e inscripciones. Staff del club: panel de gestión.</p></div></div>
+  return <>
+    <div className="page-intro"><div><h1>Acceso</h1><p>Entra en Mi club o en el panel de gestión del club.</p></div></div>
+    <div className={styles.wrap}>
     {error && ERRORES[error] && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{ERRORES[error]}</p>}
 
     {sesion ? <section className={ui.card}>
@@ -43,8 +44,30 @@ export default async function Acceso({ searchParams }: Props) {
           <button className={`${ui.cardFlat} ${styles.perfil}`}><strong>{p.nombre}</strong><span>{p.detalle}</span></button>
         </form>)}
       </div>
-    </section> : gestionDisponible() ? <section className={`${ui.card} ${styles.form}`}>
-      <AccesoForm next={next} />
-    </section> : <p className={ui.notice}><TriangleAlert size={18} aria-hidden />El acceso de familias y staff estará disponible muy pronto.</p>}
-  </div>;
+    </section> : gestionDisponible() ? <div className={styles.split}>
+      <section className={`${ui.card} ${styles.form}`} aria-labelledby="entrar">
+        <h2 id="entrar" className={styles.formTitle}>Entrar</h2>
+        <AccesoForm next={next} />
+      </section>
+      <aside className={styles.info} aria-label="Qué puedes hacer">
+        <div>
+          <p className={styles.infoTitle}>Familias y socios</p>
+          <ul className={styles.infoList}>
+            <li><CalendarHeart size={18} aria-hidden />Citas con el fisio</li>
+            <li><Ticket size={18} aria-hidden />Reservas de lotería</li>
+            <li><IdCard size={18} aria-hidden />Carnet de socio</li>
+            <li><CreditCard size={18} aria-hidden />Pagos e inscripciones</li>
+          </ul>
+        </div>
+        <div>
+          <p className={styles.infoTitle}>Personal del club</p>
+          <ul className={styles.infoList}>
+            <li><LayoutDashboard size={18} aria-hidden />Panel de gestión según tu función</li>
+          </ul>
+        </div>
+        <p className={styles.infoNote}>¿Tu email no está dado de alta? Pide a secretaría que te añada.</p>
+      </aside>
+    </div> : <p className={ui.notice}><TriangleAlert size={18} aria-hidden />El acceso de familias y staff estará disponible muy pronto.</p>}
+    </div>
+  </>;
 }
