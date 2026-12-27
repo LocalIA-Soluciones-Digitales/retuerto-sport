@@ -5,9 +5,9 @@
   "seasonId": "2026-27",
   "warnings": [
    "No se pudo leer la lista de equipos del club; se usa la última conocida.",
-   "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+   "Sincronización parcial (semanas anteriores): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
   ],
-  "failures": 1
+  "failures": 2
  },
  "seasons": [
   {
@@ -450,7 +450,7 @@
  ],
  "matches": [
   {
-   "id": "cadete-a-j1",
+   "id": "10061179",
    "teamId": "cadete-a",
    "competitionId": "24187141",
    "round": 1,
@@ -458,18 +458,19 @@
    "home": "Retuerto \"A\"",
    "away": "Lekeitio \"A\"",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 7,
     "away": 1
    },
+   "externalId": "10061179",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "cadete-b-j1",
+   "id": "10061487",
    "teamId": "cadete-b",
    "competitionId": "24187373",
    "round": 1,
@@ -477,18 +478,19 @@
    "home": "Sporting de Lutxana \"A\"",
    "away": "Retuerto \"B\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "Serralta",
    "status": "finished",
    "score": {
     "home": 0,
     "away": 4
    },
+   "externalId": "10061487",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "juvenil-b-j1",
+   "id": "10057979",
    "teamId": "juvenil-b",
    "competitionId": "24153433",
    "round": 1,
@@ -496,18 +498,19 @@
    "home": "Leioa \"C\"",
    "away": "Retuerto \"B\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "Sarriena 1",
    "status": "finished",
    "score": {
     "home": 5,
     "away": 4
    },
+   "externalId": "10057979",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "juvenil-a-j1",
+   "id": "10057671",
    "teamId": "juvenil-a",
    "competitionId": "24153119",
    "round": 1,
@@ -515,18 +518,19 @@
    "home": "Retuerto \"A\"",
    "away": "Balmaseda \"A\"",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 0
    },
+   "externalId": "10057671",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "aficionado-b-j1",
+   "id": "10056639",
    "teamId": "aficionado-b",
    "competitionId": "24109531",
    "round": 1,
@@ -534,18 +538,19 @@
    "home": "Sporting de Lutxana \"B\"",
    "away": "Retuerto \"B\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "Serralta",
    "status": "finished",
    "score": {
     "home": 0,
     "away": 0
    },
+   "externalId": "10056639",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "primer-equipo-j1",
+   "id": "10056026",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
    "round": 1,
@@ -553,18 +558,19 @@
    "home": "Retuerto",
    "away": "Larramendi",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 0,
     "away": 0
    },
+   "externalId": "10056026",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "juvenil-b-j2",
+   "id": "10057988",
    "teamId": "juvenil-b",
    "competitionId": "24153433",
    "round": 2,
@@ -572,18 +578,19 @@
    "home": "Retuerto \"B\"",
    "away": "Astrabuduako \"B\"",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 1,
     "away": 1
    },
+   "externalId": "10057988",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "primer-equipo-j2",
+   "id": "10056036",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
    "round": 2,
@@ -591,18 +598,19 @@
    "home": "Arrontegi",
    "away": "Retuerto",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 1,
     "away": 4
    },
+   "externalId": "10056036",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "cadete-b-j2",
+   "id": "10061496",
    "teamId": "cadete-b",
    "competitionId": "24187373",
    "round": 2,
@@ -610,18 +618,19 @@
    "home": "Retuerto \"B\"",
    "away": "Itzubaltzeta",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 2
    },
+   "externalId": "10061496",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "aficionado-b-j2",
+   "id": "10056648",
    "teamId": "aficionado-b",
    "competitionId": "24109531",
    "round": 2,
@@ -629,18 +638,19 @@
    "home": "Retuerto \"B\"",
    "away": "Atletismo Ortuella",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 3
    },
+   "externalId": "10056648",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "cadete-a-j2",
+   "id": "10061189",
    "teamId": "cadete-a",
    "competitionId": "24187141",
    "round": 2,
@@ -648,18 +658,19 @@
    "home": "Indartsu \"A\"",
    "away": "Retuerto \"A\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "San Miguel",
    "status": "finished",
    "score": {
     "home": 3,
     "away": 3
    },
+   "externalId": "10061189",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "juvenil-a-j2",
+   "id": "10057681",
    "teamId": "juvenil-a",
    "competitionId": "24153119",
    "round": 2,
@@ -667,18 +678,19 @@
    "home": "Itzubaltzeta",
    "away": "Retuerto \"A\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "Gobela",
    "status": "finished",
    "score": {
     "home": 0,
     "away": 3
    },
+   "externalId": "10057681",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "cadete-c-j1",
+   "id": "10062098",
    "teamId": "cadete-c",
    "competitionId": "24188571",
    "round": 1,
@@ -686,18 +698,19 @@
    "home": "Retuerto \"C\"",
    "away": "Zuazo \"A\"",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 2
    },
+   "externalId": "10062098",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "cadete-b-j3",
+   "id": "10061504",
    "teamId": "cadete-b",
    "competitionId": "24187373",
    "round": 3,
@@ -705,18 +718,19 @@
    "home": "Trapagaran \"A\"",
    "away": "Retuerto \"B\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "Errotarte",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 4
    },
+   "externalId": "10061504",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "cadete-a-j3",
+   "id": "10061198",
    "teamId": "cadete-a",
    "competitionId": "24187141",
    "round": 3,
@@ -724,18 +738,19 @@
    "home": "Retuerto \"A\"",
    "away": "Abadiño \"A\"",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 1
    },
+   "externalId": "10061198",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "aficionado-b-j3",
+   "id": "10056656",
    "teamId": "aficionado-b",
    "competitionId": "24109531",
    "round": 3,
@@ -743,18 +758,19 @@
    "home": "Union Sport \"B\"",
    "away": "Retuerto \"B\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "San Vicente C.d.m.",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 1
    },
+   "externalId": "10056656",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "juvenil-b-j3",
+   "id": "10057996",
    "teamId": "juvenil-b",
    "competitionId": "24153433",
    "round": 3,
@@ -762,18 +778,19 @@
    "home": "Trapagaran \"A\"",
    "away": "Retuerto \"B\"",
    "clubSide": "away",
-   "venue": "Por confirmar",
+   "venue": "Errotarte",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 1
    },
+   "externalId": "10057996",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "juvenil-a-j3",
+   "id": "10057690",
    "teamId": "juvenil-a",
    "competitionId": "24153119",
    "round": 3,
@@ -781,18 +798,19 @@
    "home": "Retuerto \"A\"",
    "away": "Cultural Durango \"B\"",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 3,
     "away": 1
    },
+   "externalId": "10057690",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
   },
   {
-   "id": "primer-equipo-j3",
+   "id": "10056045",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
    "round": 3,
@@ -800,12 +818,13 @@
    "home": "Retuerto",
    "away": "Trapagaran",
    "clubSide": "home",
-   "venue": "Por confirmar",
+   "venue": "Ibarreta",
    "status": "finished",
    "score": {
     "home": 2,
     "away": 3
    },
+   "externalId": "10056045",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
@@ -1153,6 +1172,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2013-b-j1",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 1,
+   "date": "2026-10-24T13:15:00+02:00",
+   "home": "SD Retuerto Sport 2013 B",
+   "away": "Gurutzeta Inf. 2013",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "cadete-a-j6",
    "teamId": "cadete-a",
    "competitionId": "24187141",
@@ -1166,6 +1204,25 @@
    "score": {
     "home": 0,
     "away": 2
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2014-b-j1",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 1,
+   "date": "2026-10-24T15:30:00+02:00",
+   "home": "SD Retuerto Sport 2014 B",
+   "away": "Gurutzeta Inf. 2014",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 0,
+    "away": 3
    },
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
@@ -1286,6 +1343,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2014-b-j2",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 2,
+   "date": "2026-10-31T09:00:00+01:00",
+   "home": "Asti-Leku 2014",
+   "away": "SD Retuerto Sport 2014 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 0,
+    "away": 4
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-a-j2",
    "teamId": "alevin-2015-a",
    "competitionId": "25044021",
@@ -1337,6 +1413,25 @@
    "score": {
     "home": 7,
     "away": 3
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2013-b-j2",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 2,
+   "date": "2026-10-31T11:47:00+01:00",
+   "home": "Sestao River Club 2013",
+   "away": "SD Retuerto Sport 2013 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 6,
+    "away": 1
    },
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
@@ -1552,6 +1647,44 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2018-j1",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 1,
+   "date": "2026-11-07T09:00:00+01:00",
+   "home": "SD Retuerto Sport 2018",
+   "away": "Sestao River Club 2018 Beltza",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 4,
+    "away": 4
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j1",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 1,
+   "date": "2026-11-07T09:00:00+01:00",
+   "home": "Pauldarrak 2017",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 5,
+    "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-a-j3",
    "teamId": "alevin-2015-a",
    "competitionId": "25044021",
@@ -1583,6 +1716,25 @@
    "status": "finished",
    "score": {
     "home": 10,
+    "away": 2
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2014-b-j3",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 3,
+   "date": "2026-11-07T11:30:00+01:00",
+   "home": "SD Retuerto Sport 2014 B",
+   "away": "Arrontegi 2014",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 1,
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
@@ -1641,6 +1793,25 @@
    "score": {
     "home": 4,
     "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2013-b-j3",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 3,
+   "date": "2026-11-07T15:30:00+01:00",
+   "home": "SD Retuerto Sport 2013 B",
+   "away": "C. Portugalete 2013 Horibeltza",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 0,
+    "away": 3
    },
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
@@ -1799,6 +1970,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2014-b-j4",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 4,
+   "date": "2026-11-14T09:00:00+01:00",
+   "home": "Dinamo Infantil Rompeolas",
+   "away": "SD Retuerto Sport 2014 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 2,
+    "away": 3
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-b-j3",
    "teamId": "alevin-2015-b",
    "competitionId": "25195768",
@@ -1837,6 +2027,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2017-b-j2",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 2,
+   "date": "2026-11-14T10:15:00+01:00",
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Zorrotza FC 2017",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 8,
+    "away": 6
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2016-a-j4",
    "teamId": "alevin-2016-a",
    "competitionId": "25099367",
@@ -1869,6 +2078,25 @@
    "score": {
     "home": 0,
     "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j2",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 2,
+   "date": "2026-11-14T11:15:00+01:00",
+   "home": "Pauldarrak 2018",
+   "away": "SD Retuerto Sport 2018",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 3,
+    "away": 6
    },
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
@@ -1989,6 +2217,63 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2013-b-j4",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 4,
+   "date": "2026-11-15T13:15:00+01:00",
+   "home": "Gazteak Infantil 2013 A",
+   "away": "SD Retuerto Sport 2013 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 3,
+    "away": 4
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j3",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 3,
+   "date": "2026-11-21T09:00:00+01:00",
+   "home": "Union Sport 2018 Urdina",
+   "away": "SD Retuerto Sport 2018",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2014-b-j5",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 5,
+   "date": "2026-11-21T10:45:00+01:00",
+   "home": "Ibarsusi 14 Berdea",
+   "away": "SD Retuerto Sport 2014 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 0,
+    "away": 3
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-b-j4",
    "teamId": "alevin-2015-b",
    "competitionId": "25195768",
@@ -2043,6 +2328,22 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2013-b-j5",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 5,
+   "date": "2026-11-21T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2013 B",
+   "away": "Rival por confirmar",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "pending",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "cadete-a-j10",
    "teamId": "cadete-a",
    "competitionId": "24187141",
@@ -2075,6 +2376,25 @@
    "score": {
     "home": 2,
     "away": 12
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j3",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 3,
+   "date": "2026-11-21T13:30:00+01:00",
+   "home": "Arrontegi 2017",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 2,
+    "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
@@ -2233,6 +2553,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2018-j4",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 4,
+   "date": "2026-11-28T09:00:00+01:00",
+   "home": "SD Retuerto Sport 2018",
+   "away": "Barakaldo CF 2018tf",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 1,
+    "away": 7
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2016-a-j6",
    "teamId": "alevin-2016-a",
    "competitionId": "25099367",
@@ -2290,6 +2629,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2017-b-j4",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 4,
+   "date": "2026-11-28T10:15:00+01:00",
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Bge Fadura 2017",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 4,
+    "away": 2
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "infantil-txiki-j6",
    "teamId": "infantil-txiki",
    "competitionId": "24948164",
@@ -2328,6 +2686,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2013-b-j6",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 6,
+   "date": "2026-11-28T13:15:00+01:00",
+   "home": "SD Retuerto Sport 2013 B",
+   "away": "Asti-Leku 2013",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 3,
+    "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "infantil-honor-j6",
    "teamId": "infantil-honor",
    "competitionId": "24947243",
@@ -2341,6 +2718,25 @@
    "score": {
     "home": 5,
     "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2014-b-j6",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 6,
+   "date": "2026-11-29T09:00:00+01:00",
+   "home": "SD Retuerto Sport 2014 B",
+   "away": "Sporting de Lutxana 14 Gorria",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 4,
+    "away": 0
    },
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
@@ -2629,6 +3025,25 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2013-b-j7",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 7,
+   "date": "2026-12-12T09:00:00+01:00",
+   "home": "Dinamo Infantil Arrantzale",
+   "away": "SD Retuerto Sport 2013 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 3,
+    "away": 3
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2016-b-j6",
    "teamId": "alevin-2016-b",
    "competitionId": "25193094",
@@ -2641,6 +3056,25 @@
    "status": "finished",
    "score": {
     "home": 3,
+    "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j5",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 5,
+   "date": "2026-12-12T09:00:00+01:00",
+   "home": "C. Portugalete 2018 Beltza",
+   "away": "SD Retuerto Sport 2018",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 11,
     "away": 1
    },
    "source": "Federación Vizcaína de Fútbol",
@@ -2661,6 +3095,25 @@
    "score": {
     "home": 1,
     "away": 5
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j5",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 5,
+   "date": "2026-12-12T10:17:00+01:00",
+   "home": "Ikhoba 2017 Iluna",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 5,
+    "away": 4
    },
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
@@ -2812,6 +3265,25 @@
    "status": "finished",
    "score": {
     "home": 7,
+    "away": 1
+   },
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2014-b-j7",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 7,
+   "date": "2026-12-13T13:00:00+01:00",
+   "home": "Dosa Infantil",
+   "away": "SD Retuerto Sport 2014 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "finished",
+   "score": {
+    "home": 0,
     "away": 1
    },
    "source": "Federación Vizcaína de Fútbol",
@@ -3012,6 +3484,22 @@
     "away": 4
    },
    "externalId": "10106965",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j6",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 6,
+   "date": "2026-12-19T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Rival por confirmar",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "pending",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2026-12-27T01:48:47.673Z",
    "confirmation": "confirmed"
@@ -3593,6 +4081,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2014-b-j10",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 10,
+   "date": "2027-01-16T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Arrontegi 2014",
+   "away": "SD Retuerto Sport 2014 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2013-b-j10",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 10,
+   "date": "2027-01-16T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "C. Portugalete 2013 Horibeltza",
+   "away": "SD Retuerto Sport 2013 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-b-j8",
    "teamId": "alevin-2015-b",
    "competitionId": "25195768",
@@ -3618,6 +4138,38 @@
    "home": "Zuazo 2016 Urdina",
    "away": "SD Retuerto Sport 2016 B",
    "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j7",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 7,
+   "date": "2027-01-16T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2018",
+   "away": "Pauldarrak 2018",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j7",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 7,
+   "date": "2027-01-16T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Zuazo 2017 Horia",
+   "clubSide": "home",
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
@@ -3801,6 +4353,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2014-b-j11",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 11,
+   "date": "2027-01-23T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2014 B",
+   "away": "Dinamo Infantil Rompeolas",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2013-b-j11",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 11,
+   "date": "2027-01-23T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2013 B",
+   "away": "Gazteak Infantil 2013 A",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-b-j9",
    "teamId": "alevin-2015-b",
    "competitionId": "25195768",
@@ -3826,6 +4410,38 @@
    "home": "SD Retuerto Sport 2016 B",
    "away": "Arrontegi 2016",
    "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j8",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 8,
+   "date": "2027-01-23T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2018",
+   "away": "Union Sport 2018 Urdina",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j8",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 8,
+   "date": "2027-01-23T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Basurto 2017 Beltza",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
@@ -3961,6 +4577,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2014-b-j12",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 12,
+   "date": "2027-01-30T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2014 B",
+   "away": "Ibarsusi 14 Berdea",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2013-b-j12",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 12,
+   "date": "2027-01-30T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2013 B",
+   "away": "Rival por confirmar",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-b-j10",
    "teamId": "alevin-2015-b",
    "competitionId": "25195768",
@@ -3985,6 +4633,38 @@
    "timeTbd": true,
    "home": "SD Retuerto Sport 2016 B",
    "away": "C. Portugalete 2016 Horibeltza",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j9",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 9,
+   "date": "2027-01-30T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Barakaldo CF 2018tf",
+   "away": "SD Retuerto Sport 2018",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j9",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 9,
+   "date": "2027-01-30T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Gurutzeta Benj. 2017 Berdea",
    "clubSide": "home",
    "venue": "Por confirmar",
    "status": "scheduled",
@@ -4233,6 +4913,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2014-b-j13",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 13,
+   "date": "2027-02-13T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Sporting de Lutxana 14 Gorria",
+   "away": "SD Retuerto Sport 2014 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2013-b-j13",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 13,
+   "date": "2027-02-13T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Asti-Leku 2013",
+   "away": "SD Retuerto Sport 2013 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-b-j11",
    "teamId": "alevin-2015-b",
    "competitionId": "25195768",
@@ -4258,6 +4970,38 @@
    "home": "Egbaclub Dream Team Alevin 1",
    "away": "SD Retuerto Sport 2016 B",
    "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j10",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 10,
+   "date": "2027-02-13T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2018",
+   "away": "C. Portugalete 2018 Beltza",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j10",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 10,
+   "date": "2027-02-13T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Pauldarrak 2017",
+   "clubSide": "home",
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
@@ -4392,6 +5136,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "infantil-2014-b-j14",
+   "teamId": "infantil-2014-b",
+   "competitionId": "25097876",
+   "round": 14,
+   "date": "2027-02-20T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2014 B",
+   "away": "Dosa Infantil",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "infantil-2013-b-j14",
+   "teamId": "infantil-2013-b",
+   "competitionId": "25133647",
+   "round": 14,
+   "date": "2027-02-20T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2013 B",
+   "away": "Dinamo Infantil Arrantzale",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "alevin-2015-b-j12",
    "teamId": "alevin-2015-b",
    "competitionId": "25195768",
@@ -4417,6 +5193,38 @@
    "home": "SD Retuerto Sport 2016 B",
    "away": "Ikhoba 2016 Argia",
    "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j11",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 11,
+   "date": "2027-02-20T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2018",
+   "away": "Sestao River Club 2018 Beltza",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j11",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 11,
+   "date": "2027-02-20T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Zorrotza FC 2017",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
@@ -4584,6 +5392,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2018-j12",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 12,
+   "date": "2027-02-27T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Pauldarrak 2018",
+   "away": "SD Retuerto Sport 2018",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j12",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 12,
+   "date": "2027-02-27T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Arrontegi 2017",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "primer-equipo-j23",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
@@ -4744,6 +5584,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2018-j13",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 13,
+   "date": "2027-03-06T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Union Sport 2018 Urdina",
+   "away": "SD Retuerto Sport 2018",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j13",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 13,
+   "date": "2027-03-06T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "Bge Fadura 2017",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "primer-equipo-j24",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
@@ -4897,6 +5769,38 @@
    "home": "Dosa Alevín",
    "away": "SD Retuerto Sport 2016 B",
    "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2018-j14",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 14,
+   "date": "2027-03-13T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2018",
+   "away": "Barakaldo CF 2018tf",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j14",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 14,
+   "date": "2027-03-13T12:00:00+01:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Ikhoba 2017 Iluna",
+   "clubSide": "home",
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
@@ -5288,6 +6192,38 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2018-j15",
+   "teamId": "benjamin-2018",
+   "competitionId": "25215075",
+   "round": 15,
+   "date": "2027-04-10T12:00:00+02:00",
+   "timeTbd": true,
+   "home": "C. Portugalete 2018 Beltza",
+   "away": "SD Retuerto Sport 2018",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j15",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 15,
+   "date": "2027-04-10T12:00:00+02:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Rival por confirmar",
+   "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "primer-equipo-j28",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
@@ -5432,6 +6368,22 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "benjamin-2017-b-j16",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 16,
+   "date": "2027-04-17T12:00:00+02:00",
+   "timeTbd": true,
+   "home": "Zuazo 2017 Horia",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "primer-equipo-j29",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
@@ -5569,6 +6521,22 @@
    "home": "Arrontegi 2016",
    "away": "SD Retuerto Sport 2016 B",
    "clubSide": "away",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j17",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 17,
+   "date": "2027-04-24T12:00:00+02:00",
+   "timeTbd": true,
+   "home": "SD Retuerto Sport 2017 B",
+   "away": "Basurto 2017 Beltza",
+   "clubSide": "home",
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
@@ -5792,6 +6760,22 @@
    "home": "Retuerto \"B\"",
    "away": "Abanto \"B\"",
    "clubSide": "home",
+   "venue": "Por confirmar",
+   "status": "scheduled",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "confirmation": "confirmed"
+  },
+  {
+   "id": "benjamin-2017-b-j18",
+   "teamId": "benjamin-2017-b",
+   "competitionId": "25215111",
+   "round": 18,
+   "date": "2027-05-08T12:00:00+02:00",
+   "timeTbd": true,
+   "home": "Gurutzeta Benj. 2017 Berdea",
+   "away": "SD Retuerto Sport 2017 B",
+   "clubSide": "away",
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
@@ -9972,6 +10956,175 @@
      "lost": 5,
      "for": 11,
      "against": 35,
+     "points": 0,
+     "form": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "competitionId": "25215111",
+   "updatedAt": "2026-12-27T01:48:47.673Z",
+   "rows": [
+    {
+     "position": 1,
+     "club": "Gurutzeta Benj. 2017 Berdea",
+     "played": 5,
+     "won": 4,
+     "drawn": 1,
+     "lost": 0,
+     "for": 22,
+     "against": 6,
+     "points": 13,
+     "form": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "D"
+     ]
+    },
+    {
+     "position": 2,
+     "club": "Pauldarrak 2017",
+     "played": 5,
+     "won": 4,
+     "drawn": 0,
+     "lost": 1,
+     "for": 26,
+     "against": 9,
+     "points": 12,
+     "form": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "position": 3,
+     "club": "Ikhoba 2017 Iluna",
+     "played": 5,
+     "won": 4,
+     "drawn": 0,
+     "lost": 1,
+     "for": 24,
+     "against": 14,
+     "points": 12,
+     "form": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "position": 4,
+     "club": "Basurto 2017 Beltza",
+     "played": 5,
+     "won": 3,
+     "drawn": 0,
+     "lost": 2,
+     "for": 13,
+     "against": 14,
+     "points": 9,
+     "form": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "position": 5,
+     "club": "Arrontegi 2017",
+     "played": 6,
+     "won": 2,
+     "drawn": 2,
+     "lost": 2,
+     "for": 21,
+     "against": 16,
+     "points": 8,
+     "form": [
+      "L",
+      "D",
+      "W",
+      "L",
+      "D"
+     ]
+    },
+    {
+     "position": 6,
+     "club": "SD Retuerto Sport 2017 B",
+     "teamId": "benjamin-2017-b",
+     "played": 5,
+     "won": 2,
+     "drawn": 1,
+     "lost": 2,
+     "for": 19,
+     "against": 20,
+     "points": 7,
+     "form": [
+      "L",
+      "W",
+      "D",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "position": 7,
+     "club": "Zorrotza FC 2017",
+     "played": 6,
+     "won": 2,
+     "drawn": 0,
+     "lost": 4,
+     "for": 21,
+     "against": 20,
+     "points": 6,
+     "form": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "position": 8,
+     "club": "Bge Fadura 2017",
+     "played": 5,
+     "won": 1,
+     "drawn": 0,
+     "lost": 4,
+     "for": 19,
+     "against": 26,
+     "points": 3,
+     "form": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "position": 9,
+     "club": "Zuazo 2017 Horia",
+     "played": 6,
+     "won": 0,
+     "drawn": 0,
+     "lost": 6,
+     "for": 10,
+     "against": 50,
      "points": 0,
      "form": [
       "L",
