@@ -5,6 +5,7 @@ import { dateLabel } from '../lib/dates';
 import type { Category, Match, Team } from '../lib/models';
 import { byDate } from '../lib/schedule';
 import { formLabel, resultFor } from '../lib/stats';
+import { compareTeams } from '../lib/team-order';
 import { Crest } from './players';
 import styles from './match-tile.module.css';
 
@@ -44,7 +45,7 @@ export function MatchRow({ match, team }: { match: Match; team?: Team }) {
 }
 
 /** Partidos agrupados por semana y, dentro de cada semana, por día: una barra por día y una fila por partido. */
-export function MatchWeeks({ matches, teams, today, newestFirst = false, headings = true }: {
+export function MatchWeeks({ matches, teams, categories, today, newestFirst = false, headings = true }: {
   matches: Match[]; teams: Team[]; categories: Category[]; today?: string; newestFirst?: boolean; headings?: boolean;
 }) {
   if (!matches.length) return <p className="empty">No hay partidos para esta selección.</p>;
@@ -57,6 +58,13 @@ export function MatchWeeks({ matches, teams, today, newestFirst = false, heading
     days.set(day, [...(days.get(day) ?? []), match]);
   }
   const order = (a: string, b: string) => newestFirst ? b.localeCompare(a) : a.localeCompare(b);
+  // Dentro de cada día, del equipo más mayor al más pequeño; a igualdad de equipo, por hora.
+  const byTeam = compareTeams(categories);
+  const teamOf = new Map(teams.map(team => [team.id, team]));
+  const byAge = (a: Match, b: Match) => {
+    const [ta, tb] = [teamOf.get(a.teamId), teamOf.get(b.teamId)];
+    return (ta && tb ? byTeam(ta, tb) : Number(!ta) - Number(!tb)) || byDate(a, b);
+  };
   const thisWeek = today ? weekStart(today) : null;
   const weekName = (start: string) => {
     if (start === 'sin-fecha') return 'Fecha por confirmar';
@@ -85,7 +93,7 @@ export function MatchWeeks({ matches, teams, today, newestFirst = false, heading
             <small>{dayMatches.length} {dayMatches.length === 1 ? 'partido' : 'partidos'}</small>
           </h3>
           <ul className={styles.rows}>
-            {dayMatches.sort(byDate).map(match => <MatchRow key={match.id} match={match} team={teams.find(item => item.id === match.teamId)} />)}
+            {dayMatches.sort(byAge).map(match => <MatchRow key={match.id} match={match} team={teams.find(item => item.id === match.teamId)} />)}
           </ul>
         </div>)}
       </section>;
