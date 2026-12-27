@@ -4517,6 +4517,140 @@
     }
    ]
   },
+  "25195719": {
+   "name": "SD RETUERTO SPORT 2017 A",
+   "competition": "BENJAMIN LIGA A (BIZ) / BENJAMINAK A LIGA (BIZ)",
+   "group": "GRUPO 5",
+   "fixtures": [
+    {
+     "round": 1,
+     "home": "SESTAO RIVER CLUB 2017 BELTZA",
+     "away": "SD RETUERTO SPORT 2017 A",
+     "date": "07-11-2026",
+     "time": "10:15",
+     "score": {
+      "home": 2,
+      "away": 4
+     }
+    },
+    {
+     "round": 2,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "SPORTING DE LUTXANA 17 GORRIA",
+     "date": "14-11-2026",
+     "time": "09:00",
+     "score": {
+      "home": 5,
+      "away": 0
+     }
+    },
+    {
+     "round": 3,
+     "home": "CF TRAPAGARAN 2017 T2",
+     "away": "SD RETUERTO SPORT 2017 A",
+     "date": "21-11-2026",
+     "time": "10:30",
+     "score": {
+      "home": 0,
+      "away": 6
+     }
+    },
+    {
+     "round": 4,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "",
+     "date": "28-11-2026",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 5,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "BARAKALDO CF 2017JA",
+     "date": "12-12-2026",
+     "time": "11:30",
+     "score": {
+      "home": 4,
+      "away": 2
+     }
+    },
+    {
+     "round": 6,
+     "home": "C. PORTUGALETE 2017 BELTZA",
+     "away": "SD RETUERTO SPORT 2017 A",
+     "date": "19-12-2026",
+     "time": "10:15",
+     "score": {
+      "home": 1,
+      "away": 4
+     }
+    },
+    {
+     "round": 7,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "DINAMO BENJAMIN ARRANTZALE",
+     "date": "16-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 8,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "SESTAO RIVER CLUB 2017 BELTZA",
+     "date": "23-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 9,
+     "home": "SPORTING DE LUTXANA 17 GORRIA",
+     "away": "SD RETUERTO SPORT 2017 A",
+     "date": "30-01-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 10,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "CF TRAPAGARAN 2017 T2",
+     "date": "13-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 11,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "",
+     "date": "20-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 12,
+     "home": "BARAKALDO CF 2017JA",
+     "away": "SD RETUERTO SPORT 2017 A",
+     "date": "27-02-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 13,
+     "home": "SD RETUERTO SPORT 2017 A",
+     "away": "C. PORTUGALETE 2017 BELTZA",
+     "date": "06-03-2027",
+     "time": null,
+     "score": null
+    },
+    {
+     "round": 14,
+     "home": "DINAMO BENJAMIN ARRANTZALE",
+     "away": "SD RETUERTO SPORT 2017 A",
+     "date": "13-03-2027",
+     "time": null,
+     "score": null
+    }
+   ]
+  },
   "25199165": {
    "name": "SD RETUERTO SPORT 2017 B",
    "competition": "BENJAMIN LIGA B (BIZ) / BENJAMINAK B LIGA (BIZ)",
@@ -8663,6 +8797,122 @@
     ]
    }
   ],
+  "25215075": [
+   {
+    "position": 1,
+    "name": "BARAKALDO CF 2018TF",
+    "teamCode": "25195711",
+    "points": 16,
+    "played": 6,
+    "won": 5,
+    "drawn": 1,
+    "lost": 0,
+    "for": 32,
+    "against": 12,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "D"
+    ]
+   },
+   {
+    "position": 2,
+    "name": "PAULDARRAK 2018",
+    "teamCode": "25195705",
+    "points": 12,
+    "played": 6,
+    "won": 4,
+    "drawn": 0,
+    "lost": 2,
+    "for": 29,
+    "against": 21,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "C. PORTUGALETE 2018 BELTZA",
+    "teamCode": "25195709",
+    "points": 10,
+    "played": 6,
+    "won": 3,
+    "drawn": 1,
+    "lost": 2,
+    "for": 33,
+    "against": 17,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "D"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "SD RETUERTO SPORT 2018",
+    "teamCode": "25195704",
+    "points": 7,
+    "played": 6,
+    "won": 2,
+    "drawn": 1,
+    "lost": 3,
+    "for": 17,
+    "against": 29,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "UNION SPORT 2018 URDINA",
+    "teamCode": "25195730",
+    "points": 6,
+    "played": 6,
+    "won": 2,
+    "drawn": 0,
+    "lost": 4,
+    "for": 9,
+    "against": 21,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "SESTAO RIVER CLUB 2018 BELTZA",
+    "teamCode": "25195682",
+    "points": 1,
+    "played": 6,
+    "won": 0,
+    "drawn": 1,
+    "lost": 5,
+    "for": 14,
+    "against": 34,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   }
+  ],
   "25215111": [
    {
     "position": 1,
@@ -9618,8 +9868,8 @@
   "25072044": "2026-12-27T03:00:54.038Z",
   "25175489": "2026-12-26T21:54:56.961Z",
   "25186608": "2026-12-26T23:41:15.752Z",
-  "25195704": "2026-12-27T03:00:54.038Z",
-  "25195719": "2026-12-27T03:00:54.038Z",
+  "25195704": "2026-12-27T04:37:28.033Z",
+  "25195719": "2026-12-27T04:37:28.033Z",
   "25199165": "2026-12-27T03:00:54.038Z"
  },
  "competitions": [
@@ -9828,10 +10078,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T01:48:47.673Z",
+ "updatedAt": "2026-12-27T04:37:28.033Z",
  "health": {
-  "lastOk": "2026-12-27T01:48:47.673Z",
-  "failures": 2,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2026-12-27T04:37:28.033Z",
+  "failures": 0
  }
 }
