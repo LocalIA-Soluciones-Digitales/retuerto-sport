@@ -14,6 +14,7 @@ export interface Story { href: string; tag: string; title: string; photo: string
 export function InicioBand({ season, stories, crest, children }: { season: string; stories: Story[]; crest?: string; children?: React.ReactNode }) {
   return <section className={styles.band}>
     <div className={styles.bandFx} aria-hidden>
+      <span className={styles.bandPhoto} />
       {/* eslint-disable-next-line @next/next/no-img-element -- escudo decorativo ya optimizado */}
       {crest && <img src={crest} alt="" className={styles.watermark} />}
       <div className={styles.marquee}><span>Retuerto Sport · Desde 1923 · Ibarreta · Barakaldo · </span><span>Retuerto Sport · Desde 1923 · Ibarreta · Barakaldo · </span></div>

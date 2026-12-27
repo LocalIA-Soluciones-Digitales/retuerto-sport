@@ -14,6 +14,13 @@
 @keyframes stripes { to { background-position: 112px 0; } }
 /* Escudo gigante de fondo y texto que desfila por abajo */
 .bandFx { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+/* Foto del campo muy difuminada detrás de todo: da textura sin quitar el rojo */
+.bandPhoto {
+  position: absolute; inset: -40px; background: url('/hero-ibarreta.webp') center 55% / cover;
+  filter: blur(10px) grayscale(1) brightness(1.5) contrast(.9); opacity: .24; mix-blend-mode: luminosity;
+  animation: drift 30s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: scale(1.08) translateX(-2%); } }
 .watermark {
   position: absolute; right: -8%; top: 50%; width: min(70vw, 620px); height: auto; opacity: .1;
   filter: grayscale(1) brightness(3); transform: translateY(-50%) rotate(-8deg);
@@ -168,4 +175,4 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
   .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: stretch; }
   .quick a { align-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { .story, a.card, .storyImg { transition: none; } .band::before, .watermark, .marquee, .kicker, .kicker i, .word, .stories li, .next, .countdown :global(.countdown b) { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .story, a.card, .storyImg { transition: none; } .band::before, .bandPhoto, .watermark, .marquee, .kicker, .kicker i, .word, .stories li, .next, .countdown :global(.countdown b) { animation: none !important; } }
