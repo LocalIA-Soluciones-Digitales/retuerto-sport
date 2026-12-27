@@ -17,13 +17,17 @@ export function InicioBand({ season, stories, crest, children }: { season: strin
       <span className={styles.bandPhoto} />
       {/* eslint-disable-next-line @next/next/no-img-element -- escudo decorativo ya optimizado */}
       {crest && <img src={crest} alt="" className={styles.watermark} />}
-      <div className={styles.marquee}><span>Retuerto Sport · Desde 1923 · Ibarreta · Barakaldo · </span><span>Retuerto Sport · Desde 1923 · Ibarreta · Barakaldo · </span></div>
     </div>
     <div className={styles.bandInner}>
       <div className={styles.bandCopy}>
         <p className={styles.kicker}><i aria-hidden />Barakaldo · Desde 1923<span className={styles.season}> · Temporada {season}</span></p>
         <h1 className={styles.title}><span className={styles.word}>Retuerto</span> <span className={`${styles.word} ${styles.outline}`}>Sport</span></h1>
         <p className={styles.seasonPill}>Temporada {season}</p>
+        <p className={styles.lead}>El primer equipo, la cantera de Ibarreta y todo lo del club, en un sitio.</p>
+        <div className={styles.ctas}>
+          <Link href="/partidos" className={styles.ctaMain}>Partidos y resultados <ArrowRight size={16} aria-hidden /></Link>
+          <Link href="/servicios/socios" className={styles.ctaGhost}>Hazte socio</Link>
+        </div>
       </div>
       {children}
       <ul className={styles.stories} aria-label="Destacados">
@@ -33,6 +37,7 @@ export function InicioBand({ season, stories, crest, children }: { season: strin
             <small>{story.tag}</small>
             <b>{story.title}</b>
             {story.excerpt && <span className={styles.excerpt}>{story.excerpt}</span>}
+            <span className={styles.more}>{story.featured ? 'Leer noticia' : 'Ver más'} <ArrowRight size={15} aria-hidden /></span>
           </Link>
         </li>)}
       </ul>
@@ -51,18 +56,22 @@ export function NextMatch({ match, competition }: { match?: Match; competition?:
   </article>;
   const time = match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : 'Hora por confirmar';
   return <article className={`${styles.card} ${styles.next}`}>
-    <h2 className={styles.cardLabel}>Próximo partido</h2>
-    <p className={styles.competition}>{competition ?? 'Liga'} · Jornada {match.round}</p>
-    {match.date && <div className={styles.countdown}><Countdown date={match.date} /></div>}
-    <div className={styles.versus}>
-      {side(match.home, match.clubSide === 'home')}
-      <div className={styles.when}>
-        <small>{match.date ? dateLabel(match.date, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Fecha por confirmar'}</small>
-        <strong>{time}</strong>
+    <header className={styles.nextHead}>
+      <h2>Próximo partido</h2>
+      <span>{competition ?? 'Liga'} · J{match.round}</span>
+    </header>
+    <div className={styles.nextBody}>
+      {match.date && <div className={styles.countdown}><Countdown date={match.date} /></div>}
+      <div className={styles.versus}>
+        {side(match.home, match.clubSide === 'home')}
+        <div className={styles.when}>
+          <small>{match.date ? dateLabel(match.date, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Fecha por confirmar'}</small>
+          <strong>{time}</strong>
+        </div>
+        {side(match.away, match.clubSide === 'away')}
       </div>
-      {side(match.away, match.clubSide === 'away')}
+      <p className={styles.venue}>{match.clubSide === 'home' ? <House size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}{match.venue || 'Campo por confirmar'}</p>
     </div>
-    <p className={styles.venue}>{match.clubSide === 'home' ? <House size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}{match.venue || 'Campo por confirmar'}</p>
   </article>;
 }
 
