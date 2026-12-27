@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUp, CalendarDays, MapPin, Trophy } from 'lucide-react';
 import { Crest } from './players';
 import styles from './match-detail.module.css';
-import { formation, isDetailed, matchNumbers, type TimelineEvent } from '../lib/match-detail';
+import { formation, type Man, type Side, type TimelineEvent } from '../lib/match-detail';
 import { dateLabel } from '../lib/dates';
-import { playerUrl } from '../lib/players';
 import { formLabel, resultFor } from '../lib/stats';
-import type { LineupPlayer, Match, MatchLineup } from '../lib/models';
+import type { Match } from '../lib/models';
 
 const minuteText = (minute: number | null | undefined) => minute === null || minute === undefined ? '' : `${minute}'`;
+const cardLabel = { yellow: 'Tarjeta amarilla', 'second-yellow': 'Doble amarilla', red: 'Tarjeta roja' };
+const goalLabel = { normal: 'Gol', penalty: 'Gol de penalti', own: 'Gol en propia puerta' };
 
 /** Balón de fútbol (lucide no trae uno). */
 export function Ball({ size = 14 }: { size?: number }) {
@@ -19,28 +20,26 @@ export function Ball({ size = 14 }: { size?: number }) {
   </svg>;
 }
 
-function Card({ color }: { color: 'yellow' | 'second-yellow' | 'red' }) {
+function CardIcon({ color }: { color: 'yellow' | 'second-yellow' | 'red' }) {
   if (color === 'second-yellow') return <span className={styles.cardPair} aria-hidden><i className={styles.cardYellow} /><i className={styles.cardRed} /></span>;
   return <i className={color === 'red' ? styles.cardRed : styles.cardYellow} aria-hidden />;
 }
 
-const cardLabel = { yellow: 'Tarjeta amarilla', 'second-yellow': 'Doble amarilla (expulsión)', red: 'Tarjeta roja' };
-const goalLabel = { normal: 'Gol', penalty: 'Gol de penalti', own: 'Gol en propia puerta' };
-
-/** Cabecera del partido: escudos, marcador grande y datos del encuentro. */
-export function MatchHero({ match, teamName, teamId, competition, lineup }: { match: Match; teamName: string; teamId: string; competition?: string; lineup?: MatchLineup }) {
+/** Cabecera: escudos, marcador grande, goleadores de cada lado y datos del encuentro. */
+export function MatchHero({ match, teamName, teamId, competition, events }: { match: Match; teamName: string; teamId: string; competition?: string; events: TimelineEvent[] }) {
   const result = resultFor(match);
-  const scorers = lineup ? lineup.players.flatMap(player => player.goals.map(goal => ({ player, goal }))).sort((a, b) => (a.goal.minute ?? 999) - (b.goal.minute ?? 999)) : [];
-  const scorerList = scorers.length
-    ? <ul className={styles.heroScorers} aria-label="Goles del Retuerto">{scorers.map(({ player, goal }, index) => <li key={index}>
-      <Ball size={12} /> {player.short}{goal.type === 'penalty' ? ' (p)' : goal.type === 'own' ? ' (p.p.)' : ''} <b>{minuteText(goal.minute)}</b>
-    </li>)}</ul>
-    : null;
-  const side = (name: string, own: boolean, label: string) => <div className={styles.heroSide}>
-    <Crest name={name} club={own} size={64} />
+  const scorers = (side: 'home' | 'away') => {
+    const goals = events.filter(event => event.kind === 'goal' && event.side === side);
+    if (!goals.length) return null;
+    return <ul className={styles.heroScorers}>{goals.map((goal, index) => <li key={index}>
+      <Ball size={12} /><span>{goal.who.split(' ').slice(0, goal.href ? 2 : 3).join(' ')}{goal.goal === 'penalty' ? ' (p)' : goal.goal === 'own' ? ' (p.p.)' : ''}</span><b>{minuteText(goal.minute)}</b>
+    </li>)}</ul>;
+  };
+  const side = (name: string, own: boolean, label: string, key: 'home' | 'away') => <div className={`${styles.heroSide} ${own ? styles.heroOwn : ''}`}>
+    <Crest name={name} club={own} size={72} />
     <strong>{name}</strong>
     <small>{label}</small>
-    {own && scorerList}
+    {scorers(key)}
   </div>;
   return <header className={styles.hero}>
     <div className={styles.heroMeta}>
@@ -48,16 +47,16 @@ export function MatchHero({ match, teamName, teamId, competition, lineup }: { ma
       <span><Trophy size={13} aria-hidden /> {competition ? `${competition} · ` : ''}Jornada {match.round}</span>
     </div>
     <div className={styles.heroMain}>
-      {side(match.home, match.clubSide === 'home', 'Local')}
+      {side(match.home, match.clubSide === 'home', 'Local', 'home')}
       <div className={styles.heroScore}>
         {match.score
-          ? <><b>{match.score.home}</b><i aria-hidden>–</i><b>{match.score.away}</b></>
+          ? <><b>{match.score.home}</b><i aria-hidden>-</i><b>{match.score.away}</b></>
           : <span className={styles.heroVs}>VS</span>}
         <span className={`${styles.heroStatus} ${result ? styles[`r${result}`] : ''}`}>
-          {result ? formLabel[result] : match.status === 'postponed' ? 'Aplazado' : match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : 'Por jugar'}
+          {result ? `Final · ${formLabel[result]}` : match.status === 'postponed' ? 'Aplazado' : match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : 'Por jugar'}
         </span>
       </div>
-      {side(match.away, match.clubSide === 'away', 'Visitante')}
+      {side(match.away, match.clubSide === 'away', 'Visitante', 'away')}
     </div>
     <div className={styles.heroFoot}>
       <span><CalendarDays size={14} aria-hidden /> {match.date ? dateLabel(match.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Fecha por confirmar'}</span>
@@ -66,129 +65,147 @@ export function MatchHero({ match, teamName, teamId, competition, lineup }: { ma
   </header>;
 }
 
-/** Marcas de un jugador: goles, tarjetas y cambio. */
-function Marks({ player, compact = false }: { player: LineupPlayer; compact?: boolean }) {
-  const goals = player.goals.filter(goal => goal.type !== 'own');
-  const own = player.goals.filter(goal => goal.type === 'own');
+/** Marcas de un jugador: goles arriba a la derecha, tarjeta a la izquierda, cambio abajo. */
+function Marks({ man }: { man: Man }) {
+  const goals = man.goals.filter(goal => goal.type !== 'own');
+  const own = man.goals.filter(goal => goal.type === 'own');
+  const sentOff = man.cards.some(card => card.color !== 'yellow');
   return <>
     {goals.length > 0 && <span className={`${styles.mark} ${styles.markGoal}`} title={goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')}>
-      <Ball size={compact ? 16 : 18} />{goals.length > 1 && <small>×{goals.length}</small>}
+      <Ball size={14} />{goals.length > 1 && <small>{goals.length}</small>}
     </span>}
-    {own.length > 0 && <span className={`${styles.mark} ${styles.markOwn}`} title={`Gol en propia puerta ${own.map(goal => minuteText(goal.minute)).join(', ')}`}><Ball size={compact ? 13 : 15} /><small>pp</small></span>}
-    {player.cards.length > 0 && <span className={`${styles.mark} ${styles.markCard}`} title={player.cards.map(card => `${cardLabel[card.color]} ${minuteText(card.minute)}`).join(', ')}>
-      <Card color={player.cards.some(card => card.color === 'second-yellow') ? 'second-yellow' : player.cards.some(card => card.color === 'red') ? 'red' : 'yellow'} />
+    {own.length > 0 && <span className={`${styles.mark} ${styles.markOwn}`} title={`Gol en propia puerta ${own.map(goal => minuteText(goal.minute)).join(', ')}`}><Ball size={14} /><small>pp</small></span>}
+    {man.cards.length > 0 && <span className={`${styles.mark} ${styles.markCard}`} title={man.cards.map(card => `${cardLabel[card.color]} ${minuteText(card.minute)}`).join(', ')}>
+      <CardIcon color={man.cards.some(card => card.color === 'second-yellow') ? 'second-yellow' : sentOff ? 'red' : 'yellow'} />
     </span>}
-    {player.starter && player.out !== undefined && !player.cards.some(card => card.color !== 'yellow') && <span className={`${styles.mark} ${styles.markOut}`} title={`Sustituido ${minuteText(player.out)}`}>
-      <ArrowDown size={11} strokeWidth={3} aria-hidden />{minuteText(player.out)}
+    {man.starter && man.out !== undefined && !sentOff && <span className={`${styles.mark} ${styles.markOut}`} title={`Sustituido ${minuteText(man.out)}`}>
+      <ArrowDown size={10} strokeWidth={3} aria-hidden />{minuteText(man.out)}
     </span>}
   </>;
 }
 
-function PitchPlayer({ player, keeper = false }: { player: LineupPlayer; keeper?: boolean }) {
-  return <li className={styles.spot}>
-    <Link href={playerUrl(player.playerId)} className={styles.spotLink}>
-      <span className={`${styles.shirt} ${keeper ? styles.keeper : ''}`}>{player.number ?? '–'}<Marks player={player} compact /></span>
-      <span className={styles.spotName}>{player.short}</span>
-    </Link>
-  </li>;
+function Spot({ man, club, keeper }: { man: Man; club: boolean; keeper: boolean }) {
+  const body = <>
+    <span className={`${styles.shirt} ${club ? styles.shirtClub : styles.shirtRival} ${keeper ? styles.keeper : ''}`}>{man.number ?? '–'}<Marks man={man} /></span>
+    {man.short && <span className={styles.spotName}>{man.short}</span>}
+  </>;
+  return <li className={styles.spot}>{man.href ? <Link href={man.href} className={styles.spotLink}>{body}</Link> : <span className={styles.spotLink} aria-label={`Dorsal ${man.number ?? ''}`}>{body}</span>}</li>;
 }
 
-/** Once inicial sobre el campo: portero abajo y líneas hacia el ataque. */
-export function Pitch({ lineup }: { lineup: MatchLineup }) {
-  const { keeper, lines, shape } = formation(lineup.players.filter(player => player.starter));
+function Half({ side, where }: { side: Side; where: 'home' | 'away' }) {
+  const { keeper, lines } = formation(side.men.filter(man => man.starter));
+  if (!keeper) return <div className={`${styles.half} ${styles[where]} ${styles.halfEmpty}`}><p>Alineación de {side.name} pendiente del acta</p></div>;
+  return <ol className={`${styles.half} ${styles[where]}`}>
+    <li><ul className={styles.line}><Spot man={keeper} club={side.club} keeper /></ul></li>
+    {lines.map((line, index) => <li key={index}><ul className={styles.line}>{line.map(man => <Spot key={man.key} man={man} club={side.club} keeper={false} />)}</ul></li>)}
+  </ol>;
+}
+
+/** Los dos onces sobre el mismo campo: local a la izquierda (arriba en móvil), visitante enfrente. */
+export function Pitch({ home, away }: { home: Side; away: Side }) {
+  const shape = (side: Side) => formation(side.men.filter(man => man.starter)).shape;
+  const head = (side: Side) => <div className={styles.pitchTeam}>
+    <Crest name={side.name} club={side.club} size={26} />
+    <strong>{side.name}</strong>
+    {shape(side) && <span>{shape(side)}</span>}
+  </div>;
   return <figure className={styles.pitchWrap}>
-    <div className={styles.pitch} role="group" aria-label={`Once inicial${shape ? `, disposición ${shape}` : ''}`}>
-      <svg className={styles.lines} viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden>
-        <rect x="1.5" y="1.5" width="65" height="97" />
-        <line x1="1.5" y1="50" x2="66.5" y2="50" />
-        <circle cx="34" cy="50" r="9" />
-        <rect x="14" y="1.5" width="40" height="16" /><rect x="25" y="1.5" width="18" height="6" />
-        <rect x="14" y="82.5" width="40" height="16" /><rect x="25" y="92.5" width="18" height="6" />
+    <div className={styles.pitchHead}>{head(home)}{head(away)}</div>
+    <div className={styles.pitch} role="group" aria-label="Alineaciones">
+      <svg className={`${styles.lines} ${styles.linesWide}`} viewBox="0 0 105 68" preserveAspectRatio="none" aria-hidden>
+        <rect x="1" y="1" width="103" height="66" /><line x1="52.5" y1="1" x2="52.5" y2="67" /><circle cx="52.5" cy="34" r="9.15" />
+        <rect x="1" y="13.8" width="16.5" height="40.3" /><rect x="1" y="24.8" width="5.5" height="18.3" />
+        <rect x="87.5" y="13.8" width="16.5" height="40.3" /><rect x="98.5" y="24.8" width="5.5" height="18.3" />
       </svg>
-      <ol className={styles.rows}>
-        {[...lines].reverse().map((line, index) => <li key={index}><ul className={styles.line}>{line.map(player => <PitchPlayer key={player.playerId} player={player} />)}</ul></li>)}
-        {keeper && <li><ul className={styles.line}><PitchPlayer player={keeper} keeper /></ul></li>}
-      </ol>
+      <svg className={`${styles.lines} ${styles.linesTall}`} viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden>
+        <rect x="1" y="1" width="66" height="103" /><line x1="1" y1="52.5" x2="67" y2="52.5" /><circle cx="34" cy="52.5" r="9.15" />
+        <rect x="13.8" y="1" width="40.3" height="16.5" /><rect x="24.8" y="1" width="18.3" height="5.5" />
+        <rect x="13.8" y="87.5" width="40.3" height="16.5" /><rect x="24.8" y="98.5" width="18.3" height="5.5" />
+      </svg>
+      <Half side={home} where="home" />
+      <Half side={away} where="away" />
     </div>
-    {shape && <figcaption>Disposición orientativa {shape} según dorsales: la federación no publica las posiciones.</figcaption>}
+    <figcaption>Disposición orientativa por dorsales: el acta no publica posiciones. Del rival solo se muestran los dorsales.</figcaption>
   </figure>;
 }
 
-/** Suplentes: quién entró, por quién y en qué minuto. */
-export function Bench({ lineup }: { lineup: MatchLineup }) {
-  const byId = new Map(lineup.players.map(player => [player.playerId, player]));
-  const bench = lineup.players.filter(player => !player.starter).sort((a, b) => (a.in === undefined ? 1 : 0) - (b.in === undefined ? 1 : 0) || (a.in ?? 999) - (b.in ?? 999) || (a.number ?? 99) - (b.number ?? 99));
-  if (!bench.length) return <p className={styles.empty}>Sin suplentes en el acta.</p>;
-  const detailed = isDetailed(lineup);
-  return <ul className={styles.bench}>{bench.map(player => {
-    const sub = lineup.subs.find(item => item.inId === player.playerId);
-    const out = sub ? byId.get(sub.outId) : undefined;
-    return <li key={player.playerId} className={detailed && player.in === undefined ? styles.unused : undefined}>
-      <span className={styles.benchNum}>{player.number ?? '–'}</span>
-      <span className={styles.benchMain}>
-        <Link href={playerUrl(player.playerId)}>{player.name}</Link>
-        <small>{sub ? <><ArrowUp size={11} strokeWidth={3} className={styles.inIcon} aria-hidden /> {minuteText(sub.minute) || 'Entró'}{out ? ` por ${out.short}` : ''}</> : detailed ? 'No jugó' : 'Suplente'}</small>
-      </span>
-      <span className={styles.benchMarks}><Marks player={player} compact /></span>
-    </li>;
-  })}</ul>;
+export type BenchSub = { minute: number | null; inKey: string; outLabel?: string };
+
+/** Suplentes de un equipo: quién entró, cuándo y por quién. */
+function BenchList({ side, subs }: { side: Side; subs: BenchSub[] }) {
+  const bench = side.men.filter(man => !man.starter).sort((a, b) => (a.in === undefined ? 1 : 0) - (b.in === undefined ? 1 : 0) || (a.in ?? 999) - (b.in ?? 999) || (a.number ?? 99) - (b.number ?? 99));
+  const detailed = subs.length > 0;
+  return <div className={styles.benchCol}>
+    <h3><Crest name={side.name} club={side.club} size={20} /> {side.name}</h3>
+    {!bench.length ? <p className={styles.empty}>{side.men.length ? 'Sin suplentes.' : 'Pendiente del acta.'}</p> : <ul className={styles.bench}>{bench.map(man => {
+      const sub = subs.find(item => item.inKey === man.key);
+      return <li key={man.key} className={detailed && man.in === undefined ? styles.unused : undefined}>
+        <span className={`${styles.benchNum} ${side.club ? styles.benchClub : ''}`}>{man.number ?? '–'}</span>
+        <span className={styles.benchMain}>
+          {man.href ? <Link href={man.href}>{man.name}</Link> : <span>Dorsal {man.number ?? '–'}</span>}
+          {sub ? <small><ArrowUp size={11} strokeWidth={3} className={styles.inIcon} aria-hidden />{minuteText(sub.minute) || 'Entró'}{sub.outLabel ? ` por ${sub.outLabel}` : ''}</small> : <small>{detailed ? 'No jugó' : 'Suplente'}</small>}
+        </span>
+        <span className={styles.benchMarks}><Marks man={{ ...man, out: undefined }} /></span>
+      </li>;
+    })}</ul>}
+  </div>;
+}
+
+export function Benches({ home, away, homeSubs, awaySubs }: { home: Side; away: Side; homeSubs: BenchSub[]; awaySubs: BenchSub[] }) {
+  return <div className={styles.benches}><BenchList side={home} subs={homeSubs} /><BenchList side={away} subs={awaySubs} /></div>;
+}
+
+function EventBody({ event }: { event: TimelineEvent }) {
+  const who = event.href ? <Link href={event.href}>{event.who}</Link> : <span>{event.who}</span>;
+  if (event.kind === 'goal') return <><b className={styles.evGoalTitle}>{event.goal === 'penalty' ? 'Gol de penalti' : event.goal === 'own' ? 'Gol en propia puerta' : 'Gol'}</b>{who}</>;
+  if (event.kind === 'card') return <><b>{cardLabel[event.card!]}</b>{who}</>;
+  return <><b>Cambio</b><span className={styles.subIn}><ArrowUp size={11} strokeWidth={3} aria-hidden />{who}</span><span className={styles.subOut}><ArrowDown size={11} strokeWidth={3} aria-hidden />{event.outWho}</span></>;
 }
 
 function EventIcon({ event }: { event: TimelineEvent }) {
-  if (event.kind === 'goal') return <span className={`${styles.evIcon} ${event.type === 'own' ? styles.evOwn : styles.evGoal}`}><Ball size={16} /></span>;
-  if (event.kind === 'card') return <span className={styles.evIcon}><Card color={event.color} /></span>;
+  if (event.kind === 'goal') return <span className={`${styles.evIcon} ${event.goal === 'own' ? styles.evOwn : styles.evGoal}`}><Ball size={17} /></span>;
+  if (event.kind === 'card') return <span className={styles.evIcon}><CardIcon color={event.card!} /></span>;
   return <span className={`${styles.evIcon} ${styles.evSub}`}><ArrowUp size={12} strokeWidth={3} aria-hidden /><ArrowDown size={12} strokeWidth={3} aria-hidden /></span>;
 }
 
-function EventText({ event }: { event: TimelineEvent }) {
-  if (event.kind === 'goal') return <><b>{event.type === 'own' ? 'Gol en propia puerta' : event.type === 'penalty' ? '¡Gol de penalti!' : '¡Gol!'}</b><span><Link href={playerUrl(event.player.playerId)}>{event.player.name}</Link></span></>;
-  if (event.kind === 'card') return <><b>{cardLabel[event.color]}</b><span><Link href={playerUrl(event.player.playerId)}>{event.player.name}</Link></span></>;
-  return <><b>Cambio</b><span className={styles.subLine}>
-    <span className={styles.subIn}><ArrowUp size={11} strokeWidth={3} aria-hidden /> <Link href={playerUrl(event.player.playerId)}>{event.player.name}</Link></span>
-    <span className={styles.subOut}><ArrowDown size={11} strokeWidth={3} aria-hidden /> {event.out.name}</span>
-  </span></>;
-}
-
-/** Cronología: el partido minuto a minuto, con el Retuerto en su lado del campo. */
+/** Cronología: local a la izquierda, visitante a la derecha, con el marcador tras cada gol. */
 export function Timeline({ match, events, halfAt }: { match: Match; events: TimelineEvent[]; halfAt: number }) {
-  if (!events.length) return <p className={styles.empty}>El acta no recoge goles, tarjetas ni cambios del Retuerto en este partido.</p>;
-  const side = match.clubSide === 'home' ? styles.left : styles.right;
-  const firstHalf = events.filter(event => event.minute !== null && event.minute <= halfAt);
-  const rest = events.filter(event => !firstHalf.includes(event));
-  const item = (event: TimelineEvent, index: number) => <li key={index} className={`${styles.event} ${side} ${styles[`ev_${event.kind}`]}`}>
+  if (!events.length) return <p className={styles.empty}>El acta no recoge goles, tarjetas ni cambios de este partido.</p>;
+  const first = events.filter(event => event.minute !== null && event.minute <= halfAt);
+  const second = events.filter(event => !first.includes(event));
+  const scoreAt = (list: TimelineEvent[]) => [...list].reverse().find(event => event.score)?.score;
+  const half = scoreAt(first) ?? (second.some(event => event.score) ? [0, 0] : undefined);
+  const item = (event: TimelineEvent, index: number) => <li key={index} className={`${styles.event} ${styles[event.side]} ${event.kind === 'goal' ? styles.isGoal : ''}`}>
     <span className={styles.evMinute}>{minuteText(event.minute) || '–'}</span>
     <EventIcon event={event} />
-    <span className={styles.evText}><EventText event={event} /></span>
+    <span className={styles.evText}><EventBody event={event} /></span>
+    {event.score && <span className={styles.evScore}>{event.score[0]}-{event.score[1]}</span>}
   </li>;
   return <ol className={styles.timeline}>
     <li className={styles.marker}><span>Inicio</span></li>
-    {firstHalf.map(item)}
-    <li className={styles.marker}><span>Descanso</span></li>
-    {rest.map(item)}
+    {first.map(item)}
+    <li className={styles.marker}><span>Descanso{half ? ` · ${half[0]}-${half[1]}` : ''}</span></li>
+    {second.map(item)}
     <li className={styles.marker}><span>Final{match.score ? ` · ${match.score.home}-${match.score.away}` : ''}</span></li>
   </ol>;
 }
 
-/** Cifras del partido en tarjetas. */
-export function MatchFacts({ match, lineup }: { match: Match; lineup: MatchLineup }) {
-  const n = matchNumbers(match, lineup);
-  const detailed = isDetailed(lineup);
-  const facts: { label: string; value: number | string; note?: string; tone?: 'good' | 'warn' | 'bad' }[] = [
-    { label: 'Goles', value: n.scored, note: [n.penalties ? `${n.penalties} de penalti` : '', n.unassigned ? (n.unassigned === n.scored ? 'El acta no detalla goleadores' : `${n.unassigned} sin goleador en el acta`) : ''].filter(Boolean).join(' · ') || (n.scorers ? `${n.scorers} goleador${n.scorers > 1 ? 'es' : ''}` : undefined), tone: 'good' },
-    { label: 'Goles desde el banquillo', value: n.benchGoals },
-    { label: 'Amarillas', value: n.yellow, tone: n.yellow ? 'warn' : undefined },
-    { label: 'Rojas', value: n.red, tone: n.red ? 'bad' : undefined },
-    { label: 'Cambios', value: n.subs },
-    detailed
-      ? { label: 'Jugadores utilizados', value: `${n.used}/${n.called}`, note: `${n.starters} titulares` }
-      : { label: 'Convocados', value: n.called, note: `${n.starters} titulares` },
-  ];
-  return <dl className={styles.facts}>{facts.map(fact => <div key={fact.label} className={fact.tone ? styles[fact.tone] : undefined}>
-    <dt>{fact.label}</dt><dd>{fact.value}</dd>{fact.note && <small>{fact.note}</small>}
-  </div>)}</dl>;
+/** Comparativa local / visitante en barras enfrentadas. */
+export function Compare({ rows }: { rows: { label: string; home: number; away: number; hide?: boolean }[] }) {
+  return <ul className={styles.compare}>{rows.filter(row => !row.hide).map(row => {
+    const total = row.home + row.away;
+    const lead = row.home === row.away ? '' : row.home > row.away ? 'home' : 'away';
+    return <li key={row.label}>
+      <div className={styles.compareHead}><b className={lead === 'home' ? styles.lead : ''}>{row.home}</b><span>{row.label}</span><b className={lead === 'away' ? styles.lead : ''}>{row.away}</b></div>
+      <div className={styles.compareBars}>
+        <span><i style={{ width: `${total ? (row.home / total) * 100 : 0}%` }} className={lead === 'home' ? styles.lead : ''} /></span>
+        <span><i style={{ width: `${total ? (row.away / total) * 100 : 0}%` }} className={lead === 'away' ? styles.lead : ''} /></span>
+      </div>
+    </li>;
+  })}</ul>;
 }
 
-/** Leyenda de iconos para el campo y la cronología. */
+/** Leyenda de iconos. */
 export function Legend() {
   return <ul className={styles.legend} aria-label="Leyenda">
     <li><Ball size={13} /> Gol</li>

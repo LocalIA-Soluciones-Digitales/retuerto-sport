@@ -6,6 +6,7 @@ import type { Category, Match, Team } from '../lib/models';
 import { byDate } from '../lib/schedule';
 import { formLabel, resultFor } from '../lib/stats';
 import { compareTeams } from '../lib/team-order';
+import { matchUrl } from '../lib/match-detail';
 import { Crest } from './players';
 import styles from './match-tile.module.css';
 
@@ -34,7 +35,7 @@ export function MatchRow({ match, team }: { match: Match; team?: Team }) {
       <small>Jornada {match.round}</small>
     </span>
     {side(match.home, match.clubSide === 'home', true)}
-    <span className={styles.center}><Center match={match} /></span>
+    <Link href={matchUrl(match)} className={styles.center} aria-label={`Ficha del partido ${match.home} - ${match.away}`}><Center match={match} /></Link>
     {side(match.away, match.clubSide === 'away', false)}
     <span className={styles.where}>
       {match.clubSide === 'home'
