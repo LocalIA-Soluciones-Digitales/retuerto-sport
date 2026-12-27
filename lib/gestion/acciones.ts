@@ -94,6 +94,28 @@ export async function entrarConContrasena(_: unknown, form: FormData): Promise<{
   redirect(destinoSeguro(form.get('next')) || '/gestion');
 }
 
+export async function cambiarContrasena(_: unknown, form: FormData): Promise<{ ok: boolean; mensaje: string }> {
+  if (PGLITE_ACTIVO) return { ok: false, mensaje: 'En el backend local no hay contraseñas.' };
+  const actual = String(form.get('actual') ?? '');
+  const nueva = String(form.get('nueva') ?? '');
+  const repetir = String(form.get('repetir') ?? '');
+  if (!actual || !nueva) return { ok: false, mensaje: 'Rellena la contraseña actual y la nueva.' };
+  if (nueva.length < 8) return { ok: false, mensaje: 'La nueva contraseña debe tener al menos 8 caracteres.' };
+  if (nueva !== repetir) return { ok: false, mensaje: 'Las dos contraseñas nuevas no coinciden.' };
+  if (nueva === actual) return { ok: false, mensaje: 'La nueva contraseña tiene que ser distinta de la actual.' };
+  const supabase = await supabaseUsuario();
+  if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado.' };
+  const { data } = await supabase.auth.getUser();
+  const email = data.user?.email;
+  if (!email) return { ok: false, mensaje: 'Tu sesión ha caducado. Vuelve a entrar.' };
+  // Se comprueba la contraseña actual antes de cambiarla (una sesión abierta no basta).
+  const { error: errorActual } = await supabase.auth.signInWithPassword({ email, password: actual });
+  if (errorActual) return { ok: false, mensaje: errorActual.status === 429 ? 'Demasiados intentos seguidos. Espera un minuto.' : 'La contraseña actual no es correcta.' };
+  const { error } = await supabase.auth.updateUser({ password: nueva });
+  if (error) return { ok: false, mensaje: error.code === 'weak_password' ? 'Esa contraseña es demasiado débil. Prueba con una más larga.' : 'No se ha podido cambiar la contraseña. Inténtalo de nuevo.' };
+  return { ok: true, mensaje: 'Contraseña cambiada. La próxima vez entra con la nueva.' };
+}
+
 export async function salir() {
   if (PGLITE_ACTIVO) (await cookies()).delete(COOKIE_PERFIL);
   else await (await supabaseUsuario())?.auth.signOut();
