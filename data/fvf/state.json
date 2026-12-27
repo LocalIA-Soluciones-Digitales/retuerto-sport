@@ -12237,6 +12237,374 @@
   ]
  },
  "sheets": {
+  "10096856": {
+   "actaId": "10096856",
+   "teamCode": "25072043",
+   "players": [
+    {
+     "number": 1,
+     "name": "GONZALEZ JUSTEL, AIMAR",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GARCIA VARAS, IAN",
+     "starter": true
+    },
+    {
+     "number": 3,
+     "name": "IGLESIAS DOBARAN, AIMAR",
+     "starter": true
+    },
+    {
+     "number": 4,
+     "name": "RODRIGUEZ LLORENTE, IZAN",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "GONZALEZ BUGALLO, IBAI",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "VICARIO DE ORBE, BEÑAT",
+     "starter": true
+    },
+    {
+     "number": 10,
+     "name": "MARTINEZ ARCONADA, AMETS",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "ALVAREZ BILBAO, IZEI",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "LUZEÑO EZQUERRO, NICOLAS",
+     "starter": true
+    },
+    {
+     "number": 14,
+     "name": "CANALES HUERTA, IBAI",
+     "starter": true
+    },
+    {
+     "number": 15,
+     "name": "GABRIEL GALLEGO, JOSE",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "BERNALDO HERNANDEZ, MARCO",
+     "starter": false
+    },
+    {
+     "number": 7,
+     "name": "CENIZO GUZMAN, JOAQUIN",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "DIEZ FERNANDEZ, KENNETH",
+     "starter": false
+    },
+    {
+     "number": 13,
+     "name": "RUIZ MARTIN, IORITZ",
+     "starter": false
+    },
+    {
+     "number": 18,
+     "name": "PEREZ FERNANDEZ , MIKEL",
+     "starter": false
+    },
+    {
+     "number": 19,
+     "name": "MOREIRAS NIKOKAEVA , DANIEL",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [
+    {
+     "name": "DIEZ FERNANDEZ, KENNETH",
+     "minute": 50,
+     "color": "yellow"
+    }
+   ],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 20,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 8,
+      "type": "normal"
+     },
+     {
+      "minute": 11,
+      "type": "normal"
+     },
+     {
+      "minute": 24,
+      "type": "normal"
+     },
+     {
+      "minute": 60,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10096860": {
+   "actaId": "10096860",
+   "teamCode": "25072043",
+   "players": [
+    {
+     "number": 13,
+     "name": "RUIZ MARTIN, IORITZ",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GARCIA VARAS, IAN",
+     "starter": true
+    },
+    {
+     "number": 3,
+     "name": "IGLESIAS DOBARAN, AIMAR",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "CENIZO GUZMAN, JOAQUIN",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "VICARIO DE ORBE, BEÑAT",
+     "starter": true
+    },
+    {
+     "number": 9,
+     "name": "DIEZ FERNANDEZ, KENNETH",
+     "starter": true
+    },
+    {
+     "number": 10,
+     "name": "MARTINEZ ARCONADA, AMETS",
+     "starter": true
+    },
+    {
+     "number": 14,
+     "name": "CANALES HUERTA, IBAI",
+     "starter": true
+    },
+    {
+     "number": 15,
+     "name": "GABRIEL GALLEGO, JOSE",
+     "starter": true
+    },
+    {
+     "number": 18,
+     "name": "PEREZ FERNANDEZ , MIKEL",
+     "starter": true
+    },
+    {
+     "number": 19,
+     "name": "MOREIRAS NIKOKAEVA , DANIEL",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "GONZALEZ JUSTEL, AIMAR",
+     "starter": false
+    },
+    {
+     "number": 4,
+     "name": "RODRIGUEZ LLORENTE, IZAN",
+     "starter": false
+    },
+    {
+     "number": 5,
+     "name": "GONZALEZ BUGALLO, IBAI",
+     "starter": false
+    },
+    {
+     "number": 6,
+     "name": "BERNALDO HERNANDEZ, MARCO",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "ALVAREZ BILBAO, IZEI",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [
+     {
+      "number": 16,
+      "minute": 16,
+      "color": "yellow"
+     },
+     {
+      "number": 7,
+      "minute": 28,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "minute": 11,
+      "type": "normal"
+     },
+     {
+      "minute": 30,
+      "type": "normal"
+     },
+     {
+      "minute": 35,
+      "type": "normal"
+     }
+    ]
+   }
+  },
   "10096865": {
    "actaId": "10096865",
    "teamCode": "25072043",
@@ -12340,7 +12708,103 @@
      "color": "red"
     }
    ],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 11,
+      "type": "normal"
+     },
+     {
+      "minute": 17,
+      "type": "normal"
+     },
+     {
+      "minute": 33,
+      "type": "normal"
+     },
+     {
+      "minute": 52,
+      "type": "normal"
+     },
+     {
+      "minute": 64,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10096869": {
    "actaId": "10096869",
@@ -12429,7 +12893,95 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 2,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 7,
+      "type": "normal"
+     },
+     {
+      "minute": 8,
+      "type": "normal"
+     },
+     {
+      "minute": 16,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10096873": {
    "actaId": "10096873",
@@ -12513,7 +13065,91 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 2,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 4,
+      "type": "normal"
+     },
+     {
+      "minute": 36,
+      "type": "normal"
+     },
+     {
+      "minute": 37,
+      "type": "normal"
+     },
+     {
+      "minute": 52,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10096876": {
    "actaId": "10096876",
@@ -12602,7 +13238,91 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 21,
+      "starter": true
+     },
+     {
+      "number": 25,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 40,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10096879": {
    "actaId": "10096879",
@@ -12702,7 +13422,103 @@
      "color": "yellow"
     }
    ],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 22,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 5,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 31,
+      "type": "normal"
+     },
+     {
+      "minute": 60,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10103276": {
    "actaId": "10103276",
@@ -12756,7 +13572,99 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": false
+     },
+     {
+      "number": 5,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 3,
+      "type": "normal"
+     },
+     {
+      "minute": 4,
+      "type": "normal"
+     },
+     {
+      "minute": 5,
+      "type": "normal"
+     },
+     {
+      "minute": 16,
+      "type": "normal"
+     },
+     {
+      "minute": 34,
+      "type": "normal"
+     },
+     {
+      "minute": 38,
+      "type": "normal"
+     },
+     {
+      "minute": 51,
+      "type": "normal"
+     },
+     {
+      "minute": 59,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10103281": {
    "actaId": "10103281",
@@ -12805,7 +13713,95 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 3,
+      "type": "normal"
+     },
+     {
+      "minute": 7,
+      "type": "normal"
+     },
+     {
+      "minute": 8,
+      "type": "normal"
+     },
+     {
+      "minute": 9,
+      "type": "normal"
+     },
+     {
+      "minute": 10,
+      "type": "normal"
+     },
+     {
+      "minute": 11,
+      "type": "normal"
+     },
+     {
+      "minute": 12,
+      "type": "normal"
+     },
+     {
+      "minute": 13,
+      "type": "normal"
+     },
+     {
+      "minute": 15,
+      "type": "normal"
+     },
+     {
+      "minute": 16,
+      "type": "normal"
+     },
+     {
+      "minute": 19,
+      "type": "normal"
+     },
+     {
+      "minute": 20,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10103285": {
    "actaId": "10103285",
@@ -12874,7 +13870,83 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 23,
+      "starter": true
+     },
+     {
+      "number": 24,
+      "starter": true
+     },
+     {
+      "number": 26,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     },
+     {
+      "number": 20,
+      "starter": false
+     },
+     {
+      "number": 22,
+      "starter": false
+     },
+     {
+      "number": 27,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 36,
+      "type": "normal"
+     },
+     {
+      "minute": 40,
+      "type": "normal"
+     },
+     {
+      "minute": 45,
+      "type": "normal"
+     },
+     {
+      "minute": 49,
+      "type": "penalty"
+     }
+    ]
+   }
   },
   "10103290": {
    "actaId": "10103290",
@@ -12933,7 +14005,107 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 1,
+      "type": "normal"
+     },
+     {
+      "minute": 2,
+      "type": "normal"
+     },
+     {
+      "minute": 15,
+      "type": "normal"
+     },
+     {
+      "minute": 18,
+      "type": "normal"
+     },
+     {
+      "minute": 19,
+      "type": "normal"
+     },
+     {
+      "minute": 25,
+      "type": "normal"
+     },
+     {
+      "minute": 27,
+      "type": "normal"
+     },
+     {
+      "minute": 30,
+      "type": "normal"
+     },
+     {
+      "minute": 30,
+      "type": "normal"
+     },
+     {
+      "minute": 33,
+      "type": "normal"
+     },
+     {
+      "minute": 37,
+      "type": "normal"
+     },
+     {
+      "minute": 41,
+      "type": "normal"
+     },
+     {
+      "minute": 54,
+      "type": "normal"
+     },
+     {
+      "minute": 57,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10103294": {
    "actaId": "10103294",
@@ -13130,7 +14302,119 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": false
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 7,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 18,
+      "type": "normal"
+     },
+     {
+      "minute": 23,
+      "type": "normal"
+     },
+     {
+      "minute": 25,
+      "type": "normal"
+     },
+     {
+      "minute": 26,
+      "type": "normal"
+     },
+     {
+      "minute": 38,
+      "type": "normal"
+     },
+     {
+      "minute": 40,
+      "type": "normal"
+     },
+     {
+      "minute": 44,
+      "type": "normal"
+     },
+     {
+      "minute": 47,
+      "type": "normal"
+     },
+     {
+      "minute": 50,
+      "type": "normal"
+     },
+     {
+      "minute": 55,
+      "type": "normal"
+     },
+     {
+      "minute": 56,
+      "type": "normal"
+     },
+     {
+      "minute": 60,
+      "type": "normal"
+     },
+     {
+      "minute": 60,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10106336": {
    "actaId": "10106336",
@@ -13199,7 +14483,62 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     },
+     {
+      "number": 21,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": []
+   }
   },
   "10106342": {
    "actaId": "10106342",
@@ -13268,7 +14607,91 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 1,
+      "type": "normal"
+     },
+     {
+      "minute": 9,
+      "type": "normal"
+     },
+     {
+      "minute": 21,
+      "type": "normal"
+     },
+     {
+      "minute": 33,
+      "type": "normal"
+     },
+     {
+      "minute": 39,
+      "type": "normal"
+     },
+     {
+      "minute": 49,
+      "type": "normal"
+     },
+     {
+      "minute": 51,
+      "type": "normal"
+     },
+     {
+      "minute": 59,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10106347": {
    "actaId": "10106347",
@@ -13327,7 +14750,79 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 3,
+      "type": "normal"
+     },
+     {
+      "minute": 8,
+      "type": "normal"
+     },
+     {
+      "minute": 11,
+      "type": "normal"
+     },
+     {
+      "minute": 19,
+      "type": "normal"
+     },
+     {
+      "minute": 23,
+      "type": "normal"
+     },
+     {
+      "minute": 25,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10106353": {
    "actaId": "10106353",
@@ -13391,7 +14886,91 @@
    ],
    "subs": [],
    "cards": [],
-   "goals": []
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 1,
+      "type": "normal"
+     },
+     {
+      "minute": 8,
+      "type": "normal"
+     },
+     {
+      "minute": 20,
+      "type": "normal"
+     },
+     {
+      "minute": 21,
+      "type": "normal"
+     },
+     {
+      "minute": 22,
+      "type": "normal"
+     },
+     {
+      "minute": 25,
+      "type": "normal"
+     },
+     {
+      "minute": 26,
+      "type": "normal"
+     }
+    ]
+   }
   },
   "10106358": {
    "actaId": "10106358",
@@ -15939,10 +17518,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T14:50:31.396Z",
+ "updatedAt": "2026-12-27T15:24:07.674Z",
  "health": {
-  "lastOk": "2026-12-27T14:50:31.396Z",
-  "failures": 1,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2026-12-27T15:24:07.674Z",
+  "failures": 0
  }
 }
