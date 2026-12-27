@@ -48,7 +48,15 @@ async function crear(): Promise<PGlite> {
   for (const f of readdirSync(raiz('migrations')).filter(x => x.endsWith('.sql')).sort()) await db.exec(leer('migrations', f));
   await db.exec(leer('seed', 'retuerto_tenant.sql'));
   await db.exec(leer('seed', 'retuerto_datos_iniciales.sql'));
-  await db.exec(leer('seed', 'dev_local.sql'));
+  if (process.env.RETUERTO_PGLITE_DATOS === 'demo') {
+    // Los datos de demostración de producción (demo_panel.sql); su staff no tiene
+    // usuario, así que se enlazan los perfiles locales de administración y fisio.
+    await db.exec(leer('seed', 'demo_panel.sql'));
+    await db.exec(`insert into retuerto.staff (user_id, email, nombre, roles) values ('${PERFILES_LOCALES[0].uid}', '${PERFILES_LOCALES[0].email}', 'Administración (pruebas)', '{admin}');
+      update retuerto.staff set user_id = '${PERFILES_LOCALES[6].uid}', email = '${PERFILES_LOCALES[6].email}' where email = 'fisio@demo.retuerto.local';`);
+  } else {
+    await db.exec(leer('seed', 'dev_local.sql'));
+  }
   console.warn('[pglite] Backend LOCAL en memoria activo (RETUERTO_PGLITE=1). Datos ficticios. No usar en producción.');
   return db;
 }

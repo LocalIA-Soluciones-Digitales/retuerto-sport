@@ -3,10 +3,10 @@
   .tabla thead { display: none; }
   .tabla, .tabla tbody { display: block; min-width: 0 !important; width: 100%; }
   .tabla tr {
-    display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 14px;
     border-bottom: 1px solid var(--line);
   }
-  .tabla td { display: block; padding: 0; border: 0; }
+  .tabla td { display: block; padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
   .tabla td:nth-child(1) { grid-column: 1; }
   .tabla td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; font-size: 14px; }
   .tabla td:nth-child(3) { grid-column: 1; grid-row: 3; }

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Check, Send, X } from 'lucide-react';
+import { Check, Search, Send, X } from 'lucide-react';
 import { accion, guardarRecurso } from '@/lib/gestion/acciones';
 import { diaMadrid, euros, fechaCorta } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
@@ -25,6 +25,7 @@ export function Pendientes({ cargos, familias, jugadores, puedeEscribir }: {
   const [soloVencidos, setSoloVencidos] = useState(false);
   const [abierto, setAbierto] = useState<{ cargo: CargoPendiente; modo: 'cobrar' | 'anular' } | null>(null);
   const [hecho, setHecho] = useState<string | null>(null);
+  const [limite, setLimite] = useState(50);
   const hoy = diaMadrid();
 
   const visibles = useMemo(() => {
@@ -37,15 +38,18 @@ export function Pendientes({ cargos, familias, jugadores, puedeEscribir }: {
 
   return <section className={ui.section}>
     <div className={ui.toolbar}>
-      <input className={ui.search} type="search" placeholder="Buscar familia, jugador o concepto" aria-label="Buscar cargos" value={buscar} onChange={e => setBuscar(e.target.value)} />
-      {vencidos > 0 && <label className={ui.check}><input type="checkbox" checked={soloVencidos} onChange={e => setSoloVencidos(e.target.checked)} /> Solo vencidos ({vencidos})</label>}
+      <label className={ui.search}>
+        <Search size={16} aria-hidden />
+        <input className={ui.input} type="search" placeholder="Buscar familia, jugador o concepto" aria-label="Buscar cargos" value={buscar} onChange={e => { setBuscar(e.target.value); setLimite(50); }} />
+      </label>
+      {vencidos > 0 && <label className={ui.check}><input type="checkbox" checked={soloVencidos} onChange={e => { setSoloVencidos(e.target.checked); setLimite(50); }} /> Solo vencidos ({vencidos})</label>}
       <span className={ui.small} style={{ marginLeft: 'auto' }}>{visibles.length} cargos · <strong>{euros(total)}</strong></span>
     </div>
     {hecho && <p className={`${ui.alert} ${ui.success}`} role="status">{hecho}</p>}
     {visibles.length === 0 ? <p className={ui.empty}>{cargos.length ? 'Nada coincide con la búsqueda.' : 'No hay nada pendiente de cobro.'}</p> :
       <div className={ui.tableWrap}><table className={`${ui.table} ${estilos.tabla}`} data-movil="propio">
         <thead><tr><th scope="col">Familia</th><th scope="col">Concepto</th><th scope="col">Vence</th><th scope="col" className={ui.num}>Importe</th>{puedeEscribir && <th scope="col"><span className="sr-only">Acciones</span></th>}</tr></thead>
-        <tbody>{visibles.map(c => {
+        <tbody>{visibles.slice(0, limite).map(c => {
           const vencido = !!c.vence && c.vence < hoy;
           return <tr key={c.id}>
             <td><span className={ui.strong}>{familias[c.familia_id] ?? '—'}</span>{c.jugador_id && jugadores[c.jugador_id] && <><br /><span className={ui.muted}>{jugadores[c.jugador_id]}</span></>}</td>
@@ -59,6 +63,9 @@ export function Pendientes({ cargos, familias, jugadores, puedeEscribir }: {
           </tr>;
         })}</tbody>
       </table></div>}
+    {visibles.length > limite && <button type="button" className={`${ui.btnSec} ${ui.more}`} onClick={() => setLimite(l => l + 50)}>
+      Mostrar {Math.min(50, visibles.length - limite)} más <span className={ui.count}>(quedan {visibles.length - limite})</span>
+    </button>}
     {abierto && <DialogoCargo {...abierto} familia={familias[abierto.cargo.familia_id] ?? ''} cerrar={() => setAbierto(null)}
       hecho={m => { setAbierto(null); setHecho(m); router.refresh(); }} />}
   </section>;

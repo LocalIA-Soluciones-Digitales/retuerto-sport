@@ -82,11 +82,11 @@ export default async function Inicio({ searchParams }: Props) {
   if (d?.economia) alertas.push({ estado: 'critico', valor: d.economia.vencido_centimos, texto: `${euros(d.economia.vencido_centimos)} en cuotas vencidas`, detalle: 'Cargos con la fecha de pago pasada', href: '/gestion/cobros?tab=familias' });
   if (d?.secretaria) {
     alertas.push({ estado: 'critico', valor: d.secretaria.certificados_caducados, texto: `${d.secretaria.certificados_caducados} certificados de delitos sexuales sin vigencia`, detalle: 'Staff y voluntariado que trabaja con menores', href: '/gestion/usuarios' });
-    alertas.push({ estado: 'critico', valor: d.secretaria.documentos_caducados, texto: `${d.secretaria.documentos_caducados} documentos caducados`, href: '/gestion/documentos' });
+    alertas.push({ estado: 'critico', valor: d.secretaria.documentos_caducados, texto: `${d.secretaria.documentos_caducados} ${d.secretaria.documentos_caducados === 1 ? 'documento caducado' : 'documentos caducados'}`, href: '/gestion/documentos' });
     alertas.push({ estado: 'aviso', valor: d.secretaria.documentos_por_caducar, texto: `${d.secretaria.documentos_por_caducar} documentos caducan en 30 días`, href: '/gestion/documentos' });
   }
-  if (d?.fisio) alertas.push({ estado: 'serio', valor: d.fisio.pendientes, texto: `${d.fisio.pendientes} citas de fisio por confirmar`, detalle: 'Pedidas por las familias desde Mi club', href: '/gestion/fisio' });
-  if (d?.tienda) alertas.push({ estado: 'serio', valor: d.tienda.por_preparar, texto: `${d.tienda.por_preparar} pedidos pagados por preparar`, href: '/gestion/tienda' });
+  if (d?.fisio) alertas.push({ estado: 'serio', valor: d.fisio.pendientes, texto: `${d.fisio.pendientes} ${d.fisio.pendientes === 1 ? 'cita' : 'citas'} de fisio por confirmar`, detalle: 'Pedidas por las familias desde Mi club', href: '/gestion/fisio' });
+  if (d?.tienda) alertas.push({ estado: 'serio', valor: d.tienda.por_preparar, texto: `${d.tienda.por_preparar} ${d.tienda.por_preparar === 1 ? 'pedido pagado' : 'pedidos pagados'} por preparar`, href: '/gestion/tienda' });
 
   // Instalaciones de hoy agrupadas por espacio.
   const espacios = new Map<string, { titulo: string; ini: number; fin: number; detalle?: string; mitad?: 0 | 1 | null }[]>();

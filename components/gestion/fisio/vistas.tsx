@@ -29,11 +29,13 @@ export function Resumen({ total, tipos, citas, periodo }: { total: Ocupacion; ti
   const porTipo = tipos.map(t => ({ ...t, n: citas.filter(c => c.tipo_id === t.id).length })).filter(t => t.n > 0);
   const sinTipo = citas.filter(c => !c.tipo_id || !tipos.some(t => t.id === c.tipo_id)).length;
   const libre = Math.max(0, total.disponible - total.ocupado);
+  const hechas = citas.filter(c => c.estado === 'realizada').length;
   return <div className={styles.resumen2} aria-label={`Resumen de ${periodo}`}>
     <div className={styles.tile}>
       <span className={styles.tileLabel}>Citas</span>
       <strong className={styles.tileValor}>{total.citas}</strong>
-      <span className={styles.tileNota}>{total.pendientes ? <span className={`${ui.badge} ${ui.aviso}`}><Hourglass size={12} aria-hidden />{total.pendientes} por confirmar</span> : 'Todas confirmadas'}</span>
+      <span className={styles.tileNota}>{total.pendientes ? <span className={`${ui.badge} ${ui.aviso}`}><Hourglass size={12} aria-hidden />{total.pendientes} por confirmar</span>
+        : !total.citas ? 'Sin citas' : hechas === total.citas ? 'Todas hechas' : hechas ? `${hechas} hechas · resto confirmadas` : 'Todas confirmadas'}</span>
     </div>
     <div className={`${styles.tile} ${styles.tileHero}`}>
       <span className={styles.tileLabel}>Ocupación</span>
