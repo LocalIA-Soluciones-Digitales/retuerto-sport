@@ -6,6 +6,7 @@ import { formLabel, formShort, goalsOf, resultFor } from '../lib/stats';
 import { matchUrl } from '../lib/match-detail';
 import { zoneFor, zoneLabels, type StandingZones } from '../lib/standing-zones';
 import { Crest } from './players';
+import { CountUp } from './live';
 import styles from './team-hub.module.css';
 
 export interface SwitcherGroup { id: string; name: string; teams: { id: string; name: string }[] }
@@ -86,8 +87,8 @@ export function FormCard({ position, points, goalsFor, goalsAgainst, last, gaps 
     <header className={styles.cardHead}><p className={styles.eyebrow}>Cómo va</p>{positionZone && <span className={styles.positionZone}>{positionZone}</span>}</header>
     <dl className={styles.figures}>
       <div><dt>Puesto</dt><dd>{position ? <>{position}<span className={styles.ord}>º</span></> : '–'}</dd></div>
-      <div><dt>Puntos</dt><dd>{points ?? '–'}</dd></div>
-      <div><dt>Goles</dt><dd>{goalsFor}<span className={styles.sep}>–</span>{goalsAgainst}</dd></div>
+      <div><dt>Puntos</dt><dd>{points !== undefined ? <CountUp value={points} /> : '–'}</dd></div>
+      <div><dt>Goles</dt><dd><CountUp value={goalsFor} /><span className={styles.sep}>–</span><CountUp value={goalsAgainst} /></dd></div>
     </dl>
     {gaps.length > 0 && <ul className={styles.gaps}>{gaps.map(gap => <li key={gap}>{gap}</li>)}</ul>}
     <p className={styles.eyebrowMuted}>Últimos partidos</p>

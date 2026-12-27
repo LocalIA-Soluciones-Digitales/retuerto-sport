@@ -191,9 +191,10 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
 
   const clubActive = ['/club', '/familias', '/anuncios'].some(isActive);
   const moreActive = MORE.some(item => !item.mobileOnly && isActive(item.href));
+  const mobileIndex = isActive('/') ? 0 : isActive('/partidos') ? 1 : isActive('/equipos') ? 2 : isActive('/servicios') ? 3 : MORE.some(item => isActive(item.href)) || isActive('/acceso') ? 4 : -1;
 
   return <nav className={styles.nav} aria-label="Navegación principal">
-    <ul className={styles.list}>
+    <ul className={styles.list} data-mobile-active={mobileIndex} style={{ "--nav-index": Math.max(0, mobileIndex) } as React.CSSProperties}>
       <li className={styles.mobileOnly}>
         <Link href="/" className={styles.link} aria-current={pathname === '/' ? 'page' : undefined}>
           <House className={styles.icon} size={20} aria-hidden /><span className={styles.labelShort}>Inicio</span>

@@ -328,3 +328,29 @@
 .previewLinkLabel { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 5px; padding-top: 10px; margin-top: 2px; border-top: 1px solid rgb(255 255 255 / .18); color: #fff; font-size: 12px; font-weight: 700; }
 .previewLink:hover .previewLinkLabel { text-decoration: underline; text-underline-offset: 3px; }
 .previewLink:focus-visible { outline: 2px solid var(--club, #b4102f); outline-offset: 3px; }
+
+/* Microinteracciones: el indicador se mueve en lugar de recrear la selección. */
+.lineTabs, .pillTabs { position: relative; isolation: isolate; }
+.lineTabs[data-indicator]::before, .pillTabs[data-indicator]::before {
+  content: ''; position: absolute; left: 0; width: var(--tab-width);
+  transform: translateX(var(--tab-start)); background: var(--club);
+  pointer-events: none; transition: transform 230ms cubic-bezier(.22,.75,.22,1), width 230ms cubic-bezier(.22,.75,.22,1);
+}
+.lineTabs[data-indicator]::before { bottom: 0; height: 2px; }
+.lineTabs[data-indicator] button[aria-selected=true] { border-bottom-color: transparent; }
+.pillTabs[data-indicator]::before { top: 3px; bottom: 3px; z-index: -1; border-radius: 999px !important; }
+.pillTabs[data-indicator] button[aria-selected=true] { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .tabPanel[data-enter]:not([hidden]) { animation: tabEnter 180ms ease-out both; }
+  @keyframes tabEnter { from { opacity: .76; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  .chip, .previewLink, .share { transition: transform 150ms ease, background 150ms ease; }
+  .chip:active, .previewLink:active, .share:active { transform: scale(.98); }
+  .row:active { background: color-mix(in srgb, var(--club) 8%, var(--surface)); }
+  .introActions :global(.star svg) { transition: transform 180ms ease; }
+  .introActions :global(.star:active svg) { transform: scale(.82); }
+  .introActions :global(.star[aria-pressed=true] svg) { animation: favoritePop 220ms ease-out; }
+  @keyframes favoritePop { 0% { transform: scale(.88); } 55% { transform: scale(1.13); } 100% { transform: scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lineTabs[data-indicator]::before, .pillTabs[data-indicator]::before { transition: none; }
+}
