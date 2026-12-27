@@ -41,7 +41,9 @@ export function Motion() {
       // alternan lectura y escritura, el navegador recalcula el layout en cada elemento.
       const fold = window.innerHeight * 0.9;
       const hidden = [...document.querySelectorAll<HTMLElement>(AUTO)].filter(element => {
-        if (seen.has(element)) return false;
+        if (seen.has(element) || element.classList.contains('revealed')) return false;
+        // Ya preparado por una pasada anterior (StrictMode o cambio de ruta): se vuelve a observar.
+        if (element.classList.contains('reveal')) { seen.add(element); observer.observe(element); return false; }
         seen.add(element);
         // Lo que ya está a la vista al cargar no se oculta para no provocar parpadeos.
         const rect = element.getBoundingClientRect();

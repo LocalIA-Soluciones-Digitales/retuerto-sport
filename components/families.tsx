@@ -23,7 +23,7 @@ export function Families({ rows, categories }: { rows: TeamRow[]; categories: Ca
     .map(category => ({ category, rows: rows.filter(row => row.team.categoryId === category.id) }))
     .filter(group => group.rows.length);
   return <div className={styles.page}>
-    <p className={styles.lead}>Todo lo que necesitas para seguir la temporada de tu hijo o hija: cuándo y dónde juega, cómo tener sus partidos en el móvil y con quién hablar en el club.</p>
+    <p className={styles.lead}>Todo lo que necesitas para seguir la temporada de tu hijo o hija: cuándo y dónde juega, cómo tener sus partidos en el móvil y con quién hablar en el club. Para pagos, lotería o citas con el fisio, entra en <Link href="/mi-club">Mi club</Link> con tu email.</p>
 
     <TeamJump teams={rows.map(row => row.team)} categories={categories} label="Busca su equipo" />
 

@@ -1,0 +1,94 @@
+# Gestión del club y portal de familias
+
+Además de la web pública, el proyecto incluye:
+
+- **`/gestion`**: panel interno del club, con un menú distinto para cada perfil.
+- **`/mi-club`**: portal de las familias (citas con fisio, lotería, pagos, tienda, eventos, avisos).
+- **`/acceso`**: entrada para los dos, con un enlace que llega por email (sin contraseñas).
+
+## Perfiles
+
+Una persona puede tener **varios roles** (por ejemplo, entrenador y lotería).
+
+| Rol | Qué gestiona |
+| --- | --- |
+| Administración | Todo, más usuarios, roles y ajustes. **No** ve datos de salud. |
+| Presidencia / Junta | Contabilidad (solo lectura), cobros, patrocinio, familias, registro de cambios |
+| Tesorería | Contabilidad, cobros y cuotas, domiciliaciones SEPA, lotería |
+| Secretaría | Familias y tutores, jugadores, documentación, avisos, voluntariado |
+| Coordinación deportiva | Equipos y cuerpo técnico, instalaciones, material, asistencia |
+| Entrenador/a | Solo **sus** equipos: plantilla (con «apto/lesionado»), asistencia, avisos a su equipo |
+| Fisioterapia | Agenda visual, horario, bloqueos, tipos de cita, lesiones y notas clínicas |
+| Lotería | Sorteos, talonarios entregados, ventas |
+| Tienda | Productos y pedidos de equipaciones |
+| Eventos y campus | Eventos, inscripciones, voluntariado y turnos |
+| Comunicación | Avisos |
+
+Las familias no tienen rol: entran con el email de un **tutor** (dado de alta por secretaría en *Familias y socios*).
+
+### Datos de salud (RGPD)
+
+Lesiones, notas clínicas y el motivo de las citas son **solo de fisioterapia**: ni Administración ni Presidencia
+los ven, y el registro de cambios no guarda su contenido. El cuerpo técnico solo ve el estado del jugador
+(apto, en recuperación o lesionado), que se actualiza solo con las lesiones.
+
+## Cómo está hecho
+
+- **Base de datos**: schema propio `retuerto` en el Supabase compartido de LocalIA, aislado de otros proyectos
+  (`supabase/migrations/20261226*`). Reversión completa en `supabase/rollback/`.
+- **Permisos en Postgres**, no solo en la interfaz: la tabla `retuerto.recursos` dice qué roles leen y escriben
+  cada tabla, y de ahí salen las políticas RLS. Las familias no leen tablas: usan las RPC `retuerto_portal_*`,
+  que filtran siempre por su familia. `anon` no tiene acceso a nada.
+- **Reglas que no dependen del navegador**: sin solapes en la agenda del fisio ni en las instalaciones (el campo
+  se reserva entero o por mitades), stock de lotería y tienda, precios calculados en la base de datos.
+- **Cobros**: todo lo que una familia debe es un *cargo* (cuota, lotería, tienda, evento, fisio). Al marcarlo
+  pagado (Stripe o tesorería a mano) se crea solo el ingreso en contabilidad y se confirma lo pagado; si se
+  deshace, el apunte desaparece.
+- **Pagos online** con Stripe Checkout: el importe sale de la base de datos y el pago solo se confirma por el
+  webhook (`/api/pagos/webhook`). Sin Stripe configurado, las familias ven las instrucciones para pagar en el club.
+- **Registro de cambios**: contabilidad, cobros, lotería, familias, jugadores, usuarios y citas quedan auditados.
+
+## Probar en local (sin Supabase)
+
+```bash
+npm run dev:local        # backend en memoria (PGlite) con datos ficticios
+```
+
+En `/acceso` aparece un selector de perfil (Administración, Tesorería, Fisioterapia, Entrenador, Familia…) para ver lo
+que ve cada persona. Los datos se pierden al reiniciar. **Nunca** se activa en Vercel.
+
+```bash
+npm test                 # incluye tests/gestion-db.test.ts: permisos por rol, datos de salud, portal, cobros…
+```
+
+## Puesta en marcha en producción
+
+1. **Migraciones** (en el Supabase compartido, con revisión previa): aplicar en orden
+   `supabase/migrations/20261226*.sql`, después `supabase/seed/retuerto_tenant.sql` y
+   `supabase/seed/retuerto_datos_iniciales.sql`. **No** aplicar `dev_local.sql` (datos ficticios).
+   Después, revisar los *advisors* de seguridad de Supabase.
+2. **Supabase Auth**:
+   - *Confirm email* activado (viene así por defecto): la vinculación de cuentas confía en el email.
+   - *URL Configuration → Redirect URLs*: añadir `https://<dominio>/auth/confirmar`.
+   - Opcional: personalizar el email del enlace mágico en castellano.
+3. **Primer administrador**: insertar su ficha a mano una vez (luego se gestionan desde *Usuarios y roles*):
+   ```sql
+   insert into retuerto.staff (email, nombre, roles) values ('persona@club.es', 'Nombre', '{admin}');
+   ```
+   Al entrar en `/acceso` con ese email, la cuenta se vincula sola.
+4. **Variables en Vercel**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`
+   y, para pagos online, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `SUPABASE_SERVICE_ROLE_KEY`
+   (ver `.env.example`).
+5. **Stripe**: webhook a `https://<dominio>/api/pagos/webhook` con `checkout.session.completed` y
+   `checkout.session.async_payment_succeeded`.
+6. Desde el panel: dar de alta al staff con sus roles, cargar familias y tutores, revisar cuentas, categorías y
+   presupuesto, poner el horario de fisio y crear las cuotas de la temporada.
+
+## Pendiente o a decidir con el club
+
+- **Lotería online**: comprobar con la administración de lotería y la normativa aplicable la venta de
+  participaciones por internet antes de activar «Venta en Mi club».
+- **Remesas SEPA**: los mandatos se guardan (solo tesorería ve el IBAN); falta generar el fichero XML de la remesa.
+- **Emails y avisos al móvil**: las familias ven sus notificaciones en «Mi club»; el envío por email o push está por hacer.
+- **Subida de documentos** (DNI, reconocimientos): hoy se registra el estado; adjuntar ficheros necesitaría Supabase Storage.
+- **Facturas/recibos** en PDF y **TicketBAI** para ventas de la tienda, si el club lo necesita.

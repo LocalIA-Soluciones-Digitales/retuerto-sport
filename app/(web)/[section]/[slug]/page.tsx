@@ -1,20 +1,20 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, GitCompareArrows } from 'lucide-react';
-import { FormBadges, Heading, MatchCard, MatchGrid, MatchList, ScorersTable, Standings, StatTiles } from '../../../components/content';
-import { Bars, Crest, Dorsal, LeaderCards, Roster, teamLeaders } from '../../../components/players';
-import { LeagueRounds } from '../../../components/league-rounds';
-import { Favorite } from '../../../components/preferences';
-import { BadgeList, CalendarButton, GoalsChart, PointsChart, ResultBar, SeasonStrip } from '../../../components/visual';
-import { badges, timeline } from '../../../lib/insights';
-import { getClubData } from '../../../lib/club';
-import { dateLabel } from '../../../lib/dates';
-import { categories as categoryInfo } from '../../../lib/fvf/teams';
-import type { ClubData, Team } from '../../../lib/models';
-import { appearanceRows, clubPlayers, derived, goalBuckets, playerUrl, type ClubPlayer } from '../../../lib/players';
-import { byDate, isFinished, isUpcoming, undated } from '../../../lib/schedule';
-import { pageMetadata } from '../../../lib/site';
-import { average, formLabel, goalsOf, resultFor, teamStats } from '../../../lib/stats';
+import { FormBadges, Heading, MatchCard, MatchGrid, MatchList, ScorersTable, Standings, StatTiles } from '../../../../components/content';
+import { Bars, Crest, Dorsal, LeaderCards, Roster, teamLeaders } from '../../../../components/players';
+import { LeagueRounds } from '../../../../components/league-rounds';
+import { Favorite } from '../../../../components/preferences';
+import { BadgeList, CalendarButton, GoalsChart, PointsChart, ResultBar, SeasonStrip } from '../../../../components/visual';
+import { badges, timeline } from '../../../../lib/insights';
+import { getClubData } from '../../../../lib/club';
+import { dateLabel } from '../../../../lib/dates';
+import { categories as categoryInfo } from '../../../../lib/fvf/teams';
+import type { ClubData, Team } from '../../../../lib/models';
+import { appearanceRows, clubPlayers, derived, goalBuckets, playerUrl, type ClubPlayer } from '../../../../lib/players';
+import { byDate, isFinished, isUpcoming, undated } from '../../../../lib/schedule';
+import { pageMetadata } from '../../../../lib/site';
+import { average, formLabel, goalsOf, resultFor, teamStats } from '../../../../lib/stats';
 
 export const revalidate = 3600;
 

@@ -1,0 +1,60 @@
+/* Gráficos de contabilidad. Colores por rol (ingresos = serie 1, gastos = serie 2),
+   validados en claro y en oscuro (paleta de referencia de la skill dataviz). */
+.viz {
+  --serie-1: #257de0;
+  --serie-2: #f47230;
+  --rejilla: color-mix(in srgb, var(--text) 9%, transparent);
+  --eje: var(--muted);
+  --referencia: var(--muted);
+  --critico: #c62828;
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+:global([data-theme=dark]) .viz { --serie-1: #338ced; --serie-2: #e76624; --critico: #ff6b6b; }
+@media (prefers-color-scheme: dark) {
+  :global([data-theme=system]) .viz { --serie-1: #338ced; --serie-2: #e76624; --critico: #ff6b6b; }
+}
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--text); }
+.leyenda li { display: inline-flex; align-items: center; gap: 7px; }
+.muestra { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.muestraRef { width: 16px; height: 0; border-top: 1.5px dashed var(--referencia); flex: none; }
+
+.scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.lienzo { position: relative; min-width: 560px; }
+.svg { width: 100%; height: auto; display: block; overflow: visible; }
+.svg text { fill: var(--eje); font-size: 11px; font-variant-numeric: tabular-nums; }
+.rejilla { stroke: var(--rejilla); stroke-width: 1; }
+.base { stroke: color-mix(in srgb, var(--text) 30%, transparent); stroke-width: 1; }
+.ingreso { fill: var(--serie-1); }
+.gasto { fill: var(--serie-2); }
+.zona { fill: transparent; cursor: default; }
+.zona:hover, .zona[data-activa] { fill: color-mix(in srgb, var(--text) 5%, transparent); }
+
+.tooltip {
+  position: absolute; z-index: 5; pointer-events: none; min-width: 170px;
+  padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+  box-shadow: var(--shadow-hover); font-size: 13px; display: grid; gap: 4px; transform: translateX(-50%);
+}
+.tooltip strong { font-size: 13px; }
+.tooltipFila { display: flex; align-items: center; gap: 7px; }
+.tooltipFila span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; padding-left: 12px; }
+
+/* Presupuesto por categoría: barra del real + marca discontinua del previsto */
+.cats { display: grid; gap: 14px; }
+.cat { display: grid; gap: 5px; }
+.catCab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
+.catCab span:last-child { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.pista { position: relative; height: 12px; }
+.relleno { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; min-width: 2px; }
+.rellenoIngreso { background: var(--serie-1); }
+.rellenoGasto { background: var(--serie-2); }
+.marca { position: absolute; top: -4px; bottom: -4px; border-left: 1.5px dashed var(--referencia); }
+.base0 { position: absolute; left: 0; top: -2px; bottom: -2px; border-left: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.superado { display: inline-flex; align-items: center; gap: 4px; color: var(--critico); font-weight: 700; font-size: 12px; }
+
+.tabla { margin-top: 4px; }
+.tabla summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--muted); }
+.tabla summary:hover { color: var(--text); }
+.tabla > div { margin-top: 10px; }
