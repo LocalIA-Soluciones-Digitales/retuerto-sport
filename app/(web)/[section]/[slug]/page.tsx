@@ -1,15 +1,18 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
-import { Heading, ScorersTable, StatTiles } from '../../../../components/content';
-import { FormCard, MatchRows, MiniStandings, NextMatchCard, StatGrid, TeamSwitcher } from '../../../../components/team-hub';
+import { Heading, StatTiles } from '../../../../components/content';
+import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
 import { TeamTabs } from '../../../../components/team-tabs';
+import { EvolutionChart, Gauge, GoalBars, HomeAway, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
+import ts from '../../../../components/team-stats.module.css';
+import { currentRun, evolution, records, sideSummary } from '../../../../lib/team-stats';
 import hub from '../../../../components/team-hub.module.css';
 import { switcherGroups } from '../../../../lib/team-rows';
 import { Bars, Crest, Dorsal, LeaderCards, Roster, teamLeaders } from '../../../../components/players';
 import { LeagueRounds } from '../../../../components/league-rounds';
 import { Favorite } from '../../../../components/preferences';
-import { BadgeList, GoalsChart, PointsChart, ResultBar, SeasonStrip } from '../../../../components/visual';
+import { BadgeList } from '../../../../components/visual';
 import { badges, timeline } from '../../../../lib/insights';
 import { getClubData } from '../../../../lib/club';
 import { dateLabel } from '../../../../lib/dates';
@@ -18,7 +21,7 @@ import type { ClubData, Team } from '../../../../lib/models';
 import { appearanceRows, clubPlayers, derived, goalBuckets, playerUrl, type ClubPlayer } from '../../../../lib/players';
 import { byDate, isFinished, isUpcoming, undated } from '../../../../lib/schedule';
 import { pageMetadata } from '../../../../lib/site';
-import { average, formLabel, goalsOf, percent, resultFor, teamStats } from '../../../../lib/stats';
+import { average, goalsOf, percent, resultFor, teamStats } from '../../../../lib/stats';
 
 export const revalidate = 3600;
 
@@ -154,7 +157,6 @@ export default async function Detail({ params }: Props) {
     .sort((a, b) => (b.starts + b.subIn) - (a.starts + a.subIn) || b.minutes - a.minutes);
   const scorers = data.scorers.filter(scorer => scorer.competitionId === team.competitionId);
   const leagueResults = (data.results ?? []).filter(result => result.competitionId === team.competitionId);
-  const groupTop = scorers.slice(0, 10);
   const caption = [competition?.name, competition?.groupName].filter(Boolean).join(' · ');
   const fvfLink = team.fvf && competition?.fvf
     ? `https://www.fvf-bff.eus/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=${team.fvf.teamCode}&codgrupo=${competition.fvf.groupCode}`
@@ -193,37 +195,60 @@ export default async function Detail({ params }: Props) {
     </section>
   </div>;
 
-  const estadisticas = <div className={hub.statsStack}>
-    <section className={hub.card}>
-      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Números de la temporada</h2></div>
-      <StatGrid items={[
-        { label: 'Partidos', value: stats.played, detail: `${stats.won}V · ${stats.drawn}E · ${stats.lost}D` },
-        { label: '% victorias', value: percent(stats.won, stats.played) },
-        { label: 'Puntos por partido', value: average(stats.points, stats.played) },
-        { label: 'Goles a favor', value: stats.goalsFor, detail: `${average(stats.goalsFor, stats.played)} por partido` },
-        { label: 'Goles en contra', value: stats.goalsAgainst, detail: `${average(stats.goalsAgainst, stats.played)} por partido` },
-        { label: 'Porterías a cero', value: stats.cleanSheets },
-        ...(stats.streak ? [{ label: 'Racha', value: `${stats.streak.count}×`, detail: formLabel[stats.streak.result].toLowerCase() }] : []),
-        ...(stats.biggestWin && best ? [{ label: 'Mayor victoria', value: `${best.own}-${best.rival}`, detail: stats.biggestWin.clubSide === 'home' ? `vs ${stats.biggestWin.away}` : `en ${stats.biggestWin.home}` }] : []),
-      ]} />
-      <div className={hub.homeAway}>
-        <div><p className={hub.miniTitle}>En casa <span>{stats.home.won}-{stats.home.drawn}-{stats.home.lost}</span></p><ResultBar won={stats.home.won} drawn={stats.home.drawn} lost={stats.home.lost} labels /></div>
-        <div><p className={hub.miniTitle}>Fuera <span>{stats.away.won}-{stats.away.drawn}-{stats.away.lost}</span></p><ResultBar won={stats.away.won} drawn={stats.away.drawn} lost={stats.away.lost} labels /></div>
-      </div>
+  const evo = evolution(matches, leagueResults, table?.rows ?? []);
+  const run = currentRun(line);
+  const rec = records(line, stats);
+  const homeSide = sideSummary(line, 'home'), awaySide = sideSummary(line, 'away');
+  const possible = stats.played * 3;
+  // La web solo publica goleadores del club (ver auditoría de privacidad): entonces es la tabla del equipo.
+  const onlyOurs = scorers.length > 0 && scorers.every(scorer => scorer.teamId);
+  const recordItems: RecordItem[] = [
+    ...(stats.biggestWin && best ? [{ icon: 'trophy' as const, label: 'Mayor victoria', value: `${best.own}-${best.rival}`, detail: stats.biggestWin.clubSide === 'home' ? `vs ${stats.biggestWin.away}` : `en ${stats.biggestWin.home}` }] : []),
+    ...(rec.worst ? [{ icon: 'down' as const, label: 'Peor derrota', value: `${rec.worst.own}-${rec.worst.rival}`, detail: `${rec.worst.match.clubSide === 'home' ? 'vs' : 'en'} ${rec.worst.rivalName}` }] : []),
+    ...(rec.wildest ? [{ icon: 'swords' as const, label: 'Partido con más goles', value: `${rec.wildest.own + rec.wildest.rival}`, detail: `${rec.wildest.own}-${rec.wildest.rival} ${rec.wildest.match.clubSide === 'home' ? 'vs' : 'en'} ${rec.wildest.rivalName}` }] : []),
+    { icon: 'flame' as const, label: 'Mejor racha', value: `${rec.longestWin}`, detail: `victorias seguidas · ${rec.longestUnbeaten} sin perder` },
+    { icon: 'shield' as const, label: 'Porterías a cero', value: `${rec.cleanSheets}`, detail: `en ${stats.played} partidos` },
+    { icon: 'goal' as const, label: 'Marcó en', value: `${rec.scoredIn}`, detail: `de ${stats.played} partidos` },
+  ];
+
+  const estadisticas = stats.played === 0 ? <p className={hub.panelEmpty}>Las estadísticas aparecen en cuanto el equipo juegue su primer partido.</p> : <div className={hub.statsGrid}>
+    <div className={hub.statsCol}>
+      <section className={hub.card}>
+        <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>{evo.kind === 'position' ? 'Puesto jornada a jornada' : 'Puntos jornada a jornada'}</h2>
+          <p className={hub.cardSub}>{evo.kind === 'position' ? 'Clasificación recalculada tras cada jornada del grupo' : `${stats.points} de ${possible} posibles${evo.leaderPace ? ' · la línea discontinua es el ritmo del líder' : ''}`}</p></div></div>
+        <EvolutionChart data={evo} />
+      </section>
+      <section className={hub.card}>
+        <div className={hub.panelHead}><h2 className={hub.cardTitle}>El equipo en números</h2></div>
+        {run && <><p className={`${ts.headline} ${run.tone === 'bad' ? ts.bad : ''}`}><b>{run.value}</b><span>{run.text}</span></p><p className={ts.headlineSub}>Racha actual</p></>}
+        <div className={ts.gauges}>
+          <Gauge value={stats.won / stats.played} label="Victorias" detail={`${stats.won} de ${stats.played} partidos`} />
+          <Gauge value={stats.points / possible} label="Rendimiento" detail={`${stats.points} de ${possible} puntos`} tone="dark" />
+          <Gauge value={rec.scoredIn / stats.played} label="Marca gol" detail={`${average(stats.goalsFor, stats.played)} goles por partido`} tone="green" />
+        </div>
+        <p className={hub.eyebrowMuted}>Casa y fuera</p>
+        <HomeAway home={homeSide} away={awaySide} />
+        {hasGoalMinutes && <><p className={hub.eyebrowMuted}>Goles a favor por tramo del partido</p><div className={hub.spaced}><GoalBars buckets={teamGoals} /></div></>}
+      </section>
+      <section className={hub.card}>
+        <div className={hub.panelHead}><h2 className={hub.cardTitle}>Récords de la temporada</h2></div>
+        <Records items={recordItems} />
+      </section>
+    </div>
+    <div className={hub.statsCol}>
+      <section className={hub.card}>
+        <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>{onlyOurs ? 'Goleadores del equipo' : 'Goleadores del grupo'}</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
+        <ScorerList scorers={scorers} limit={onlyOurs ? 8 : 5} highlight={!onlyOurs} />
+      </section>
+      {medals.length > 0 && <section className={hub.card}>
+        <div className={hub.panelHead}><h2 className={hub.cardTitle}>Logros</h2></div>
+        <BadgeList items={medals} empty="" />
+      </section>}
+    </div>
+    <section className={`${hub.card} ${hub.full}`}>
+      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Todos los resultados</h2><p className={hub.cardSub}>Partido a partido, con el escudo del rival</p></div></div>
+      <ResultStrip line={line} />
     </section>
-    {line.length > 0 && <section className={hub.card}>
-      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Jornada a jornada</h2></div>
-      <SeasonStrip points={line} />
-      <div className={hub.charts}><PointsChart points={line} /><GoalsChart points={line} /></div>
-    </section>}
-    {stats.played > 0 && <section className={hub.card}>
-      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Logros</h2></div>
-      <BadgeList items={medals} empty="Todavía no hay logros. ¡El primero está a la vuelta de la esquina!" />
-    </section>}
-    {groupTop.length > 0 && <section className={hub.card}>
-      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Goleadores del grupo</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
-      <ScorersTable scorers={groupTop} caption={caption} />
-    </section>}
   </div>;
 
   const plantilla = team.playerStats ? <div className={hub.statsStack}>

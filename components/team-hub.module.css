@@ -259,3 +259,15 @@
 .statsStack :global(caption) { display: none; }
 .statsStack :global(table) { font-size: 13.5px; }
 .statsStack :global(th), .statsStack :global(td) { padding-block: 8px !important; }
+
+/* ---------- Estadísticas: dos columnas y resultados a lo ancho ---------- */
+.statsGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 1000px) { .statsGrid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.statsCol { display: grid; gap: 14px; min-width: 0; }
+.statsGrid .card {
+  position: relative; min-width: 0; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgb(40 8 18 / .04); padding: 16px 18px;
+}
+.statsGrid .full { grid-column: 1 / -1; }
+.spaced { margin-top: 10px; }
