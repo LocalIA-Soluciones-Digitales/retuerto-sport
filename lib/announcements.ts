@@ -5,6 +5,12 @@ import type { Announcement } from './models';
 
 const directory = path.join(process.cwd(), 'content', 'anuncios');
 
+/** Día (AAAA-MM-DD) en Barakaldo: las fechas de los anuncios son fechas locales, no UTC. */
+export const madridDay = (date = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(date);
+
+/** Solo enlaces http(s), mailto, tel y rutas internas («/…», pero no «//dominio», que sale fuera). */
+export const safeHref = (href: string) => (/^(https?:|mailto:|tel:)/i.test(href) || /^\/(?![/\\])/.test(href) ? href : '#');
+
 // Los anuncios los escribe el club en Markdown. El HTML incrustado se descarta.
 const markdown = new Marked({ gfm: true, breaks: true });
 markdown.use({
@@ -12,14 +18,16 @@ markdown.use({
     html: () => '',
     link({ href, tokens }) {
       const text = this.parser.parseInline(tokens);
-      // Enlaces web, correo, teléfono o rutas internas (no «//otro-dominio»).
-      const safe = /^(https?:|mailto:|tel:|\/(?!\/))/i.test(href) ? href : '#';
+      const safe = safeHref(href);
       const external = /^https?:/i.test(safe);
       return `<a href="${safe.replace(/"/g, '&quot;')}"${external ? ' rel="noopener noreferrer" target="_blank"' : ''}>${text}</a>`;
     },
     image: () => '',
   },
 });
+
+/** Markdown del club a HTML seguro: sin HTML incrustado, sin imágenes y solo con enlaces permitidos. */
+export const renderMarkdown = (body: string) => markdown.parse(body, { async: false }) as string;
 
 /** Cabecera YAML sencilla: «clave: valor» y listas en línea «[a, b]». */
 function parseFrontmatter(source: string): { meta: Record<string, string | string[]>; body: string } {
@@ -45,7 +53,7 @@ const text = (value: string | string[] | undefined) => (Array.isArray(value) ? v
  */
 export function readAnnouncements(now = new Date()): Announcement[] {
   if (!existsSync(directory)) return [];
-  const today = now.toISOString().slice(0, 10);
+  const today = madridDay(now);
   return readdirSync(directory)
     .filter(file => file.endsWith('.md') && !file.startsWith('_'))
     .map(file => {
@@ -58,7 +66,7 @@ export function readAnnouncements(now = new Date()): Announcement[] {
         category: text(meta.category) || 'Club',
         date,
         excerpt: text(meta.excerpt) || firstParagraph.replace(/[*_#>`[\]]/g, '').replace(/\(.*?\)/g, '').trim().slice(0, 180),
-        html: markdown.parse(body, { async: false }) as string,
+        html: renderMarkdown(body),
         pinned: text(meta.pinned) === 'true',
         ...(text(meta.expires) ? { expires: text(meta.expires) } : {}),
         teamIds: Array.isArray(meta.teams) ? meta.teams : text(meta.teams) ? [text(meta.teams)] : [],
@@ -70,4 +78,4 @@ export function readAnnouncements(now = new Date()): Announcement[] {
     .sort((a, b) => Number(b.pinned && !isExpired(b, today)) - Number(a.pinned && !isExpired(a, today)) || b.date.localeCompare(a.date));
 }
 
-export const isExpired = (item: Announcement, today = new Date().toISOString().slice(0, 10)) => Boolean(item.expires && item.expires < today);
+export const isExpired = (item: Announcement, today = madridDay()) => Boolean(item.expires && item.expires < today);

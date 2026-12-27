@@ -1,5 +1,6 @@
 import { AnnouncementGrid } from '../components/content';
 import { InstagramBand } from '../components/club-bar';
+import { ClubStructuredData } from '../components/structured-data';
 import { HomeHero, HomeSection, ResultsStrip, SeasonBoard, headlineMatches } from '../components/home';
 import { MatchWeeks } from '../components/match-tile';
 import { CategoryTiles } from '../components/team-cards';
@@ -13,8 +14,10 @@ import { dateLabel } from '../lib/dates';
 import { weekendMatches } from '../lib/insights';
 import { homeSchedule } from '../lib/schedule';
 import { teamRows } from '../lib/team-rows';
+import { pageMetadata } from '../lib/site';
 
 export const revalidate = 3600;
+export const metadata = pageMetadata({ path: '/' });
 
 export default async function Home() {
   const data = await getClubData();
@@ -57,5 +60,6 @@ export default async function Home() {
     </HomeSection>}
 
     <InstagramBand />
+    <ClubStructuredData />
   </>;
 }

@@ -11,13 +11,14 @@ import { clubName, crest, description, iconPath, shortName, themeColor } from '.
 import { getClubData } from '../lib/club';
 import { dateLabel } from '../lib/dates';
 import { staleHours } from '../lib/freshness';
+import { siteUrl } from '../lib/site';
 import './globals.css';
 
 const display = Big_Shoulders({ subsets: ['latin'], weight: 'variable', axes: ['opsz'], variable: '--font-display', display: 'swap', adjustFontFallback: false });
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://retuerto-sport.vercel.app/'),
+  metadataBase: siteUrl,
   title: { default: clubName, template: `%s | ${shortName}` },
   description,
   openGraph: {

@@ -10,8 +10,9 @@ import { getClubData } from '../../../lib/club';
 import { dateLabel } from '../../../lib/dates';
 import { categories as categoryInfo } from '../../../lib/fvf/teams';
 import type { ClubData, Team } from '../../../lib/models';
-import { appearanceRows, clubPlayers, derived, goalBuckets, type ClubPlayer } from '../../../lib/players';
+import { appearanceRows, clubPlayers, derived, goalBuckets, playerUrl, type ClubPlayer } from '../../../lib/players';
 import { byDate, isFinished, isUpcoming, undated } from '../../../lib/schedule';
+import { pageMetadata } from '../../../lib/site';
 import { average, formLabel, goalsOf, resultFor, teamStats } from '../../../lib/stats';
 
 export const revalidate = 3600;
@@ -39,9 +40,10 @@ const noIndex = { index: false, follow: false } as const;
 
 export async function generateMetadata({ params }: Props) {
   const item = await load(params);
-  if (item.kind === 'team') return { title: item.team.name, description: `Partidos, clasificación, plantilla y estadísticas de ${item.team.name} del Retuerto Sport.` };
-  if (item.kind === 'player') return { title: item.player.name, description: `Estadísticas de ${item.player.name} (${item.player.team.name}) en el Retuerto Sport.`, robots: noIndex };
-  return { title: item.announcement.title, description: item.announcement.excerpt };
+  if (item.kind === 'team') return pageMetadata({ title: item.team.name, description: `Partidos, clasificación, plantilla y estadísticas de ${item.team.name} del Retuerto Sport.`, path: `/equipos/${item.team.id}` });
+  if (item.kind === 'player') return { ...pageMetadata({ title: item.player.name, description: `Estadísticas de ${item.player.name} (${item.player.team.name}) en el Retuerto Sport.`, path: playerUrl(item.player.id), type: 'profile' }), robots: noIndex };
+  const { announcement } = item;
+  return pageMetadata({ title: announcement.title, description: announcement.excerpt, path: `/anuncios/${announcement.slug}`, type: 'article', publishedTime: announcement.date });
 }
 export async function generateStaticParams() {
   const data = await getClubData();
