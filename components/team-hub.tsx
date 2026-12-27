@@ -136,9 +136,10 @@ export function MatchRows({ matches, empty }: { matches: Match[]; empty: string 
 export function MiniStandings({ rows, zones, showUnverified = false }: { rows: Standing[]; zones?: StandingZones; showUnverified?: boolean }) {
   if (!rows.length) return <p className={styles.panelEmpty}>La federación no publica clasificación para esta competición o todavía no se ha sincronizado.</p>;
   const hasForm = rows.some(row => row.form?.length);
+  const shortZoneLabels = { promotion: 'Ascenso', playoff: 'Promoción', relegation: 'Descenso' } as const;
   return <>
     {zones && <div className={styles.zoneLegend} aria-label="Zonas de clasificación">
-      {(Object.keys(zoneLabels) as (keyof typeof zoneLabels)[]).filter(zone => zones[zone].length > 0).map(zone => <span key={zone}><i className={styles.zoneSwatch} data-zone={zone} aria-hidden />{zoneLabels[zone]}</span>)}
+      {(Object.keys(zoneLabels) as (keyof typeof zoneLabels)[]).filter(zone => zones[zone].length > 0).map(zone => <span key={zone} className={styles.zoneLegendItem} title={zoneLabels[zone]}><i className={styles.zoneSwatch} data-zone={zone} aria-hidden /><span className={styles.zoneLabelFull}>{zoneLabels[zone]}</span><span className={styles.zoneLabelShort}>{shortZoneLabels[zone]}</span></span>)}
     </div>}
     <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Clasificación">
     <table className={styles.table}>

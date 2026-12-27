@@ -278,7 +278,15 @@
 
 /* Zonas deportivas: el color de la posición se mantiene incluso en la fila del club. */
 .zoneLegend { display: flex; flex-wrap: wrap; gap: 7px 14px; padding: 8px 0 12px; font-size: 11px; font-weight: 650; color: var(--muted); }
-.zoneLegend span { display: inline-flex; align-items: center; gap: 5px; }
+.zoneLegendItem { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.zoneLabelShort { display: none; }
+@media (max-width: 599px) {
+  .zoneLegend { gap: 6px clamp(10px, 3.5vw, 16px); padding: 3px 0 9px; font-size: 11px; font-weight: 600; line-height: 1.25; }
+  .zoneLegendItem { gap: 4px; }
+  .zoneLabelFull { display: none; }
+  .zoneLabelShort { display: inline; }
+  .zoneLegend .zoneSwatch { width: 7px; height: 7px; border-radius: 50% !important; flex-shrink: 0; }
+}
 .zoneSwatch { width: 10px; height: 10px; border-radius: 2px !important; background: var(--zone); }
 .zoneSwatch[data-zone="promotion"], .table tr[data-zone="promotion"] { --zone: #197443; }
 .zoneSwatch[data-zone="playoff"], .table tr[data-zone="playoff"] { --zone: #936408; }
