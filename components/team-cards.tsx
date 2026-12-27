@@ -6,6 +6,7 @@ import type { Category, Match } from '../lib/models';
 import { formLabel, formShort, goalsOf, resultFor } from '../lib/stats';
 import type { TeamRow } from '../lib/team-rows';
 import { Crest } from './players';
+import { Favorite } from './preferences';
 import styles from './team-cards.module.css';
 
 const rivalOf = (match: Match) => match.clubSide === 'home' ? match.away : match.home;
@@ -27,7 +28,8 @@ function Cover({ title, kicker }: { title: string; kicker?: string }) {
 function TeamCard({ row, category }: { row: TeamRow; category?: string }) {
   const result = row.last && resultFor(row.last);
   const goals = row.last && goalsOf(row.last);
-  return <Link href={`/equipos/${row.team.id}`} className={styles.card} data-reveal>
+  return <div className={styles.cardWrap} data-reveal>
+    <Link href={`/equipos/${row.team.id}`} className={styles.card}>
     <Cover title={row.team.name} kicker={category} />
     <div className={styles.body}>
       <p className={styles.league}>{row.competition || 'Competición por confirmar'}</p>
@@ -57,7 +59,10 @@ function TeamCard({ row, category }: { row: TeamRow; category?: string }) {
       </dl>
       <span className={styles.more}>Ver equipo <ArrowRight size={15} aria-hidden /></span>
     </div>
-  </Link>;
+    </Link>
+    {/* Fuera del enlace: marcar favorito sin entrar en el equipo. */}
+    <span className={styles.fav}><Favorite team={row.team} /></span>
+  </div>;
 }
 
 const groupsOf = (rows: TeamRow[], categories: Category[]) => [...categories].sort((a, b) => a.order - b.order)

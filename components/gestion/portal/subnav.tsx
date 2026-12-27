@@ -8,12 +8,12 @@ import styles from './portal.module.css';
 const ENLACES = [
   { href: '/mi-club', label: 'Inicio', Icon: House },
   { href: '/mi-club/fisio', label: 'Fisio', Icon: CalendarHeart },
-  { href: '/mi-club/loteria', label: 'Lotería', Icon: Ticket },
-  { href: '/mi-club/socio', label: 'Socio', Icon: IdCard },
   { href: '/mi-club/pagos', label: 'Pagos', Icon: CreditCard },
-  { href: '/mi-club/tienda', label: 'Tienda', Icon: ShoppingBag },
+  { href: '/mi-club/jugadores', label: 'Jugadores', Icon: Users },
+  { href: '/mi-club/loteria', label: 'Lotería', Icon: Ticket },
   { href: '/mi-club/eventos', label: 'Eventos', Icon: PartyPopper },
-  { href: '/mi-club/jugadores', label: 'Mis jugadores', Icon: Users },
+  { href: '/mi-club/tienda', label: 'Tienda', Icon: ShoppingBag },
+  { href: '/mi-club/socio', label: 'Socio', Icon: IdCard },
 ];
 
 export function Subnav({ pendientes }: { pendientes: number }) {

@@ -31,7 +31,7 @@ export function useFavorites() {
 export function Favorite({ team }: { team: Team }) {
   const favorites = useFavorites();
   const selected = favorites.includes(team.id);
-  return <button type="button" className="star" aria-label={`Favorito: ${team.name}`} aria-pressed={selected}
+  return <button type="button" className="star" aria-label={`${team.name}: ${selected ? 'quitar de favoritos' : 'marcar como favorito'}`} title={selected ? 'Quitar de favoritos' : 'Marcar como favorito'} aria-pressed={selected}
     onClick={() => update('retuerto-favorites', (selected ? favorites.filter(id => id !== team.id) : [...favorites, team.id]).join(','))}>
     <Star size={20} fill={selected ? 'currentColor' : 'none'} />
   </button>;
