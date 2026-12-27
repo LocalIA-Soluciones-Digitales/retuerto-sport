@@ -45,6 +45,9 @@ function parseFrontmatter(source: string): { meta: Record<string, string | strin
   return { meta, body: match[2] };
 }
 
+/** Solo imágenes del propio sitio (public/), nunca de fuera. */
+export const safeImage = (src: string) => /^\/(?![/\\])[\w\-./]+\.(webp|avif|jpe?g|png)$/i.test(src) && !src.includes('..') ? src : undefined;
+
 const text = (value: string | string[] | undefined) => (Array.isArray(value) ? value.join(', ') : value ?? '').trim();
 
 /**
@@ -70,6 +73,11 @@ export function readAnnouncements(now = new Date()): Announcement[] {
         pinned: text(meta.pinned) === 'true',
         ...(text(meta.expires) ? { expires: text(meta.expires) } : {}),
         teamIds: Array.isArray(meta.teams) ? meta.teams : text(meta.teams) ? [text(meta.teams)] : [],
+        ...(safeImage(text(meta.image)) ? { image: safeImage(text(meta.image)) } : {}),
+        ...(text(meta.imageAlt) ? { imageAlt: text(meta.imageAlt) } : {}),
+        ...(text(meta.caption) ? { caption: text(meta.caption) } : {}),
+        author: text(meta.author) || 'Redacción SD Retuerto Sport',
+        readingMinutes: Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200)),
         draft: text(meta.draft) === 'true',
       };
     })

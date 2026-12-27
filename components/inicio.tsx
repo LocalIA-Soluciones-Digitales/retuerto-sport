@@ -3,30 +3,44 @@ import { ArrowRight, CalendarDays, House, MapPin, Shirt, Ticket, UserRound } fro
 import { dateLabel } from '../lib/dates';
 import type { Announcement, Match, Team } from '../lib/models';
 import { formLabel, resultFor } from '../lib/stats';
-import { Countdown } from './live';
+import { Countdown, CountUp } from './live';
 import { Crest } from './players';
 import { ScrollRail } from './scroll-rail';
 import styles from './inicio.module.css';
 
-export interface Story { href: string; tag: string; title: string; photo: string }
+export interface Story { href: string; tag: string; title: string; photo: string; excerpt?: string; featured?: boolean }
 
 /** Banda roja de arriba: nombre del club y tarjetas tipo «historia» con lo destacado. */
-export function InicioBand({ season, stories, children }: { season: string; stories: Story[]; children?: React.ReactNode }) {
+export function InicioBand({ season, stories, crest, children }: { season: string; stories: Story[]; crest?: string; children?: React.ReactNode }) {
   return <section className={styles.band}>
+    <div className={styles.bandFx} aria-hidden>
+      <span className={styles.bandPhoto} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- escudo decorativo ya optimizado */}
+      {crest && <img src={crest} alt="" className={styles.watermark} />}
+    </div>
     <div className={styles.bandInner}>
       <div className={styles.bandCopy}>
-        <p className={styles.kicker}>Barakaldo · Desde 1923 · {season}</p>
-        <h1 className={styles.title}>Retuerto <span>Sport</span></h1>
-        <ul className={styles.stories} aria-label="Destacados">
-          {stories.map(story => <li key={story.href}>
-            <Link href={story.href} className={styles.story} style={{ backgroundImage: `url(${story.photo})` }}>
-              <small>{story.tag}</small>
-              <b>{story.title}</b>
-            </Link>
-          </li>)}
-        </ul>
+        <p className={styles.kicker}><i aria-hidden />Barakaldo · Desde 1923<span className={styles.season}> · Temporada {season}</span></p>
+        <h1 className={styles.title}><span className={styles.word}>Retuerto</span> <span className={`${styles.word} ${styles.outline}`}>Sport</span></h1>
+        <p className={styles.seasonPill}>Temporada {season}</p>
+        <p className={styles.lead}>El primer equipo, la cantera de Ibarreta y todo lo del club, en un sitio.</p>
+        <div className={styles.ctas}>
+          <Link href="/partidos" className={styles.ctaMain}>Partidos y resultados <ArrowRight size={16} aria-hidden /></Link>
+          <Link href="/servicios/socios" className={styles.ctaGhost}>Hazte socio</Link>
+        </div>
       </div>
       {children}
+      <ul className={styles.stories} aria-label="Destacados">
+        {stories.map(story => <li key={story.href} className={story.featured ? styles.featured : undefined}>
+          <Link href={story.href} className={styles.story}>
+            <span className={styles.storyImg} style={{ backgroundImage: `url(${story.photo})` }} aria-hidden />
+            <small>{story.tag}</small>
+            <b>{story.title}</b>
+            {story.excerpt && <span className={styles.excerpt}>{story.excerpt}</span>}
+            <span className={styles.more}>{story.featured ? 'Leer noticia' : 'Ver más'} <ArrowRight size={15} aria-hidden /></span>
+          </Link>
+        </li>)}
+      </ul>
     </div>
   </section>;
 }
@@ -42,18 +56,22 @@ export function NextMatch({ match, competition }: { match?: Match; competition?:
   </article>;
   const time = match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : 'Hora por confirmar';
   return <article className={`${styles.card} ${styles.next}`}>
-    <h2 className={styles.cardLabel}>Próximo partido</h2>
-    <p className={styles.competition}>{competition ?? 'Liga'} · Jornada {match.round}</p>
-    {match.date && <div className={styles.countdown}><Countdown date={match.date} /></div>}
-    <div className={styles.versus}>
-      {side(match.home, match.clubSide === 'home')}
-      <div className={styles.when}>
-        <small>{match.date ? dateLabel(match.date, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Fecha por confirmar'}</small>
-        <strong>{time}</strong>
+    <header className={styles.nextHead}>
+      <h2>Próximo partido</h2>
+      <span>{competition ?? 'Liga'} · J{match.round}</span>
+    </header>
+    <div className={styles.nextBody}>
+      {match.date && <div className={styles.countdown}><Countdown date={match.date} /></div>}
+      <div className={styles.versus}>
+        {side(match.home, match.clubSide === 'home')}
+        <div className={styles.when}>
+          <small>{match.date ? dateLabel(match.date, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Fecha por confirmar'}</small>
+          <strong>{time}</strong>
+        </div>
+        {side(match.away, match.clubSide === 'away')}
       </div>
-      {side(match.away, match.clubSide === 'away')}
+      <p className={styles.venue}>{match.clubSide === 'home' ? <House size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}{match.venue || 'Campo por confirmar'}</p>
     </div>
-    <p className={styles.venue}>{match.clubSide === 'home' ? <House size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}{match.venue || 'Campo por confirmar'}</p>
   </article>;
 }
 
@@ -61,7 +79,7 @@ export function NextMatch({ match, competition }: { match?: Match; competition?:
 export function LastResult({ match }: { match?: Match }) {
   if (!match?.score) return null;
   const result = resultFor(match);
-  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.result}`}>
+  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.result}`} data-reveal>
     <header>
       <h2 className={styles.cardLabel}>Último resultado</h2>
       {result && <em className={styles[`r${result}`]}>{formLabel[result]}</em>}
@@ -77,11 +95,11 @@ export function LastResult({ match }: { match?: Match }) {
 
 /** Posición en la liga, en una frase. */
 export function Standing({ position, points, played, competition }: { position?: number; points?: number; played: number; competition?: string }) {
-  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.standing}`}>
+  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.standing}`} data-reveal>
     <h2 className={styles.cardLabel}>Clasificación</h2>
-    <p className={styles.big}>{position ? <>{position}<span>º</span></> : '–'}</p>
+    <p className={styles.big}>{position ? <><CountUp value={position} /><span className={styles.ord}>º</span></> : '–'}</p>
     <p className={styles.muted}>{competition ?? 'Liga'}</p>
-    <dl><div><dt>Puntos</dt><dd>{points ?? '–'}</dd></div><div><dt>Jugados</dt><dd>{played}</dd></div></dl>
+    <dl><div><dt>Puntos</dt><dd>{points !== undefined ? <CountUp value={points} /> : '–'}</dd></div><div><dt>Jugados</dt><dd><CountUp value={played} /></dd></div></dl>
     <span className={styles.link}>Ver clasificación <ArrowRight size={14} aria-hidden /></span>
   </Link>;
 }
@@ -110,7 +128,7 @@ const QUICK = [
 ];
 
 export function QuickLinks() {
-  return <nav className={styles.quick} aria-label="Accesos rápidos">
+  return <nav className={styles.quick} aria-label="Accesos rápidos" data-reveal>
     {QUICK.map(({ href, label, icon: Icon }) => <Link key={href} href={href}><Icon size={22} aria-hidden /><span>{label}</span></Link>)}
   </nav>;
 }
@@ -126,7 +144,7 @@ export function InicioBody({ children }: { children: React.ReactNode }) {
 /** Franja fina de resultados de los aficionados que se mueve sola (se para con el ratón encima). */
 export function ResultsTicker({ matches, teams }: { matches: Match[]; teams: Team[] }) {
   if (!matches.length) return null;
-  return <section className={styles.ticker} aria-label="Últimos resultados">
+  return <section className={styles.ticker} aria-label="Últimos resultados" data-reveal>
     <p className={styles.tickerLabel}>Resultados</p>
     <ScrollRail className={styles.tickerRail}>
       {matches.map(match => {
@@ -136,9 +154,9 @@ export function ResultsTicker({ matches, teams }: { matches: Match[]; teams: Tea
           <Link href={team ? `/equipos/${team.id}` : '/partidos?estado=resultados'}>
             <i className={result ? styles[`d${result}`] : undefined} aria-label={result ? formLabel[result] : undefined} role="img" />
             <small>{team?.name ?? 'Retuerto'} · J{match.round}</small>
-            <span className={match.clubSide === 'home' ? styles.own : undefined}>{match.home}</span>
-            <b>{match.score?.home ?? '–'}–{match.score?.away ?? '–'}</b>
-            <span className={match.clubSide === 'away' ? styles.own : undefined}>{match.away}</span>
+            <span className={match.clubSide === 'home' ? styles.own : undefined}>{match.home}<Crest name={match.home} club={match.clubSide === 'home'} size={24} /></span>
+            <b>{match.score?.home ?? '–'}<em>–</em>{match.score?.away ?? '–'}</b>
+            <span className={match.clubSide === 'away' ? styles.own : undefined}><Crest name={match.away} club={match.clubSide === 'away'} size={24} />{match.away}</span>
           </Link>
         </li>;
       })}

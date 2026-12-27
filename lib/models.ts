@@ -146,6 +146,14 @@ export interface Announcement {
   /** Fecha a partir de la cual el anuncio deja de destacarse en portada. */
   expires?: string;
   teamIds: string[];
+  /** Foto de portada (ruta local, p. ej. /fotos/celebracion.webp), su texto alternativo y pie de foto. */
+  image?: string;
+  imageAlt?: string;
+  caption?: string;
+  /** Firma de la noticia. */
+  author: string;
+  /** Minutos de lectura aproximados. */
+  readingMinutes: number;
 }
 
 export interface SyncInfo {
@@ -199,4 +207,22 @@ export interface MatchLineup {
   teamId: string;
   players: LineupPlayer[];
   subs: { minute: number | null; inId: string; outId: string }[];
+  /** El rival, solo con dorsales (sin nombres). */
+  rival?: RivalLineup;
+}
+
+export interface RivalPlayer {
+  number?: number;
+  starter: boolean;
+  in?: number | null;
+  out?: number | null;
+  goals: { minute: number | null; type: 'normal' | 'penalty' | 'own' }[];
+  cards: { minute: number | null; color: 'yellow' | 'second-yellow' | 'red' }[];
+}
+
+export interface RivalLineup {
+  players: RivalPlayer[];
+  subs: { minute: number | null; inNumber?: number; outNumber?: number }[];
+  /** Goles del rival en su propia puerta (cuentan para el Retuerto). */
+  ownGoals: { minute: number | null; number?: number }[];
 }

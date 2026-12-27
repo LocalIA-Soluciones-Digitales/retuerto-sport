@@ -6,7 +6,8 @@ import { TeamCards } from '../../../components/team-cards';
 import { switcherGroups, teamRows } from '../../../lib/team-rows';
 import { TeamSwitcher } from '../../../components/team-hub';
 import hub from '../../../components/team-hub.module.css';
-import { AnnouncementGrid, FormBadges, Heading, StatTiles } from '../../../components/content';
+import { FormBadges, Heading, StatTiles } from '../../../components/content';
+import { NewsIndex } from '../../../components/news';
 import { CompareFromUrl, FixturesFromUrl } from '../../../components/url-state';
 import { InstallGuide } from '../../../components/install';
 import { Leaderboards, PlayerDirectory } from '../../../components/leaders';
@@ -23,7 +24,7 @@ import { funFacts, podiums, teamSummaries, timeline } from '../../../lib/insight
 export const revalidate = 3600;
 
 const pages = {
-  anuncios: ['Anuncios', 'Comunicados y avisos del club.'],
+  anuncios: ['Noticias', 'Actualidad, comunicados y avisos del SD Retuerto Sport.'],
   partidos: ['Partidos', 'Agenda y resultados de todos los equipos del club.'],
   equipos: ['Equipos', 'Elige un equipo y lo tienes todo: próximo partido, cómo va, clasificación, resultados y plantilla.'],
   estadisticas: ['Estadísticas', 'Rendimiento de los equipos y de los jugadores del club esta temporada.'],
@@ -120,7 +121,7 @@ export default async function Section({ params }: Props) {
     {section === 'partidos' && <FixturesFromUrl matches={data.matches} teams={data.teams} categories={data.categories} />}
     {section === 'estadisticas' && <Statistics data={data} />}
     {section === 'familias' && <Families rows={teamRows(data)} categories={data.categories} />}
-    {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><AnnouncementGrid announcements={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
+    {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><NewsIndex items={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
     {section === 'comparar' && <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />}

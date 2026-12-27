@@ -1,4 +1,29 @@
-import type { LineupPlayer, Match, MatchLineup } from './models';
+import { playerUrl } from './players';
+import type { Match, MatchLineup } from './models';
+
+type Goal = { minute: number | null; type: 'normal' | 'penalty' | 'own' };
+type Card = { minute: number | null; color: 'yellow' | 'second-yellow' | 'red' };
+
+/** Un jugador tal como se pinta en la ficha (del Retuerto, con nombre; del rival, solo dorsal). */
+export interface Man {
+  key: string;
+  number?: number;
+  /** Nombre corto (solo jugadores del Retuerto). */
+  short?: string;
+  name?: string;
+  href?: string;
+  starter: boolean;
+  in?: number | null;
+  out?: number | null;
+  goals: Goal[];
+  cards: Card[];
+}
+
+export interface Side {
+  name: string;
+  club: boolean;
+  men: Man[];
+}
 
 /** Líneas orientativas según los jugadores de campo (el acta no indica posiciones). */
 const presets: Record<number, number[]> = {
@@ -6,67 +31,108 @@ const presets: Record<number, number[]> = {
 };
 
 /**
- * Coloca el once en el campo: el portero (dorsal 1 o 13, o el primero del acta) y el resto
+ * Coloca a los titulares: el portero (dorsal 1 o 13, o el primero del acta) y el resto
  * por dorsal en líneas de defensa a ataque. Es una disposición aproximada, no la táctica real.
  */
-export function formation(starters: LineupPlayer[]) {
-  if (!starters.length) return { keeper: undefined, lines: [] as LineupPlayer[][], shape: '' };
+export function formation<T extends { number?: number }>(starters: T[]) {
+  if (!starters.length) return { keeper: undefined, lines: [] as T[][], shape: '' };
   const keeper = starters.find(player => player.number === 1) ?? starters.find(player => player.number === 13) ?? starters[0];
   const field = starters.filter(player => player !== keeper).sort((a, b) => (a.number ?? 99) - (b.number ?? 99));
-  const sizes = presets[field.length] ?? [Math.ceil(field.length / 3), Math.ceil(field.length / 3), field.length - 2 * Math.ceil(field.length / 3)].filter(Boolean);
-  const lines: LineupPlayer[][] = [];
+  const third = Math.ceil(field.length / 3);
+  const sizes = presets[field.length] ?? [third, third, field.length - 2 * third].filter(Boolean);
+  const lines: T[][] = [];
   let start = 0;
   for (const size of sizes) { lines.push(field.slice(start, start + size)); start += size; }
   return { keeper, lines, shape: sizes.join('-') };
 }
 
-export type TimelineEvent =
-  | { kind: 'goal'; minute: number | null; player: LineupPlayer; type: 'normal' | 'penalty' | 'own' }
-  | { kind: 'card'; minute: number | null; player: LineupPlayer; color: 'yellow' | 'second-yellow' | 'red' }
-  | { kind: 'sub'; minute: number | null; player: LineupPlayer; out: LineupPlayer };
-
-/** Cronología del Retuerto ordenada por minuto (los eventos sin minuto, al final). */
-export function timelineOf(lineup: MatchLineup): TimelineEvent[] {
-  const byId = new Map(lineup.players.map(player => [player.playerId, player]));
-  const events: TimelineEvent[] = [];
-  for (const player of lineup.players) {
-    for (const goal of player.goals) events.push({ kind: 'goal', minute: goal.minute, player, type: goal.type });
-    for (const card of player.cards) events.push({ kind: 'card', minute: card.minute, player, color: card.color });
-  }
-  for (const sub of lineup.subs) {
-    const player = byId.get(sub.inId);
-    const out = byId.get(sub.outId);
-    if (player && out) events.push({ kind: 'sub', minute: sub.minute, player, out });
-  }
-  const order = { goal: 0, card: 1, sub: 2 };
-  return events.sort((a, b) => (a.minute ?? 999) - (b.minute ?? 999) || order[a.kind] - order[b.kind]);
+/** Los dos equipos del acta: el Retuerto con nombres y el rival solo con dorsales. */
+export function sidesOf(match: Match, lineup: MatchLineup): { home: Side; away: Side } {
+  const club: Side = {
+    name: match.clubSide === 'home' ? match.home : match.away, club: true,
+    men: lineup.players.map(player => ({
+      key: player.playerId, number: player.number, short: player.short, name: player.name, href: playerUrl(player.playerId),
+      starter: player.starter, in: player.in, out: player.out, goals: player.goals, cards: player.cards,
+    })),
+  };
+  const rival: Side = {
+    name: match.clubSide === 'home' ? match.away : match.home, club: false,
+    men: (lineup.rival?.players ?? []).map((player, index) => ({
+      key: `r${player.number ?? `i${index}`}`, number: player.number, starter: player.starter,
+      in: player.in, out: player.out, goals: player.goals, cards: player.cards,
+    })),
+  };
+  return match.clubSide === 'home' ? { home: club, away: rival } : { home: rival, away: club };
 }
 
-/** Cifras del partido a partir del acta y del marcador. */
-export function matchNumbers(match: Match, lineup: MatchLineup) {
-  const goals = lineup.players.flatMap(player => player.goals.filter(goal => goal.type !== 'own').map(goal => ({ ...goal, player })));
-  const cards = lineup.players.flatMap(player => player.cards);
-  const used = lineup.players.filter(player => player.starter || player.in !== undefined);
-  const scored = match.score ? (match.clubSide === 'home' ? match.score.home : match.score.away) : goals.length;
+export interface TimelineEvent {
+  side: 'home' | 'away';
+  minute: number | null;
+  kind: 'goal' | 'card' | 'sub';
+  goal?: Goal['type'];
+  card?: Card['color'];
+  /** Quién: nombre del jugador del Retuerto o «Dorsal 9». */
+  who: string;
+  href?: string;
+  /** En los cambios, quién sale. */
+  outWho?: string;
+  /** Marcador tras el gol, si el acta cuadra con el resultado. */
+  score?: [number, number];
+}
+
+const label = (man?: Man, number?: number) => man?.name ?? ((man?.number ?? number) !== undefined ? `Dorsal ${man?.number ?? number}` : 'Jugador');
+
+/** Cronología de los dos equipos, ordenada por minuto, con el marcador tras cada gol. */
+export function timelineOf(match: Match, lineup: MatchLineup): TimelineEvent[] {
+  const { home, away } = sidesOf(match, lineup);
+  const events: TimelineEvent[] = [];
+  const other = (side: 'home' | 'away') => side === 'home' ? 'away' : 'home';
+  for (const [sideName, side] of [['home', home], ['away', away]] as const) {
+    for (const man of side.men) {
+      // Un gol en propia puerta sube al marcador del otro equipo.
+      for (const goal of man.goals) events.push({ side: goal.type === 'own' ? other(sideName) : sideName, minute: goal.minute, kind: 'goal', goal: goal.type, who: label(man), href: man.href });
+      for (const card of man.cards) events.push({ side: sideName, minute: card.minute, kind: 'card', card: card.color, who: label(man), href: man.href });
+    }
+    if (side.club) {
+      const byId = new Map(side.men.map(man => [man.key, man]));
+      for (const sub of lineup.subs) {
+        const inMan = byId.get(sub.inId);
+        events.push({ side: sideName, minute: sub.minute, kind: 'sub', who: label(inMan), href: inMan?.href, outWho: label(byId.get(sub.outId)) });
+      }
+    } else if (lineup.rival) {
+      for (const sub of lineup.rival.subs) events.push({ side: sideName, minute: sub.minute, kind: 'sub', who: label(undefined, sub.inNumber), outWho: label(undefined, sub.outNumber) });
+      // Goles del rival en su propia puerta: para el Retuerto.
+      for (const own of lineup.rival.ownGoals) events.push({ side: other(sideName), minute: own.minute, kind: 'goal', goal: 'own', who: `${label(undefined, own.number)} (${side.name})` });
+    }
+  }
+  const order = { goal: 0, card: 1, sub: 2 };
+  events.sort((a, b) => (a.minute ?? 999) - (b.minute ?? 999) || order[a.kind] - order[b.kind]);
+  const goals = events.filter(event => event.kind === 'goal');
+  const homeGoals = goals.filter(event => event.side === 'home').length;
+  const awayGoals = goals.length - homeGoals;
+  if (match.score && lineup.rival && homeGoals === match.score.home && awayGoals === match.score.away && goals.every(event => event.minute !== null)) {
+    let h = 0, a = 0;
+    for (const event of goals) { if (event.side === 'home') h++; else a++; event.score = [h, a]; }
+  }
+  return events;
+}
+
+/** Cifras de un equipo para la comparativa. */
+export function sideNumbers(side: Side, scored: number | undefined, subs: number) {
+  const cards = side.men.flatMap(man => man.cards);
   return {
-    scored,
-    penalties: goals.filter(goal => goal.type === 'penalty').length,
-    benchGoals: goals.filter(goal => !goal.player.starter).length,
-    scorers: new Set(goals.map(goal => goal.player.playerId)).size,
-    /** Goles del marcador que el acta no atribuye a ningún jugador (p. ej. en propia puerta del rival). */
-    unassigned: Math.max(0, scored - goals.length),
-    ownGoals: lineup.players.reduce((sum, player) => sum + player.goals.filter(goal => goal.type === 'own').length, 0),
+    goals: scored ?? side.men.reduce((sum, man) => sum + man.goals.filter(goal => goal.type !== 'own').length, 0),
     yellow: cards.filter(card => card.color === 'yellow').length,
     red: cards.filter(card => card.color !== 'yellow').length,
-    subs: lineup.subs.length,
-    called: lineup.players.length,
-    used: used.length,
-    starters: lineup.players.filter(player => player.starter).length,
+    subs,
+    used: side.men.filter(man => man.starter || man.in !== undefined).length,
+    called: side.men.length,
   };
 }
 
 /** true si el acta trae cambios, goles o tarjetas (en fútbol base muchas solo traen la convocatoria). */
-export const isDetailed = (lineup: MatchLineup) => lineup.subs.length > 0 || lineup.players.some(player => player.goals.length || player.cards.length);
+export const isDetailed = (lineup: MatchLineup) => lineup.subs.length > 0 || lineup.players.some(player => player.goals.length || player.cards.length)
+  || Boolean(lineup.rival && (lineup.rival.subs.length || lineup.rival.players.some(player => player.goals.length || player.cards.length)));
 
 /** El partido con su acta, buscando por id del partido o por código de acta. */
 export function lineupFor(match: Match, lineups: MatchLineup[] = []) {

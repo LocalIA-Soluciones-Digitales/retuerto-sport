@@ -2,6 +2,7 @@ import { InstagramBand } from '../../components/club-bar';
 import { ClubStructuredData } from '../../components/structured-data';
 import { InicioBand, InicioBody, InicioGrid, LastResult, NewsList, NextMatch, QuickLinks, ResultsTicker, Standing, type Story } from '../../components/inicio';
 import { isExpired } from '../../lib/announcements';
+import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
 import { byDate, homeSchedule, isFinished } from '../../lib/schedule';
 import { teamRows } from '../../lib/team-rows';
@@ -29,15 +30,15 @@ export default async function Home() {
   const news = announcements.filter(item => !isExpired(item)).slice(0, 3);
 
   const stories: Story[] = [
-    ...news.slice(0, 2).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, photo: '/campo.webp' })),
-    { href: '/servicios/socios', tag: 'Club', title: 'Hazte socio', photo: '/hero-ibarreta.webp' },
-    { href: '/equipos', tag: 'Cantera', title: `${teams.length} equipos`, photo: '/campo.webp' },
-    { href: '/servicios/loteria', tag: 'Club', title: 'Lotería', photo: '/hero-ibarreta.webp' },
-    { href: '/servicios/eventos', tag: 'Club', title: 'Campus y eventos', photo: '/campo.webp' },
+    ...news.slice(0, 1).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, excerpt: item.excerpt, photo: '/fotos/celebracion.webp', featured: true })),
+    { href: '/servicios/socios', tag: 'Club', title: 'Hazte socio', photo: '/fotos/dorsal-17.webp' },
+    { href: '/equipos', tag: 'Cantera', title: `${teams.length} equipos`, photo: '/fotos/capitan.webp' },
+    { href: '/servicios/loteria', tag: 'Club', title: 'Lotería', photo: '/fotos/regate.webp' },
+    { href: '/servicios/eventos', tag: 'Club', title: 'Campus y eventos', photo: '/fotos/carrera.webp' },
   ];
 
   return <>
-    <InicioBand season={`Temporada ${season}`} stories={stories}>
+    <InicioBand season={season} stories={stories} crest={crest?.src}>
       <NextMatch match={next} competition={competitions.find(item => item.id === next?.competitionId)?.name} />
     </InicioBand>
     <InicioBody>

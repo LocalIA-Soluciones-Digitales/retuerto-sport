@@ -11,7 +11,7 @@ test('la fecha de los anuncios es la de Barakaldo, no la UTC', () => {
 });
 
 test('un anuncio caduca al día siguiente de su fecha de caducidad', () => {
-  const item = { slug: 'a', title: 'A', category: 'Club', date: '2027-01-01', excerpt: '', html: '', pinned: true, teamIds: [], expires: '2027-01-15' };
+  const item = { slug: 'a', title: 'A', category: 'Club', date: '2027-01-01', excerpt: '', html: '', pinned: true, teamIds: [], author: 'Redacción', readingMinutes: 1, expires: '2027-01-15' };
   assert.equal(isExpired(item, '2027-01-15'), false);
   assert.equal(isExpired(item, '2027-01-16'), true);
   assert.equal(isExpired({ ...item, expires: undefined }, '2099-01-01'), false);

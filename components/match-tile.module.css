@@ -27,6 +27,11 @@
 }
 .row:first-child { border-top: 0; }
 .row:hover { background: var(--row-hover); }
+/* Toda la fila abre la ficha del partido; el enlace del equipo queda por encima. */
+.row { position: relative; cursor: pointer; }
+.row a.center { color: inherit; text-decoration: none; }
+.row a.center::after { content: ''; position: absolute; inset: 0; }
+.row .team a { position: relative; z-index: 1; }
 
 .team { grid-area: team; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .team a, .team > span { font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 800; text-transform: uppercase; line-height: 1.05; color: var(--text); }

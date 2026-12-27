@@ -1223,3 +1223,12 @@ a.match-link:hover { color: var(--club, #b4102f); }
 .match-card { position: relative; }
 .match-card a.match-link::after { content: ''; position: absolute; inset: 0; }
 .match-card .match-meta a { position: relative; z-index: 1; }
+
+/* Móvil: la cabecera se va con el scroll y la barra inferior queda fija. Si la cabecera
+   es sticky, en iPhone la barra fija que va dentro de ella se descoloca al hacer scroll
+   y se queda a media pantalla. */
+html { overflow-x: clip; }
+@media (max-width: 899px) {
+  .header { position: relative !important; }
+  html.scrolled .header { box-shadow: none; }
+}

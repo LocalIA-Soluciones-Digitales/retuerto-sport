@@ -414,7 +414,7 @@ function statsTeamsOf(config: FvfConfig, state: SyncState) {
 function pendingSheets(state: SyncState, statsTeams: Set<string>) {
   const teams = Object.values(state.teams);
   return Object.values(state.weekMatches)
-    .filter(row => row.score && !state.sheets[row.actaId])
+    .filter(row => row.score && !state.sheets[row.actaId]?.rival)
     .map(row => ({ row, owner: teamForRow(row, teams) }))
     .filter(({ owner }) => owner && statsTeams.has(owner.team.teamCode))
     .sort((a, b) => b.row.actaId.localeCompare(a.row.actaId));
