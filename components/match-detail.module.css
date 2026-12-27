@@ -303,3 +303,51 @@
 @media (max-width: 560px) {
   .evText .evSide { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
 }
+
+/* Previa: lectura enfrentada, sin duplicar la cabecera ni inventar estadísticas de juego. */
+.previewGrid { align-items: start; }
+.previewCard { min-width: 0; }
+.previewTeams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 3px 0 12px; }
+.previewTeam { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.previewTeam > :first-child { flex: none; }
+.previewTeam:last-child { flex-direction: row-reverse; text-align: right; }
+.previewTeam strong { font-size: 13px; font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; min-width: 0; }
+.previewMetrics { display: grid; margin: 0; border-top: 1px solid var(--line); }
+.previewMetric { display: grid; grid-template-columns: minmax(0, 1fr) minmax(104px, 1.1fr) minmax(0, 1fr); align-items: center; gap: 4px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.previewMetric dt { grid-column: 2; grid-row: 1; text-align: center; color: var(--muted); font-size: 12px; font-weight: 550; }
+.previewMetric dd { grid-row: 1; margin: 0; font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.previewMetric dd:first-of-type { grid-column: 1; }
+.previewMetric dd:last-of-type { grid-column: 3; text-align: right; }
+.previewMetric[data-primary] dd { font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: 28px; line-height: 1.05; }
+.previewFormBlock { padding: 14px 0 12px; border-bottom: 1px solid var(--line); text-align: center; }
+.previewFormBlock h3 { margin: 0 0 9px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.previewForms { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.previewForm { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.previewForm:last-child { justify-content: flex-end; }
+.page .previewResult { display: grid; place-items: center; width: clamp(17px, 5vw, 23px); height: 23px; border-radius: 4px !important; color: #fff; font-size: 11px; font-weight: 800; line-height: 1; }
+.previewResult[data-result="W"] { background: #197443; }
+.previewResult[data-result="D"] { background: #6b6570; }
+.previewResult[data-result="L"] { background: #b4102f; }
+.previewFormBlock small, .previewMissing { display: block; color: var(--muted); font-size: 10px; }
+.previewFormBlock small { margin-top: 8px; }
+.previewGoals { display: grid; gap: 13px; margin: 15px 0 0; padding: 0; list-style: none; }
+.previewGoalHead { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 5px; }
+.previewGoalHead b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.previewGoalHead b:last-child { text-align: right; }
+.previewGoalHead span { color: var(--muted); font-size: 12px; font-weight: 550; }
+.previewBars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.page .previewBars span { height: 6px; display: flex; background: var(--bg); border-radius: 4px !important; overflow: hidden; }
+.previewBars span:first-child { justify-content: flex-end; }
+.page .previewBars i { height: 100%; background: #79737b; border-radius: 4px !important; }
+.previewGoals[data-club-side="home"] .previewBars span:first-child i,
+.previewGoals[data-club-side="away"] .previewBars span:last-child i { background: var(--club, #b4102f); }
+.previewFoot { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.page .previewActa { display: flex; align-items: flex-start; gap: 11px; }
+.previewActa > svg { flex: none; color: var(--muted); }
+.previewActa h2 { margin: 0 0 4px; font-size: 15px; }
+.previewActa p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+@media (max-width: 380px) {
+  .page .previewCard { padding-inline: 13px; }
+  .previewMetric { grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr); }
+  .page .previewResult { width: 17px; height: 21px; }
+}
