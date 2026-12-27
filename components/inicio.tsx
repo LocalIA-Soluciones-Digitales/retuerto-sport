@@ -1,0 +1,123 @@
+import Link from 'next/link';
+import { ArrowRight, CalendarDays, House, MapPin, Shirt, Ticket, UserRound } from 'lucide-react';
+import { dateLabel } from '../lib/dates';
+import type { Announcement, Match } from '../lib/models';
+import { formLabel, resultFor } from '../lib/stats';
+import { Countdown } from './live';
+import { Crest } from './players';
+import styles from './inicio.module.css';
+
+export interface Story { href: string; tag: string; title: string; photo: string }
+
+/** Banda roja de arriba: nombre del club y tarjetas tipo «historia» con lo destacado. */
+export function InicioBand({ season, stories, children }: { season: string; stories: Story[]; children?: React.ReactNode }) {
+  return <section className={styles.band}>
+    <div className={styles.bandInner}>
+      <div className={styles.bandCopy}>
+        <p className={styles.kicker}>Barakaldo · Desde 1923 · {season}</p>
+        <h1 className={styles.title}>Retuerto <span>Sport</span></h1>
+        <ul className={styles.stories} aria-label="Destacados">
+          {stories.map(story => <li key={story.href}>
+            <Link href={story.href} className={styles.story} style={{ backgroundImage: `url(${story.photo})` }}>
+              <small>{story.tag}</small>
+              <b>{story.title}</b>
+            </Link>
+          </li>)}
+        </ul>
+      </div>
+      {children}
+    </div>
+  </section>;
+}
+
+const side = (name: string, own: boolean) =>
+  <span className={own ? styles.own : undefined}><Crest name={name} club={own} size={64} /><b>{name}</b></span>;
+
+/** Próximo partido del primer equipo con cuenta atrás. */
+export function NextMatch({ match, competition }: { match?: Match; competition?: string }) {
+  if (!match) return <article className={`${styles.card} ${styles.next}`}>
+    <h2 className={styles.cardLabel}>Próximo partido</h2>
+    <p className={styles.muted}>La federación aún no ha publicado el próximo partido.</p>
+  </article>;
+  const time = match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : 'Hora por confirmar';
+  return <article className={`${styles.card} ${styles.next}`}>
+    <h2 className={styles.cardLabel}>Próximo partido</h2>
+    <p className={styles.competition}>{competition ?? 'Liga'} · Jornada {match.round}</p>
+    {match.date && <div className={styles.countdown}><Countdown date={match.date} /></div>}
+    <div className={styles.versus}>
+      {side(match.home, match.clubSide === 'home')}
+      <div className={styles.when}>
+        <small>{match.date ? dateLabel(match.date, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Fecha por confirmar'}</small>
+        <strong>{time}</strong>
+      </div>
+      {side(match.away, match.clubSide === 'away')}
+    </div>
+    <p className={styles.venue}>{match.clubSide === 'home' ? <House size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}{match.venue || 'Campo por confirmar'}</p>
+  </article>;
+}
+
+/** Último resultado del primer equipo, en grande. */
+export function LastResult({ match }: { match?: Match }) {
+  if (!match?.score) return null;
+  const result = resultFor(match);
+  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.result}`}>
+    <header>
+      <h2 className={styles.cardLabel}>Último resultado</h2>
+      {result && <em className={styles[`r${result}`]}>{formLabel[result]}</em>}
+    </header>
+    <div className={styles.score}>
+      <span className={match.clubSide === 'home' ? styles.own : undefined}><Crest name={match.home} club={match.clubSide === 'home'} size={44} /><b>{match.home}</b></span>
+      <strong>{match.score.home}<i>–</i>{match.score.away}</strong>
+      <span className={match.clubSide === 'away' ? styles.own : undefined}><Crest name={match.away} club={match.clubSide === 'away'} size={44} /><b>{match.away}</b></span>
+    </div>
+    <p className={styles.muted}>Jornada {match.round}{match.date ? ` · ${dateLabel(match.date, { weekday: 'long', day: 'numeric', month: 'long' })}` : ''}</p>
+  </Link>;
+}
+
+/** Posición en la liga, en una frase. */
+export function Standing({ position, points, played, competition }: { position?: number; points?: number; played: number; competition?: string }) {
+  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.standing}`}>
+    <h2 className={styles.cardLabel}>Clasificación</h2>
+    <p className={styles.big}>{position ? <>{position}<span>º</span></> : '–'}</p>
+    <p className={styles.muted}>{competition ?? 'Liga'}</p>
+    <dl><div><dt>Puntos</dt><dd>{points ?? '–'}</dd></div><div><dt>Jugados</dt><dd>{played}</dd></div></dl>
+    <span className={styles.link}>Ver clasificación <ArrowRight size={14} aria-hidden /></span>
+  </Link>;
+}
+
+export function NewsList({ items }: { items: Announcement[] }) {
+  if (!items.length) return null;
+  return <section className={styles.section}>
+    <header className={styles.head}><h2>Noticias</h2><Link href="/anuncios">Ver todas <ArrowRight size={14} aria-hidden /></Link></header>
+    <ul className={styles.news}>
+      {items.map(item => <li key={item.slug}>
+        <Link href={`/anuncios/${item.slug}`}>
+          <small>{item.category} · {dateLabel(item.date, { day: 'numeric', month: 'long' })}</small>
+          <b>{item.title}</b>
+          <span>{item.excerpt}</span>
+        </Link>
+      </li>)}
+    </ul>
+  </section>;
+}
+
+const QUICK = [
+  { href: '/partidos', label: 'Partidos', icon: CalendarDays },
+  { href: '/equipos', label: 'Equipos', icon: Shirt },
+  { href: '/servicios/socios', label: 'Hazte socio', icon: UserRound },
+  { href: '/servicios', label: 'Servicios', icon: Ticket },
+];
+
+export function QuickLinks() {
+  return <nav className={styles.quick} aria-label="Accesos rápidos">
+    {QUICK.map(({ href, label, icon: Icon }) => <Link key={href} href={href}><Icon size={22} aria-hidden /><span>{label}</span></Link>)}
+  </nav>;
+}
+
+export function InicioGrid({ children }: { children: React.ReactNode }) {
+  return <div className={styles.grid}>{children}</div>;
+}
+
+export function InicioBody({ children }: { children: React.ReactNode }) {
+  return <div className={styles.body}>{children}</div>;
+}
