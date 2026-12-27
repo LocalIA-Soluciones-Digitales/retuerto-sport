@@ -23,7 +23,8 @@ function findPublicImage(src: string) {
 const crestPath = process.env.NEXT_PUBLIC_CLUB_CREST_PATH?.trim();
 const heroPath = process.env.NEXT_PUBLIC_CLUB_HERO_PATH?.trim();
 
-export const crest = (crestPath ? [crestPath] : ['/escudo-retuerto.svg', '/escudo-retuerto.png', '/escudo-retuerto.jpg'])
+// BROMA temporal: quitar '/escudo-broma.png' de la lista para volver al escudo real.
+export const crest = (crestPath ? [crestPath] : ['/escudo-broma.png', '/escudo-retuerto.svg', '/escudo-retuerto.png', '/escudo-retuerto.jpg'])
   .filter(src => /\.(png|svg|jpe?g)$/i.test(src))
   .map(findPublicImage)
   .find(Boolean) ?? null;
