@@ -160,10 +160,3 @@ export function MiniStandings({ rows }: { rows: Standing[] }) {
     </table>
   </div>;
 }
-
-/** Rejilla compacta de cifras para la pestaña de estadísticas. */
-export function StatGrid({ items }: { items: { label: string; value: string | number; detail?: string }[] }) {
-  return <dl className={styles.statGrid}>{items.map(item => <div key={item.label}>
-    <dt>{item.label}</dt><dd>{item.value}</dd>{item.detail && <dd className={styles.statDetail}>{item.detail}</dd>}
-  </div>)}</dl>;
-}
