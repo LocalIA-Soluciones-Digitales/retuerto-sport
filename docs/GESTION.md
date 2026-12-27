@@ -4,7 +4,7 @@ Además de la web pública, el proyecto incluye:
 
 - **`/gestion`**: panel interno del club, con un menú distinto para cada perfil.
 - **`/mi-club`**: portal de las familias (citas con fisio, lotería, pagos, tienda, eventos, avisos).
-- **`/acceso`**: entrada para los dos, con un enlace que llega por email (sin contraseñas).
+- **`/acceso`**: entrada para los dos, con un enlace que llega por email. Las cuentas que ya tienen contraseña en Supabase (p. ej. `admin@developers.local`) pueden entrar con ella.
 
 ## Perfiles
 

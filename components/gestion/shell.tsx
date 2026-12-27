@@ -69,6 +69,7 @@ export function Shell({ secciones, nombre, roles, familia, local, salir, childre
         <strong>{nombre}</strong>
         <span>{roles.map(r => ROLES[r]).join(' · ')}</span>
         <div className={styles.usuarioLinks}>
+          <Link href="/gestion/cuenta">Mi cuenta</Link>
           {familia && <Link href="/mi-club">Mi club</Link>}
           <Link href="/">Web <ExternalLink size={12} aria-hidden /></Link>
           <form action={salir}><button><LogOut size={14} aria-hidden />Salir</button></form>

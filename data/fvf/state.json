@@ -12003,6 +12003,661 @@
   ]
  },
  "sheets": {
+  "10103303": {
+   "actaId": "10103303",
+   "teamCode": "25186608",
+   "players": [
+    {
+     "number": 13,
+     "name": "RODRIGUEZ HERRERA, JULEN",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GIJON FERNANDEZ, LUKEN",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "GARRIDO AIRA, LIER",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "GONZALEZ MORENO, UGAITZ",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "BERNALDO HERNANDEZ, MARTIN",
+     "starter": true
+    },
+    {
+     "number": 10,
+     "name": "RAMOS SANCHEZ, DANEL",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "GIL PEREZ, HODEI",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "CORDOBA DOMINGUEZ, ENZO",
+     "starter": false
+    },
+    {
+     "number": 3,
+     "name": "MARTINEZ RUIZ, ANER",
+     "starter": false
+    },
+    {
+     "number": 4,
+     "name": "QUINTELA IZAGUIRRE, AIMAR",
+     "starter": false
+    },
+    {
+     "number": 6,
+     "name": "CENIZO GUZMAN, LIAM",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "ROMAN VENITEZ, ALEJANDRO",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106336": {
+   "actaId": "10106336",
+   "teamCode": "25175489",
+   "players": [
+    {
+     "number": 13,
+     "name": "PLAZA , ARITZ",
+     "starter": true
+    },
+    {
+     "number": 3,
+     "name": "ZIAN CALIN, ARSENIE",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "VILLANUEVA , KAIET",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "REDONDO , UNAX",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "CUESTA , NAKOR",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "NIETO , MIKEL JESUS",
+     "starter": true
+    },
+    {
+     "number": 16,
+     "name": "HERNANTES , GORKA",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "ALONSO , AMETS",
+     "starter": false
+    },
+    {
+     "number": 2,
+     "name": "GARAÑEDA , IBAI",
+     "starter": false
+    },
+    {
+     "number": 4,
+     "name": "ESTEBAN , HODEI",
+     "starter": false
+    },
+    {
+     "number": 6,
+     "name": "ECHEVARRIA , ORTZI",
+     "starter": false
+    },
+    {
+     "number": 12,
+     "name": "CABRERA , ALEXANDER",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106342": {
+   "actaId": "10106342",
+   "teamCode": "25175489",
+   "players": [
+    {
+     "number": 3,
+     "name": "ZIAN CALIN, ARSENIE",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GARAÑEDA , IBAI",
+     "starter": true
+    },
+    {
+     "number": 4,
+     "name": "ESTEBAN , HODEI",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "VILLANUEVA , KAIET",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "ECHEVARRIA , ORTZI",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "CUESTA , NAKOR",
+     "starter": true
+    },
+    {
+     "number": 13,
+     "name": "PLAZA , ARITZ",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "ALONSO , AMETS",
+     "starter": false
+    },
+    {
+     "number": 7,
+     "name": "REDONDO , UNAX",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "HERNANTES , GORKA",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "NIETO , MIKEL JESUS",
+     "starter": false
+    },
+    {
+     "number": 12,
+     "name": "CABRERA , ALEXANDER",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106347": {
+   "actaId": "10106347",
+   "teamCode": "25175489",
+   "players": [
+    {
+     "number": 13,
+     "name": "PLAZA , ARITZ",
+     "starter": true
+    },
+    {
+     "number": 4,
+     "name": "ESTEBAN , HODEI",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "VILLANUEVA , KAIET",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "ECHEVARRIA , ORTZI",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "REDONDO , UNAX",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "CUESTA , NAKOR",
+     "starter": true
+    },
+    {
+     "number": 9,
+     "name": "HERNANTES , GORKA",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GARAÑEDA , IBAI",
+     "starter": false
+    },
+    {
+     "number": 3,
+     "name": "ZIAN CALIN, ARSENIE",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "NIETO , MIKEL JESUS",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106353": {
+   "actaId": "10106353",
+   "teamCode": "25175489",
+   "players": [
+    {
+     "number": 13,
+     "name": "PLAZA , ARITZ",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GARAÑEDA , IBAI",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "VILLANUEVA , KAIET",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "ECHEVARRIA , ORTZI",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "REDONDO , UNAX",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "NIETO , MIKEL JESUS",
+     "starter": true
+    },
+    {
+     "number": 15,
+     "name": "CABRERA CASTRO, ALEXANDER",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "ALONSO , AMETS",
+     "starter": false
+    },
+    {
+     "number": 3,
+     "name": "ZIAN CALIN, ARSENIE",
+     "starter": false
+    },
+    {
+     "number": 8,
+     "name": "CUESTA , NAKOR",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "HERNANTES , GORKA",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106358": {
+   "actaId": "10106358",
+   "teamCode": "25175489",
+   "players": [
+    {
+     "number": 1,
+     "name": "ALONSO , AMETS",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GARAÑEDA , IBAI",
+     "starter": true
+    },
+    {
+     "number": 3,
+     "name": "ZIAN CALIN, ARSENIE",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "VILLANUEVA , KAIET",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "REDONDO , UNAX",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "ESTEBAN CORREDOR , HODEI",
+     "starter": true
+    },
+    {
+     "number": 15,
+     "name": "CABRERA CASTRO, ALEXANDER",
+     "starter": true
+    },
+    {
+     "number": 13,
+     "name": "PLAZA , ARITZ",
+     "starter": false
+    },
+    {
+     "number": 6,
+     "name": "ECHEVARRIA , ORTZI",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "HERNANTES , GORKA",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "NIETO , MIKEL JESUS",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106364": {
+   "actaId": "10106364",
+   "teamCode": "25175489",
+   "players": [
+    {
+     "number": 13,
+     "name": "PLAZA GIL, ARITZ",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "GARAÑEDA DIEZ, IBAI",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "VILLANUEVA HIERRO, KAIET",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "ECHEVARRIA SERRANO, ORTZI",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "REDONDO OLIVERA, UNAX",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "NIETO CHAMORRO, MIKEL JESUS",
+     "starter": true
+    },
+    {
+     "number": 15,
+     "name": "CABRERA CASTRO, ALEXANDER",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "ALONSO CAÑO, AMETS",
+     "starter": false
+    },
+    {
+     "number": 3,
+     "name": "CALIN PICURICI, ARSENIE ZIAN",
+     "starter": false
+    },
+    {
+     "number": 8,
+     "name": "CUESTA BENITO, NAKOR",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "HERNANTES LOPEZ, GORKA",
+     "starter": false
+    },
+    {
+     "number": 12,
+     "name": "ESTEBAN CORREDOR, HODEI",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106369": {
+   "actaId": "10106369",
+   "teamCode": "25175489",
+   "players": [
+    {
+     "number": 1,
+     "name": "ALONSO CAÑO, AMETS",
+     "starter": true
+    },
+    {
+     "number": 3,
+     "name": "CALIN PICURICI, ARSENIE ZIAN",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "VILLANUEVA HIERRO, KAIET",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "ECHEVARRIA SERRANO, ORTZI",
+     "starter": true
+    },
+    {
+     "number": 9,
+     "name": "HERNANTES LOPEZ, GORKA",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "NIETO CHAMORRO, MIKEL JESUS",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "ESTEBAN CORREDOR, HODEI",
+     "starter": true
+    },
+    {
+     "number": 13,
+     "name": "PLAZA GIL, ARITZ",
+     "starter": false
+    },
+    {
+     "number": 2,
+     "name": "GARAÑEDA DIEZ, IBAI",
+     "starter": false
+    },
+    {
+     "number": 7,
+     "name": "REDONDO OLIVERA, UNAX",
+     "starter": false
+    },
+    {
+     "number": 15,
+     "name": "CABRERA CASTRO, ALEXANDER",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106793": {
+   "actaId": "10106793",
+   "teamCode": "25195719",
+   "players": [
+    {
+     "number": 13,
+     "name": "EIBAR GARCIA, EGOITZ",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "MANSO MORENO, KIMETZ",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "GOMEZ LOPEZ-IBARRA, ARATZ",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "MACEDA DIEZ, UNAI",
+     "starter": true
+    },
+    {
+     "number": 10,
+     "name": "JUSTINO SAIS NUNES, JULEN",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "MACEDA DIEZ, ADRIAN",
+     "starter": true
+    },
+    {
+     "number": 14,
+     "name": "HAMMOUTI BELAIDI, ILIAS",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "GARCIA ACEBO, IRAITZ",
+     "starter": false
+    },
+    {
+     "number": 4,
+     "name": "PEÑABAL CABRERA, JULEN",
+     "starter": false
+    },
+    {
+     "number": 7,
+     "name": "BRAVO HERRANZ, JOSU",
+     "starter": false
+    },
+    {
+     "number": 12,
+     "name": "JORGE CARBALLO, EKAIN",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
+  "10106797": {
+   "actaId": "10106797",
+   "teamCode": "25195719",
+   "players": [
+    {
+     "number": 1,
+     "name": "GARCIA ACEBO, IRAITZ",
+     "starter": true
+    },
+    {
+     "number": 4,
+     "name": "PEÑABAL CABRERA, JULEN",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "GOMEZ LOPEZ-IBARRA, ARATZ",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "BRAVO HERRANZ, JOSU",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "MACEDA DIEZ, UNAI",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "JORGE CARBALLO, EKAIN",
+     "starter": true
+    },
+    {
+     "number": 14,
+     "name": "HAMMOUTI BELAIDI, ILIAS",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "MANSO MORENO, KIMETZ",
+     "starter": false
+    },
+    {
+     "number": 10,
+     "name": "JUSTINO SAIS NUNES, JULEN",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "MACEDA DIEZ, ADRIAN",
+     "starter": false
+    },
+    {
+     "number": 13,
+     "name": "EIBAR GARCIA, EGOITZ",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": []
+  },
   "10106800": {
    "actaId": "10106800",
    "teamCode": "25195719",
@@ -13007,9 +13662,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T07:05:18.728Z",
+ "updatedAt": "2026-12-27T10:13:08.468Z",
  "health": {
-  "lastOk": "2026-12-27T07:05:18.728Z",
+  "lastOk": "2026-12-27T10:13:08.468Z",
   "failures": 1,
   "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
  }

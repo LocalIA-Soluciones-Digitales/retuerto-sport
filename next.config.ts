@@ -39,9 +39,14 @@ const config: NextConfig = {
   outputFileTracingIncludes: {
     '/*': ['./public/**/*.{png,svg,PNG,SVG,webp,jpg,jpeg,WEBP,JPG,JPEG}', './data/fvf/season.json', './content/anuncios/**/*.md'],
   },
+  // URL de la web antigua (sdretuertosport.es): siguen funcionando cuando el dominio apunte aquí.
+  // Las clasificaciones viven ahora en la ficha de cada equipo.
   async redirects() {
-    // Las clasificaciones viven ahora en la ficha de cada equipo.
-    return [{ source: '/clasificaciones', destination: '/equipos', permanent: true }];
+    return [
+      { source: '/directiva', destination: '/club#directiva', permanent: true },
+      { source: '/organigrama', destination: '/club#organigrama', permanent: true },
+      { source: '/clasificaciones', destination: '/equipos', permanent: true },
+    ];
   },
   async headers() {
     return [
