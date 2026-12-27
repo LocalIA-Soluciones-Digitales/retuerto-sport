@@ -4,9 +4,10 @@
   "updatedAt": "2026-12-27T07:05:18.728Z",
   "seasonId": "2026-27",
   "warnings": [
+   "No se pudo leer la lista de equipos del club; se usa la última conocida.",
    "Sincronización parcial (actas): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
   ],
-  "failures": 0
+  "failures": 1
  },
  "seasons": [
   {
@@ -12458,12 +12459,12 @@
   },
   {
    "teamId": "benjamin-2018",
-   "playerId": "oropeza-andres-david",
-   "name": "Andres David Oropeza",
-   "called": 1,
-   "starts": 1,
+   "playerId": "fernandez-salas-ekaitz",
+   "name": "Ekaitz Fernandez Salas",
+   "called": 4,
+   "starts": 3,
    "subIn": 0,
-   "minutes": 50,
+   "minutes": 150,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
@@ -12471,7 +12472,246 @@
    "red": 0,
    "appearances": [
     {
-     "matchId": "10106965",
+     "matchId": "10106950",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 8
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "el-youbi-zagmoute-imran",
+   "name": "Imran El Youbi Zagmoute",
+   "called": 4,
+   "starts": 3,
+   "subIn": 0,
+   "minutes": 150,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 9
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "rodriguez-sola-jurdan",
+   "name": "Jurdan Rodriguez Sola",
+   "called": 4,
+   "starts": 3,
+   "subIn": 0,
+   "minutes": 150,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 2
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "luceno-ezquerro-telmo",
+   "name": "Telmo Luceño Ezquerro",
+   "called": 4,
+   "starts": 3,
+   "subIn": 0,
+   "minutes": 150,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 7
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "oropeza-gonzalez-andres-david",
+   "name": "Andres David Oropeza Gonzalez",
+   "called": 4,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
      "started": true,
      "minutes": 50,
      "goals": 0,
@@ -12484,18 +12724,398 @@
   },
   {
    "teamId": "benjamin-2018",
-   "playerId": "seren-danel",
-   "name": "Danel Seren",
-   "called": 1,
-   "starts": 1,
+   "playerId": "seren-nogales-danel",
+   "name": "Danel Seren Nogales",
+   "called": 4,
+   "starts": 2,
    "subIn": 0,
-   "minutes": 50,
+   "minutes": 100,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106950",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 6
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "cotado-de-la-fuente-enai",
+   "name": "Enai Cotado de la Fuente",
+   "called": 4,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 3
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "jimenez-diaz-izei",
+   "name": "Izei Jimenez Diaz",
+   "called": 4,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 5
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "dominguez-perez-markel",
+   "name": "Markel Dominguez Perez",
+   "called": 4,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 13
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "media-sanchez-markel",
+   "name": "Markel Media Sanchez",
+   "called": 4,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 1
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "ferreiro-rodriguez-mikel",
+   "name": "Mikel Ferreiro Rodriguez",
+   "called": 4,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 4
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "leon-quintela-urko",
+   "name": "Urko Leon Quintela",
+   "called": 4,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106950",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 12
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "seren-danel",
+   "name": "Danel Seren",
+   "called": 2,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106962",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": true,
@@ -12512,16 +13132,25 @@
    "teamId": "benjamin-2018",
    "playerId": "fernandez-ekaitz",
    "name": "Ekaitz Fernandez",
-   "called": 1,
-   "starts": 1,
+   "called": 2,
+   "starts": 2,
    "subIn": 0,
-   "minutes": 50,
+   "minutes": 100,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106962",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": true,
@@ -12538,16 +13167,25 @@
    "teamId": "benjamin-2018",
    "playerId": "el-youbi-imran",
    "name": "Imran El Youbi",
-   "called": 1,
-   "starts": 1,
+   "called": 2,
+   "starts": 2,
    "subIn": 0,
-   "minutes": 50,
+   "minutes": 100,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106962",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": true,
@@ -12562,9 +13200,9 @@
   },
   {
    "teamId": "benjamin-2018",
-   "playerId": "medina-markel",
-   "name": "Markel Medina",
-   "called": 1,
+   "playerId": "oropeza-andres-david",
+   "name": "Andres David Oropeza",
+   "called": 2,
    "starts": 1,
    "subIn": 0,
    "minutes": 50,
@@ -12575,109 +13213,49 @@
    "red": 0,
    "appearances": [
     {
-     "matchId": "10106965",
-     "started": true,
-     "minutes": 50,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    }
-   ],
-   "number": 1
-  },
-  {
-   "teamId": "benjamin-2018",
-   "playerId": "ferreiro-mikel",
-   "name": "Mikel Ferreiro",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 50,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0,
-   "appearances": [
-    {
-     "matchId": "10106965",
-     "started": true,
-     "minutes": 50,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    }
-   ],
-   "number": 4
-  },
-  {
-   "teamId": "benjamin-2018",
-   "playerId": "leon-urko",
-   "name": "Urko Leon",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 50,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0,
-   "appearances": [
-    {
-     "matchId": "10106965",
-     "started": true,
-     "minutes": 50,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    }
-   ],
-   "number": 12
-  },
-  {
-   "teamId": "benjamin-2018",
-   "playerId": "mimouni-amir",
-   "name": "Amir Mimouni",
-   "called": 1,
-   "starts": 0,
-   "subIn": 0,
-   "minutes": 0,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0,
-   "appearances": [
-    {
-     "matchId": "10106965",
+     "matchId": "10106962",
      "started": false,
      "minutes": 0,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
+    },
+    {
+     "matchId": "10106965",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
     }
    ],
-   "number": 14
+   "number": 11
   },
   {
    "teamId": "benjamin-2018",
    "playerId": "cotado-enai",
    "name": "Enai Cotado",
-   "called": 1,
-   "starts": 0,
+   "called": 2,
+   "starts": 1,
    "subIn": 0,
-   "minutes": 0,
+   "minutes": 50,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106962",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": false,
@@ -12694,16 +13272,25 @@
    "teamId": "benjamin-2018",
    "playerId": "jimenez-izei",
    "name": "Izei Jimenez",
-   "called": 1,
-   "starts": 0,
+   "called": 2,
+   "starts": 1,
    "subIn": 0,
-   "minutes": 0,
+   "minutes": 50,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106962",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": false,
@@ -12720,16 +13307,25 @@
    "teamId": "benjamin-2018",
    "playerId": "rodriguez-jurdan",
    "name": "Jurdan Rodríguez",
-   "called": 1,
-   "starts": 0,
+   "called": 2,
+   "starts": 1,
    "subIn": 0,
-   "minutes": 0,
+   "minutes": 50,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106962",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": false,
@@ -12746,16 +13342,25 @@
    "teamId": "benjamin-2018",
    "playerId": "dominguez-markel",
    "name": "Markel Domínguez",
-   "called": 1,
-   "starts": 0,
+   "called": 2,
+   "starts": 1,
    "subIn": 0,
-   "minutes": 0,
+   "minutes": 50,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106962",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": false,
@@ -12770,9 +13375,114 @@
   },
   {
    "teamId": "benjamin-2018",
-   "playerId": "luceno-telmo",
-   "name": "Telmo Luceño",
-   "called": 1,
+   "playerId": "medina-markel",
+   "name": "Markel Medina",
+   "called": 2,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106962",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106965",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 1
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "ferreiro-mikel",
+   "name": "Mikel Ferreiro",
+   "called": 2,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106962",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106965",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 4
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "leon-urko",
+   "name": "Urko Leon",
+   "called": 2,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106962",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106965",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 12
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "mimouni-ajjani-amir",
+   "name": "Amir Mimouni Ajjani",
+   "called": 4,
    "starts": 0,
    "subIn": 0,
    "minutes": 0,
@@ -12782,6 +13492,103 @@
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10106950",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106954",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106957",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106960",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 14
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "mimouni-amir",
+   "name": "Amir Mimouni",
+   "called": 2,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106962",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106965",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 14
+  },
+  {
+   "teamId": "benjamin-2018",
+   "playerId": "luceno-telmo",
+   "name": "Telmo Luceño",
+   "called": 2,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106962",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10106965",
      "started": false,
@@ -12793,6 +13600,712 @@
     }
    ],
    "number": 7
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "gomez-aratz",
+   "name": "Aratz Gomez",
+   "called": 2,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 6
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "hammouti-ilias",
+   "name": "Ilias Hammouti",
+   "called": 2,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 14
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "said-julen-justino",
+   "name": "Julen Justino Said",
+   "called": 2,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 10
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "penalba-julen",
+   "name": "Julen Peñalba",
+   "called": 2,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 4
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "manso-kimetz",
+   "name": "Kimetz Manso",
+   "called": 2,
+   "starts": 2,
+   "subIn": 0,
+   "minutes": 100,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 5
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "garcia-acebo-iraitz",
+   "name": "Iraitz Garcia Acebo",
+   "called": 3,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106808",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 1
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "eibar-egoitz",
+   "name": "Egoitz Eibar",
+   "called": 2,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 13
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "maceda-unai",
+   "name": "Unai Maceda",
+   "called": 2,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 8
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "maceda-diez-adrian",
+   "name": "Adrian Maceda Diez",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 11
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "gomez-lopez-ibarra-aratz",
+   "name": "Aratz Gomez Lopez-Ibarra",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 6
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "eibar-garcia-egoitz",
+   "name": "Egoitz Eibar Garcia",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 13
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "jorge-carballo-ekain",
+   "name": "Ekain Jorge Carballo",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 12
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "hammouti-belaidi-ilias",
+   "name": "Ilias Hammouti Belaidi",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 14
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "bravo-josu",
+   "name": "Josu Bravo",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 7
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "bravo-herranz-josu",
+   "name": "Josu Bravo Herranz",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 7
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "maceda-diez-unai",
+   "name": "Unai Maceda Diez",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 8
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "maceda-adrian",
+   "name": "Adrian Maceda",
+   "called": 2,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 11
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "jorge-ekain",
+   "name": "Ekain Jorge",
+   "called": 2,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 12
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "oliva-luken",
+   "name": "Luken Oliva",
+   "called": 2,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106808",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10106813",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 2
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "justino-sais-nunes-julen",
+   "name": "Julen Justino Sais Nunes",
+   "called": 1,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 10
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "penabal-cabrera-julen",
+   "name": "Julen Peñabal Cabrera",
+   "called": 1,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 4
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "manso-moreno-kimetz",
+   "name": "Kimetz Manso Moreno",
+   "called": 1,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 5
+  },
+  {
+   "teamId": "benjamin-2017-a",
+   "playerId": "oliva-bernal-luken",
+   "name": "Luken Oliva Bernal",
+   "called": 1,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10106800",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 2
   }
  ]
 }
