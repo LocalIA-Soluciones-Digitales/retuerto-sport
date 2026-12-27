@@ -199,4 +199,22 @@ export interface MatchLineup {
   teamId: string;
   players: LineupPlayer[];
   subs: { minute: number | null; inId: string; outId: string }[];
+  /** El rival, solo con dorsales (sin nombres). */
+  rival?: RivalLineup;
+}
+
+export interface RivalPlayer {
+  number?: number;
+  starter: boolean;
+  in?: number | null;
+  out?: number | null;
+  goals: { minute: number | null; type: 'normal' | 'penalty' | 'own' }[];
+  cards: { minute: number | null; color: 'yellow' | 'second-yellow' | 'red' }[];
+}
+
+export interface RivalLineup {
+  players: RivalPlayer[];
+  subs: { minute: number | null; inNumber?: number; outNumber?: number }[];
+  /** Goles del rival en su propia puerta (cuentan para el Retuerto). */
+  ownGoals: { minute: number | null; number?: number }[];
 }

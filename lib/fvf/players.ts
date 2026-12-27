@@ -1,4 +1,4 @@
-import type { LineupPlayer, MatchLineup, PlayerAppearance, PlayerStat } from '../models';
+import type { LineupPlayer, MatchLineup, PlayerAppearance, PlayerStat, RivalLineup, RivalPlayer } from '../models';
 import type { MatchSheet, SheetCard, SheetGoal, SheetPlayer, SheetSub } from './parsers';
 import { key, personName, slugify } from './text';
 
@@ -6,9 +6,19 @@ import { key, personName, slugify } from './text';
  * Resumen de un acta con solo los datos del Retuerto. Es lo que se guarda en
  * data/fvf/state.json: no se conservan alineaciones ni nombres de otros clubes.
  */
+/** Rival en el acta, solo con dorsales: nunca se guardan nombres de jugadores de otros clubes. */
+export interface RivalSheet {
+  players: { number?: number; starter: boolean }[];
+  subs: { inNumber?: number; outNumber?: number; minute: number | null }[];
+  cards: { number?: number; minute: number | null; color: SheetCard['color'] }[];
+  goals: { number?: number; minute: number | null; type: SheetGoal['type'] }[];
+}
+
 export interface ClubSheet {
   actaId: string;
   teamCode: string;
+  /** Falta en actas guardadas antes de que se leyera también al rival. */
+  rival?: RivalSheet;
   players: (SheetPlayer & { starter: boolean })[];
   subs: SheetSub[];
   cards: SheetCard[];
@@ -17,7 +27,17 @@ export interface ClubSheet {
 
 export function clubSheetFrom(sheet: MatchSheet, side: 'home' | 'away', teamCode: string): ClubSheet {
   const own = sheet[side];
+  const other = sheet[side === 'home' ? 'away' : 'home'];
   const names = new Set([...own.starters, ...own.bench].map(player => key(player.name)));
+  const rivalNumber = new Map([...other.starters, ...other.bench].map(player => [key(player.name), player.number]));
+  const numberOf = (name: string) => rivalNumber.get(key(name));
+  const rival: RivalSheet = {
+    players: [...other.starters.map(player => ({ number: player.number, starter: true })), ...other.bench.map(player => ({ number: player.number, starter: false }))],
+    subs: other.subs.map(sub => ({ inNumber: numberOf(sub.inName), outNumber: numberOf(sub.outName), minute: sub.minute })),
+    cards: other.cards.filter(card => rivalNumber.has(key(card.name))).map(card => ({ number: numberOf(card.name), minute: card.minute, color: card.color })),
+    // Goles que no son de jugadores del Retuerto (incluidos los del rival en propia puerta).
+    goals: sheet.goals.filter(goal => !names.has(key(goal.name))).map(goal => ({ number: numberOf(goal.name), minute: goal.minute, type: goal.type })),
+  };
   return {
     actaId: sheet.actaId,
     teamCode,
@@ -27,6 +47,8 @@ export function clubSheetFrom(sheet: MatchSheet, side: 'home' | 'away', teamCode
     cards: own.cards.filter(card => names.has(key(card.name))),
     // Goles marcados por jugadores del Retuerto (incluidos los goles en propia puerta).
     goals: sheet.goals.filter(goal => names.has(key(goal.name))),
+    // Siempre presente (aunque vacío) para no volver a pedir el acta en cada sincronización.
+    rival,
   };
 }
 
@@ -158,7 +180,33 @@ export function lineupFrom(teamId: string, sheet: ClubSheet): MatchLineup {
     if (card.color !== 'yellow' && player.out === undefined) player.out = card.minute;
   }
   for (const goal of sheet.goals) find(goal.name)?.goals.push({ minute: goal.minute, type: goal.type });
-  return { matchId: sheet.actaId, teamId, players, subs };
+  return { matchId: sheet.actaId, teamId, players, subs, ...(sheet.rival?.players.length ? { rival: rivalLineup(sheet.rival) } : {}) };
+}
+
+/** Rival listo para la ficha: dorsales, entradas, salidas, goles y tarjetas. */
+function rivalLineup(rival: RivalSheet): RivalLineup {
+  const players: RivalPlayer[] = rival.players.map(player => ({ ...(player.number !== undefined ? { number: player.number } : {}), starter: player.starter, goals: [], cards: [] }));
+  const find = (number?: number) => number === undefined ? undefined : players.find(player => player.number === number);
+  for (const sub of rival.subs) {
+    const inPlayer = find(sub.inNumber);
+    const outPlayer = find(sub.outNumber);
+    if (inPlayer) inPlayer.in = sub.minute;
+    if (outPlayer) outPlayer.out = sub.minute;
+  }
+  for (const card of rival.cards) {
+    const player = find(card.number);
+    if (!player) continue;
+    player.cards.push({ minute: card.minute, color: card.color });
+    if (card.color !== 'yellow' && player.out === undefined) player.out = card.minute;
+  }
+  // Los goles en propia puerta del rival suben al marcador del Retuerto: se guardan aparte.
+  const ownGoals: RivalLineup['ownGoals'] = [];
+  for (const goal of rival.goals) {
+    const player = find(goal.number);
+    if (goal.type === 'own') ownGoals.push({ minute: goal.minute, ...(goal.number !== undefined ? { number: goal.number } : {}) });
+    else if (player) player.goals.push({ minute: goal.minute, type: goal.type });
+  }
+  return { players, subs: rival.subs.map(sub => ({ minute: sub.minute, ...(sub.inNumber !== undefined ? { inNumber: sub.inNumber } : {}), ...(sub.outNumber !== undefined ? { outNumber: sub.outNumber } : {}) })), ownGoals };
 }
 
 /** Actas de los equipos con estadísticas, a partir del estado de la sincronización. */
