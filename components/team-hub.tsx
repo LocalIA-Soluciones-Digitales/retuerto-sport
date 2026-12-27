@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CalendarDays, MapPin, Share2 } from 'lucide-react';
+import { ArrowRight, CalendarDays, MapPin, Share2 } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
 import type { Match, Standing } from '../lib/models';
 import { formLabel, formShort, goalsOf, resultFor } from '../lib/stats';
@@ -60,11 +60,12 @@ export function NextMatchCard({ match, teamName, rival, firstLeg }: { match?: Ma
       <p className={styles.eyebrow}>Próximo partido · Jornada {match.round}</p>
       {days !== null && <span className={styles.countdown}>{countdown(days)}</span>}
     </header>
-    <div className={styles.versus}>
+    <Link href={matchUrl(match)} className={`${styles.versus} ${styles.previewLink}`} aria-label={`Ver previa del partido: ${match.home} contra ${match.away}`}>
       <div className={styles.side}><Crest name={match.home} club={match.clubSide === 'home'} size={52} /><strong>{match.home}</strong><small>Local</small></div>
       <span className={styles.vs} aria-hidden>VS</span>
       <div className={styles.side}><Crest name={match.away} club={match.clubSide === 'away'} size={52} /><strong>{match.away}</strong><small>Visitante</small></div>
-    </div>
+      <span className={styles.previewLinkLabel}>Ver previa del partido <ArrowRight size={14} aria-hidden /></span>
+    </Link>
     {(rival || firstLeg) && <div className={styles.scout}>
       {rival && <span><small>Rival</small><b>{rival.position}º</b> · {rival.points} pts <Form form={rival.form} /></span>}
       {firstLeg && leg && <span><small>Ida</small><b className={`${styles.legScore} ${styles[`r${leg}`]}`}>{firstLeg.score!.home}-{firstLeg.score!.away}</b>{firstLeg.clubSide === 'home' ? 'en casa' : 'fuera'}</span>}

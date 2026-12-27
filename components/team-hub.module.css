@@ -308,3 +308,9 @@
 .dash .form .lastList li { padding: 5px 2px; background: var(--bg); border-radius: 4px !important; }
 .dash .rD, .table .rD { background: #6b6570 !important; }
 @media (max-width: 380px) { .dash .form .figures dt { letter-spacing: 0; } .dash .form .figures dd { font-size: 27px; } }
+
+/* El cruce del próximo partido entero abre su ficha, con una llamada visible. */
+.dash .next .previewLink { text-decoration: none; }
+.previewLinkLabel { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 5px; padding-top: 10px; margin-top: 2px; border-top: 1px solid rgb(255 255 255 / .18); color: #fff; font-size: 12px; font-weight: 700; }
+.previewLink:hover .previewLinkLabel { text-decoration: underline; text-underline-offset: 3px; }
+.previewLink:focus-visible { outline: 2px solid var(--club, #b4102f); outline-offset: 3px; }
