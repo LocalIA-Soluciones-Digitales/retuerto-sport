@@ -35,8 +35,8 @@ export default async function Home() {
     };
   });
   const defaultId = firstTeam?.id ?? '';
-  const seniorIds = new Set(teams.filter(team => team.categoryId === 'senior').map(team => team.id));
-  const seniorResults = matches.filter(match => seniorIds.has(match.teamId) && isFinished(match)).sort((a, b) => byDate(b, a)).slice(0, 10);
+  // Franja de resultados: la última jornada jugada de cada equipo del club, del primer equipo a los más pequeños.
+  const lastResults = homeTeams.flatMap(team => team.last ? [team.last] : []);
   const season = data.seasons[0]?.name ?? '';
   const news = announcements.filter(item => !isExpired(item)).slice(0, 3);
 
@@ -53,7 +53,7 @@ export default async function Home() {
       <HomeNext teams={homeTeams} defaultId={defaultId} />
     </InicioBand>
     <InicioBody>
-      <ResultsTicker matches={seniorResults} teams={teams} />
+      <ResultsTicker matches={lastResults} teams={teams} />
       <InicioGrid>
         <HomeSummary teams={homeTeams} defaultId={defaultId} />
         <QuickLinks />

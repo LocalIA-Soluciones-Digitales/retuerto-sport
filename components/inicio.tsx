@@ -149,7 +149,7 @@ export function InicioBody({ children }: { children: React.ReactNode }) {
   return <div className={styles.body}>{children}</div>;
 }
 
-/** Franja fina de resultados de los aficionados que se mueve sola (se para con el ratón encima). */
+/** Franja fina con el último resultado de cada equipo que se mueve sola (se para con el ratón encima). */
 export function ResultsTicker({ matches, teams }: { matches: Match[]; teams: Team[] }) {
   if (!matches.length) return null;
   return <section className={styles.ticker} aria-label="Últimos resultados" data-reveal>
