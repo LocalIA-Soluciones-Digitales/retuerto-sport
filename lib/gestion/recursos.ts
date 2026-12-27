@@ -25,6 +25,8 @@ export interface Campo {
   soloLectura?: boolean;
   /** Solo se pide al crear. */
   soloAlCrear?: boolean;
+  /** Fecha de caducidad: en la lista se marca si ya pasó o pasa en 30 días. */
+  vence?: boolean;
 }
 
 export interface Recurso {
@@ -44,6 +46,8 @@ export interface Recurso {
   estado?: { campo: string; tonos: Record<string, 'ok' | 'aviso' | 'error' | 'neutro' | 'info'> };
   sinBorrar?: boolean;
   sinCrear?: boolean;
+  /** Campo (opción o referencia) por el que se puede filtrar la lista con un desplegable. */
+  filtro?: string;
 }
 
 const s = (...pares: [string, string][]) => pares;
@@ -87,7 +91,7 @@ export const RECURSOS = {
       { clave: 'activo', etiqueta: 'Activo', tipo: 'si_no', defecto: true },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
     ],
-    columnas: ['nombre', 'apellidos', 'equipo_id', 'dorsal', 'estado_medico', 'activo'], buscar: ['nombre', 'apellidos'],
+    columnas: ['nombre', 'apellidos', 'equipo_id', 'dorsal', 'estado_medico', 'activo'], buscar: ['nombre', 'apellidos'], filtro: 'equipo_id',
     estado: { campo: 'estado_medico', tonos: { apto: 'ok', recuperacion: 'aviso', lesionado: 'error' } },
   },
   familias: {
@@ -147,10 +151,10 @@ export const RECURSOS = {
       { clave: 'jugador_id', etiqueta: 'Jugador', tipo: 'ref', ref: 'jugadores', requerido: true },
       { clave: 'tipo', etiqueta: 'Documento', tipo: 'opcion', requerido: true, opciones: s(['licencia', 'Licencia federativa'], ['reconocimiento_medico', 'Reconocimiento médico'], ['autorizacion_imagen', 'Autorización de imagen'], ['rgpd', 'Protección de datos'], ['dni', 'DNI'], ['seguro', 'Seguro'], ['otro', 'Otro']) },
       { clave: 'estado', etiqueta: 'Estado', tipo: 'opcion', opciones: s(['pendiente', 'Pendiente'], ['entregado', 'Entregado'], ['validado', 'Validado'], ['rechazado', 'Rechazado']), defecto: 'pendiente' },
-      { clave: 'caduca', etiqueta: 'Caduca', tipo: 'fecha' },
+      { clave: 'caduca', etiqueta: 'Caduca', tipo: 'fecha', vence: true },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
     ],
-    columnas: ['jugador_id', 'tipo', 'estado', 'caduca'], buscar: [],
+    columnas: ['jugador_id', 'tipo', 'estado', 'caduca'], buscar: [], filtro: 'tipo',
     estado: { campo: 'estado', tonos: { pendiente: 'aviso', entregado: 'info', validado: 'ok', rechazado: 'error' } },
   },
   avisos: {
@@ -213,7 +217,7 @@ export const RECURSOS = {
       { clave: 'estado', etiqueta: 'Estado', tipo: 'opcion', opciones: s(['negociando', 'Negociando'], ['activo', 'Activo'], ['vencido', 'Vencido'], ['baja', 'Baja']), defecto: 'negociando' },
       { clave: 'importe_centimos', etiqueta: 'Importe (€)', tipo: 'dinero' },
       { clave: 'inicio', etiqueta: 'Desde', tipo: 'fecha' },
-      { clave: 'fin', etiqueta: 'Hasta', tipo: 'fecha' },
+      { clave: 'fin', etiqueta: 'Hasta', tipo: 'fecha', vence: true },
       { clave: 'contacto', etiqueta: 'Persona de contacto', tipo: 'texto' },
       { clave: 'email', etiqueta: 'Email', tipo: 'email' },
       { clave: 'telefono', etiqueta: 'Teléfono', tipo: 'tel' },
@@ -231,7 +235,7 @@ export const RECURSOS = {
       { clave: 'email', etiqueta: 'Email', tipo: 'email' },
       { clave: 'familia_id', etiqueta: 'Familia', tipo: 'ref', ref: 'familias' },
       { clave: 'puestos', etiqueta: 'Puestos', tipo: 'etiquetas', ayuda: 'Separados por comas: cantina, mesa, arbitro…' },
-      { clave: 'certificado_caduca', etiqueta: 'Certificado de delitos sexuales: caduca', tipo: 'fecha', ayuda: 'Obligatorio para quien trata con menores.' },
+      { clave: 'certificado_caduca', etiqueta: 'Certificado de delitos sexuales: caduca', tipo: 'fecha', vence: true, ayuda: 'Obligatorio para quien trata con menores.' },
       { clave: 'activo', etiqueta: 'Activo', tipo: 'si_no', defecto: true },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
     ],

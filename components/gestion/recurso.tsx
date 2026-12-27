@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { Plus, Search, Trash2, X } from 'lucide-react';
 import { borrarRecurso, guardarRecurso } from '@/lib/gestion/acciones';
+import { diaMadrid } from '@/lib/gestion/formato';
 import type { Opciones } from '@/lib/gestion/datos';
 import type { Recurso } from '@/lib/gestion/recursos';
 import { aBorrador, CampoInput, deBorrador, textoValor, type Borrador, type Fila } from './campos';
@@ -23,6 +24,11 @@ interface Props {
   error?: string | null;
 }
 
+/** Filas que se pintan de golpe; el resto con «Mostrar más». */
+const POR_PAGINA = 60;
+
+const sumarDias = (dia: string, n: number) => new Date(Date.parse(`${dia}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
 const normal = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 /** Editor genérico: lista con buscador + formulario lateral para crear, editar y borrar. */
@@ -31,20 +37,40 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
   const [filas, setFilas] = useState(iniciales);
   const [busqueda, setBusqueda] = useState('');
   const [estado, setEstado] = useState<string | null>(null);
+  const [filtro, setFiltro] = useState('');
+  const [limite, setLimite] = useState(POR_PAGINA);
   const [editando, setEditando] = useState<Fila | 'nuevo' | null>(null);
   // Si el servidor manda filas nuevas (router.refresh), se sustituyen las locales.
   const [previas, setPrevias] = useState(iniciales);
   if (previas !== iniciales) { setPrevias(iniciales); setFilas(iniciales); }
 
-  const cols = (columnas ?? r.columnas).map(k => r.campos.find(c => c.clave === k)!).filter(Boolean);
+  // Las columnas privadas para el rol (p. ej. estado médico para administración) no llegan en las filas: se ocultan.
+  const cols = (columnas ?? r.columnas).map(k => r.campos.find(c => c.clave === k)!).filter(Boolean)
+    .filter((c, i) => i === 0 || !filas.length || filas.some(f => c.clave in f));
   const campoEstado = r.estado ? r.campos.find(c => c.clave === r.estado!.campo) : undefined;
+  const campoFiltro = r.filtro ? r.campos.find(c => c.clave === r.filtro) : undefined;
+  const hoy = diaMadrid();
+  const en30 = sumarDias(hoy, 30);
+
+  // Valores del desplegable: solo los que aparecen en la lista, en el orden de las opciones.
+  const valoresFiltro = useMemo(() => {
+    if (!campoFiltro) return [];
+    const usados = new Set(filas.map(f => String(f[campoFiltro.clave] ?? '')));
+    const todas: [string, string][] = campoFiltro.tipo === 'ref'
+      ? (opciones[campoFiltro.ref!] ?? []).map(o => [o.id, o.label] as [string, string])
+      : (campoFiltro.opciones ?? []).map(([v, l]) => [v, l] as [string, string]);
+    const lista = todas.filter(([v]) => usados.has(v));
+    if (usados.has('')) lista.push(['', 'Sin asignar']);
+    return lista;
+  }, [campoFiltro, filas, opciones]);
 
   const visibles = useMemo(() => {
     const q = normal(busqueda.trim());
     return filas.filter(f => (!estado || String(f[r.estado!.campo]) === estado)
+      && (!filtro || String(f[r.filtro!] ?? '') === (filtro === '∅' ? '' : filtro))
       && (!q || [...r.buscar, ...cols.filter(c => c.tipo === 'ref').map(c => c.clave)]
         .some(k => normal(r.campos.find(c => c.clave === k)?.tipo === 'ref' ? textoValor(r.campos.find(c => c.clave === k)!, f[k], opciones) : String(f[k] ?? '')).includes(q))));
-  }, [filas, busqueda, estado, r, cols, opciones]);
+  }, [filas, busqueda, estado, filtro, r, cols, opciones]);
 
   const conteo = useMemo(() => {
     const m = new Map<string, number>();
@@ -57,13 +83,19 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
       {titulo && <h2 className={ui.sectionTitle} style={{ marginRight: 'auto' }}>{titulo} <small>{filas.length}</small></h2>}
       {(r.buscar.length > 0 || filas.length > 8) && <label className={ui.search}>
         <Search size={16} aria-hidden />
-        <input className={ui.input} type="search" placeholder="Buscar…" value={busqueda} onChange={e => setBusqueda(e.target.value)} aria-label={`Buscar en ${r.plural.toLowerCase()}`} />
+        <input className={ui.input} type="search" placeholder="Buscar…" value={busqueda} onChange={e => { setBusqueda(e.target.value); setLimite(POR_PAGINA); }} aria-label={`Buscar en ${r.plural.toLowerCase()}`} />
       </label>}
+      {campoFiltro && valoresFiltro.length > 1 && <select className={ui.select} style={{ width: 'auto', maxWidth: '100%' }} value={filtro}
+        onChange={e => { setFiltro(e.target.value); setLimite(POR_PAGINA); }} aria-label={`Filtrar por ${campoFiltro.etiqueta.toLowerCase()}`}>
+        <option value="">{campoFiltro.etiqueta}: todos</option>
+        {valoresFiltro.map(([v, l]) => <option key={v || '∅'} value={v || '∅'}>{l}</option>)}
+      </select>}
       {campoEstado && conteo.size > 1 && <div className={ui.chips} role="group" aria-label="Filtrar por estado">
-        <button type="button" className={ui.chip} aria-pressed={estado === null} onClick={() => setEstado(null)}>Todos</button>
+        <button type="button" className={ui.chip} aria-pressed={estado === null} onClick={() => { setEstado(null); setLimite(POR_PAGINA); }}>Todos</button>
         {(campoEstado.opciones ?? []).filter(([v]) => conteo.has(v)).map(([v, l]) =>
-          <button type="button" key={v} className={ui.chip} aria-pressed={estado === v} onClick={() => setEstado(estado === v ? null : v)}>{l} · {conteo.get(v)}</button>)}
+          <button type="button" key={v} className={ui.chip} aria-pressed={estado === v} onClick={() => { setEstado(estado === v ? null : v); setLimite(POR_PAGINA); }}>{l} · {conteo.get(v)}</button>)}
       </div>}
+      {!titulo && filas.length > 8 && <span className={ui.count}>{visibles.length === filas.length ? `${filas.length} en total` : `${visibles.length} de ${filas.length}`}</span>}
       {puedeEscribir && !r.sinCrear && <button className={ui.btn} onClick={() => setEditando('nuevo')} style={{ marginLeft: titulo ? undefined : 'auto' }}>
         <Plus size={17} aria-hidden />Añadir {r.singular}
       </button>}
@@ -72,14 +104,16 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
     {error ? <p className={ui.alert} role="alert">{error}</p> : visibles.length === 0 ? <p className={ui.empty}>{filas.length ? 'Nada coincide con la búsqueda.' : vacio ?? `Todavía no hay ${r.plural.toLowerCase()}.`}</p> :
       <div className={ui.tableWrap}><table className={ui.table}>
         <thead><tr>{cols.map(c => <th key={c.clave} className={c.tipo === 'dinero' || c.tipo === 'numero' ? ui.num : undefined} scope="col">{c.etiqueta.replace(/ \(€\)$/, '')}</th>)}</tr></thead>
-        <tbody>{visibles.map(f => <tr key={String(f.id)} data-click="" tabIndex={0} onClick={() => setEditando(f)}
+        <tbody>{visibles.slice(0, limite).map(f => <tr key={String(f.id)} data-click="" tabIndex={0} onClick={() => setEditando(f)}
           onKeyDown={e => { if (e.key === 'Enter') setEditando(f); }}>
           {cols.map((c, i) => {
             const v = f[c.clave];
             const texto = textoValor(c, v, opciones);
-            const tono = r.estado?.campo === c.clave ? r.estado.tonos[String(v)] : undefined;
+            const caducidad = c.vence && typeof v === 'string' && v ? (v < hoy ? 'error' : v <= en30 ? 'aviso' : null) : null;
+            const tono = r.estado?.campo === c.clave ? r.estado.tonos[String(v)] : caducidad ?? undefined;
             return <td key={c.clave} data-label={c.etiqueta.replace(/ \(€\)$/, '')} className={c.tipo === 'dinero' || c.tipo === 'numero' ? ui.num : i === 0 ? ui.strong : c.tipo === 'textarea' ? ui.ancho : undefined}>
-              {tono ? <span className={`${ui.badge} ${ui[tono]}`}>{texto}</span>
+              {caducidad && !(r.estado?.campo === c.clave) ? <span className={`${ui.badge} ${ui[caducidad]}`} title={caducidad === 'error' ? 'Caducado' : 'Caduca en menos de 30 días'}>{texto}</span>
+                : tono ? <span className={`${ui.badge} ${ui[tono]}`}>{texto}</span>
                 : c.tipo === 'si_no' ? <span className={`${ui.badge} ${v ? ui.ok : ui.neutro}`}>{texto}</span>
                 : c.tipo === 'color' ? <span className={ui.dot} style={{ background: String(v) }} />
                 : texto}
@@ -87,6 +121,9 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
           })}
         </tr>)}</tbody>
       </table></div>}
+    {!error && visibles.length > limite && <button type="button" className={`${ui.btnSec} ${ui.more}`} onClick={() => setLimite(l => l + POR_PAGINA)}>
+      Mostrar {Math.min(POR_PAGINA, visibles.length - limite)} más <span className={ui.count}>(quedan {visibles.length - limite})</span>
+    </button>}
 
     {editando && <Formulario recurso={r} fila={editando === 'nuevo' ? null : editando} fijos={fijos} opciones={opciones} puedeEscribir={puedeEscribir}
       cerrar={() => setEditando(null)}

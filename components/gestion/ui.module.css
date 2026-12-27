@@ -6,7 +6,7 @@
 .title { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -.01em; line-height: 1; text-transform: uppercase; }
 .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.section { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.section { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .sectionTitle { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
 .sectionTitle small { color: var(--muted); font-weight: 600; }
 
@@ -23,6 +23,13 @@
 .kpiValue { font-family: var(--font-display), system-ui, sans-serif; font-size: 30px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .kpiNote { color: var(--muted); font-size: 12px; }
 .kpiAlert .kpiValue { color: var(--red); }
+@media (max-width: 559px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .kpi { padding: 12px; }
+  .kpiValue { font-size: 24px; }
+  .kpiLabel { font-size: 11px; letter-spacing: .02em; }
+}
 
 .btn, .btnSec, .btnGhost, .btnDanger {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -69,7 +76,9 @@
 .tableWrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th { text-align: left; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: color-mix(in srgb, var(--text) 2.5%, var(--surface)); position: sticky; top: 0; }
-.table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: normal; }
+/* La web pública pone nowrap a todas las celdas: aquí solo donde se pide. */
+.table td.num, .table td.nowrap { white-space: nowrap; }
 .table tr:last-child td { border-bottom: 0; }
 .table tbody tr { transition: background .12s ease; }
 .table tbody tr[data-click]:hover { background: color-mix(in srgb, var(--red) 5%, var(--surface)); cursor: pointer; }
@@ -145,3 +154,7 @@
 .bar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--text) 9%, transparent); overflow: hidden; }
 .barFill { height: 100%; border-radius: 99px; background: var(--brand-action); }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+
+/* Listas largas: «Mostrar más» y contador. */
+.more { justify-self: center; }
+.count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
