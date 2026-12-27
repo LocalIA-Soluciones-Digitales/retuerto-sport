@@ -7,6 +7,7 @@ import type { Category, Match, Team } from '../lib/models';
 import { formLabel, formShort, resultFor } from '../lib/stats';
 import type { TeamRow } from '../lib/team-rows';
 import { Crest } from './players';
+import { ScrollRail } from './scroll-rail';
 import styles from './home.module.css';
 
 /** Franja de portada con cabecera de sección (antetítulo, título y enlace a la sección completa). */
@@ -56,7 +57,6 @@ export function HomeHero({ photo, crest, season, teamCount, next, teams, today }
   photo: string; crest?: string; season: string; teamCount: number; next: Match[]; teams: Team[]; today: string;
 }) {
   return <section className={styles.hero}>
-    <Image src={photo} alt="" fill priority sizes="100vw" className={styles.heroPhoto} />
     <div className={styles.heroInner}>
       <div className={styles.heroCopy}>
         <p className={styles.heroKicker}>
@@ -64,16 +64,21 @@ export function HomeHero({ photo, crest, season, teamCount, next, teams, today }
           {crest && <img src={crest} alt="" width={34} height={34} />}
           Barakaldo · Desde 1923 · Temporada {season}
         </p>
-        <h1>Retuerto<br />Sport</h1>
+        <h1><em>Retuerto</em> Sport</h1>
         <p className={styles.heroLead}>{teamCount} equipos, del primer equipo a los benjamines. Partidos, resultados y toda la cantera de Ibarreta.</p>
         <div className={styles.heroCta}>
           <Link href="/partidos" className={styles.ctaSolid}>Partidos y resultados</Link>
           <Link href="/equipos" className={styles.ctaGhost}>Nuestros equipos</Link>
         </div>
       </div>
-      {next.length > 0 && <div className={styles.nextList}>
-        {next.map(match => <NextCard key={match.id} match={match} team={teams.find(team => team.id === match.teamId)} today={today} />)}
-      </div>}
+      <div className={styles.heroSide}>
+        <div className={styles.heroMedia} aria-hidden>
+          <Image src={photo} alt="" fill priority sizes="(min-width: 1000px) 55vw, 100vw" className={styles.heroPhoto} />
+        </div>
+        {next.length > 0 && <div className={styles.nextList}>
+          {next.map(match => <NextCard key={match.id} match={match} team={teams.find(team => team.id === match.teamId)} today={today} />)}
+        </div>}
+      </div>
     </div>
   </section>;
 }
@@ -84,7 +89,7 @@ export function ResultsStrip({ matches, teams }: { matches: Match[]; teams: Team
   return <section className={styles.strip} aria-label="Últimos resultados">
     <div className={styles.stripInner}>
       <p className={styles.stripTitle}>Últimos<br />resultados</p>
-      <ul>
+      <ScrollRail className={styles.rail}>
         {matches.map(match => {
           const result = resultFor(match);
           const team = teams.find(item => item.id === match.teamId);
@@ -98,7 +103,7 @@ export function ResultsStrip({ matches, teams }: { matches: Match[]; teams: Team
             </Link>
           </li>;
         })}
-      </ul>
+      </ScrollRail>
       <Link href="/partidos?estado=resultados" className={styles.stripAll}>Todos <ArrowRight size={14} aria-hidden /></Link>
     </div>
   </section>;
