@@ -17,6 +17,7 @@ const CLUB: Item[] = [
   { href: '/club#historia', label: 'Historia', sub: 'Desde 1923, el club del barrio' },
   { href: '/club#cantera', label: 'Cantera', sub: 'Formamos futbolistas' },
   { href: '/club#ibarreta', label: 'Instalaciones', sub: 'Campo de Ibarreta' },
+  { href: '/club#directiva', label: 'Directiva y organigrama', sub: 'Quién es quién en el club' },
   { href: '/familias', label: 'Familias', sub: 'Guía de la temporada' },
   { href: '/anuncios', label: 'Anuncios', sub: 'Comunicados del club' },
   { href: '/club#contacto', label: 'Contacto', sub: 'Teléfonos, correo y horario' },
