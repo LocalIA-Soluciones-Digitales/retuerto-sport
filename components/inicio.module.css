@@ -224,3 +224,46 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
   .excerpt { max-width: 46ch; font-size: 14px; }
   .body { padding-top: 120px; }
 }
+
+/* ---------- Versión pulida: título en dos líneas, tarjeta de partido con cabecera, tarjetas editoriales ---------- */
+.title .word { display: block; }
+.title { white-space: normal; }
+.lead { max-width: 40ch; font-size: 15px; line-height: 1.55; color: rgb(255 255 255 / .9); animation: rise .7s .2s cubic-bezier(.2, .8, .2, 1) both; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; animation: rise .7s .28s cubic-bezier(.2, .8, .2, 1) both; }
+.ctaMain, .ctaGhost { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: background .2s, color .2s, gap .2s; }
+.ctaMain { background: #fff; color: var(--club); }
+.ctaMain:hover { gap: 12px; background: #141114; color: #fff; }
+.ctaGhost { border: 1.5px solid rgb(255 255 255 / .8); color: #fff; }
+.ctaGhost:hover { background: #fff; color: var(--club); }
+
+/* Tarjeta del próximo partido: cabecera negra y cuerpo blanco */
+.next { padding: 0; gap: 0; text-align: center; justify-items: stretch; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
+.next::before { display: none; }
+.nextHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; background: #141114; color: #fff; }
+.nextHead h2 { font-family: var(--font-display), sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
+.nextHead span { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .7); text-align: right; }
+.nextBody { display: grid; justify-items: center; gap: 12px; padding: 18px 18px 16px; border-bottom: 5px solid var(--club); }
+.countdown { max-width: 340px; }
+.countdown :global(.countdown b) { font-size: 46px; }
+
+/* Tarjetas: etiqueta recta roja, título, pie «Ver más» y barra roja al pasar el ratón */
+.story small { padding: 4px 8px; background: var(--club); color: #fff; letter-spacing: .12em; }
+.story::before { background: linear-gradient(180deg, rgb(10 8 9 / 0) 30%, rgb(10 8 9 / .55) 60%, rgb(10 8 9 / .92)); }
+.story::after { inset: auto 0 0; height: 4px; border: 0; background: var(--club); opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.story:hover::after { transform: scaleX(1); }
+.story:hover { transform: translateY(-4px); }
+.more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .8); transition: gap .25s, color .25s; }
+.story:hover .more { gap: 10px; color: #fff; }
+.story b { line-height: .98; letter-spacing: .01em; }
+
+@media (min-width: 600px) { .title .word { display: block; } }
+@media (min-width: 1000px) {
+  .bandInner { grid-template-columns: minmax(0, 1fr) 420px; align-items: center; gap: 40px 56px; padding-top: 72px; }
+  .title { font-size: clamp(88px, 8.2vw, 136px); white-space: normal; }
+  .bandCopy { gap: 18px; }
+  .stories { gap: 14px; margin-top: 8px; }
+  .story, .featured .story { height: 340px; padding: 24px; }
+  .featured .story b { font-size: 38px; }
+  .story b { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .lead, .ctas { animation: none !important; } }
