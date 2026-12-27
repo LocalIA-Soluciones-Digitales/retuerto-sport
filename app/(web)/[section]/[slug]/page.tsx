@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, GitCompareArrows } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
 import { Heading, ScorersTable, StatTiles } from '../../../../components/content';
-import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
+import { FormCard, MatchRows, MiniStandings, NextMatchCard, StatGrid, TeamSwitcher } from '../../../../components/team-hub';
 import { TeamTabs } from '../../../../components/team-tabs';
 import hub from '../../../../components/team-hub.module.css';
 import { switcherGroups } from '../../../../lib/team-rows';
 import { Bars, Crest, Dorsal, LeaderCards, Roster, teamLeaders } from '../../../../components/players';
 import { LeagueRounds } from '../../../../components/league-rounds';
 import { Favorite } from '../../../../components/preferences';
-import { BadgeList, CalendarButton, GoalsChart, PointsChart, ResultBar, SeasonStrip } from '../../../../components/visual';
+import { BadgeList, GoalsChart, PointsChart, ResultBar, SeasonStrip } from '../../../../components/visual';
 import { badges, timeline } from '../../../../lib/insights';
 import { getClubData } from '../../../../lib/club';
 import { dateLabel } from '../../../../lib/dates';
@@ -18,7 +18,7 @@ import type { ClubData, Team } from '../../../../lib/models';
 import { appearanceRows, clubPlayers, derived, goalBuckets, playerUrl, type ClubPlayer } from '../../../../lib/players';
 import { byDate, isFinished, isUpcoming, undated } from '../../../../lib/schedule';
 import { pageMetadata } from '../../../../lib/site';
-import { average, formLabel, goalsOf, resultFor, teamStats } from '../../../../lib/stats';
+import { average, formLabel, goalsOf, percent, resultFor, teamStats } from '../../../../lib/stats';
 
 export const revalidate = 3600;
 
@@ -168,71 +168,101 @@ export default async function Detail({ params }: Props) {
   const recent = finished.slice(0, 5).reverse();
   const categoryName = data.categories.find(category => category.id === team.categoryId)?.name;
   const upcomingAll = next ? [next, ...later] : later;
+  const season = data.seasons[0]?.name;
+  // Rival del próximo partido: su puesto, su racha y el partido de ida, si ya se jugó.
+  const norm = (name: string) => name.toLowerCase().replace(/["'.]/g, '').replace(/\s+/g, ' ').trim();
+  const rivalOf = (match: typeof next) => match ? (match.clubSide === 'home' ? match.away : match.home) : '';
+  const rivalRow = next ? table?.rows.find(entry => norm(entry.club) === norm(rivalOf(next))) : undefined;
+  const firstLeg = next ? finished.find(match => norm(rivalOf(match)) === norm(rivalOf(next))) : undefined;
+  const leader = table?.rows[0];
+  const above = row ? table?.rows.find(entry => entry.position === row.position - 1) : undefined;
+
+  const temporada = <div className={hub.duo}>
+    <section className={hub.card} id="clasificacion" aria-labelledby="t-clasificacion">
+      <div className={hub.panelHead}><div><h2 id="t-clasificacion" className={hub.cardTitle}>Clasificación</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
+      <MiniStandings rows={table?.rows ?? []} />
+    </section>
+    <section className={hub.card} id="partidos" aria-labelledby="t-partidos">
+      <div className={hub.panelHead}><div><h2 id="t-partidos" className={hub.cardTitle}>Partidos</h2></div><a className={hub.panelButton} href={`/calendario/${team.id}.ics`} download={`${team.id}.ics`}><CalendarPlus size={15} aria-hidden /> Al calendario</a></div>
+      <TeamTabs initial={upcomingAll.length ? 'proximos' : 'resultados'} tabs={[
+        { id: 'proximos', label: 'Próximos', content: <MatchRows matches={upcomingAll} empty="No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana." /> },
+        { id: 'resultados', label: 'Resultados', content: <MatchRows matches={finished} empty="Todavía no hay resultados." /> },
+        ...(leagueResults.length ? [{ id: 'jornadas', label: 'Jornadas', content: <div className={hub.rounds}><LeagueRounds results={leagueResults} caption={caption || 'Liga'} /></div> }] : []),
+        ...(noResult.length ? [{ id: 'sin-resultado', label: 'Sin resultado', content: <MatchRows matches={noResult} empty="" /> }] : []),
+      ]} />
+    </section>
+  </div>;
+
+  const estadisticas = <div className={hub.statsStack}>
+    <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Números de la temporada</h2></div>
+      <StatGrid items={[
+        { label: 'Partidos', value: stats.played, detail: `${stats.won}V · ${stats.drawn}E · ${stats.lost}D` },
+        { label: '% victorias', value: percent(stats.won, stats.played) },
+        { label: 'Puntos por partido', value: average(stats.points, stats.played) },
+        { label: 'Goles a favor', value: stats.goalsFor, detail: `${average(stats.goalsFor, stats.played)} por partido` },
+        { label: 'Goles en contra', value: stats.goalsAgainst, detail: `${average(stats.goalsAgainst, stats.played)} por partido` },
+        { label: 'Porterías a cero', value: stats.cleanSheets },
+        ...(stats.streak ? [{ label: 'Racha', value: `${stats.streak.count}×`, detail: formLabel[stats.streak.result].toLowerCase() }] : []),
+        ...(stats.biggestWin && best ? [{ label: 'Mayor victoria', value: `${best.own}-${best.rival}`, detail: stats.biggestWin.clubSide === 'home' ? `vs ${stats.biggestWin.away}` : `en ${stats.biggestWin.home}` }] : []),
+      ]} />
+      <div className={hub.homeAway}>
+        <div><p className={hub.miniTitle}>En casa <span>{stats.home.won}-{stats.home.drawn}-{stats.home.lost}</span></p><ResultBar won={stats.home.won} drawn={stats.home.drawn} lost={stats.home.lost} labels /></div>
+        <div><p className={hub.miniTitle}>Fuera <span>{stats.away.won}-{stats.away.drawn}-{stats.away.lost}</span></p><ResultBar won={stats.away.won} drawn={stats.away.drawn} lost={stats.away.lost} labels /></div>
+      </div>
+    </section>
+    {line.length > 0 && <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Jornada a jornada</h2></div>
+      <SeasonStrip points={line} />
+      <div className={hub.charts}><PointsChart points={line} /><GoalsChart points={line} /></div>
+    </section>}
+    {stats.played > 0 && <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Logros</h2></div>
+      <BadgeList items={medals} empty="Todavía no hay logros. ¡El primero está a la vuelta de la esquina!" />
+    </section>}
+    {groupTop.length > 0 && <section className={hub.card}>
+      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Goleadores del grupo</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
+      <ScorersTable scorers={groupTop} caption={caption} />
+    </section>}
+  </div>;
+
+  const plantilla = team.playerStats ? <div className={hub.statsStack}>
+    <section className={hub.card} id="plantilla">
+      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Plantilla</h2><p className={hub.cardSub}>{players.length} jugadores con minutos esta temporada</p></div>
+        {players.length > 1 && <Link className={hub.panelButton} href={`/comparar?j=${players.slice(0, 2).map(player => player.playerId).join(',')}`}>Comparar</Link>}</div>
+      <LeaderCards items={teamLeaders(players)} />
+      <Roster players={players} />
+      {hasGoalMinutes && <div className="block-sm"><p className={hub.miniTitle}>¿Cuándo marca el equipo?</p><Bars items={teamGoals.map(bucket => ({ label: bucket.label, value: bucket.goals }))} /></div>}
+      <p className="note">Datos de las actas de la federación. Los minutos son aproximados.</p>
+    </section>
+  </div> : null;
 
   return <>
-    <div className="page-intro detail-intro"><div>{categoryName && <p className={hub.kicker}>{categoryName}</p>}<h1>{team.name}</h1><p>{caption || 'Competición por confirmar'}{data.seasons[0] ? ` · Temporada ${data.seasons[0].name}` : ''}</p></div><div className="detail-actions">{pending.some(match => match.date) && <CalendarButton team={team} />}<Favorite team={team} /></div></div>
+    <header className={hub.intro}>
+      <div className={hub.introText}>
+        <h1>{team.name}</h1>
+        <p>{categoryName && <span className={hub.introTag}>{categoryName}</span>}{caption || 'Competición por confirmar'}{season && <span className={hub.introSeason}>Temporada {season}</span>}</p>
+      </div>
+      <div className={hub.introActions}><Favorite team={team} /></div>
+    </header>
     <TeamSwitcher groups={switcherGroups(data)} current={team.id} />
 
     <section className={hub.dash} aria-label="Resumen del equipo">
-      <NextMatchCard match={next} teamName={team.name} competition={caption} />
-      <FormCard position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent} />
+      <NextMatchCard match={next} teamName={team.name} rival={rivalRow} firstLeg={firstLeg} />
+      <FormCard position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent}
+        gaps={[
+          ...(row && leader && row.position > 1 ? [`A ${leader.points - row.points} pts del líder`] : row?.position === 1 ? ['Líder del grupo'] : []),
+          ...(row && above ? [`A ${above.points - row.points} del ${above.position}º`] : []),
+          ...(stats.played ? [`${percent(stats.won, stats.played)} de victorias`] : []),
+        ]} />
     </section>
 
-    <div className={hub.duo}>
-      <section className={hub.card} id="clasificacion" aria-labelledby="t-clasificacion">
-        <div className={hub.panelHead}><div><p className={hub.eyebrow}>Liga</p><h2 id="t-clasificacion" className={hub.cardTitle}>Clasificación</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
-        <MiniStandings rows={table?.rows ?? []} />
-      </section>
-      <section className={hub.card} id="partidos" aria-labelledby="t-partidos">
-        <div className={hub.panelHead}><div><p className={hub.eyebrow}>Agenda</p><h2 id="t-partidos" className={hub.cardTitle}>Partidos</h2></div><Link className={hub.panelLink} href={`/partidos?equipo=${team.id}`}>Al calendario</Link></div>
-        <TeamTabs initial={upcomingAll.length ? 'proximos' : 'resultados'} tabs={[
-          { id: 'proximos', label: 'Próximos', count: upcomingAll.length, content: <MatchRows matches={upcomingAll} empty="No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana." /> },
-          { id: 'resultados', label: 'Resultados', count: finished.length, content: <MatchRows matches={finished} empty="Todavía no hay resultados." /> },
-          ...(noResult.length ? [{ id: 'sin-resultado', label: 'Sin resultado', count: noResult.length, content: <><p className={hub.cardSub}>Ya jugados, pendientes de que la federación publique el marcador (o aplazados).</p><MatchRows matches={noResult} empty="" /></> }] : []),
-        ]} />
-      </section>
-    </div>
-
     <TeamTabs variant="pill" tabs={[
-      { id: 'temporada', label: 'Temporada', content: <>
-        <section className="block anchor" id="resumen">
-          <StatTiles items={[
-            ['Partidos', stats.played, `${stats.won} V · ${stats.drawn} E · ${stats.lost} D`],
-            ['Goles a favor', stats.goalsFor, `${average(stats.goalsFor, stats.played)} por partido`],
-            ['En casa', `${stats.home.won}-${stats.home.drawn}-${stats.home.lost}`, 'V-E-D'],
-            ['Fuera', `${stats.away.won}-${stats.away.drawn}-${stats.away.lost}`, 'V-E-D'],
-            ['Porterías a cero', stats.cleanSheets],
-            ...(stats.streak ? [['Racha', `${stats.streak.count} × ${formLabel[stats.streak.result].toLowerCase()}`] as [string, string]] : []),
-            ...(stats.biggestWin && best ? [['Mayor victoria', `${best.own}-${best.rival}`, stats.biggestWin.clubSide === 'home' ? `vs ${stats.biggestWin.away}` : `en ${stats.biggestWin.home}`] as [string, string, string]] : []),
-          ]} />
-        </section>
-        {line.length > 0 && <section className="block anchor" id="temporada">
-          <Heading title="La temporada de un vistazo" />
-          <SeasonStrip points={line} />
-          <div className="chart-grid">
-            <PointsChart points={line} />
-            <GoalsChart points={line} />
-          </div>
-          <div className="split panel">
-            <div><h3 className="panel-title">En casa</h3><ResultBar won={stats.home.won} drawn={stats.home.drawn} lost={stats.home.lost} labels /></div>
-            <div><h3 className="panel-title">Fuera</h3><ResultBar won={stats.away.won} drawn={stats.away.drawn} lost={stats.away.lost} labels /></div>
-          </div>
-        </section>}
-        {stats.played > 0 && <section className="block"><Heading title="Logros del equipo" />
-          <BadgeList items={medals} empty="Todavía no hay logros. ¡El primero está a la vuelta de la esquina!" />
-        </section>}
-      </> },
-      ...(team.playerStats ? [{ id: 'plantilla', label: 'Plantilla', count: players.length, content: <section className="block anchor" id="plantilla">
-        <Heading title="Plantilla" href={players.length > 1 ? `/comparar?j=${players.slice(0, 2).map(player => player.playerId).join(',')}` : undefined} action="Comparar jugadores" />
-        <LeaderCards items={teamLeaders(players)} />
-        <Roster players={players} />
-        {hasGoalMinutes && <div className="panel block-sm"><h3 className="panel-title">¿Cuándo marca el equipo?</h3><Bars items={teamGoals.map(bucket => ({ label: bucket.label, value: bucket.goals }))} /></div>}
-        <p className="note">Datos calculados a partir de las actas de la federación. Los minutos son aproximados (se calculan con los cambios y expulsiones del acta).</p>
-        {groupTop.length > 0 && <div className="block"><Heading title="Goleadores del grupo" /><ScorersTable scorers={groupTop} caption={caption} /></div>}
-      </section> }] : []),
-      ...(leagueResults.length ? [{ id: 'jornadas', label: 'Jornadas', content: <section className="block anchor" id="jornadas"><Heading title="Jornadas de la liga" /><LeagueRounds results={leagueResults} caption={caption || 'Liga'} /></section> }] : []),
+      { id: 'temporada', label: 'Temporada', content: temporada },
+      ...(plantilla ? [{ id: 'plantilla', label: 'Plantilla', content: plantilla }] : []),
+      { id: 'estadisticas', label: 'Estadísticas', content: estadisticas },
     ]} />
 
-    {fvfLink && <p className="note block"><a className="external" href={fvfLink}>Ficha del equipo en la Federación Vizcaína de Fútbol <ArrowUpRight size={14} /></a></p>}
+    {fvfLink && <p className={hub.source}><a className="external" href={fvfLink}>Ficha del equipo en la Federación Vizcaína de Fútbol <ArrowUpRight size={14} /></a></p>}
   </>;
 }

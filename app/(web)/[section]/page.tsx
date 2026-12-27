@@ -5,6 +5,7 @@ import { Families } from '../../../components/families';
 import { TeamCards } from '../../../components/team-cards';
 import { switcherGroups, teamRows } from '../../../lib/team-rows';
 import { TeamSwitcher } from '../../../components/team-hub';
+import hub from '../../../components/team-hub.module.css';
 import { AnnouncementGrid, FormBadges, Heading, StatTiles } from '../../../components/content';
 import { CompareFromUrl, FixturesFromUrl } from '../../../components/url-state';
 import { InstallGuide } from '../../../components/install';
@@ -112,7 +113,8 @@ export default async function Section({ params }: Props) {
   const data = await getClubData();
   const rows = section === 'jugadores' || section === 'comparar' ? playerRows(clubPlayers(data)) : [];
   return <>
-    {section !== 'club' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
+    {section === 'equipos' && <header className={hub.intro}><div className={hub.introText}><h1>{title}</h1><p>{description}</p></div></header>}
+    {section !== 'club' && section !== 'equipos' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && <TeamSwitcher groups={switcherGroups(data)} />}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
     {section === 'partidos' && <FixturesFromUrl matches={data.matches} teams={data.teams} categories={data.categories} />}
