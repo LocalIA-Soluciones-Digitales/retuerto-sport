@@ -81,6 +81,19 @@ export async function enviarEnlace(_: unknown, form: FormData): Promise<{ ok: bo
   return { ok: true, mensaje: `Te hemos enviado un enlace a ${email}. Ábrelo en este dispositivo para entrar.` };
 }
 
+/** Entra con email y contraseña (cuentas que ya tienen contraseña en Supabase, p. ej. personal del club). */
+export async function entrarConContrasena(_: unknown, form: FormData): Promise<{ ok: boolean; mensaje: string }> {
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  const password = String(form.get('password') ?? '');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) return { ok: false, mensaje: 'Escribe tu email y tu contraseña.' };
+  const supabase = await supabaseUsuario();
+  if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado. Habla con el club.' };
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  // Mismo mensaje exista o no la cuenta: no se revela quién está dado de alta.
+  if (error) return { ok: false, mensaje: error.status === 429 ? 'Demasiados intentos seguidos. Espera un minuto.' : 'Email o contraseña incorrectos.' };
+  redirect(destinoSeguro(form.get('next')) || '/gestion');
+}
+
 export async function salir() {
   if (PGLITE_ACTIVO) (await cookies()).delete(COOKIE_PERFIL);
   else await (await supabaseUsuario())?.auth.signOut();
