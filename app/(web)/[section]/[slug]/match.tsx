@@ -7,6 +7,8 @@ import { categories as categoryInfo } from '../../../../lib/fvf/teams';
 import { lineupFor, matchUrl, sideNumbers, sidesOf, timelineOf } from '../../../../lib/match-detail';
 import type { ClubData, Match, MatchLineup, Team } from '../../../../lib/models';
 import { byDate } from '../../../../lib/schedule';
+import { formShort, resultFor } from '../../../../lib/stats';
+import { Crest } from '../../../../components/players';
 
 const rivalOf = (match: Match) => match.clubSide === 'home' ? match.away : match.home;
 
@@ -36,6 +38,37 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
     <MatchRows matches={meetings} empty="" />
   </section>;
 
+  // Contexto del equipo: posición, puntos, últimos resultados y siguiente partido.
+  const standing = data.tables.find(table => table.competitionId === team.competitionId)?.rows.find(row => row.teamId === team.id);
+  const played = teamMatches.filter(row => resultFor(row));
+  const upTo = played.filter(row => byDate(row, match) <= 0).slice(-5);
+  const upcoming = teamMatches.find(row => !row.score && byDate(row, match) > 0);
+  const context = <section className={`${styles.block} ${styles.contextBlock}`}>
+    <div className={styles.blockHead}><h2>Así va {team.name}</h2>{competition && <span>{competition.name}</span>}</div>
+    {standing && <div className={styles.contextNums}>
+      <div><b>{standing.position}º</b><small>Posición</small></div>
+      <div><b>{standing.points}</b><small>Puntos</small></div>
+      <div><b>{standing.won}-{standing.drawn}-{standing.lost}</b><small>G-E-P</small></div>
+      <div><b>{standing.for}:{standing.against}</b><small>Goles</small></div>
+    </div>}
+    {upTo.length > 0 && <>
+      <p className={styles.contextLabel}>Últimos resultados</p>
+      <ol className={styles.formRow}>{upTo.map(row => {
+        const result = resultFor(row)!;
+        return <li key={row.id}><Link href={matchUrl(row)} className={`${styles.formTile} ${styles[`f${result}`]} ${row.id === match.id ? styles.formCurrent : ''}`} title={`J${row.round} · ${row.home} ${row.score!.home}-${row.score!.away} ${row.away}`}>
+          <Crest name={rivalOf(row)} size={22} />
+          <b>{row.score!.home}-{row.score!.away}</b>
+          <span>{formShort[result]}</span>
+        </Link></li>;
+      })}</ol>
+    </>}
+    {upcoming && <Link href={matchUrl(upcoming)} className={styles.nextMatch}>
+      <small>Próximo partido · J{upcoming.round}</small>
+      <span><Crest name={rivalOf(upcoming)} size={22} /> {upcoming.clubSide === 'home' ? 'vs' : 'en'} {rivalOf(upcoming)}</span>
+      <ArrowRight size={15} aria-hidden />
+    </Link>}
+  </section>;
+
   let body: React.ReactNode;
   if (lineup) {
     const { home, away } = sidesOf(match, lineup);
@@ -59,23 +92,24 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
     </section>;
     body = <>
       <div className={styles.top}>
-        <section className={`${styles.block} ${styles.pitchBlock}`}>
-          <div className={styles.blockHead}><h2>Alineaciones</h2><Legend /></div>
-          <Pitch home={home} away={away} />
-        </section>
-        {stats}
-      </div>
-      <div className={styles.grid}>
-        <section className={styles.block}>
-          <div className={styles.blockHead}><h2>Minuto a minuto</h2><span>{home.name} · {away.name}</span></div>
-          <Timeline match={match} events={events} halfAt={minutes / 2} />
-        </section>
-        <div className={styles.stack}>
-          <section className={styles.block}>
+        <div className={styles.colMain}>
+          <section className={`${styles.block} ${styles.pitchBlock}`}>
+            <div className={styles.blockHead}><h2>Alineaciones</h2><Legend /></div>
+            <Pitch home={home} away={away} />
+          </section>
+          <section className={`${styles.block} ${styles.timelineBlock}`}>
+            <div className={styles.blockHead}><h2>Minuto a minuto</h2><span>{home.name} · {away.name}</span></div>
+            <Timeline match={match} events={events} halfAt={minutes / 2} />
+          </section>
+        </div>
+        <div className={styles.colSide}>
+          <div className={styles.statsBlock}>{stats}</div>
+          <section className={`${styles.block} ${styles.benchBlock}`}>
             <div className={styles.blockHead}><h2>Banquillos</h2></div>
             <Benches home={home} away={away} homeSubs={homeSubs} awaySubs={awaySubs} />
           </section>
-          {headToHead}
+          {headToHead && <div className={styles.h2hBlock}>{headToHead}</div>}
+          <div className={styles.h2hBlock}>{context}</div>
         </div>
       </div>
       <p className={styles.note}><Info size={13} aria-hidden /><span>Datos del acta oficial de la federación. El acta no recoge asistencias ni posiciones; del rival se muestran solo los dorsales{hasRival ? '' : ' y se completarán en la próxima sincronización'}.</span></p>
@@ -88,7 +122,7 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
           ? 'Las alineaciones, los goles, las tarjetas y los cambios aparecerán en cuanto la federación publique el acta.'
           : 'Cuando se juegue el partido y la federación publique el acta verás aquí las alineaciones, los cambios, las tarjetas y los goles minuto a minuto.'}</p>
       </section>
-      {headToHead}
+      <div className={styles.stack}>{headToHead}{context}</div>
     </div>;
   }
 
