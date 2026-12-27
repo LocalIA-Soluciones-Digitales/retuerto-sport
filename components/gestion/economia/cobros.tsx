@@ -43,7 +43,7 @@ export function Pendientes({ cargos, familias, jugadores, puedeEscribir }: {
     </div>
     {hecho && <p className={`${ui.alert} ${ui.success}`} role="status">{hecho}</p>}
     {visibles.length === 0 ? <p className={ui.empty}>{cargos.length ? 'Nada coincide con la búsqueda.' : 'No hay nada pendiente de cobro.'}</p> :
-      <div className={ui.tableWrap}><table className={`${ui.table} ${estilos.tabla}`}>
+      <div className={ui.tableWrap}><table className={`${ui.table} ${estilos.tabla}`} data-movil="propio">
         <thead><tr><th scope="col">Familia</th><th scope="col">Concepto</th><th scope="col">Vence</th><th scope="col" className={ui.num}>Importe</th>{puedeEscribir && <th scope="col"><span className="sr-only">Acciones</span></th>}</tr></thead>
         <tbody>{visibles.map(c => {
           const vencido = !!c.vence && c.vence < hoy;

@@ -1,5 +1,8 @@
-.agenda { display: grid; gap: 14px; position: relative; }
+.agenda { display: grid; gap: 14px; position: relative; grid-template-columns: minmax(0, 1fr); }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.nav { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 320px; }
+.flechas { display: inline-flex; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rango { margin: 0 0 0 6px; font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; }
 .rango::first-letter { text-transform: uppercase; }
 .cargando { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--brand-action); animation: girar .8s linear infinite; }
@@ -16,6 +19,9 @@
 .dias button strong { font-size: 16px; color: var(--text); }
 .dias button[aria-pressed='true'] { background: var(--brand-action); border-color: var(--brand-action); color: #ffffffcc; }
 .dias button[aria-pressed='true'] strong { color: #fff; }
+.dias button[data-hoy]:not([aria-pressed='true']) strong { color: var(--red); }
+.dias button i { font-style: normal; font-size: 10.5px; font-weight: 800; min-height: 13px; color: var(--muted); }
+.dias button[aria-pressed='true'] i { color: #ffffffd9; }
 
 .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--text); }
 .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
@@ -31,3 +37,112 @@
 .resumenTitulo { font-size: 18px !important; font-weight: 800; }
 .telefono { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--red); text-decoration: none; justify-self: start; }
 .resumen > a:last-child { justify-self: start; }
+
+/* Resumen del periodo */
+.resumen2 { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tile { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.tileLabel { font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.tileValor { font-family: var(--font-display), system-ui, sans-serif; font-size: 28px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tileHero .tileValor { font-size: 34px; }
+.tileNota { font-size: 12px; color: var(--muted); }
+.medidor { display: block; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--text) 9%, transparent); overflow: hidden; margin: 2px 0; }
+.medidor i { display: block; height: 100%; border-radius: 99px; background: var(--brand-action); }
+.apilada { display: flex; gap: 2px; height: 10px; border-radius: 99px; overflow: hidden; margin: 6px 0 4px; }
+.apilada i { display: block; min-width: 4px; }
+.tipos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 12.5px; }
+.tipos li { display: flex; align-items: center; gap: 6px; }
+.tipos b { margin-left: auto; font-variant-numeric: tabular-nums; }
+@media (max-width: 1000px) { .resumen2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .tileValor { font-size: 24px; } .tileHero .tileValor { font-size: 26px; } .tile { padding: 10px 12px; } }
+
+/* Vista con panel lateral (mes y día) */
+.conPanel { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+@media (max-width: 1100px) { .conPanel { grid-template-columns: minmax(0, 1fr); } }
+.panelDia { display: grid; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); position: sticky; top: 14px; }
+.panelCab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.panelCab h3 { margin: 0; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; }
+.panelCab h3::first-letter { text-transform: uppercase; }
+
+/* Lista de citas */
+.lista { display: grid; gap: 12px; }
+.listaDia { display: grid; gap: 6px; }
+.listaDia ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.listaCab { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--text); }
+.listaCab span:first-child::first-letter { text-transform: uppercase; }
+.listaCab small { margin-left: auto; color: var(--muted); font-weight: 600; }
+.listaDia[data-hoy] .listaCab span:first-child { color: var(--red); }
+.listaVacia { margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line); color: var(--muted); font-size: 13px; }
+.item, .itemBloqueo {
+  width: 100%; display: flex; gap: 12px; align-items: stretch; text-align: left; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line); border-left: 4px solid var(--color, #6b7280); background: var(--surface); font: inherit; color: var(--text);
+}
+.item { cursor: pointer; transition: box-shadow .15s ease, border-color .15s ease; }
+.item:hover { box-shadow: 0 6px 18px -10px #23091866; border-color: color-mix(in srgb, var(--color) 50%, var(--line)); border-left-color: var(--color); }
+.item:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.item[data-estado='pendiente'] { background: color-mix(in srgb, #e08a00 7%, var(--surface)); border-style: dashed; border-left-style: solid; }
+.item[data-estado='realizada'], .item[data-estado='no_presentado'] { opacity: .65; }
+.itemBloqueo { --color: #6b7280; color: var(--muted); border-style: dashed; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color) 8%, var(--surface)) 0 8px, var(--surface) 8px 16px); }
+.itemHora { flex: none; width: 44px; display: grid; align-content: start; gap: 1px; font-variant-numeric: tabular-nums; }
+.itemHora b { font-size: 14px; }
+.itemHora span { font-size: 12px; color: var(--muted); }
+.itemCuerpo { min-width: 0; display: grid; gap: 3px; }
+.itemCuerpo strong { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itemMeta { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itemBadges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
+.itemTel { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+
+/* Vista mensual */
+.mes { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.mesCab { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--text) 2.5%, var(--surface)); }
+.mesCab > span { padding: 9px 8px; font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.corto { display: none; }
+.mesRejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(112px, auto); }
+.celda {
+  position: relative; display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 6px 6px 12px;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; transition: background .12s ease;
+}
+.celda:nth-child(7n) { border-right: 0; }
+.celda:nth-last-child(-n+7) { border-bottom: 0; }
+.celda:hover { background: color-mix(in srgb, var(--text) 2.5%, var(--surface)); }
+.celda[data-cerrado] { background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--text) 3%, transparent) 7px 8px); }
+.celda[data-fuera] { background: color-mix(in srgb, var(--text) 3.5%, var(--surface)); }
+.celda[data-fuera] .celdaNum, .celda[data-fuera] .celdaCitas { opacity: .45; }
+.celda[data-sel] { box-shadow: inset 0 0 0 2px var(--brand-action); }
+.celdaNum {
+  align-self: flex-start; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 99px; border: 0;
+  background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.celdaNum:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.celda[data-hoy] .celdaNum { background: var(--brand-action); color: #fff; }
+.celdaTotal { position: absolute; top: 9px; right: 8px; font-size: 11px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.celdaCitas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; width: 100%; }
+.celdaCitas li { min-width: 0; }
+.celdaCitas button {
+  width: 100%; display: block; padding: 2px 6px; border-radius: 6px; border: 0; border-left: 3px solid var(--color);
+  background: color-mix(in srgb, var(--color) 13%, var(--surface)); font: inherit; font-size: 11.5px; line-height: 1.35; color: var(--text);
+  text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.celdaCitas button b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.celdaCitas button[data-pendiente] { background: color-mix(in srgb, #e08a00 13%, var(--surface)); outline: 1px dashed color-mix(in srgb, #e08a00 60%, transparent); outline-offset: -1px; }
+.mas { font-size: 11.5px; font-weight: 700; color: var(--muted); padding-left: 6px; }
+.puntos { display: none; }
+.celdaBarra { position: absolute; left: 6px; right: 6px; bottom: 5px; height: 3px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
+.celdaBarra i { display: block; height: 100%; border-radius: 99px; background: var(--brand-action); }
+.muestraPendiente { display: inline-block; width: 16px; height: 11px; border-radius: 3px; border: 1px dashed #e08a00; background: color-mix(in srgb, #e08a00 14%, var(--surface)); }
+
+@media (max-width: 760px) {
+  .nav { flex-basis: 100%; }
+  .acciones { width: 100%; justify-content: space-between; }
+  .largo { display: none; }
+  .corto { display: inline; }
+  .mesCab > span { text-align: center; padding: 7px 0; }
+  .mesRejilla { grid-auto-rows: 58px; }
+  .celda { align-items: center; padding: 4px 2px 9px; gap: 2px; }
+  .celdaNum { align-self: center; min-width: 26px; height: 26px; font-size: 13px; }
+  .celdaCitas, .celdaTotal { display: none; }
+  .puntos { display: flex; gap: 2px; justify-content: center; }
+  .puntos i { width: 5px; height: 5px; border-radius: 50%; }
+  .celdaBarra { left: 5px; right: 5px; bottom: 4px; }
+  .panelDia { position: static; }
+  .itemCuerpo strong, .itemMeta { white-space: normal; }
+}

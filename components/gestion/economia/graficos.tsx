@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { euros } from '@/lib/gestion/formato';
+import { useMovil } from '../calendario/mini-calendario';
 import ui from '../ui.module.css';
 import g from './graficos.module.css';
 
@@ -39,7 +40,9 @@ export interface Mes { mes: string; ingresos: number; gastos: number }
 /** Ingresos y gastos por mes: barras agrupadas, un solo eje, tooltip y tabla. */
 export function GraficoMeses({ meses }: { meses: Mes[] }) {
   const [activo, setActivo] = useState<number | null>(null);
-  const W = 720, H = 260, izq = 64, der = 8, arr = 10, abj = 26;
+  // En el móvil el lienzo es más estrecho: el texto conserva su tamaño y no hay scroll lateral.
+  const movil = useMovil();
+  const W = movil ? 360 : 720, H = movil ? 230 : 260, izq = movil ? 50 : 64, der = 4, arr = 10, abj = 26;
   const ancho = (W - izq - der) / Math.max(meses.length, 1);
   const barW = Math.min(24, (ancho - 14) / 2);
   const { tope, pasos } = escala(Math.max(0, ...meses.flatMap(m => [m.ingresos, m.gastos])));
@@ -62,7 +65,7 @@ export function GraficoMeses({ meses }: { meses: Mes[] }) {
           const cx = x0 + ancho / 2;
           return <g key={mm.mes}>
             <rect className={g.zona} data-activa={activo === i || undefined} x={x0} y={arr} width={ancho} height={H - arr - abj}
-              onMouseEnter={() => setActivo(i)} onFocus={() => setActivo(i)} onBlur={() => setActivo(null)} tabIndex={0}
+              onMouseEnter={() => setActivo(i)} onClick={() => setActivo(activo === i ? null : i)} onFocus={() => setActivo(i)} onBlur={() => setActivo(null)} tabIndex={0}
               aria-label={`${nombreMes(mm.mes, true)}: ingresos ${euros(mm.ingresos)}, gastos ${euros(mm.gastos)}`} />
             <path className={g.ingreso} d={barra(cx - barW - 1, y(mm.ingresos), barW, y(0) - y(mm.ingresos))} pointerEvents="none" />
             <path className={g.gasto} d={barra(cx + 1, y(mm.gastos), barW, y(0) - y(mm.gastos))} pointerEvents="none" />
@@ -82,7 +85,7 @@ export function GraficoMeses({ meses }: { meses: Mes[] }) {
       <div className={ui.tableWrap}><table className={ui.table}>
         <thead><tr><th scope="col">Mes</th><th scope="col" className={ui.num}>Ingresos</th><th scope="col" className={ui.num}>Gastos</th><th scope="col" className={ui.num}>Resultado</th></tr></thead>
         <tbody>{meses.map(mm => <tr key={mm.mes}><th scope="row" style={{ textTransform: 'capitalize' }}>{nombreMes(mm.mes, true)}</th>
-          <td className={ui.num}>{euros(mm.ingresos)}</td><td className={ui.num}>{euros(mm.gastos)}</td><td className={ui.num}>{euros(mm.ingresos - mm.gastos)}</td></tr>)}</tbody>
+          <td className={ui.num} data-label="Ingresos">{euros(mm.ingresos)}</td><td className={ui.num} data-label="Gastos">{euros(mm.gastos)}</td><td className={ui.num} data-label="Resultado">{euros(mm.ingresos - mm.gastos)}</td></tr>)}</tbody>
       </table></div>
     </details>
   </div>;

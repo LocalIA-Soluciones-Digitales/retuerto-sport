@@ -134,10 +134,10 @@ export function Asistencia({ equipos, espacios }: { equipos: Opcion[]; espacios:
             const pct = f.sesiones ? Math.round((f.presentes / f.sesiones) * 100) : null;
             return <tr key={f.jugador_id}>
               <td className={ui.strong}>{f.nombre}{MEDICO[f.estado_medico] && <> <span className={`${ui.badge} ${MEDICO[f.estado_medico]![1]}`}>{MEDICO[f.estado_medico]![0]}</span></>}</td>
-              <td className={ui.num}>{f.sesiones}</td>
-              <td className={ui.num}>{f.presentes}</td>
-              <td className={ui.num}>{f.faltas}</td>
-              <td className={ui.num}>{pct == null ? '—' : <span className={`${ui.badge} ${pct >= 80 ? ui.ok : pct >= 60 ? ui.aviso : ui.error}`}>{pct}%</span>}</td>
+              <td className={ui.num} data-label="Sesiones">{f.sesiones}</td>
+              <td className={ui.num} data-label="Presente">{f.presentes}</td>
+              <td className={ui.num} data-label="Faltas">{f.faltas}</td>
+              <td className={ui.num} data-label="Asistencia">{pct == null ? '—' : <span className={`${ui.badge} ${pct >= 80 ? ui.ok : pct >= 60 ? ui.aviso : ui.error}`}>{pct}%</span>}</td>
             </tr>;
           })}</tbody>
         </table>
