@@ -30,11 +30,12 @@
 
 /* ---------- Selector de equipos ---------- */
 .switcher {
-  position: sticky; z-index: 8; top: calc(64px + env(safe-area-inset-top));
+  position: relative; z-index: 8;
   margin-inline: calc(-1 * var(--gutter)); margin-bottom: 18px; padding: 10px var(--gutter);
   background: var(--surface); border-bottom: 1px solid var(--line);
 }
-@media (min-width: 900px) { .switcher { top: 62px; } }
+/* Fija bajo la cabecera solo en escritorio: en móvil la cabecera no acompaña y la barra se quedaba flotando. */
+@media (min-width: 900px) { .switcher { position: sticky; top: 62px; } }
 :global(.page-intro) + .switcher { margin-top: 0 !important; }
 .switcherTrack {
   display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;

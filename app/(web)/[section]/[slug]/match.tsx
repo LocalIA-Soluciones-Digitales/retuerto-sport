@@ -45,29 +45,32 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
     const h = sideNumbers(home, match.score?.home, homeSubs.length);
     const a = sideNumbers(away, match.score?.away, awaySubs.length);
     const hasRival = Boolean(lineup.rival);
+    const stats = <section className={styles.block}>
+      <div className={styles.blockHead}><h2>Estadísticas</h2></div>
+      <div className={styles.compareTeams}><span>{home.name}</span><span>{away.name}</span></div>
+      <Compare rows={[
+        { label: 'Goles', home: h.goals, away: a.goals },
+        { label: 'Tarjetas amarillas', home: h.yellow, away: a.yellow, hide: !hasRival && !h.yellow && !a.yellow },
+        { label: 'Tarjetas rojas', home: h.red, away: a.red },
+        { label: 'Cambios', home: h.subs, away: a.subs, hide: !hasRival },
+        { label: 'Jugadores utilizados', home: h.used, away: a.used, hide: !hasRival },
+        { label: 'Convocados', home: h.called, away: a.called, hide: !hasRival },
+      ]} />
+    </section>;
     body = <>
-      <section className={`${styles.block} ${styles.pitchBlock}`}>
-        <div className={styles.blockHead}><h2>Alineaciones</h2><Legend /></div>
-        <Pitch home={home} away={away} />
-      </section>
+      <div className={styles.top}>
+        <section className={`${styles.block} ${styles.pitchBlock}`}>
+          <div className={styles.blockHead}><h2>Alineaciones</h2><Legend /></div>
+          <Pitch home={home} away={away} />
+        </section>
+        {stats}
+      </div>
       <div className={styles.grid}>
         <section className={styles.block}>
           <div className={styles.blockHead}><h2>Minuto a minuto</h2><span>{home.name} · {away.name}</span></div>
           <Timeline match={match} events={events} halfAt={minutes / 2} />
         </section>
         <div className={styles.stack}>
-          <section className={styles.block}>
-            <div className={styles.blockHead}><h2>Estadísticas</h2></div>
-            <div className={styles.compareTeams}><span>{home.name}</span><span>{away.name}</span></div>
-            <Compare rows={[
-              { label: 'Goles', home: h.goals, away: a.goals },
-              { label: 'Tarjetas amarillas', home: h.yellow, away: a.yellow, hide: !hasRival && !h.yellow && !a.yellow },
-              { label: 'Tarjetas rojas', home: h.red, away: a.red },
-              { label: 'Cambios', home: h.subs, away: a.subs, hide: !hasRival },
-              { label: 'Jugadores utilizados', home: h.used, away: a.used, hide: !hasRival },
-              { label: 'Convocados', home: h.called, away: a.called, hide: !hasRival },
-            ]} />
-          </section>
           <section className={styles.block}>
             <div className={styles.blockHead}><h2>Banquillos</h2></div>
             <Benches home={home} away={away} homeSubs={homeSubs} awaySubs={awaySubs} />
