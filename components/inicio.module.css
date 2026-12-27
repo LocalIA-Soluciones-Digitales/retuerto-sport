@@ -38,14 +38,15 @@
   filter: grayscale(1) brightness(4); transform: rotate(-8deg);
 }
 
-.bandInner { position: relative; max-width: 1200px; margin-inline: auto; display: grid; gap: 28px; padding: 40px var(--gutter) 28px; }
-.bandCopy { display: grid; gap: 16px; min-width: 0; }
-.kicker { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 255 255 / .85); animation: rise .7s calc(var(--intro, 0s) + .05s) var(--ease) both; }
+.bandInner { position: relative; max-width: 1200px; margin-inline: auto; display: grid; gap: 28px; padding: 24px var(--gutter) 20px; }
+/* En el móvil el hero es compacto: nombre, temporada y una línea, y enseguida el próximo partido */
+.bandCopy { display: grid; gap: 12px; min-width: 0; }
+.kicker { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .85); animation: rise .7s calc(var(--intro, 0s) + .05s) var(--ease) both; }
 .kicker i { width: 32px; height: 3px; background: var(--red-bright); transform-origin: left; animation: grow .8s calc(var(--intro, 0s) + .2s) var(--ease) both; }
-.season { display: none; }
+.place { display: none; }
 
 /* Título: «Retuerto» macizo y «Sport» en contorno que se rellena de rojo */
-.title { font-family: var(--font-display), sans-serif; font-size: clamp(66px, 21vw, 120px); font-weight: 800; text-transform: uppercase; line-height: .84; letter-spacing: -.005em; }
+.title { font-family: var(--font-display), sans-serif; font-size: clamp(52px, 15vw, 120px); font-weight: 800; text-transform: uppercase; line-height: .84; letter-spacing: -.005em; }
 .word { display: block; overflow: hidden; }
 .title .word { animation: unmask .9s calc(var(--intro, 0s) + .1s) var(--ease) both; }
 .title .word + .word { animation-delay: calc(var(--intro, 0s) + .22s); }
@@ -58,19 +59,7 @@
 .title .outline { animation: unmask .9s calc(var(--intro, 0s) + .22s) var(--ease) both, fill 1.1s calc(var(--intro, 0s) + .9s) cubic-bezier(.65, 0, .35, 1) forwards; }
 @keyframes fill { to { background-position: 0 0; } }
 
-.seasonPill {
-  justify-self: start; padding: 6px 12px; border: 1px solid rgb(255 255 255 / .4);
-  font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff;
-  background: rgb(255 255 255 / .06); backdrop-filter: blur(6px); animation: rise .7s calc(var(--intro, 0s) + .3s) var(--ease) both;
-}
-.lead { max-width: 40ch; font-size: 15.5px; line-height: 1.55; color: rgb(255 255 255 / .86); animation: rise .7s calc(var(--intro, 0s) + .35s) var(--ease) both; }
-.ctas { display: flex; flex-wrap: wrap; gap: 10px; animation: rise .7s calc(var(--intro, 0s) + .45s) var(--ease) both; }
-.ctaMain, .ctaGhost { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 22px; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: background .2s, color .2s, gap .2s, border-color .2s; }
-.ctaMain { background: var(--red); color: #fff; box-shadow: 0 14px 30px -14px rgb(226 22 63 / .7); }
-.ctaMain:hover { gap: 12px; background: #fff; color: var(--red); }
-.ctaGhost { border: 1.5px solid rgb(255 255 255 / .55); color: #fff; }
-.ctaGhost:hover { border-color: #fff; background: #fff; color: var(--ink); }
-
+.lead { max-width: 40ch; font-size: 14.5px; line-height: 1.55; color: rgb(255 255 255 / .86); animation: rise .7s calc(var(--intro, 0s) + .35s) var(--ease) both; }
 /* Indicador del pase de fotos: una barra por foto que se va llenando */
 .dots { display: flex; gap: 6px; animation: rise .7s calc(var(--intro, 0s) + .55s) var(--ease) both; }
 .dots i { position: relative; width: 34px; height: 3px; overflow: hidden; background: rgb(255 255 255 / .22); }
@@ -137,7 +126,7 @@
 .story:hover .more { gap: 10px; color: #fff; }
 
 @media (min-width: 600px) {
-  .title { font-size: clamp(80px, 14vw, 120px); }
+  .title { font-size: clamp(72px, 12vw, 120px); }
 }
 @media (min-width: 760px) {
   .next { margin-inline: 0; }
@@ -156,8 +145,8 @@
   .watermark { right: 2%; top: auto; bottom: 34%; width: 520px; opacity: .05; }
   .bandInner { grid-template-columns: minmax(0, 1fr) 410px; align-items: end; gap: 56px; padding-top: 88px; padding-bottom: 48px; min-height: clamp(540px, 66vh, 660px); }
   .bandCopy { gap: 20px; }
-  .season { display: inline; }
-  .seasonPill { display: none; }
+  .place { display: inline; }
+  .kicker { letter-spacing: .2em; }
   .title { font-size: clamp(96px, 8.6vw, 140px); }
   .next { margin-bottom: 6px; }
   .nextHead, .nextBody { padding-inline: 22px; }
@@ -173,7 +162,7 @@
 @media (prefers-reduced-motion: reduce) {
   .slide { animation: none; opacity: 0; } .slide:first-child { opacity: 1; }
   .dots { display: none; }
-  .slash, .kicker, .kicker i, .title .word, .title .outline, .seasonPill, .lead, .ctas, .next, .nextHead::after, .stories li, .countdown :global(.countdown b) { animation: none !important; }
+  .slash, .kicker, .kicker i, .title .word, .title .outline, .lead, .next, .nextHead::after, .stories li, .countdown :global(.countdown b) { animation: none !important; }
   .outline { background-position: 0 0; }
   .story, .storyImg { transition: none; }
 }

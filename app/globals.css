@@ -1253,3 +1253,12 @@ body:has(#intro:not([data-skip])) { --intro: 1.55s; }
 @keyframes fav-toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 @media (prefers-reduced-motion: reduce) { .fav-toast { animation: none; } }
 
+
+/* Cabeceras de página compactas en el móvil: título y una línea, para que se vea antes el contenido */
+@media (max-width: 699px) {
+  .page-intro { padding: 20px var(--gutter) 22px; }
+  .page-intro h1 { font-size: 40px; }
+  .page-intro p { margin-top: 6px; font-size: 14px; line-height: 1.45; }
+  .page-intro::after { width: 72px; height: 4px; }
+  .main > .page-intro + * { margin-top: 16px; }
+}

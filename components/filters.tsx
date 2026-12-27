@@ -66,10 +66,25 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
   const pick = (key: string) => { setDay(key); setShowCalendar(false); };
 
   return <div className={styles.layout}>
-    <aside className={styles.aside}>
-      <button type="button" className={styles.toggle} aria-expanded={showCalendar} onClick={() => setShowCalendar(open => !open)}>
-        <CalendarDays size={18} aria-hidden /> {rangeTitle ? <span className={styles.toggleRange}>{rangeTitle}</span> : 'Buscar por fecha'}
+    {/* Fila de arriba: Próximos/Resultados (o la fecha elegida) y, en el móvil, el botón del calendario */}
+    <div className={styles.bar}>
+      {rangeTitle
+        ? <div className={styles.rangeBar}>
+          <button type="button" onClick={() => setDay(addDays(from!, range === 'day' ? -1 : -7))} aria-label={range === 'day' ? 'Día anterior' : 'Semana anterior'}><ChevronLeft size={18} aria-hidden /></button>
+          <h2>{rangeTitle}</h2>
+          <button type="button" onClick={() => setDay(addDays(from!, range === 'day' ? 1 : 7))} aria-label={range === 'day' ? 'Día siguiente' : 'Semana siguiente'}><ChevronRight size={18} aria-hidden /></button>
+          <button type="button" className={styles.clear} onClick={() => setDay(null)}><X size={15} aria-hidden /> Ver todos</button>
+        </div>
+        : <div className={styles.switch} aria-label="Tipo de partido" role="group">
+          <button type="button" aria-pressed={mode === 'upcoming'} onClick={() => setMode('upcoming')}>Próximos</button>
+          <button type="button" aria-pressed={mode === 'results'} onClick={() => setMode('results')}>Resultados</button>
+        </div>}
+      <button type="button" className={styles.toggle} aria-expanded={showCalendar} aria-label="Buscar por fecha" title="Buscar por fecha" onClick={() => setShowCalendar(open => !open)}>
+        <CalendarDays size={19} aria-hidden />
       </button>
+    </div>
+
+    <aside className={styles.aside}>
       <div className={showCalendar ? `${styles.panel} ${styles.open}` : styles.panel}>
         <div className={styles.range} role="group" aria-label="Mostrar">
           <button type="button" aria-pressed={range === 'day'} onClick={() => setRange('day')}>Día</button>
@@ -84,22 +99,11 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
     </aside>
 
     <div className={styles.content}>
-      {rangeTitle
-        ? <div className={styles.rangeBar}>
-          <button type="button" onClick={() => setDay(addDays(from!, range === 'day' ? -1 : -7))} aria-label={range === 'day' ? 'Día anterior' : 'Semana anterior'}><ChevronLeft size={18} aria-hidden /></button>
-          <h2>{rangeTitle}</h2>
-          <button type="button" onClick={() => setDay(addDays(from!, range === 'day' ? 1 : 7))} aria-label={range === 'day' ? 'Día siguiente' : 'Semana siguiente'}><ChevronRight size={18} aria-hidden /></button>
-          <button type="button" className={styles.clear} onClick={() => setDay(null)}><X size={15} aria-hidden /> Ver todos</button>
-        </div>
-        : <div className="segmented" aria-label="Tipo de partido" role="group">
-          <button aria-pressed={mode === 'upcoming'} onClick={() => setMode('upcoming')}>Próximos</button>
-          <button aria-pressed={mode === 'results'} onClick={() => setMode('results')}>Resultados</button>
-        </div>}
       <div className={styles.pills} role="group" aria-label="Categoría">
         {[{ id: '', name: 'Todas' }, ...categories].map(item => <button key={item.id || 'all'} type="button" aria-pressed={category === item.id}
           onClick={() => { setCategory(item.id); setTeam(''); }}>{item.name}</button>)}
       </div>
-      <div className="filters">
+      <div className={`filters ${styles.selects}`}>
         <label>Equipo<select value={team} onChange={event => setTeam(event.target.value)}><option value="">Todos</option>{eligible.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <label>Campo<select value={where} onChange={event => setWhere(event.target.value)}><option value="">Casa y fuera</option><option value="home">En casa</option><option value="away">Fuera</option></select></label>
       </div>

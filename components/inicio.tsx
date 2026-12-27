@@ -27,14 +27,9 @@ export function InicioBand({ season, stories, crest, children }: { season: strin
     </div>
     <div className={styles.bandInner}>
       <div className={styles.bandCopy}>
-        <p className={styles.kicker}><i aria-hidden />Barakaldo · Desde 1923<span className={styles.season}> · Temporada {season}</span></p>
+        <p className={styles.kicker}><i aria-hidden /><span><span className={styles.place}>Barakaldo · </span>Desde 1923 · Temporada {season}</span></p>
         <h1 className={styles.title}><span className={styles.word}>Retuerto</span> <span className={`${styles.word} ${styles.outline}`}>Sport</span></h1>
-        <p className={styles.seasonPill}>Temporada {season}</p>
         <p className={styles.lead}>El primer equipo, la cantera de Ibarreta y todo lo del club, en un sitio.</p>
-        <div className={styles.ctas}>
-          <Link href="/partidos" className={styles.ctaMain}>Partidos y resultados <ArrowRight size={16} aria-hidden /></Link>
-          <Link href="/servicios/socios" className={styles.ctaGhost}>Hazte socio</Link>
-        </div>
         <div className={styles.dots} aria-hidden>
           {SLIDES.map((src, i) => <i key={src} style={{ animationDelay: `${i * SLIDE_SECONDS}s` }} />)}
         </div>
