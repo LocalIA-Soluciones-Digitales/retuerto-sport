@@ -3,6 +3,7 @@
  *
  *   npm run crests              descarga los escudos que falten
  *   npm run crests -- --force   vuelve a descargarlos todos (y reintenta los que faltaban)
+ *   npm run crests -- --only=1003,1030   regenera solo esos
  *
  * La lista de clubes (código y nombre) sale del desplegable «Club» de la página de
  * horarios (una sola petición). Si la federación no responde se usa la lista guardada
@@ -22,8 +23,27 @@ const clubsPath = path.join(root, 'data', 'fvf', 'clubs.json');
 const crestDir = path.join(root, 'public', 'escudos');
 const CREST_URL = (code: string) => `https://www.fvf-bff.eus/pnfg/pimg/MigracionPV/escudosFVF/${code}_grande.png`;
 const USER_AGENT = process.env.FVF_USER_AGENT ?? 'Mozilla/5.0 (compatible; RetuertoSportWeb/1.0; escudos de los clubes)';
-/** Escudos propios de mejor calidad que el de la federación. */
-const LOCAL_SOURCES: Record<string, string> = { '1061': 'public/escudo-retuerto.jpg' };
+/**
+ * Escudos de mejor calidad que el de la federación, que para muchos clubes es un PNG
+ * de 125 px (o de 40 px) y se ve borroso o mal recortado. Valor: fichero del repositorio
+ * o URL (los SVG de Wikipedia se rasterizan a alta resolución).
+ */
+const BETTER_SOURCES: Record<string, string> = {
+  '1061': 'public/escudo-retuerto.jpg',
+  '1053': 'https://upload.wikimedia.org/wikipedia/en/d/df/CD_Santurtzi.svg',
+  '1002': 'https://upload.wikimedia.org/wikipedia/en/2/23/Arenas_Club_de_Getxo_logo.svg',
+  '1003': 'https://upload.wikimedia.org/wikipedia/en/b/ba/Club_Portugalete_logo.svg',
+  '1004': 'https://upload.wikimedia.org/wikipedia/en/6/69/CD_Basconia.svg',
+  '1009': 'https://upload.wikimedia.org/wikipedia/en/d/df/Barakaldo_CF_logo.svg',
+  '1019': 'https://upload.wikimedia.org/wikipedia/en/2/22/Gernika_Club_logo.svg',
+  '1020': 'https://upload.wikimedia.org/wikipedia/en/a/a3/SCD_Durango.svg',
+  '1030': 'https://www.lapreferente.com/imagenes/escudos/escudo-6059.jpg',
+  '1034': 'https://upload.wikimedia.org/wikipedia/en/2/2f/SD_Leioa_logo.svg',
+  '1037': 'https://upload.wikimedia.org/wikipedia/en/e/e1/SD_Indautxu_logo.svg',
+  '1038': 'https://upload.wikimedia.org/wikipedia/en/d/d0/CD_Getxo_logo.png',
+  '1086': 'https://upload.wikimedia.org/wikipedia/en/f/f8/Danok_Bat_CF.png',
+  '1400': 'https://www.lapreferente.com/imagenes/escudos/escudo-6098.jpg',
+};
 
 /** Clubes que juegan en las ligas del club pero no salen en el desplegable de la federación. */
 const EXTRA_CLUBS = [{ code: '1017', name: 'ABANTO CLUB' }];
@@ -50,16 +70,26 @@ async function loadClubList(saved: ClubCrest[]): Promise<{ code: string; name: s
   return parseSelect(decodeLatin(readFileSync(fixture)), 'Club').filter(isClub);
 }
 
-async function download(code: string): Promise<Buffer | null> {
-  const local = LOCAL_SOURCES[code];
-  if (local && existsSync(path.join(root, local))) return readFileSync(path.join(root, local));
-  const response = await fetch(CREST_URL(code), { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
+async function fetchImage(url: string): Promise<Buffer | null> {
+  const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
   if (!response.ok || !(response.headers.get('content-type') ?? '').startsWith('image/')) return null;
   return Buffer.from(await response.arrayBuffer());
 }
 
+async function download(code: string): Promise<Buffer | null> {
+  const better = BETTER_SOURCES[code];
+  if (better && !better.startsWith('http') && existsSync(path.join(root, better))) return readFileSync(path.join(root, better));
+  if (better?.startsWith('http')) {
+    const image = await fetchImage(better).catch(() => null);
+    if (image) return image;
+  }
+  return fetchImage(CREST_URL(code));
+}
+
 async function main() {
   const force = process.argv.includes('--force');
+  // --only=1003,1030 regenera solo esos escudos.
+  const only = process.argv.find(arg => arg.startsWith('--only='))?.slice(7).split(',');
   const saved: ClubCrest[] = existsSync(clubsPath) ? JSON.parse(readFileSync(clubsPath, 'utf8')) : [];
   const listed = await loadClubList(saved);
   const clubs = [...listed, ...EXTRA_CLUBS.filter(extra => !listed.some(club => club.code === extra.code))];
@@ -69,16 +99,20 @@ async function main() {
   let downloaded = 0, missing = 0;
   for (const club of clubs) {
     const file = path.join(crestDir, `${club.code}.webp`);
-    if (existsSync(file) && !force) {
+    if (only && !only.includes(club.code)) {
+      result.push({ code: club.code, name: club.name, crest: existsSync(file) });
+      continue;
+    }
+    if (existsSync(file) && !force && !only) {
       result.push({ code: club.code, name: club.name, crest: true });
       continue;
     }
     // Los que la federación no tenía no se vuelven a pedir salvo con --force.
-    if (!force && saved.some(entry => entry.code === club.code && !entry.crest)) {
+    if (!force && !only && saved.some(entry => entry.code === club.code && !entry.crest)) {
       result.push({ code: club.code, name: club.name, crest: false });
       continue;
     }
-    if (downloaded + missing > 0 && !LOCAL_SOURCES[club.code]) await sleep(800);
+    if (downloaded + missing > 0 && !BETTER_SOURCES[club.code]?.startsWith('public/')) await sleep(800);
     try {
       const image = await download(club.code);
       if (image) {

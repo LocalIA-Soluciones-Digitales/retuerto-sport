@@ -1,7 +1,10 @@
 import sharp from 'sharp';
 
-/** Lado del lienzo cuadrado en el que se guardan los escudos. */
-export const CREST_SIZE = 160;
+/** Lado del lienzo cuadrado en el que se guardan los escudos (el mayor se pinta a 72 px: 216 px en pantallas 3x). */
+export const CREST_SIZE = 256;
+
+/** Los SVG se rasterizan a unos 1024 px antes de recortarlos, para no perder nitidez. */
+const isSvg = (input: Buffer) => /^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<(svg|!DOCTYPE svg)/i.test(input.subarray(0, 2048).toString('utf8'));
 
 /**
  * Recorta un escudo: vuelve transparente el fondo blanco o transparente que toca
@@ -9,7 +12,12 @@ export const CREST_SIZE = 160;
  * ajusta al contenido y lo centra en un lienzo cuadrado transparente.
  */
 export async function cropCrest(input: Buffer, size = CREST_SIZE): Promise<Buffer> {
-  const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let source = sharp(input);
+  if (isSvg(input)) {
+    const { width = 300, height = 300 } = await sharp(input).metadata();
+    source = sharp(input, { density: Math.min(2400, Math.round(72 * 1024 / Math.max(width, height))) });
+  }
+  const { data, info } = await source.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width, height } = info;
   const px = (x: number, y: number) => (y * width + x) * 4;
   const isBackground = (i: number) => data[i + 3] < 24 || (data[i] > 232 && data[i + 1] > 232 && data[i + 2] > 232);

@@ -13,7 +13,7 @@ export const initials = (name: string) => name.split(' ').filter(Boolean).slice(
 export function Crest({ name, club = false, size = 38 }: { name: string; club?: boolean; size?: number }) {
   const image = club ? clubCrest : crestFor(name);
   if (image) {
-    // eslint-disable-next-line @next/next/no-img-element -- escudos ya recortados y optimizados (webp de 160 px)
+    // eslint-disable-next-line @next/next/no-img-element -- escudos ya recortados y optimizados (webp de 256 px)
     return <img src={image} className="crest-img" width={size} height={size} alt="" aria-hidden loading="lazy" decoding="async" />;
   }
   let hash = 0;
