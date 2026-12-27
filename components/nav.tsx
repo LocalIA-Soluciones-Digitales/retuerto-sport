@@ -32,7 +32,7 @@ const secondary = [
 ];
 
 export function Brand({ crest }: { crest: string | null }) {
-  return <Link href="/" className="brand" aria-label="Retuerto Sport, inicio">
+  return <Link href="/" className="brand">
     <ClubMark crest={crest} />
     <span><strong>RETUERTO SPORT</strong><small>BARAKALDO · BIZKAIA</small></span>
   </Link>;

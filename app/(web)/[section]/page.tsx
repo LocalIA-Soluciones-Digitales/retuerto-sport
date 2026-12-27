@@ -14,6 +14,7 @@ import { clubPlayers, playerRows } from '../../../lib/players';
 import { crest, heroPhoto } from '../../../lib/branding';
 import { getClubData } from '../../../lib/club';
 import type { ClubData } from '../../../lib/models';
+import { pageMetadata } from '../../../lib/site';
 import { average, percent, teamStats } from '../../../lib/stats';
 import { FactCards, Podiums, ResultBar, ResultsHeatmap } from '../../../components/visual';
 import { funFacts, podiums, teamSummaries, timeline } from '../../../lib/insights';
@@ -44,9 +45,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { section } = await params;
   const [title, description] = getPage(section);
-  // Listado de jugadores y comparador: fuera de los buscadores.
-  const robots = section === 'jugadores' || section === 'comparar' ? { index: false, follow: false } : undefined;
-  return { title, description, ...(robots ? { robots } : {}) };
+  // Listado de jugadores y comparador: fuera de los buscadores; Ajustes depende del dispositivo.
+  const robots = section === 'jugadores' || section === 'comparar' ? { index: false, follow: false }
+    : section === 'ajustes' ? { index: false, follow: true } : undefined;
+  return { ...pageMetadata({ title, description, path: `/${section}` }), ...(robots ? { robots } : {}) };
 }
 
 function Statistics({ data }: { data: ClubData }) {
@@ -117,7 +119,7 @@ export default async function Section({ params }: Props) {
     {section === 'clasificaciones' && <LeagueFilter competitions={data.competitions} tables={data.tables} teams={data.teams} seasons={data.seasons} />}
     {section === 'estadisticas' && <Statistics data={data} />}
     {section === 'familias' && <Families rows={teamRows(data)} categories={data.categories} />}
-    {section === 'anuncios' && (data.announcements.length ? <AnnouncementGrid announcements={data.announcements} /> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
+    {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><AnnouncementGrid announcements={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
     {section === 'comparar' && <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />}

@@ -226,6 +226,8 @@ thead { background: var(--bg); }
 .stat-tiles dt { color: var(--muted); font-size: 12px; font-weight: 750; }
 .stat-tiles dd { font-size: 26px; font-weight: 900; letter-spacing: -.03em; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .stat-tiles small { color: var(--muted); font-size: 12px; }
+/* El detalle va dentro de <dd> (una <dl> solo admite dt/dd): se ve como una línea aparte con la letra del texto. */
+.stat-tiles dd small { display: block; margin-top: 2px; font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--muted); }
 @media (min-width: 760px) { .stat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Primer equipo en portada */
@@ -1210,3 +1212,7 @@ html.scrolled .header { box-shadow: 0 10px 30px -18px rgb(58 5 18 / .8); }
 
 /* Pie */
 .footer { background: var(--club-ink) !important; }
+
+/* Clasificaciones: escudo junto al nombre de cada equipo */
+.standing-club { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.standing-club > .crest-img, .standing-club > .crest { flex: none; }

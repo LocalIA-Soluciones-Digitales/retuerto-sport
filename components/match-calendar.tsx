@@ -44,7 +44,7 @@ export function MatchCalendar({ counts, selected, range, today, onSelect }: {
       <p aria-live="polite">{monthLabel(view.year, view.month)}</p>
       <button type="button" onClick={() => move(1)} aria-label="Mes siguiente"><ChevronRight size={18} aria-hidden /></button>
     </div>
-    <div className={styles.grid} role="grid" aria-label="Elige un día">
+    <div className={styles.grid} role="group" aria-label="Elige un día">
       {weekdays.map(day => <span key={day} className={styles.weekday} aria-hidden>{day}</span>)}
       {rows.map(key => {
         const count = counts.get(key) ?? 0;

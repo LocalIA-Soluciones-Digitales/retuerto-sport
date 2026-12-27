@@ -27,7 +27,8 @@ export function Families({ rows, categories }: { rows: TeamRow[]; categories: Ca
 
     <TeamJump teams={rows.map(row => row.team)} categories={categories} label="Busca su equipo" />
 
-    <ol className={styles.steps} aria-label="Tres pasos para seguir a su equipo">
+    <h2 className="sr-only" id="familias-pasos">Tres pasos para seguir a su equipo</h2>
+    <ol className={styles.steps} aria-labelledby="familias-pasos">
       <li><h3>Encuentra su equipo</h3><p>Abajo están todos los equipos por categoría, con su próximo partido.</p></li>
       <li><h3>Añade sus partidos al calendario</h3><p>Con «Añadir al calendario» se guardan en el móvil todos los partidos publicados del equipo.</p></li>
       <li><h3>Márcalo como favorito</h3><p>Con la estrella de su ficha, sus partidos aparecen primero en la portada. <Link href="/ajustes">Instala la web como app</Link> para tenerla a mano.</p></li>

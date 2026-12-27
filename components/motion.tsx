@@ -35,19 +35,26 @@ export function Motion() {
         observer.unobserve(entry.target);
       }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    const seen = new WeakSet<Element>();
     const scan = () => {
-      document.querySelectorAll<HTMLElement>(AUTO).forEach(element => {
-        if (element.classList.contains('revealed')) return;
+      // Primero se leen todas las posiciones y después se modifican las clases: si se
+      // alternan lectura y escritura, el navegador recalcula el layout en cada elemento.
+      const fold = window.innerHeight * 0.9;
+      const hidden = [...document.querySelectorAll<HTMLElement>(AUTO)].filter(element => {
+        if (seen.has(element) || element.classList.contains('revealed')) return false;
         // Ya preparado por una pasada anterior (StrictMode o cambio de ruta): se vuelve a observar.
-        if (element.classList.contains('reveal')) { observer.observe(element); return; }
+        if (element.classList.contains('reveal')) { seen.add(element); observer.observe(element); return false; }
+        seen.add(element);
         // Lo que ya está a la vista al cargar no se oculta para no provocar parpadeos.
         const rect = element.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) return;
-        const index = element.parentElement ? [...element.parentElement.children].indexOf(element) : 0;
+        return !(rect.top < fold && rect.bottom > 0);
+      });
+      for (const element of hidden) {
+        const index = element.parentElement ? Array.prototype.indexOf.call(element.parentElement.children, element) : 0;
         element.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 70}ms`);
         element.classList.add('reveal');
         observer.observe(element);
-      });
+      }
     };
     scan();
     // El contenido de cliente (porra, favoritos…) puede llegar después.

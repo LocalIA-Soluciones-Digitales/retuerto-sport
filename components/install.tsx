@@ -82,7 +82,7 @@ export function InstallBanner({ icon }: { icon: string }) {
     localStorage.setItem(DISMISS_KEY, String(Date.now()));
     setVisible(false);
   }
-  return <aside className="install-banner" role="dialog" aria-label="Instalar la app">
+  return <aside className="install-banner" aria-label="Instalar la app">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={icon} alt="" width={44} height={44} />
     <div>
