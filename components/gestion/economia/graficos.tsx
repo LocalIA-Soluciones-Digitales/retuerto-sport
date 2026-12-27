@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { euros } from '@/lib/gestion/formato';
-import { useMovil } from '../calendario/mini-calendario';
 import ui from '../ui.module.css';
 import g from './graficos.module.css';
 
@@ -35,27 +34,55 @@ function barra(x: number, y: number, w: number, h: number) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-export interface Mes { mes: string; ingresos: number; gastos: number }
+export interface Mes { mes: string; ingresos: number; gastos: number; previsto?: boolean }
 
-/** Ingresos y gastos por mes: barras agrupadas, un solo eje, tooltip y tabla. */
-export function GraficoMeses({ meses }: { meses: Mes[] }) {
+/** Ancho real del contenedor (el SVG se pinta a escala 1:1: el texto no se agranda con la pantalla). */
+function useAncho<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [ancho, setAncho] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setAncho(Math.round(e!.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, ancho] as const;
+}
+
+/** Ingresos y gastos por mes (barras agrupadas) con el resultado acumulado (línea).
+    Los meses «previstos» se pintan rayados: es la previsión hasta junio. */
+export function GraficoMeses({ meses, alto = 250, acumulado = true }: { meses: Mes[]; alto?: number; acumulado?: boolean }) {
   const [activo, setActivo] = useState<number | null>(null);
-  // En el móvil el lienzo es más estrecho: el texto conserva su tamaño y no hay scroll lateral.
-  const movil = useMovil();
-  const W = movil ? 360 : 720, H = movil ? 230 : 260, izq = movil ? 50 : 64, der = 4, arr = 10, abj = 26;
+  const [ref, medido] = useAncho<HTMLDivElement>();
+  const W = Math.max(280, medido || 720), H = alto, izq = 58, der = 8, arr = 12, abj = 26;
   const ancho = (W - izq - der) / Math.max(meses.length, 1);
-  const barW = Math.min(24, (ancho - 14) / 2);
-  const { tope, pasos } = escala(Math.max(0, ...meses.flatMap(m => [m.ingresos, m.gastos])));
-  const y = (v: number) => arr + (H - arr - abj) * (1 - v / tope);
+  const barW = Math.max(4, Math.min(22, (ancho - 12) / 2));
+  const acum = meses.reduce<number[]>((a, m) => [...a, (a[a.length - 1] ?? 0) + m.ingresos - m.gastos], []);
+  const valores = [...meses.flatMap(m => [m.ingresos, m.gastos]), ...(acumulado ? acum : []), 0];
+  const maxV = Math.max(...valores), minV = Math.min(...valores);
+  const { tope, pasos: pasosPos } = escala(maxV);
+  const paso = pasosPos[1] ?? tope;
+  const suelo = minV < 0 ? -Math.ceil(-minV / paso) * paso : 0;
+  const pasos = [...Array.from({ length: Math.round(-suelo / paso) }, (_, i) => suelo + i * paso), ...pasosPos];
+  const y = (v: number) => arr + (H - arr - abj) * (1 - (v - suelo) / (tope - suelo));
   const m = activo === null ? null : meses[activo]!;
+  const hayPrevision = meses.some(x => x.previsto);
+  const linea = acum.map((v, i) => `${i ? 'L' : 'M'}${(izq + i * ancho + ancho / 2).toFixed(1)},${y(v).toFixed(1)}`).join('');
 
   return <div className={g.viz}>
     <ul className={g.leyenda} aria-hidden>
       <li><span className={g.muestra} style={{ background: 'var(--serie-1)' }} />Ingresos</li>
       <li><span className={g.muestra} style={{ background: 'var(--serie-2)' }} />Gastos</li>
+      {acumulado && <li><span className={g.muestraLinea} />Resultado acumulado</li>}
+      {hayPrevision && <li><span className={`${g.muestra} ${g.muestraPrev}`} />Previsión</li>}
     </ul>
-    <div className={g.scroll}><div className={g.lienzo} onMouseLeave={() => setActivo(null)}>
-      <svg className={g.svg} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Ingresos y gastos por mes de la temporada. Los datos están en la tabla de debajo.">
+    <div ref={ref} className={g.lienzo} onMouseLeave={() => setActivo(null)}>
+      {medido > 0 && <svg className={g.svg} width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Ingresos y gastos por mes de la temporada. Los datos están en la tabla de debajo.">
+        <defs>
+          <pattern id="rayas-ing" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--serie-1)" opacity=".18" /><rect width="2" height="5" fill="var(--serie-1)" opacity=".55" /></pattern>
+          <pattern id="rayas-gas" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--serie-2)" opacity=".18" /><rect width="2" height="5" fill="var(--serie-2)" opacity=".55" /></pattern>
+        </defs>
         {pasos.map(p => <g key={p}>
           <line className={p === 0 ? g.base : g.rejilla} x1={izq} x2={W - der} y1={y(p)} y2={y(p)} />
           <text x={izq - 8} y={y(p) + 4} textAnchor="end">{eurosCorto(p)}</text>
@@ -66,25 +93,30 @@ export function GraficoMeses({ meses }: { meses: Mes[] }) {
           return <g key={mm.mes}>
             <rect className={g.zona} data-activa={activo === i || undefined} x={x0} y={arr} width={ancho} height={H - arr - abj}
               onMouseEnter={() => setActivo(i)} onClick={() => setActivo(activo === i ? null : i)} onFocus={() => setActivo(i)} onBlur={() => setActivo(null)} tabIndex={0}
-              aria-label={`${nombreMes(mm.mes, true)}: ingresos ${euros(mm.ingresos)}, gastos ${euros(mm.gastos)}`} />
-            <path className={g.ingreso} d={barra(cx - barW - 1, y(mm.ingresos), barW, y(0) - y(mm.ingresos))} pointerEvents="none" />
-            <path className={g.gasto} d={barra(cx + 1, y(mm.gastos), barW, y(0) - y(mm.gastos))} pointerEvents="none" />
-            <text x={cx} y={H - 8} textAnchor="middle">{nombreMes(mm.mes)}</text>
+              aria-label={`${nombreMes(mm.mes, true)}${mm.previsto ? ' (previsión)' : ''}: ingresos ${euros(mm.ingresos)}, gastos ${euros(mm.gastos)}`} />
+            <path className={mm.previsto ? undefined : g.ingreso} fill={mm.previsto ? 'url(#rayas-ing)' : undefined} d={barra(cx - barW - 1, y(mm.ingresos), barW, y(0) - y(mm.ingresos))} pointerEvents="none" />
+            <path className={mm.previsto ? undefined : g.gasto} fill={mm.previsto ? 'url(#rayas-gas)' : undefined} d={barra(cx + 1, y(mm.gastos), barW, y(0) - y(mm.gastos))} pointerEvents="none" />
+            <text x={cx} y={H - 8} textAnchor="middle" className={mm.previsto ? g.textoPrev : undefined}>{nombreMes(mm.mes)}</text>
           </g>;
         })}
-      </svg>
-      {m && activo !== null && <div className={g.tooltip} role="status" style={{ left: `${Math.min(85, Math.max(15, ((izq + activo * ancho + ancho / 2) / W) * 100))}%`, top: 4 }}>
-        <strong>{nombreMes(m.mes, true)}</strong>
+        {acumulado && meses.length > 1 && <>
+          <path d={linea} className={g.linea} pointerEvents="none" />
+          {acum.map((v, i) => <circle key={i} cx={izq + i * ancho + ancho / 2} cy={y(v)} r={activo === i ? 4.5 : 3} className={meses[i]!.previsto ? g.puntoPrev : g.punto} pointerEvents="none" />)}
+        </>}
+      </svg>}
+      {m && activo !== null && <div className={g.tooltip} role="status" style={{ left: Math.min(W - 100, Math.max(100, izq + activo * ancho + ancho / 2)), top: 4 }}>
+        <strong>{nombreMes(m.mes, true)}{m.previsto ? ' · previsión' : ''}</strong>
         <span className={g.tooltipFila}><span className={g.muestra} style={{ background: 'var(--serie-1)' }} /><span>Ingresos</span><span>{euros(m.ingresos)}</span></span>
         <span className={g.tooltipFila}><span className={g.muestra} style={{ background: 'var(--serie-2)' }} /><span>Gastos</span><span>{euros(m.gastos)}</span></span>
-        <span className={g.tooltipFila}><span>Resultado</span><span>{euros(m.ingresos - m.gastos)}</span></span>
+        <span className={g.tooltipFila}><span>Resultado del mes</span><span>{euros(m.ingresos - m.gastos)}</span></span>
+        {acumulado && <span className={g.tooltipFila}><span>Acumulado</span><span>{euros(acum[activo]!)}</span></span>}
       </div>}
-    </div></div>
+    </div>
     <details className={g.tabla}>
       <summary>Ver los datos en tabla</summary>
       <div className={ui.tableWrap}><table className={ui.table}>
         <thead><tr><th scope="col">Mes</th><th scope="col" className={ui.num}>Ingresos</th><th scope="col" className={ui.num}>Gastos</th><th scope="col" className={ui.num}>Resultado</th></tr></thead>
-        <tbody>{meses.map(mm => <tr key={mm.mes}><th scope="row" style={{ textTransform: 'capitalize' }}>{nombreMes(mm.mes, true)}</th>
+        <tbody>{meses.map(mm => <tr key={mm.mes}><th scope="row" style={{ textTransform: 'capitalize' }}>{nombreMes(mm.mes, true)}{mm.previsto ? ' (previsión)' : ''}</th>
           <td className={ui.num} data-label="Ingresos">{euros(mm.ingresos)}</td><td className={ui.num} data-label="Gastos">{euros(mm.gastos)}</td><td className={ui.num} data-label="Resultado">{euros(mm.ingresos - mm.gastos)}</td></tr>)}</tbody>
       </table></div>
     </details>

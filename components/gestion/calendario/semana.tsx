@@ -48,9 +48,11 @@ interface Props {
   enfoque?: number;
   /** Ancho mínimo de cada día en px (más si hay varios carriles). */
   anchoDia?: number;
+  /** Píxeles por minuto (densidad vertical). */
+  px?: number;
+  /** Encoge las horas sin franjas ni bloques en ningún día (p. ej. el mediodía). */
+  comprimir?: boolean;
 }
-
-const PX = 1.6; // píxeles por minuto
 
 interface Arrastre {
   id: string;
@@ -66,7 +68,7 @@ interface Arrastre {
 }
 
 /** Rejilla de calendario por días y horas, con arrastrar, estirar y crear. Siempre en hora de Madrid. */
-export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15, onMover, onCrear, onAbrir, etiquetaVacio, enfoque, anchoDia }: Props) {
+export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15, onMover, onCrear, onAbrir, etiquetaVacio, enfoque, anchoDia, px: PX = 1.2, comprimir }: Props) {
   const cuerpo = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const [arr, setArr] = useState<Arrastre | null>(null);
@@ -79,7 +81,24 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
 
   const min0 = desde * 60;
   const min1 = hasta * 60;
-  const alto = (min1 - min0) * PX;
+  const horas = Array.from({ length: hasta - desde }, (_, i) => desde + i);
+  // Alto de cada hora: las horas vacías (sin franja ni bloque en ningún día visible) se encogen.
+  const usada = (h: number) => (fondos ?? []).some(f => dias.includes(f.dia) && f.desde < (h + 1) * 60 && f.hasta > h * 60)
+    || bloques.some(b => { const i = enMadrid(b.inicio); if (!dias.includes(i.dia)) return false; const f = enMadrid(b.fin); const fm = f.dia === i.dia ? f.min : 1440; return i.min < (h + 1) * 60 && fm > h * 60; });
+  const altoHora = horas.map(h => 60 * PX * (comprimir && !usada(h) ? 0.3 : 1));
+  const inicioHora = altoHora.reduce<number[]>((a, x) => [...a, a[a.length - 1]! + x], [0]);
+  /** Minuto del día → píxel; y su inverso. */
+  const y = (m: number) => {
+    const c = Math.min(Math.max(m, min0), min1) - min0;
+    const i = Math.min(Math.floor(c / 60), horas.length - 1);
+    return inicioHora[i]! + ((c - i * 60) / 60) * altoHora[i]!;
+  };
+  const aMin = (py: number) => {
+    let i = 0;
+    while (i < horas.length - 1 && py >= inicioHora[i + 1]!) i++;
+    return min0 + i * 60 + ((py - inicioHora[i]!) / altoHora[i]!) * 60;
+  };
+  const alto = inicioHora[horas.length]!;
 
   // Al cambiar de semana o de día, llevar la vista al inicio de la jornada.
   const claveDias = dias.join();
@@ -87,7 +106,8 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
   useEffect(() => {
     if (!scroll.current || enfoque == null || enfocado.current === claveDias) return;
     enfocado.current = claveDias;
-    scroll.current.scrollTop = Math.max(0, (enfoque - min0) * PX);
+    scroll.current.scrollTop = Math.max(0, y(enfoque));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [claveDias, enfoque, min0]);
 
   // Posición de cada bloque (los que caen en los días visibles).
@@ -127,7 +147,8 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
     const dy = e.clientY - arr.y0;
     const dx = e.clientX - arr.x0;
     const movido = arr.movido || Math.abs(dy) > 4 || Math.abs(dx) > 4;
-    let dMin = ajustar(dy / PX, paso);
+    const ref = arr.modo === 'mover' ? arr.ini0 : arr.fin0;
+    let dMin = ajustar(aMin(y(ref) + dy) - ref, paso);
     const dDia = arr.modo === 'mover' ? Math.round(dx / anchoCol()) : 0;
     // Sin salirse del día visible.
     if (arr.modo === 'mover') dMin = Math.min(Math.max(dMin, min0 - arr.ini0), min1 - arr.fin0);
@@ -148,12 +169,11 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
 
   const crear = (e: React.MouseEvent<HTMLDivElement>, dia: string) => {
     if (!onCrear || e.target !== e.currentTarget) return;
-    const y = e.clientY - e.currentTarget.getBoundingClientRect().top;
-    const m = Math.floor(y / PX / paso) * paso + min0;
+    const py = e.clientY - e.currentTarget.getBoundingClientRect().top;
+    const m = Math.floor((aMin(py) - min0) / paso) * paso + min0;
     onCrear(dia, Math.min(Math.max(m, min0), min1 - paso));
   };
 
-  const horas = Array.from({ length: hasta - desde }, (_, i) => desde + i);
   return <div className={styles.cal} style={{ ['--dias' as string]: dias.length, ...(anchoDia ? { ['--col-min' as string]: `${anchoDia}px` } : {}) }}>
     <div ref={scroll} className={styles.scroll}><div className={styles.lienzo}>
       <div className={styles.cabecera}>
@@ -162,21 +182,22 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
       </div>
       <div className={styles.rejilla} style={{ height: alto }}>
         <div className={styles.horas} aria-hidden>
-          {horas.map(h => <span key={h} style={{ top: (h * 60 - min0) * PX }}>{hhmm(h * 60)}</span>)}
+          {horas.map((h, i) => altoHora[i]! >= 24 || i === 0 ? <span key={h} style={{ top: y(h * 60) }}>{hhmm(h * 60)}</span> : null)}
         </div>
         <div ref={cuerpo} className={styles.cuerpo} onPointerMove={mover} onPointerUp={soltar} onPointerCancel={() => setArr(null)}>
           {dias.map((d, ci) => <div key={d} className={styles.columna} data-hoy={d === hoy || undefined}
             data-cerrado={fondos ? true : undefined} onClick={e => crear(e, d)}
             role={onCrear ? 'presentation' : undefined}>
             {fondos?.filter(f => f.dia === d).map((f, i) => <div key={i} className={styles.libre} aria-hidden
-              style={{ top: (Math.max(f.desde, min0) - min0) * PX, height: (Math.min(f.hasta, min1) - Math.max(f.desde, min0)) * PX }} />)}
-            {horas.map(h => <div key={h} className={styles.linea} style={{ top: (h * 60 - min0) * PX }} aria-hidden />)}
-            {d === hoy && ahora.min >= min0 && ahora.min <= min1 && <div className={styles.ahora} style={{ top: (ahora.min - min0) * PX }} aria-hidden />}
+              style={{ top: y(f.desde), height: y(f.hasta) - y(f.desde) }} />)}
+            {horas.map((h, i) => <div key={h} className={styles.linea} data-encogida={altoHora[i]! < 60 * PX || undefined} style={{ top: y(h * 60) }} aria-hidden />)}
+            {PX >= 0.9 && horas.map((h, i) => altoHora[i]! === 60 * PX ? <div key={`m${h}`} className={styles.media} style={{ top: y(h * 60 + 30) }} aria-hidden /> : null)}
+            {d === hoy && ahora.min >= min0 && ahora.min <= min1 && <div className={styles.ahora} style={{ top: y(ahora.min) }} aria-hidden />}
             {colocados.filter(x => x.col === ci).map(({ b, ini, fin }) => {
-              const top = (Math.max(ini, min0) - min0) * PX;
-              const h = Math.max((Math.min(fin, min1) - Math.max(ini, min0)) * PX, 14);
+              const top = y(ini);
+              const h = Math.max(y(fin) - y(ini), 14);
               const arrastrando = arr?.id === b.id;
-              const corto = h < 34;
+              const corto = h < 36;
               return <div key={b.id} className={styles.bloque} data-rayado={b.rayado || undefined} data-destacado={b.destacado || undefined}
                 data-atenuado={b.atenuado || undefined} data-corto={corto || undefined} data-arrastrando={arrastrando || undefined} data-movible={(b.movible && !!onMover) || undefined}
                 style={{ top, height: h, left: `calc(${(b.x ?? 0) * 100}% + 2px)`, width: `calc(${(b.ancho ?? 1) * 100}% - 4px)`, ['--color' as string]: b.color ?? '#6b7280' }}
@@ -190,7 +211,7 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
                   : <>
                     <span className={styles.fila}><span className={styles.hora}>{hhmm(ini)}–{hhmm(fin)}</span>{b.marca && <span className={styles.marca}>{b.marca}</span>}</span>
                     <strong className={styles.titulo}>{b.titulo}</strong>
-                    {b.detalle && h >= 62 && <span className={styles.detalle}>{b.detalle}</span>}
+                    {b.detalle && h >= 54 && <span className={styles.detalle}>{b.detalle}</span>}
                   </>}
                 {b.movible && onMover && !b.rayado && <span className={styles.asa} aria-hidden onPointerDown={e => empezar(e, b, 'estirar')} />}
               </div>;

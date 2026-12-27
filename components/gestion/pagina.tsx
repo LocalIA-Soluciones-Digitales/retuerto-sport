@@ -14,14 +14,14 @@ export function Cabecera({ titulo, sub, children }: { titulo: string; sub?: Reac
 }
 
 /** Sección con el editor genérico de un recurso (carga en el servidor). */
-export async function SeccionRecurso({ clave, sesion, filtros, fijos, columnas, titulo, vacio }: {
+export async function SeccionRecurso({ clave, sesion, filtros, fijos, columnas, titulo, vacio, filtroInicial }: {
   clave: ClaveRecurso; sesion: Sesion; filtros?: Record<string, unknown>; fijos?: Record<string, unknown>;
-  columnas?: string[]; titulo?: string; vacio?: string;
+  columnas?: string[]; titulo?: string; vacio?: string; filtroInicial?: string;
 }) {
   const r = RECURSOS[clave];
   const { filas, opciones, error } = await cargarRecurso(r, filtros);
   return <EditorRecurso recurso={r} filas={filas} opciones={opciones} error={error} fijos={fijos} columnas={columnas} vacio={vacio}
-    titulo={titulo} puedeEscribir={tieneRol(sesion.roles, r.escribir, 'estricta' in r && r.estricta)} />;
+    titulo={titulo} filtroInicial={filtroInicial} puedeEscribir={tieneRol(sesion.roles, r.escribir, 'estricta' in r && r.estricta)} />;
 }
 
 /** Puede escribir en un recurso (para mostrar botones). */

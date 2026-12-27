@@ -48,6 +48,8 @@ export interface Recurso {
   sinCrear?: boolean;
   /** Campo (opción o referencia) por el que se puede filtrar la lista con un desplegable. */
   filtro?: string;
+  /** La primera columna une estos campos (p. ej. nombre y apellidos) y lleva un avatar con las iniciales. */
+  persona?: string[];
 }
 
 const s = (...pares: [string, string][]) => pares;
@@ -91,7 +93,8 @@ export const RECURSOS = {
       { clave: 'activo', etiqueta: 'Activo', tipo: 'si_no', defecto: true },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
     ],
-    columnas: ['nombre', 'apellidos', 'equipo_id', 'dorsal', 'estado_medico', 'activo'], buscar: ['nombre', 'apellidos'], filtro: 'equipo_id',
+    columnas: ['nombre', 'equipo_id', 'dorsal', 'fecha_nacimiento', 'estado_medico', 'activo'], buscar: ['nombre', 'apellidos'], filtro: 'equipo_id',
+    persona: ['nombre', 'apellidos'],
     estado: { campo: 'estado_medico', tonos: { apto: 'ok', recuperacion: 'aviso', lesionado: 'error' } },
   },
   familias: {

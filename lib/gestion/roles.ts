@@ -64,7 +64,7 @@ export const SECCIONES: Seccion[] = [
 
   { href: '/gestion/familias', label: 'Familias y socios', icono: 'user', grupo: 'club', roles: ['presidencia', 'tesoreria', 'secretaria'] },
   { href: '/gestion/documentos', label: 'Documentación', icono: 'file', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion'] },
-  { href: '/gestion/avisos', label: 'Avisos', icono: 'megaphone', grupo: 'club', roles: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador', 'presidencia'] },
+  { href: '/gestion/avisos', label: 'Tablón de anuncios', icono: 'megaphone', grupo: 'club', roles: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador', 'presidencia'] },
   { href: '/gestion/eventos', label: 'Eventos y campus', icono: 'party', grupo: 'club', roles: ['presidencia', 'tesoreria', 'secretaria', 'coordinacion', 'eventos', 'comunicacion'] },
   { href: '/gestion/voluntarios', label: 'Voluntariado', icono: 'hands', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion', 'eventos'] },
 

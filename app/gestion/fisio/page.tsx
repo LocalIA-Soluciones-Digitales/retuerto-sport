@@ -23,7 +23,7 @@ export default async function Pagina() {
 
   return <div className={ui.page}>
     <Cabecera titulo="Agenda de fisioterapia"
-      sub={fisio ? 'Organiza las citas a tu manera: arrastra para moverlas, tira del borde para alargarlas y pulsa un hueco libre para crear una.' : 'Ocupación de la agenda de fisioterapia.'}>
+      sub={fisio ? 'Pulsa una cita para confirmarla, moverla o cancelarla. También puedes arrastrarla o pulsar un hueco libre para crear otra.' : 'Ocupación de la agenda de fisioterapia.'}>
       {fisio && <>
         <Link className={`${ui.btnSec} ${ui.small}`} href="/gestion/fisio/lesiones">Lesiones</Link>
         <Link className={`${ui.btnSec} ${ui.small}`} href="/gestion/fisio/disponibilidad">Horario y tipos</Link>
