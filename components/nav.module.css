@@ -1,4 +1,6 @@
-/* Navegación principal. Móvil: barra inferior de 5 accesos. Ordenador: 5 enlaces de texto + «Más». */
+/* Navegación principal.
+   Móvil: barra inferior de 5 accesos (Inicio, Partidos, Equipos, Servicios, Más).
+   Ordenador: Partidos · Equipos ▾ · Club ▾ · Servicios ▾ · Más ▾ y la llave de acceso. */
 .nav {
   position: fixed; z-index: 20; inset: auto 0 0;
   background: var(--surface);
@@ -9,6 +11,7 @@
 .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .list > li { display: flex; }
 .desktopOnly { display: none !important; }
+.desktopMenu { display: none !important; }
 
 .link {
   position: relative; flex: 1;
@@ -38,55 +41,100 @@
 .panel {
   position: fixed; left: 0; right: 0;
   bottom: calc(58px + env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 140px); overflow-y: auto; overscroll-behavior: contain;
   padding: 20px var(--gutter, 20px) 12px;
   background: var(--surface);
   border-top: 1px solid var(--line);
   box-shadow: 0 -24px 48px -20px rgb(30 10 20 / .45);
   animation: rise .25s cubic-bezier(.2, .8, .2, 1);
 }
-.panelTitle { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
-.panel ul { list-style: none; margin: 10px 0 0; padding: 0; }
-.panel a {
+.panelTitle { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+.moreList { list-style: none; margin: 10px 0 0; padding: 0; }
+.moreList a {
   display: flex; align-items: center; min-height: 52px;
   border-bottom: 1px solid var(--line);
   color: var(--text);
   font-family: var(--font-display, sans-serif); font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em;
 }
-.panel li:last-child a { border-bottom: 0; }
-.panel a[aria-current] { color: var(--red); }
+.moreList li:last-child a { border-bottom: 0; }
+.moreList a[aria-current] { color: var(--red); }
+
+/* Elementos de los desplegables (título + línea de detalle). */
+.items { list-style: none; margin: 8px 0 0; padding: 0; }
+.items a { display: grid; gap: 1px; padding: 8px 10px; margin-inline: -10px; border-radius: 8px; color: var(--text); }
+.items a:hover, .items a:focus-visible { background: color-mix(in srgb, var(--red) 7%, transparent); }
+.items a[aria-current] .itemLabel { color: var(--red); }
+.itemLabel { font-weight: 700; font-size: 15px; line-height: 1.25; }
+.itemSub { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.panelHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.panelHead .panelTitle { margin-right: auto; }
+.panelAll { font-size: 13px; font-weight: 700; color: var(--red); }
+.panelAll:hover { text-decoration: underline; }
+.columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 22px; margin-top: 12px; }
+.column { padding-top: 10px; border-top: 3px solid var(--cat, var(--red)); }
+.columnTitle { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.column .items { margin-top: 4px; }
+.column .items a { padding-block: 6px; }
+
+/* Llave de acceso (cabecera, también en móvil). */
+.key {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  min-height: 40px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid #ffffff40; color: #fff;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  transition: background .2s ease, border-color .2s ease;
+}
+.key:hover, .key[aria-current] { background: #ffffff1f; border-color: #fff; }
+.key:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
+@media (max-width: 899px) {
+  .keyLabel { display: none; }
+  .key { width: 40px; padding: 0; justify-content: center; }
+}
+
 @media (min-width: 900px) {
-  .nav { position: static; inset: auto; padding: 0; background: none; border: 0; box-shadow: none; }
-  .list { display: flex; align-items: center; gap: 4px; }
+  .nav { position: static; inset: auto; padding: 0; background: none; border: 0; box-shadow: none; margin-left: auto; }
+  .list { display: flex; align-items: center; gap: 2px; position: relative; }
   .desktopOnly { display: flex !important; }
-  .mobileOnly { display: none !important; }
+  .desktopMenu { display: flex !important; }
+  .mobileOnly, .mobileLink { display: none !important; }
   .icon, .labelShort { display: none; }
   .labelLong, .chevron { display: inline; }
   .link {
-    flex-direction: row; gap: 6px; min-height: 44px; padding: 0 14px;
+    flex-direction: row; gap: 6px; min-height: 44px; padding: 0 12px;
     color: #fff; font-family: var(--font-sans), sans-serif; font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
   }
   .link:hover, .link[aria-current], .link[data-active], .more[open] > summary { color: #fff; }
-  .link::before { top: auto; bottom: 6px; left: 14px; right: 14px; height: 3px; background: #fff; transform-origin: left; }
+  .link::before { top: auto; bottom: 6px; left: 12px; right: 12px; height: 3px; background: #fff; transform-origin: left; }
   .link:hover::before { transform: scaleX(1); }
   .chevron { transition: transform .2s ease; }
   .more { position: relative; }
   .more[open] .chevron { transform: rotate(180deg); }
   .panel {
-    position: absolute; left: auto; right: 0; bottom: auto; top: calc(100% + 14px);
-    width: 280px; padding: 18px 22px 8px;
+    position: absolute; left: 0; right: auto; bottom: auto; top: calc(100% + 14px);
+    width: 320px; max-height: min(70vh, 640px); padding: 18px 22px 14px;
     border: 1px solid var(--line); border-radius: 10px !important;
     box-shadow: 0 24px 48px -20px rgb(30 10 20 / .45);
     animation-name: drop;
   }
-  .panel a { min-height: 46px; font-size: 19px; }
-  .panel a:hover { color: var(--red); }
+  /* Equipos: panel ancho anclado a la derecha de la barra. */
+  .wideMenu { position: static; }
+  .panelWide { left: auto; right: 0; width: min(880px, calc(100vw - 48px)); }
+  .panelMore { left: auto; right: 0; width: 280px; }
+  .moreList a { min-height: 46px; font-size: 19px; }
+  .moreList a:hover { color: var(--red); }
   @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+}
+
+@media (900px <= width < 1100px) {
+  .link { padding: 0 9px; letter-spacing: .05em; }
+  .keyLabel { display: none; }
+  .key { width: 40px; padding: 0; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .panel { animation: none; }
-  .link::before, .chevron { transition: none; }
+  .link::before, .chevron, .key { transition: none; }
 }

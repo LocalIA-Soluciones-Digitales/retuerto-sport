@@ -92,3 +92,21 @@
 .lineaCarrito { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; }
 
 .legal { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* Carnet de socio digital */
+.carnet {
+  position: relative; overflow: hidden; max-width: 420px; aspect-ratio: 1.586; padding: 20px 22px;
+  display: grid; align-content: space-between; border-radius: 18px; color: #fff;
+  background: repeating-linear-gradient(90deg, var(--red) 0 34px, #b3122a 34px 68px);
+  box-shadow: 0 24px 48px -24px rgb(30 10 20 / .55);
+}
+.carnet::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(20 6 12 / .78), rgb(20 6 12 / .35)); }
+.carnet > * { position: relative; margin: 0; }
+.carnetCabecera { display: flex; align-items: center; gap: 12px; }
+.carnetCabecera p { margin: 0; display: grid; }
+.carnetCabecera strong { font-family: var(--font-display), system-ui, sans-serif; font-size: 20px; text-transform: uppercase; letter-spacing: .04em; }
+.carnetCabecera span { font-size: 13px; color: #f1dde4; }
+.carnetNumero { font-family: var(--font-display), system-ui, sans-serif; font-size: 56px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.carnetNumero span { font-size: 20px; margin-right: 6px; opacity: .8; }
+.carnetNombre { font-size: 18px; font-weight: 800; }
+.carnetMeta { font-size: 13px; color: #f1dde4; }

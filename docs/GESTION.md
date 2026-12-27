@@ -64,7 +64,7 @@ npm test                 # incluye tests/gestion-db.test.ts: permisos por rol, d
 ## Puesta en marcha en producción
 
 1. **Migraciones** (en el Supabase compartido, con revisión previa): aplicar en orden
-   `supabase/migrations/20261226*.sql`, después `supabase/seed/retuerto_tenant.sql` y
+   `supabase/migrations/2026122*.sql`, después `supabase/seed/retuerto_tenant.sql` y
    `supabase/seed/retuerto_datos_iniciales.sql`. **No** aplicar `dev_local.sql` (datos ficticios).
    Después, revisar los *advisors* de seguridad de Supabase.
 2. **Supabase Auth**:

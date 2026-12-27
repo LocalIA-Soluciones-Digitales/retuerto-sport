@@ -1,5 +1,6 @@
 import { AnnouncementGrid } from '../../components/content';
 import { InstagramBand } from '../../components/club-bar';
+import { ServiceGrid } from '../../components/services';
 import { ClubStructuredData } from '../../components/structured-data';
 import { HomeHero, HomeSection, ResultsStrip, SeasonBoard, headlineMatches } from '../../components/home';
 import { MatchWeeks } from '../../components/match-tile';
@@ -14,6 +15,7 @@ import { dateLabel } from '../../lib/dates';
 import { weekendMatches } from '../../lib/insights';
 import { homeSchedule } from '../../lib/schedule';
 import { teamRows } from '../../lib/team-rows';
+import { SERVICIOS } from '../../lib/servicios';
 import { pageMetadata } from '../../lib/site';
 
 export const revalidate = 3600;
@@ -55,7 +57,11 @@ export default async function Home() {
       <CategoryTiles rows={rows} categories={categories} />
     </HomeSection>
 
-    {featured.length > 0 && <HomeSection tone="grey" eyebrow="Actualidad" title="Anuncios" action={{ href: '/anuncios', label: 'Todos los anuncios' }}>
+    <HomeSection tone="grey" eyebrow="Para familias y aficionados" title="Servicios del club" action={{ href: '/servicios', label: 'Todos los servicios' }}>
+      <ServiceGrid servicios={SERVICIOS.filter(s => ['socios', 'loteria', 'fisio', 'eventos'].includes(s.slug))} compacta />
+    </HomeSection>
+
+    {featured.length > 0 && <HomeSection eyebrow="Actualidad" title="Anuncios" action={{ href: '/anuncios', label: 'Todos los anuncios' }}>
       <AnnouncementGrid announcements={featured} />
     </HomeSection>}
 
