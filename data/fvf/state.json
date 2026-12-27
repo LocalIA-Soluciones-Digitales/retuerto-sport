@@ -12237,6 +12237,1291 @@
   ]
  },
  "sheets": {
+  "10090991": {
+   "actaId": "10090991",
+   "teamCode": "13692",
+   "players": [
+    {
+     "id": "24028925",
+     "number": 1,
+     "name": "URQUIJO EGUIA, ARITZ",
+     "starter": true
+    },
+    {
+     "id": "24028934",
+     "number": 2,
+     "name": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "starter": true
+    },
+    {
+     "id": "24028935",
+     "number": 3,
+     "name": "SAINZ CÁMARA, AIDEN",
+     "starter": true
+    },
+    {
+     "id": "24028926",
+     "number": 5,
+     "name": "PASCUAL OSPINA, HUGO",
+     "starter": true
+    },
+    {
+     "id": "24028927",
+     "number": 6,
+     "name": "BARROS COUTO, ASIER",
+     "starter": true
+    },
+    {
+     "id": "24028928",
+     "number": 7,
+     "name": "MARTINEZ BILBAO, ANDER",
+     "starter": true
+    },
+    {
+     "id": "24028929",
+     "number": 8,
+     "name": "CAUSO VIOTA, IÑIGO",
+     "starter": true
+    },
+    {
+     "id": "24028931",
+     "number": 10,
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "starter": true
+    },
+    {
+     "id": "24028933",
+     "number": 11,
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "starter": true
+    },
+    {
+     "id": "393413",
+     "number": 15,
+     "name": "AGUDELO HERNÁNDEZ, JUAN JOSE",
+     "starter": true
+    },
+    {
+     "id": "293188",
+     "number": 20,
+     "name": "CAPETILLO PASTOR, BIKENDI",
+     "starter": true
+    },
+    {
+     "id": "316523",
+     "number": 13,
+     "name": "CEA CASTRESANA, GAIZKA",
+     "starter": false
+    },
+    {
+     "id": "24028924",
+     "number": 9,
+     "name": "CONEJO SANCHEZ, JARET",
+     "starter": false
+    },
+    {
+     "id": "24028936",
+     "number": 12,
+     "name": "ANDRES URTIAGA, OIER",
+     "starter": false
+    },
+    {
+     "id": "380121",
+     "number": 14,
+     "name": "PEREZ PASCUAL, UNAX",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [
+    {
+     "name": "MARTINEZ BILBAO, ANDER",
+     "minute": 12,
+     "type": "normal"
+    },
+    {
+     "name": "MARTINEZ BILBAO, ANDER",
+     "minute": 25,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 27,
+     "type": "normal"
+    },
+    {
+     "name": "CAUSO VIOTA, IÑIGO",
+     "minute": 31,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 37,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 39,
+     "type": "normal"
+    },
+    {
+     "name": "CAUSO VIOTA, IÑIGO",
+     "minute": 48,
+     "type": "normal"
+    },
+    {
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "minute": 51,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 57,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 64,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 22,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [
+     {
+      "number": 8,
+      "minute": 999,
+      "color": "yellow"
+     }
+    ],
+    "goals": []
+   }
+  },
+  "10090997": {
+   "actaId": "10090997",
+   "teamCode": "13692",
+   "players": [
+    {
+     "id": "393413",
+     "number": 1,
+     "name": "AGUDELO HERNÁNDEZ, JUAN JOSE",
+     "starter": true
+    },
+    {
+     "id": "24028936",
+     "number": 3,
+     "name": "ANDRES URTIAGA, OIER",
+     "starter": true
+    },
+    {
+     "id": "24028933",
+     "number": 5,
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "starter": true
+    },
+    {
+     "id": "293188",
+     "number": 6,
+     "name": "CAPETILLO PASTOR, BIKENDI",
+     "starter": true
+    },
+    {
+     "id": "316523",
+     "number": 8,
+     "name": "CEA CASTRESANA, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "24028924",
+     "number": 9,
+     "name": "CONEJO SANCHEZ, JARET",
+     "starter": true
+    },
+    {
+     "id": "24028934",
+     "number": 10,
+     "name": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "starter": true
+    },
+    {
+     "id": "24028926",
+     "number": 12,
+     "name": "PASCUAL OSPINA, HUGO",
+     "starter": true
+    },
+    {
+     "id": "380121",
+     "number": 13,
+     "name": "PEREZ PASCUAL, UNAX",
+     "starter": true
+    },
+    {
+     "id": "24028925",
+     "number": 15,
+     "name": "URQUIJO EGUIA, ARITZ",
+     "starter": true
+    },
+    {
+     "id": "24028931",
+     "number": 16,
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "starter": true
+    },
+    {
+     "id": "24028932",
+     "number": 2,
+     "name": "AMOR TOVAR, ENEKO",
+     "starter": false
+    },
+    {
+     "id": "24028927",
+     "number": 4,
+     "name": "BARROS COUTO, ASIER",
+     "starter": false
+    },
+    {
+     "id": "24028929",
+     "number": 7,
+     "name": "CAUSO VIOTA, IÑIGO",
+     "starter": false
+    },
+    {
+     "id": "24028928",
+     "number": 11,
+     "name": "MARTINEZ BILBAO, ANDER",
+     "starter": false
+    },
+    {
+     "id": "24028935",
+     "number": 14,
+     "name": "SAINZ CÁMARA, AIDEN",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 47,
+     "type": "normal"
+    },
+    {
+     "name": "CEA CASTRESANA, GAIZKA",
+     "minute": 50,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 55,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 58,
+     "type": "normal"
+    },
+    {
+     "name": "URQUIJO EGUIA, ARITZ",
+     "minute": 64,
+     "type": "normal"
+    },
+    {
+     "name": "URQUIJO EGUIA, ARITZ",
+     "minute": 69,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 2,
+      "starter": false
+     },
+     {
+      "number": 3,
+      "starter": false
+     },
+     {
+      "number": 5,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "number": 4,
+      "minute": 20,
+      "type": "normal"
+     },
+     {
+      "number": 14,
+      "minute": 42,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10091008": {
+   "actaId": "10091008",
+   "teamCode": "13692",
+   "players": [
+    {
+     "id": "24028925",
+     "number": 1,
+     "name": "URQUIJO EGUIA, ARITZ",
+     "starter": true
+    },
+    {
+     "id": "24028934",
+     "number": 2,
+     "name": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "starter": true
+    },
+    {
+     "id": "24028935",
+     "number": 3,
+     "name": "SAINZ CÁMARA, AIDEN",
+     "starter": true
+    },
+    {
+     "id": "24028932",
+     "number": 4,
+     "name": "AMOR TOVAR, ENEKO",
+     "starter": true
+    },
+    {
+     "id": "24028928",
+     "number": 7,
+     "name": "MARTINEZ BILBAO, ANDER",
+     "starter": true
+    },
+    {
+     "id": "24028924",
+     "number": 8,
+     "name": "CONEJO SANCHEZ, JARET",
+     "starter": true
+    },
+    {
+     "id": "24028929",
+     "number": 9,
+     "name": "CAUSO VIOTA, IÑIGO",
+     "starter": true
+    },
+    {
+     "id": "24028933",
+     "number": 11,
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "starter": true
+    },
+    {
+     "id": "380121",
+     "number": 14,
+     "name": "PEREZ PASCUAL, UNAX",
+     "starter": true
+    },
+    {
+     "id": "24811676",
+     "number": 17,
+     "name": "ANTON, VICTOR FLORIAN",
+     "starter": true
+    },
+    {
+     "id": "293188",
+     "number": 20,
+     "name": "CAPETILLO PASTOR, BIKENDI",
+     "starter": true
+    },
+    {
+     "id": "316523",
+     "number": 13,
+     "name": "CEA CASTRESANA, GAIZKA",
+     "starter": false
+    },
+    {
+     "id": "24028926",
+     "number": 5,
+     "name": "PASCUAL OSPINA, HUGO",
+     "starter": false
+    },
+    {
+     "id": "24028927",
+     "number": 6,
+     "name": "BARROS COUTO, ASIER",
+     "starter": false
+    },
+    {
+     "id": "24028931",
+     "number": 10,
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "starter": false
+    },
+    {
+     "id": "24028936",
+     "number": 12,
+     "name": "ANDRES URTIAGA, OIER",
+     "starter": false
+    },
+    {
+     "id": "393413",
+     "number": 15,
+     "name": "AGUDELO HERNÁNDEZ, JUAN JOSE",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "AGUDELO HERNÁNDEZ, JUAN JOSE",
+     "outName": "AMOR TOVAR, ENEKO",
+     "minute": 35
+    },
+    {
+     "inName": "ZARATE VILLAFRUELA, JULEN",
+     "outName": "PEREZ PASCUAL, UNAX",
+     "minute": 35
+    },
+    {
+     "inName": "ANDRES URTIAGA, OIER",
+     "outName": "CAUSO VIOTA, IÑIGO",
+     "minute": 35
+    },
+    {
+     "inName": "PASCUAL OSPINA, HUGO",
+     "outName": "CONEJO SANCHEZ, JARET",
+     "minute": 40
+    },
+    {
+     "inName": "BARROS COUTO, ASIER",
+     "outName": "BAZ SÁNCHEZ, ENAI",
+     "minute": 40
+    }
+   ],
+   "cards": [],
+   "goals": [
+    {
+     "name": "MARTINEZ BILBAO, ANDER",
+     "minute": 21,
+     "type": "normal"
+    },
+    {
+     "name": "MARTINEZ BILBAO, ANDER",
+     "minute": 31,
+     "type": "normal"
+    },
+    {
+     "name": "ANTON, VICTOR FLORIAN",
+     "minute": 32,
+     "type": "normal"
+    },
+    {
+     "name": "CONEJO SANCHEZ, JARET",
+     "minute": 35,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 37,
+     "type": "normal"
+    },
+    {
+     "name": "ANDRES URTIAGA, OIER",
+     "minute": 40,
+     "type": "normal"
+    },
+    {
+     "name": "ANDRES URTIAGA, OIER",
+     "minute": 52,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 78,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 11,
+      "outNumber": 12,
+      "minute": 20
+     },
+     {
+      "inNumber": 6,
+      "outNumber": 8,
+      "minute": 42
+     },
+     {
+      "inNumber": 10,
+      "outNumber": 20,
+      "minute": 42
+     },
+     {
+      "inNumber": 4,
+      "outNumber": 5,
+      "minute": 42
+     },
+     {
+      "inNumber": 16,
+      "outNumber": 6,
+      "minute": 42
+     }
+    ],
+    "cards": [
+     {
+      "number": 11,
+      "minute": 17,
+      "color": "yellow"
+     },
+     {
+      "number": 4,
+      "minute": 25,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 14,
+      "minute": 55,
+      "type": "normal"
+     },
+     {
+      "number": 11,
+      "minute": 66,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10091014": {
+   "actaId": "10091014",
+   "teamCode": "13692",
+   "players": [
+    {
+     "id": "316523",
+     "number": 13,
+     "name": "CEA CASTRESANA, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "24028935",
+     "number": 3,
+     "name": "SAINZ CÁMARA, AIDEN",
+     "starter": true
+    },
+    {
+     "id": "24028926",
+     "number": 5,
+     "name": "PASCUAL OSPINA, HUGO",
+     "starter": true
+    },
+    {
+     "id": "24028927",
+     "number": 6,
+     "name": "BARROS COUTO, ASIER",
+     "starter": true
+    },
+    {
+     "id": "24028928",
+     "number": 7,
+     "name": "MARTINEZ BILBAO, ANDER",
+     "starter": true
+    },
+    {
+     "id": "24028929",
+     "number": 9,
+     "name": "CAUSO VIOTA, IÑIGO",
+     "starter": true
+    },
+    {
+     "id": "24028931",
+     "number": 10,
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "starter": true
+    },
+    {
+     "id": "24028933",
+     "number": 11,
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "starter": true
+    },
+    {
+     "id": "24028936",
+     "number": 12,
+     "name": "ANDRES URTIAGA, OIER",
+     "starter": true
+    },
+    {
+     "id": "393413",
+     "number": 15,
+     "name": "AGUDELO HERNÁNDEZ, JUAN JOSE",
+     "starter": true
+    },
+    {
+     "id": "293188",
+     "number": 20,
+     "name": "CAPETILLO PASTOR, BIKENDI",
+     "starter": true
+    },
+    {
+     "id": "24028925",
+     "number": 1,
+     "name": "URQUIJO EGUIA, ARITZ",
+     "starter": false
+    },
+    {
+     "id": "24028934",
+     "number": 2,
+     "name": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "starter": false
+    },
+    {
+     "id": "24028932",
+     "number": 4,
+     "name": "AMOR TOVAR, ENEKO",
+     "starter": false
+    },
+    {
+     "id": "24028924",
+     "number": 8,
+     "name": "CONEJO SANCHEZ, JARET",
+     "starter": false
+    },
+    {
+     "id": "380121",
+     "number": 14,
+     "name": "PEREZ PASCUAL, UNAX",
+     "starter": false
+    },
+    {
+     "id": "24811676",
+     "number": 17,
+     "name": "ANTON, VICTOR FLORIAN",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "PEREZ PASCUAL, UNAX",
+     "outName": "PASCUAL OSPINA, HUGO",
+     "minute": 35
+    },
+    {
+     "inName": "CONEJO SANCHEZ, JARET",
+     "outName": "MARTINEZ BILBAO, ANDER",
+     "minute": 35
+    },
+    {
+     "inName": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "outName": "BARROS COUTO, ASIER",
+     "minute": 35
+    },
+    {
+     "inName": "AMOR TOVAR, ENEKO",
+     "outName": "AGUDELO HERNÁNDEZ, JUAN JOSE",
+     "minute": 45
+    },
+    {
+     "inName": "ANTON, VICTOR FLORIAN",
+     "outName": "ANDRES URTIAGA, OIER",
+     "minute": 45
+    }
+   ],
+   "cards": [],
+   "goals": [
+    {
+     "name": "MARTINEZ BILBAO, ANDER",
+     "minute": 8,
+     "type": "normal"
+    },
+    {
+     "name": "PASCUAL OSPINA, HUGO",
+     "minute": 10,
+     "type": "normal"
+    },
+    {
+     "name": "ANDRES URTIAGA, OIER",
+     "minute": 19,
+     "type": "normal"
+    },
+    {
+     "name": "CAUSO VIOTA, IÑIGO",
+     "minute": 32,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 47,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 50,
+     "type": "normal"
+    },
+    {
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "minute": 59,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 18,
+      "outNumber": 8,
+      "minute": 45
+     },
+     {
+      "inNumber": 17,
+      "outNumber": 11,
+      "minute": 45
+     },
+     {
+      "inNumber": 16,
+      "outNumber": 6,
+      "minute": 45
+     },
+     {
+      "inNumber": 19,
+      "outNumber": 7,
+      "minute": 45
+     },
+     {
+      "inNumber": 12,
+      "outNumber": 3,
+      "minute": 45
+     }
+    ],
+    "cards": [],
+    "goals": [
+     {
+      "number": 11,
+      "minute": 34,
+      "type": "normal"
+     },
+     {
+      "number": 9,
+      "minute": 53,
+      "type": "normal"
+     },
+     {
+      "number": 16,
+      "minute": 65,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10091019": {
+   "actaId": "10091019",
+   "teamCode": "13692",
+   "players": [
+    {
+     "id": "316523",
+     "number": 13,
+     "name": "CEA CASTRESANA, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "24028935",
+     "number": 3,
+     "name": "SAINZ CÁMARA, AIDEN",
+     "starter": true
+    },
+    {
+     "id": "24028926",
+     "number": 5,
+     "name": "PASCUAL OSPINA, HUGO",
+     "starter": true
+    },
+    {
+     "id": "24028927",
+     "number": 6,
+     "name": "BARROS COUTO, ASIER",
+     "starter": true
+    },
+    {
+     "id": "24028928",
+     "number": 7,
+     "name": "MARTINEZ BILBAO, ANDER",
+     "starter": true
+    },
+    {
+     "id": "24028929",
+     "number": 9,
+     "name": "CAUSO VIOTA, IÑIGO",
+     "starter": true
+    },
+    {
+     "id": "24028931",
+     "number": 10,
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "starter": true
+    },
+    {
+     "id": "24028933",
+     "number": 11,
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "starter": true
+    },
+    {
+     "id": "24028936",
+     "number": 12,
+     "name": "ANDRES URTIAGA, OIER",
+     "starter": true
+    },
+    {
+     "id": "380121",
+     "number": 14,
+     "name": "PEREZ PASCUAL, UNAX",
+     "starter": true
+    },
+    {
+     "id": "293188",
+     "number": 20,
+     "name": "CAPETILLO PASTOR, BIKENDI",
+     "starter": true
+    },
+    {
+     "id": "24028925",
+     "number": 1,
+     "name": "URQUIJO EGUIA, ARITZ",
+     "starter": false
+    },
+    {
+     "id": "24028934",
+     "number": 2,
+     "name": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "starter": false
+    },
+    {
+     "id": "24028932",
+     "number": 4,
+     "name": "AMOR TOVAR, ENEKO",
+     "starter": false
+    },
+    {
+     "id": "24028924",
+     "number": 8,
+     "name": "CONEJO SANCHEZ, JARET",
+     "starter": false
+    },
+    {
+     "id": "24811676",
+     "number": 17,
+     "name": "ANTON, VICTOR FLORIAN",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "AMOR TOVAR, ENEKO",
+     "outName": "BAZ SÁNCHEZ, ENAI",
+     "minute": 30
+    },
+    {
+     "inName": "CONEJO SANCHEZ, JARET",
+     "outName": "PASCUAL OSPINA, HUGO",
+     "minute": 35
+    },
+    {
+     "inName": "URQUIJO EGUIA, ARITZ",
+     "outName": "CEA CASTRESANA, GAIZKA",
+     "minute": 35
+    },
+    {
+     "inName": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "outName": "BARROS COUTO, ASIER",
+     "minute": 35
+    },
+    {
+     "inName": "ANTON, VICTOR FLORIAN",
+     "outName": "CAPETILLO PASTOR, BIKENDI",
+     "minute": 35
+    }
+   ],
+   "cards": [
+    {
+     "name": "SAINZ CÁMARA, AIDEN",
+     "minute": 14,
+     "color": "yellow"
+    },
+    {
+     "name": "PEREZ PASCUAL, UNAX",
+     "minute": 22,
+     "color": "yellow"
+    }
+   ],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 21,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 12,
+      "outNumber": 9,
+      "minute": 45
+     },
+     {
+      "inNumber": 18,
+      "outNumber": 2,
+      "minute": 45
+     },
+     {
+      "inNumber": 21,
+      "outNumber": 19,
+      "minute": 45
+     }
+    ],
+    "cards": [
+     {
+      "number": 2,
+      "minute": 24,
+      "color": "yellow"
+     },
+     {
+      "number": 9,
+      "minute": 43,
+      "color": "yellow"
+     },
+     {
+      "number": 20,
+      "minute": 60,
+      "color": "yellow"
+     },
+     {
+      "number": 7,
+      "minute": 68,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 19,
+      "minute": 19,
+      "type": "normal"
+     },
+     {
+      "number": 10,
+      "minute": 55,
+      "type": "normal"
+     }
+    ]
+   }
+  },
   "10094834": {
    "actaId": "10094834",
    "teamCode": "25072044",
@@ -20189,10 +21474,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T17:22:19.574Z",
+ "updatedAt": "2026-12-27T18:23:46.345Z",
  "health": {
-  "lastOk": "2026-12-27T17:22:19.574Z",
-  "failures": 1,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2026-12-27T18:23:46.345Z",
+  "failures": 0
  }
 }
