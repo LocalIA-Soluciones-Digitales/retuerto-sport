@@ -1,0 +1,53 @@
+/* Servicios del club (/servicios). Solo usa los tokens del club (globals.css). */
+.grid { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .compacta { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.grid > li { display: flex; }
+
+.card {
+  flex: 1; display: grid; align-content: start; gap: 6px; padding: 18px 18px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--red);
+  color: var(--text); text-decoration: none;
+  transition: transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -24px rgb(30 10 20 / .5); }
+.card:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.cardIcon { color: var(--red); margin-bottom: 4px; }
+.cardTitle { font-family: var(--font-display), sans-serif; font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05; }
+.cardText { color: var(--muted); font-size: .95rem; }
+.tag { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.compacta .card { padding: 14px; }
+.compacta .cardTitle { font-size: 1.1rem; }
+
+.page { display: grid; gap: clamp(32px, 6vw, 56px); padding-bottom: 24px; }
+.hero { display: grid; gap: 16px; padding-block: 8px 0; }
+@media (min-width: 768px) { .hero { grid-template-columns: auto 1fr; gap: 24px; } }
+.heroIcon { color: var(--red); }
+.hero h1 { margin: 0; }
+.kicker { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.kicker a { color: var(--red); }
+.intro { max-width: 62ch; color: var(--muted); font-size: 1.05rem; margin: 8px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn, .btnSec {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px;
+  font-weight: 800; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  border: 2px solid var(--red);
+}
+.btn { background: var(--red); color: #fff; }
+.btnSec { background: transparent; color: var(--red); }
+.btn:hover { filter: brightness(1.08); }
+.btnSec:hover { background: color-mix(in srgb, var(--red) 8%, transparent); }
+.acceso { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+
+.h2 { margin: 0 0 14px; }
+.steps { display: grid; gap: 1px; margin: 0; padding: 0; background: var(--line); border-block: 1px solid var(--line); counter-reset: paso; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.steps li { list-style: none; background: var(--bg); padding: 20px 18px 22px 0; counter-increment: paso; }
+@media (min-width: 768px) { .steps li { padding: 22px; } .steps li:first-child { padding-left: 0; } }
+.steps li::before { content: counter(paso, decimal-leading-zero); display: block; margin-bottom: 8px; font-family: var(--font-display), sans-serif; font-size: 2rem; font-weight: 800; line-height: 1; color: var(--red); }
+.steps h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.steps p { margin: 0; color: var(--muted); }
+.nota { margin: 14px 0 0; color: var(--muted); font-size: .9rem; max-width: 62ch; }
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }

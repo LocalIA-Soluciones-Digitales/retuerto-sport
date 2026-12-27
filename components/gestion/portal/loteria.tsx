@@ -7,7 +7,6 @@ import { CircleCheck, TriangleAlert } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { euros, fecha } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
-import { PagarAhora } from './pagos';
 import styles from './portal.module.css';
 
 export interface Sorteo {
@@ -15,18 +14,24 @@ export interface Sorteo {
   precio_centimos: number; juega_centimos: number; max_por_compra: number; disponibles: number;
 }
 
-export function CompraLoteria({ sorteo: s }: { sorteo: Sorteo }) {
+const OTRA = '__otra__';
+
+export function CompraLoteria({ sorteo: s, personas }: { sorteo: Sorteo; personas: string[] }) {
   const router = useRouter();
   const maximo = Math.min(s.max_por_compra, s.disponibles);
   const [cantidad, setCantidad] = useState(Math.min(1, maximo));
   const [error, setError] = useState('');
-  const [compra, setCompra] = useState<{ cargo_id: string; importe_centimos: number } | null>(null);
+  const [elegida, setElegida] = useState(personas[0] ?? OTRA);
+  const [otra, setOtra] = useState('');
+  const para = elegida === OTRA ? otra.trim() : elegida;
+  const [compra, setCompra] = useState<{ cargo_id: string; importe_centimos: number; para: string } | null>(null);
   const [pendiente, empezar] = useTransition();
   const unidad = s.formato === 'decimo' ? ['décimo', 'décimos'] : ['participación', 'participaciones'];
 
-  const comprar = () => empezar(async () => {
-    const r = await accion<{ cargo_id: string; importe_centimos: number }>('retuerto_portal_comprar_loteria', { p_sorteo_id: s.id, p_unidades: cantidad });
-    if (!r.ok) return setError(r.error ?? 'No se ha podido hacer la compra.');
+  const reservar = () => empezar(async () => {
+    if (!para) return setError('Indica para quién es la reserva.');
+    const r = await accion<{ cargo_id: string; importe_centimos: number; para: string }>('retuerto_portal_comprar_loteria', { p_sorteo_id: s.id, p_unidades: cantidad, p_para: para });
+    if (!r.ok) return setError(r.error ?? 'No se ha podido hacer la reserva.');
     setError('');
     setCompra(r.data ?? null);
     router.refresh();
@@ -44,13 +49,23 @@ export function CompraLoteria({ sorteo: s }: { sorteo: Sorteo }) {
       <div><dt>Quedan</dt><dd>{s.disponibles}</dd></div>
     </dl>
     {compra ? <div className={ui.section}>
-      <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Reservadas {cantidad} {cantidad === 1 ? unidad[0] : unidad[1]} por {euros(compra.importe_centimos)}. Recógelas en el club.</p>
+      <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Reservadas {cantidad} {cantidad === 1 ? unidad[0] : unidad[1]} para {compra.para} ({euros(compra.importe_centimos)}). Recógelas y págalas en el club.</p>
       <div className={ui.actions}>
-        <PagarAhora cargoId={compra.cargo_id} />
-        <Link className={ui.btnSec} href="/mi-club/pagos">Pagar en el club</Link>
-        <button className={ui.btnGhost} onClick={() => setCompra(null)}>Comprar más</button>
+        <button className={ui.btnSec} onClick={() => setCompra(null)}>Reservar para otra persona</button>
+        <Link className={ui.btnGhost} href="/mi-club/pagos">Ver lo pendiente</Link>
       </div>
     </div> : maximo < 1 ? <p className={ui.notice}>Agotado. Pregunta en el club por si quedan devoluciones.</p> : <>
+      <div className={ui.field}>
+        <label className={ui.label} htmlFor={`para-${s.id}`}>¿Para quién?</label>
+        <select id={`para-${s.id}`} className={ui.select} value={elegida} onChange={e => setElegida(e.target.value)}>
+          {personas.map(p => <option key={p} value={p}>{p}</option>)}
+          <option value={OTRA}>Otra persona…</option>
+        </select>
+      </div>
+      {elegida === OTRA && <div className={ui.field}>
+        <label className={ui.label} htmlFor={`otra-${s.id}`}>Nombre de la persona</label>
+        <input id={`otra-${s.id}`} className={ui.input} value={otra} onChange={e => setOtra(e.target.value)} maxLength={80} autoComplete="off" placeholder="P. ej. la abuela, un vecino…" />
+      </div>}
       <div className={styles.filaEntre}>
         <div className={styles.stepper} role="group" aria-label={`Cantidad de ${unidad[1]}`}>
           <button type="button" onClick={() => setCantidad(c => Math.max(1, c - 1))} disabled={cantidad <= 1} aria-label="Una menos">−</button>
@@ -59,8 +74,8 @@ export function CompraLoteria({ sorteo: s }: { sorteo: Sorteo }) {
         </div>
         <span className={styles.precio}>{euros(cantidad * s.precio_centimos)}</span>
       </div>
-      <button className={ui.btn} onClick={comprar} disabled={pendiente}>{pendiente ? 'Reservando…' : `Comprar ${cantidad} ${cantidad === 1 ? unidad[0] : unidad[1]}`}</button>
-      <p className={ui.help}>Máximo {s.max_por_compra} por compra.</p>
+      <button className={ui.btn} onClick={reservar} disabled={pendiente || !para}>{pendiente ? 'Reservando…' : `Reservar ${cantidad} ${cantidad === 1 ? unidad[0] : unidad[1]}`}</button>
+      <p className={ui.help}>Máximo {s.max_por_compra} por reserva. El pago, en el club al recogerlas.</p>
     </>}
     {error && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{error}</p>}
   </article>;

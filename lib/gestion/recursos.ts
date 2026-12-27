@@ -103,6 +103,21 @@ export const RECURSOS = {
     ],
     columnas: ['nombre', 'telefono', 'socio', 'numero_socio', 'activa'], buscar: ['nombre', 'telefono'],
   },
+  socio_solicitudes: {
+    tabla: 'socio_solicitudes', singular: 'solicitud', plural: 'Solicitudes de socio', escribir: ['secretaria', 'tesoreria'], sinCrear: true,
+    descripcion: 'Las familias las envían desde «Mi club». Al marcar una como aceptada, la familia pasa a socia y recibe el siguiente número libre.',
+    campos: [
+      { clave: 'familia_id', etiqueta: 'Familia', tipo: 'ref', ref: 'familias', soloLectura: true },
+      { clave: 'nombre', etiqueta: 'Quién la pide', tipo: 'texto', soloLectura: true },
+      { clave: 'email', etiqueta: 'Email', tipo: 'email', soloLectura: true },
+      { clave: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', soloLectura: true },
+      { clave: 'mensaje', etiqueta: 'Mensaje', tipo: 'textarea', ancho: true, soloLectura: true },
+      { clave: 'estado', etiqueta: 'Estado', tipo: 'opcion', requerido: true, opciones: s(['pendiente', 'Pendiente'], ['aceptada', 'Aceptada'], ['rechazada', 'Rechazada']) },
+      { clave: 'created_at', etiqueta: 'Recibida', tipo: 'fechahora', soloLectura: true },
+    ],
+    columnas: ['nombre', 'familia_id', 'estado', 'created_at'], buscar: ['nombre', 'email'],
+    estado: { campo: 'estado', tonos: { pendiente: 'aviso', aceptada: 'ok', rechazada: 'neutro' } },
+  },
   familia_tutores: {
     tabla: 'familia_tutores', singular: 'tutor', plural: 'Tutores con acceso al portal', escribir: ['secretaria'],
     descripcion: 'Cada tutor entra en «Mi club» con este email (recibe un enlace de acceso). Se vincula solo la primera vez.',
