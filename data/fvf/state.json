@@ -12237,6 +12237,1300 @@
   ]
  },
  "sheets": {
+  "10086296": {
+   "actaId": "10086296",
+   "teamCode": "13689",
+   "players": [
+    {
+     "id": "370963",
+     "number": 1,
+     "name": "RODRIGUEZ BARRENETXEA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370964",
+     "number": 4,
+     "name": "GARCIA DIEGO, PEIO",
+     "starter": true
+    },
+    {
+     "id": "370970",
+     "number": 5,
+     "name": "ZARZUELO HERRERO, IZEI",
+     "starter": true
+    },
+    {
+     "id": "371862",
+     "number": 6,
+     "name": "ALBERTO CANCHO, UNAX",
+     "starter": true
+    },
+    {
+     "id": "374537",
+     "number": 7,
+     "name": "QUINTANILLA MONTAÑA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370962",
+     "number": 8,
+     "name": "NEGRO FANO, IZEI",
+     "starter": true
+    },
+    {
+     "id": "370966",
+     "number": 11,
+     "name": "RAZQUIN MORO, JON",
+     "starter": true
+    },
+    {
+     "id": "372954",
+     "number": 12,
+     "name": "GARCIA SANTILLAN, IBAI",
+     "starter": true
+    },
+    {
+     "id": "370965",
+     "number": 17,
+     "name": "SANCHEZ QUINTAS, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "314956",
+     "number": 19,
+     "name": "URIBE ESCRIBANO, DANEL",
+     "starter": true
+    },
+    {
+     "id": "387325",
+     "number": 20,
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "372782",
+     "number": 13,
+     "name": "BALLESTEROS RAMOS, MIKEL",
+     "starter": false
+    },
+    {
+     "id": "370969",
+     "number": 3,
+     "name": "ANGUIANO CENICACELAYA, ANER",
+     "starter": false
+    },
+    {
+     "id": "370968",
+     "number": 9,
+     "name": "ELLAURI CALDERON, AIMAR",
+     "starter": false
+    },
+    {
+     "id": "372452",
+     "number": 10,
+     "name": "MARTINEZ BECERRA, UNAX",
+     "starter": false
+    },
+    {
+     "id": "373437",
+     "number": 14,
+     "name": "FRAILE SANZ, ERIK",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "ANGUIANO CENICACELAYA, ANER",
+     "outName": "NEGRO FANO, IZEI",
+     "minute": 26
+    },
+    {
+     "inName": "MARTINEZ BECERRA, UNAX",
+     "outName": "URIBE ESCRIBANO, DANEL",
+     "minute": 26
+    },
+    {
+     "inName": "ELLAURI CALDERON, AIMAR",
+     "outName": "SANCHEZ QUINTAS, MIKEL",
+     "minute": 35
+    },
+    {
+     "inName": "BALLESTEROS RAMOS, MIKEL",
+     "outName": "RODRIGUEZ BARRENETXEA, UNAX",
+     "minute": 35
+    },
+    {
+     "inName": "FRAILE SANZ, ERIK",
+     "outName": "GARCIA SANTILLAN, IBAI",
+     "minute": 45
+    }
+   ],
+   "cards": [
+    {
+     "name": "ELLAURI CALDERON, AIMAR",
+     "minute": 40,
+     "color": "yellow"
+    }
+   ],
+   "goals": [
+    {
+     "name": "GARCIA SANTILLAN, IBAI",
+     "minute": 36,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 3,
+      "starter": false
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 20,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 4,
+      "outNumber": 19,
+      "minute": 35
+     },
+     {
+      "inNumber": 20,
+      "outNumber": 7,
+      "minute": 35
+     },
+     {
+      "inNumber": 18,
+      "outNumber": 14,
+      "minute": 35
+     },
+     {
+      "inNumber": 13,
+      "outNumber": 1,
+      "minute": 35
+     },
+     {
+      "inNumber": 3,
+      "outNumber": 2,
+      "minute": 35
+     }
+    ],
+    "cards": [
+     {
+      "number": 11,
+      "minute": 40,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 9,
+      "minute": 8,
+      "type": "normal"
+     },
+     {
+      "number": 11,
+      "minute": 19,
+      "type": "normal"
+     },
+     {
+      "number": 9,
+      "minute": 70,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086302": {
+   "actaId": "10086302",
+   "teamCode": "13689",
+   "players": [
+    {
+     "id": "372782",
+     "number": 13,
+     "name": "BALLESTEROS RAMOS, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "370969",
+     "number": 3,
+     "name": "ANGUIANO CENICACELAYA, ANER",
+     "starter": true
+    },
+    {
+     "id": "370964",
+     "number": 4,
+     "name": "GARCIA DIEGO, PEIO",
+     "starter": true
+    },
+    {
+     "id": "370970",
+     "number": 5,
+     "name": "ZARZUELO HERRERO, IZEI",
+     "starter": true
+    },
+    {
+     "id": "371862",
+     "number": 6,
+     "name": "ALBERTO CANCHO, UNAX",
+     "starter": true
+    },
+    {
+     "id": "374537",
+     "number": 7,
+     "name": "QUINTANILLA MONTAÑA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "372452",
+     "number": 10,
+     "name": "MARTINEZ BECERRA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370966",
+     "number": 11,
+     "name": "RAZQUIN MORO, JON",
+     "starter": true
+    },
+    {
+     "id": "372954",
+     "number": 12,
+     "name": "GARCIA SANTILLAN, IBAI",
+     "starter": true
+    },
+    {
+     "id": "370965",
+     "number": 17,
+     "name": "SANCHEZ QUINTAS, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "314956",
+     "number": 19,
+     "name": "URIBE ESCRIBANO, DANEL",
+     "starter": true
+    },
+    {
+     "id": "370963",
+     "number": 1,
+     "name": "RODRIGUEZ BARRENETXEA, UNAX",
+     "starter": false
+    },
+    {
+     "id": "370962",
+     "number": 8,
+     "name": "NEGRO FANO, IZEI",
+     "starter": false
+    },
+    {
+     "id": "370968",
+     "number": 9,
+     "name": "ELLAURI CALDERON, AIMAR",
+     "starter": false
+    },
+    {
+     "id": "373437",
+     "number": 14,
+     "name": "FRAILE SANZ, ERIK",
+     "starter": false
+    },
+    {
+     "id": "371842",
+     "number": 16,
+     "name": "IKAZURIAGA SERRANO, OIER",
+     "starter": false
+    },
+    {
+     "id": "387325",
+     "number": 20,
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [
+    {
+     "name": "ZARZUELO HERRERO, IZEI",
+     "minute": 32,
+     "color": "yellow"
+    }
+   ],
+   "goals": [
+    {
+     "name": "MARTINEZ BECERRA, UNAX",
+     "minute": 11,
+     "type": "normal"
+    },
+    {
+     "name": "URIBE ESCRIBANO, DANEL",
+     "minute": 13,
+     "type": "normal"
+    },
+    {
+     "name": "ALBERTO CANCHO, UNAX",
+     "minute": 17,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": false
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "number": 9,
+      "minute": 22,
+      "type": "normal"
+     },
+     {
+      "number": 7,
+      "minute": 27,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086315": {
+   "actaId": "10086315",
+   "teamCode": "13689",
+   "players": [
+    {
+     "id": "373054",
+     "number": 25,
+     "name": "LEZCANO IBARRA, BRAHIAN",
+     "starter": true
+    },
+    {
+     "id": "370969",
+     "number": 3,
+     "name": "ANGUIANO CENICACELAYA, ANER",
+     "starter": true
+    },
+    {
+     "id": "370964",
+     "number": 4,
+     "name": "GARCIA DIEGO, PEIO",
+     "starter": true
+    },
+    {
+     "id": "370970",
+     "number": 5,
+     "name": "ZARZUELO HERRERO, IZEI",
+     "starter": true
+    },
+    {
+     "id": "374537",
+     "number": 7,
+     "name": "QUINTANILLA MONTAÑA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370968",
+     "number": 9,
+     "name": "ELLAURI CALDERON, AIMAR",
+     "starter": true
+    },
+    {
+     "id": "372452",
+     "number": 10,
+     "name": "MARTINEZ BECERRA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370966",
+     "number": 11,
+     "name": "RAZQUIN MORO, JON",
+     "starter": true
+    },
+    {
+     "id": "371842",
+     "number": 16,
+     "name": "IKAZURIAGA SERRANO, OIER",
+     "starter": true
+    },
+    {
+     "id": "370965",
+     "number": 17,
+     "name": "SANCHEZ QUINTAS, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "387325",
+     "number": 20,
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "372782",
+     "number": 13,
+     "name": "BALLESTEROS RAMOS, MIKEL",
+     "starter": false
+    },
+    {
+     "id": "371862",
+     "number": 6,
+     "name": "ALBERTO CANCHO, UNAX",
+     "starter": false
+    },
+    {
+     "id": "370962",
+     "number": 8,
+     "name": "NEGRO FANO, IZEI",
+     "starter": false
+    },
+    {
+     "id": "372954",
+     "number": 12,
+     "name": "GARCIA SANTILLAN, IBAI",
+     "starter": false
+    },
+    {
+     "id": "373437",
+     "number": 14,
+     "name": "FRAILE SANZ, ERIK",
+     "starter": false
+    },
+    {
+     "id": "314956",
+     "number": 19,
+     "name": "URIBE ESCRIBANO, DANEL",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "FRAILE SANZ, ERIK",
+     "outName": "SANCHEZ QUINTAS, MIKEL",
+     "minute": 20
+    },
+    {
+     "inName": "NEGRO FANO, IZEI",
+     "outName": "ANGUIANO CENICACELAYA, ANER",
+     "minute": 35
+    },
+    {
+     "inName": "BALLESTEROS RAMOS, MIKEL",
+     "outName": "LEZCANO IBARRA, BRAHIAN",
+     "minute": 35
+    },
+    {
+     "inName": "URIBE ESCRIBANO, DANEL",
+     "outName": "FRAILE SANZ, ERIK",
+     "minute": 47
+    },
+    {
+     "inName": "ALBERTO CANCHO, UNAX",
+     "outName": "IKAZURIAGA SERRANO, OIER",
+     "minute": 47
+    },
+    {
+     "inName": "GARCIA SANTILLAN, IBAI",
+     "outName": "GARCIA DIEGO, PEIO",
+     "minute": 47
+    }
+   ],
+   "cards": [],
+   "goals": [
+    {
+     "name": "IKAZURIAGA SERRANO, OIER",
+     "minute": 3,
+     "type": "normal"
+    },
+    {
+     "name": "ELLAURI CALDERON, AIMAR",
+     "minute": 46,
+     "type": "normal"
+    },
+    {
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "minute": 57,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 24,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 2,
+      "starter": false
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 7,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 4,
+      "outNumber": 5,
+      "minute": 21
+     },
+     {
+      "inNumber": 13,
+      "outNumber": 1,
+      "minute": 35
+     },
+     {
+      "inNumber": 12,
+      "outNumber": 3,
+      "minute": 35
+     },
+     {
+      "inNumber": 7,
+      "outNumber": 8,
+      "minute": 43
+     },
+     {
+      "inNumber": 2,
+      "outNumber": 9,
+      "minute": 43
+     },
+     {
+      "inNumber": 6,
+      "outNumber": 18,
+      "minute": 46
+     }
+    ],
+    "cards": [
+     {
+      "number": 19,
+      "minute": 60,
+      "color": "yellow"
+     },
+     {
+      "number": 4,
+      "minute": 63,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 9,
+      "minute": 25,
+      "type": "normal"
+     },
+     {
+      "number": 10,
+      "minute": 27,
+      "type": "normal"
+     },
+     {
+      "number": 14,
+      "minute": 29,
+      "type": "normal"
+     },
+     {
+      "number": 14,
+      "minute": 67,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086321": {
+   "actaId": "10086321",
+   "teamCode": "13689",
+   "players": [
+    {
+     "id": "370963",
+     "number": 1,
+     "name": "RODRIGUEZ BARRENETXEA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370969",
+     "number": 3,
+     "name": "ANGUIANO CENICACELAYA, ANER",
+     "starter": true
+    },
+    {
+     "id": "370964",
+     "number": 4,
+     "name": "GARCIA DIEGO, PEIO",
+     "starter": true
+    },
+    {
+     "id": "371862",
+     "number": 6,
+     "name": "ALBERTO CANCHO, UNAX",
+     "starter": true
+    },
+    {
+     "id": "374537",
+     "number": 7,
+     "name": "QUINTANILLA MONTAÑA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370968",
+     "number": 9,
+     "name": "ELLAURI CALDERON, AIMAR",
+     "starter": true
+    },
+    {
+     "id": "372452",
+     "number": 10,
+     "name": "MARTINEZ BECERRA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370966",
+     "number": 11,
+     "name": "RAZQUIN MORO, JON",
+     "starter": true
+    },
+    {
+     "id": "373437",
+     "number": 14,
+     "name": "FRAILE SANZ, ERIK",
+     "starter": true
+    },
+    {
+     "id": "370965",
+     "number": 17,
+     "name": "SANCHEZ QUINTAS, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "387325",
+     "number": 20,
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "372782",
+     "number": 13,
+     "name": "BALLESTEROS RAMOS, MIKEL",
+     "starter": false
+    },
+    {
+     "id": "370962",
+     "number": 8,
+     "name": "NEGRO FANO, IZEI",
+     "starter": false
+    },
+    {
+     "id": "371842",
+     "number": 16,
+     "name": "IKAZURIAGA SERRANO, OIER",
+     "starter": false
+    },
+    {
+     "id": "314956",
+     "number": 19,
+     "name": "URIBE ESCRIBANO, DANEL",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "URIBE ESCRIBANO, DANEL",
+     "outName": "FRAILE SANZ, ERIK",
+     "minute": 44
+    },
+    {
+     "inName": "NEGRO FANO, IZEI",
+     "outName": "QUINTANILLA MONTAÑA, UNAX",
+     "minute": 48
+    },
+    {
+     "inName": "IKAZURIAGA SERRANO, OIER",
+     "outName": "SANCHEZ QUINTAS, MIKEL",
+     "minute": 48
+    },
+    {
+     "inName": "BALLESTEROS RAMOS, MIKEL",
+     "outName": "RODRIGUEZ BARRENETXEA, UNAX",
+     "minute": 48
+    }
+   ],
+   "cards": [],
+   "goals": [
+    {
+     "name": "ELLAURI CALDERON, AIMAR",
+     "minute": 2,
+     "type": "normal"
+    },
+    {
+     "name": "MARTINEZ BECERRA, UNAX",
+     "minute": 39,
+     "type": "normal"
+    },
+    {
+     "name": "FRAILE SANZ, ERIK",
+     "minute": 41,
+     "type": "normal"
+    },
+    {
+     "name": "ELLAURI CALDERON, AIMAR",
+     "minute": 52,
+     "type": "normal"
+    },
+    {
+     "name": "IKAZURIAGA SERRANO, OIER",
+     "minute": 66,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 22,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 15,
+      "outNumber": 22,
+      "minute": 35
+     },
+     {
+      "inNumber": 8,
+      "outNumber": 10,
+      "minute": 35
+     },
+     {
+      "inNumber": 16,
+      "outNumber": 11,
+      "minute": 35
+     },
+     {
+      "inNumber": 14,
+      "outNumber": 2,
+      "minute": 47
+     }
+    ],
+    "cards": [
+     {
+      "number": 8,
+      "minute": 61,
+      "color": "yellow"
+     },
+     {
+      "number": 18,
+      "minute": 65,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 7,
+      "minute": 14,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086326": {
+   "actaId": "10086326",
+   "teamCode": "13689",
+   "players": [
+    {
+     "id": "370963",
+     "number": 1,
+     "name": "RODRIGUEZ BARRENETXEA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370969",
+     "number": 3,
+     "name": "ANGUIANO CENICACELAYA, ANER",
+     "starter": true
+    },
+    {
+     "id": "370964",
+     "number": 4,
+     "name": "GARCIA DIEGO, PEIO",
+     "starter": true
+    },
+    {
+     "id": "370970",
+     "number": 5,
+     "name": "ZARZUELO HERRERO, IZEI",
+     "starter": true
+    },
+    {
+     "id": "374537",
+     "number": 7,
+     "name": "QUINTANILLA MONTAÑA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370968",
+     "number": 9,
+     "name": "ELLAURI CALDERON, AIMAR",
+     "starter": true
+    },
+    {
+     "id": "372452",
+     "number": 10,
+     "name": "MARTINEZ BECERRA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370966",
+     "number": 11,
+     "name": "RAZQUIN MORO, JON",
+     "starter": true
+    },
+    {
+     "id": "373437",
+     "number": 14,
+     "name": "FRAILE SANZ, ERIK",
+     "starter": true
+    },
+    {
+     "id": "370965",
+     "number": 17,
+     "name": "SANCHEZ QUINTAS, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "387325",
+     "number": 20,
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "372782",
+     "number": 13,
+     "name": "BALLESTEROS RAMOS, MIKEL",
+     "starter": false
+    },
+    {
+     "id": "371862",
+     "number": 6,
+     "name": "ALBERTO CANCHO, UNAX",
+     "starter": false
+    },
+    {
+     "id": "370962",
+     "number": 8,
+     "name": "NEGRO FANO, IZEI",
+     "starter": false
+    },
+    {
+     "id": "372954",
+     "number": 12,
+     "name": "GARCIA SANTILLAN, IBAI",
+     "starter": false
+    },
+    {
+     "id": "314956",
+     "number": 19,
+     "name": "URIBE ESCRIBANO, DANEL",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "ALBERTO CANCHO, UNAX",
+     "outName": "FRAILE SANZ, ERIK",
+     "minute": 35
+    },
+    {
+     "inName": "NEGRO FANO, IZEI",
+     "outName": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "minute": 40
+    },
+    {
+     "inName": "GARCIA SANTILLAN, IBAI",
+     "outName": "MARTINEZ BECERRA, UNAX",
+     "minute": 40
+    },
+    {
+     "inName": "URIBE ESCRIBANO, DANEL",
+     "outName": "ELLAURI CALDERON, AIMAR",
+     "minute": 47
+    },
+    {
+     "inName": "BALLESTEROS RAMOS, MIKEL",
+     "outName": "RODRIGUEZ BARRENETXEA, UNAX",
+     "minute": 47
+    }
+   ],
+   "cards": [
+    {
+     "name": "GARCIA DIEGO, PEIO",
+     "minute": 32,
+     "color": "yellow"
+    }
+   ],
+   "goals": [
+    {
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "minute": 22,
+     "type": "normal"
+    },
+    {
+     "name": "ELLAURI CALDERON, AIMAR",
+     "minute": 25,
+     "type": "normal"
+    },
+    {
+     "name": "ELLAURI CALDERON, AIMAR",
+     "minute": 39,
+     "type": "normal"
+    },
+    {
+     "name": "ELLAURI CALDERON, AIMAR",
+     "minute": 44,
+     "type": "normal"
+    },
+    {
+     "name": "URIBE ESCRIBANO, DANEL",
+     "minute": 57,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     },
+     {
+      "number": 22,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 19,
+      "outNumber": 14,
+      "minute": 35
+     },
+     {
+      "inNumber": 22,
+      "outNumber": 20,
+      "minute": 35
+     },
+     {
+      "inNumber": 6,
+      "outNumber": 17,
+      "minute": 35
+     },
+     {
+      "inNumber": 15,
+      "outNumber": 7,
+      "minute": 35
+     },
+     {
+      "inNumber": 1,
+      "outNumber": 13,
+      "minute": 35
+     }
+    ],
+    "cards": [],
+    "goals": [
+     {
+      "number": 16,
+      "minute": 31,
+      "type": "normal"
+     }
+    ]
+   }
+  },
   "10086332": {
    "actaId": "10086332",
    "teamCode": "13689",
@@ -23256,9 +24550,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T21:03:28.241Z",
+ "updatedAt": "2026-12-27T21:10:55.027Z",
  "health": {
-  "lastOk": "2026-12-27T21:03:28.241Z",
+  "lastOk": "2026-12-27T21:10:55.027Z",
   "failures": 0
  }
 }
