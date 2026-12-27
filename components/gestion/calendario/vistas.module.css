@@ -5,6 +5,13 @@
 .cargando { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--brand-action); animation: girar .8s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
 
+.dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.dias button { display: grid; justify-items: center; gap: 1px; padding: 6px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--muted); cursor: pointer; }
+.dias button span { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.dias button strong { font-size: 16px; color: var(--text); }
+.dias button[aria-pressed='true'] { background: var(--brand-action); border-color: var(--brand-action); color: #ffffffcc; }
+.dias button[aria-pressed='true'] strong { color: #fff; }
+
 .mitades { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
 .mitades span { display: inline-block; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--line); font-weight: 700; color: var(--text); }
 

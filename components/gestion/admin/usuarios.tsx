@@ -56,11 +56,11 @@ export function Usuarios({ usuarios }: { usuarios: Usuario[] }) {
               onClick={() => { setAviso(null); setEditando({ id: u.id, email: u.email, nombre: u.nombre, telefono: u.telefono ?? '', roles: u.roles, certificado_caduca: u.certificado_caduca ?? '', activo: u.activo }); }}>
               <span className={ui.strong}>{u.nombre || u.email}</span></button>
               <br /><span className={ui.muted}>{u.email}</span></td>
-            <td>{u.roles.length ? <span className={ui.chips}>{u.roles.map(r => <span key={r} className={`${ui.badge} ${r === 'admin' ? ui.info : ui.neutro}`}>{ROLES[r] ?? r}</span>)}</span> : <span className={ui.muted}>Sin roles</span>}</td>
-            <td className={ui.nowrap}>{!u.activo ? <span className={`${ui.badge} ${ui.neutro}`}>Desactivado</span>
+            <td data-label="Roles" className={ui.ancho}>{u.roles.length ? <span className={ui.chips}>{u.roles.map(r => <span key={r} className={`${ui.badge} ${r === 'admin' ? ui.info : ui.neutro}`}>{ROLES[r] ?? r}</span>)}</span> : <span className={ui.muted}>Sin roles</span>}</td>
+            <td className={ui.nowrap} data-label="Acceso">{!u.activo ? <span className={`${ui.badge} ${ui.neutro}`}>Desactivado</span>
               : u.vinculado ? <span className={`${ui.badge} ${ui.ok}`}>Activo</span>
               : <span className={`${ui.badge} ${ui.aviso}`} title="Entrará en /acceso con este correo">Pendiente de primer acceso</span>}</td>
-            <td className={ui.nowrap}>{u.certificado_caduca ? <span className={caducado ? `${ui.badge} ${ui.error}` : undefined}>{caducado ? 'Caducado ' : 'Hasta '}{fechaCorta(u.certificado_caduca)}</span> : <span className={ui.muted}>—</span>}</td>
+            <td className={ui.nowrap} data-label="Certificado">{u.certificado_caduca ? <span className={caducado ? `${ui.badge} ${ui.error}` : undefined}>{caducado ? 'Caducado ' : 'Hasta '}{fechaCorta(u.certificado_caduca)}</span> : <span className={ui.muted}>—</span>}</td>
           </tr>;
         })}</tbody>
       </table></div>}

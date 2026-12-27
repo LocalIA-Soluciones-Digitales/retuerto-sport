@@ -116,8 +116,8 @@ async function ResumenTemporada({ temporada }: { temporada: string }) {
       <h2 className={ui.sectionTitle}>Saldo por cuenta</h2>
       {data.cuentas.length ? <div className={ui.tableWrap}><table className={ui.table}>
         <thead><tr><th scope="col">Cuenta</th><th scope="col">Tipo</th><th scope="col" className={ui.num}>Saldo</th></tr></thead>
-        <tbody>{data.cuentas.map(c => <tr key={c.id}><td className={ui.strong}>{c.nombre}</td><td>{TIPO_CUENTA[c.tipo] ?? c.tipo}</td>
-          <td className={ui.num}>{euros(c.saldo_centimos)}</td></tr>)}</tbody>
+        <tbody>{data.cuentas.map(c => <tr key={c.id}><td className={ui.strong}>{c.nombre}</td><td data-label="Tipo">{TIPO_CUENTA[c.tipo] ?? c.tipo}</td>
+          <td className={ui.num} data-label="Saldo">{euros(c.saldo_centimos)}</td></tr>)}</tbody>
         <tfoot><tr><th scope="row" colSpan={2}>Total</th><td className={`${ui.num} ${ui.strong}`}>{euros(saldo)}</td></tr></tfoot>
       </table></div> : <p className={ui.empty}>No hay cuentas. Créalas en la pestaña <Link href="/gestion/contabilidad?tab=cuentas">Cuentas</Link>.</p>}
     </section>

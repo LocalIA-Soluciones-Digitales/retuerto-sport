@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 import { accion, borrarRecurso, guardarRecurso, listarRecurso } from '@/lib/gestion/acciones';
-import { aIso, aMinutos, diasSemana, enMadrid, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
+import { aIso, aMinutos, diasSemana, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
 import { diaMadrid, fecha as fmtFecha, lunesDe, sumarDias } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
+import { SelectorFecha, useMovil } from './mini-calendario';
 import { Semana, type BloqueCal } from './semana';
 import styles from './vistas.module.css';
 
@@ -36,8 +37,15 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
   const [aviso, setAviso] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
   const [cargando, empezar] = useTransition();
   const primera = useRef(true);
+  const movil = useMovil();
+  const [diaSel, setDiaSel] = useState(diaMadrid());
 
   const dias = diasSemana(lunes);
+  // En el móvil se ve un día (el elegido si cae en la semana; si no, el lunes).
+  const dia = dias.includes(diaSel) ? diaSel : dias[0]!;
+  const diasVista = movil ? [dia] : dias;
+  const irA = (d: string) => { setDiaSel(d); setLunes(lunesDe(d)); };
+  const paso = movil ? 1 : 7;
   const esp = espacios.find(e => e.id === espacio);
   const divisible = Boolean(esp?.divisible);
 
@@ -86,10 +94,11 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
   return <div className={styles.vista}>
     <div className={styles.barra}>
       <div className={ui.actions}>
-        <button className={`${ui.btnSec} ${ui.small}`} onClick={() => setLunes(lunesDe(diaMadrid()))}>Hoy</button>
-        <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setLunes(sumarDias(lunes, -7))} aria-label="Semana anterior"><ChevronLeft size={18} /></button>
-        <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setLunes(sumarDias(lunes, 7))} aria-label="Semana siguiente"><ChevronRight size={18} /></button>
-        <h2 className={styles.rango} aria-live="polite">{etiquetaRango(dias[0]!, dias[6]!)}{cargando && <span className={styles.cargando} aria-label="Cargando" />}</h2>
+        <button className={`${ui.btnSec} ${ui.small}`} onClick={() => irA(diaMadrid())}>Hoy</button>
+        <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => irA(sumarDias(movil ? dia : lunes, -paso))} aria-label={movil ? 'Día anterior' : 'Semana anterior'}><ChevronLeft size={18} /></button>
+        <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => irA(sumarDias(movil ? dia : lunes, paso))} aria-label={movil ? 'Día siguiente' : 'Semana siguiente'}><ChevronRight size={18} /></button>
+        <SelectorFecha valor={movil ? dia : diaSel} etiqueta={movil ? etiquetaLarga(dia) : etiquetaRango(dias[0]!, dias[6]!)} onElegir={irA} rango={{ desde: diasVista[0]!, hasta: diasVista[diasVista.length - 1]! }} />
+        {cargando && <span className={styles.cargando} aria-label="Cargando" />}
       </div>
       {editable && <button className={`${ui.btn} ${ui.small}`} onClick={() => setEdicion({ nueva: { dia: diaMadrid() >= dias[0]! && diaMadrid() <= dias[6]! ? diaMadrid() : dias[0]!, min: 18 * 60, fraccion: 'completo' } })}>
         <Plus size={16} aria-hidden />Nueva reserva</button>}
@@ -101,11 +110,18 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
 
     {divisible && <p className={styles.mitades}><span>Mitad A</span><span>Mitad B</span> Las reservas de campo entero ocupan todo el ancho del día.</p>}
 
-    <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques}
+    {movil && <div className={styles.dias} role="group" aria-label="Día de la semana">
+      {dias.map(d => <button key={d} aria-pressed={d === dia} onClick={() => setDiaSel(d)}>
+        <span>{new Intl.DateTimeFormat('es-ES', { weekday: 'narrow', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))}</span>
+        <strong>{Number(d.slice(8))}</strong>
+      </button>)}
+    </div>}
+
+    <Semana dias={diasVista} desde={desdeH} hasta={hastaH} bloques={bloques}
       onMover={editable ? mover : undefined}
       onCrear={editable ? (dia, min) => setEdicion({ nueva: { dia, min, fraccion: 'completo' } }) : undefined}
       onAbrir={id => { const r = reservas.find(x => x.id === id); if (r) setEdicion(r); }} enfoque={enfoque}
-      etiquetaVacio={!bloques.length && !cargando ? `${esp?.label ?? 'Este espacio'} está libre toda la semana.` : undefined} />
+      etiquetaVacio={!bloques.length && !cargando ? `${esp?.label ?? 'Este espacio'} está libre ${movil ? 'este día' : 'toda la semana'}.` : undefined} />
 
     {editable && <p className={ui.help}>Pulsa un hueco para reservar, arrastra una reserva para moverla o tira de su borde inferior para cambiar la hora de fin.</p>}
 
