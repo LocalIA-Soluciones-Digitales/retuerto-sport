@@ -1,15 +1,13 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { Standings } from './content';
 import { MatchWeeks } from './match-tile';
 import { MatchCalendar } from './match-calendar';
 import { addDays, dayKey, weekStart } from '../lib/calendar-dates';
 import { byDate, isFinished, isUpcoming, undated } from '../lib/schedule';
 import styles from './fixtures.module.css';
-import type { Category, Competition, Match, Season, Table, Team } from '../lib/models';
+import type { Category, Match, Team } from '../lib/models';
 
 const PAGE = 24;
 
@@ -121,22 +119,4 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
           </>}
     </div>
   </div>;
-}
-
-export function LeagueFilter({ competitions, tables, teams, seasons }: { competitions: Competition[]; tables: Table[]; teams: Team[]; seasons: Season[] }) {
-  const withTable = teams.filter(team => tables.some(table => table.competitionId === team.competitionId && table.rows.length));
-  const [teamId, setTeamId] = useState(withTable[0]?.id ?? '');
-  const team = withTable.find(item => item.id === teamId);
-  const competition = competitions.find(item => item.id === team?.competitionId);
-  const caption = competition ? [competition.name, competition.groupName, seasons.find(season => season.id === competition.seasonId)?.name].filter(Boolean).join(' · ') : 'Clasificación';
-  if (!withTable.length) return <div className="empty">
-    <p><strong>Las clasificaciones todavía no se han cargado.</strong> Se descargan de la Federación Vizcaína de Fútbol poco a poco para no saturar su web, y aparecerán aquí solas.</p>
-    <p>Mientras tanto puedes consultarlas en la <a className="external" href="https://www.fvf-bff.eus/pnfg/NPcd/NFG_CmpJornada?cod_primaria=1000120">web de la federación</a> o ver los resultados de cada equipo en <Link href="/equipos">Equipos</Link>.</p>
-  </div>;
-  return <>
-    <div className="filters single">
-      <label>Equipo<select value={teamId} onChange={event => setTeamId(event.target.value)}>{withTable.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-    </div>
-    <Standings caption={caption} rows={tables.find(table => table.competitionId === team?.competitionId)?.rows ?? []} />
-  </>;
 }

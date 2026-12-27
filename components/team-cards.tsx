@@ -64,13 +64,10 @@ const groupsOf = (rows: TeamRow[], categories: Category[]) => [...categories].so
   .map(category => ({ category, rows: rows.filter(row => row.team.categoryId === category.id) }))
   .filter(group => group.rows.length);
 
-/** Todos los equipos, sección por categoría (de mayor a menor edad), con accesos rápidos arriba. */
+/** Todos los equipos, sección por categoría (de mayor a menor edad). El selector de equipos va encima. */
 export function TeamCards({ rows, categories }: { rows: TeamRow[]; categories: Category[] }) {
   const groups = groupsOf(rows, categories);
   return <div className={styles.groups}>
-    <nav className={styles.jump} aria-label="Ir a una categoría">
-      {groups.map(({ category, rows: list }) => <a key={category.id} href={`#${category.id}`}>{category.name}<span>{list.length}</span></a>)}
-    </nav>
     {groups.map(({ category, rows: list }) => <section key={category.id} id={category.id} className={styles.group}>
       <header className={styles.groupHead}>
         <h2>{category.name}</h2>

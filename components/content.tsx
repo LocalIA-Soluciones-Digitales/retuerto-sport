@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, MapPin, Megaphone, Pin, Users } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
-import type { Announcement, FormResult, Match, PlayerStat, Scorer, Standing, Team } from '../lib/models';
+import type { Announcement, FormResult, Match, PlayerStat, Scorer, Team } from '../lib/models';
 import { formLabel, formShort, resultFor } from '../lib/stats';
 import { Favorite } from './preferences';
 import { Crest } from './players';
@@ -91,19 +91,6 @@ export function FormBadges({ form }: { form?: FormResult[] }) {
   return <span className="form" role="img" aria-label={`Últimos resultados: ${form.map(item => formLabel[item]).join(', ')}`}>
     {form.map((item, index) => <span key={index} className={`form-dot result-${item}`} aria-hidden>{formShort[item]}</span>)}
   </span>;
-}
-
-export function Standings({ rows, caption }: { rows: Standing[]; caption: string }) {
-  if (!rows.length) return <p className="empty">La federación no publica clasificación para esta competición o todavía no se ha sincronizado.</p>;
-  const hasForm = rows.some(row => row.form?.length);
-  const columns = [['Pos.', 'Posición'], ['Equipo', 'Equipo'], ['Pts', 'Puntos'], ['PJ', 'Partidos jugados'], ['PG', 'Ganados'], ['PE', 'Empatados'], ['PP', 'Perdidos'], ['GF', 'Goles a favor'], ['GC', 'Goles en contra'], ['DG', 'Diferencia de goles'], ...(hasForm ? [['Racha', 'Últimos resultados']] : [])];
-  return <div className="table-wrap" tabIndex={0} role="region" aria-label={caption}><table><caption>{caption}</caption>
-    <thead><tr>{columns.map(([short, full]) => <th key={short} scope="col" title={full}>{short}</th>)}</tr></thead>
-    <tbody>{rows.map(row => <tr key={`${row.position}-${row.club}`} className={row.teamId ? 'highlight' : undefined}>
-      <td>{row.position}</td><th scope="row"><span className="standing-club"><Crest name={row.club} club={Boolean(row.teamId)} size={26} />{row.teamId ? <Link href={`/equipos/${row.teamId}`}>{row.club}</Link> : <span>{row.club}</span>}</span></th><td><strong>{row.points}</strong></td><td>{row.played}</td><td>{row.won}</td><td>{row.drawn}</td><td>{row.lost}</td><td>{row.for}</td><td>{row.against}</td><td>{row.for - row.against > 0 ? '+' : ''}{row.for - row.against}</td>
-      {hasForm && <td><FormBadges form={row.form} /></td>}
-    </tr>)}</tbody>
-  </table></div>;
 }
 
 export function StatTiles({ items }: { items: [label: string, value: string | number, detail?: string][] }) {

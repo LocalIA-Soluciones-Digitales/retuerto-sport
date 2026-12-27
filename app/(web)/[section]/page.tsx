@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation';
 import { ClubInfo } from '../../../components/club-info';
 import { Families } from '../../../components/families';
 import { TeamCards } from '../../../components/team-cards';
-import { teamRows } from '../../../lib/team-rows';
+import { switcherGroups, teamRows } from '../../../lib/team-rows';
+import { TeamSwitcher } from '../../../components/team-hub';
 import { AnnouncementGrid, FormBadges, Heading, StatTiles } from '../../../components/content';
-import { LeagueFilter } from '../../../components/filters';
 import { CompareFromUrl, FixturesFromUrl } from '../../../components/url-state';
 import { InstallGuide } from '../../../components/install';
 import { Leaderboards, PlayerDirectory } from '../../../components/leaders';
@@ -24,8 +24,7 @@ export const revalidate = 3600;
 const pages = {
   anuncios: ['Anuncios', 'Comunicados y avisos del club.'],
   partidos: ['Partidos', 'Agenda y resultados de todos los equipos del club.'],
-  equipos: ['Equipos', 'Todos los equipos del club por categoría: puntos, forma, último resultado y próximo partido.'],
-  clasificaciones: ['Clasificaciones', 'La tabla de cada competición en la que juega el club.'],
+  equipos: ['Equipos', 'Elige un equipo y lo tienes todo: próximo partido, cómo va, clasificación, resultados y plantilla.'],
   estadisticas: ['Estadísticas', 'Rendimiento de los equipos y de los jugadores del club esta temporada.'],
   jugadores: ['Jugadores', 'Todos los jugadores del club con su ficha y sus números de la temporada.'],
   comparar: ['Comparar jugadores', 'Elige hasta tres jugadores y compara sus estadísticas cara a cara.'],
@@ -114,9 +113,9 @@ export default async function Section({ params }: Props) {
   const rows = section === 'jugadores' || section === 'comparar' ? playerRows(clubPlayers(data)) : [];
   return <>
     {section !== 'club' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
+    {section === 'equipos' && <TeamSwitcher groups={switcherGroups(data)} />}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
     {section === 'partidos' && <FixturesFromUrl matches={data.matches} teams={data.teams} categories={data.categories} />}
-    {section === 'clasificaciones' && <LeagueFilter competitions={data.competitions} tables={data.tables} teams={data.teams} seasons={data.seasons} />}
     {section === 'estadisticas' && <Statistics data={data} />}
     {section === 'familias' && <Families rows={teamRows(data)} categories={data.categories} />}
     {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><AnnouncementGrid announcements={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}

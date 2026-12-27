@@ -25,7 +25,6 @@ const CLUB: Item[] = [
 const SERVICES: Item[] = SERVICIOS.map(s => ({ href: `/servicios/${s.slug}`, label: s.titulo, sub: s.resumen }));
 
 const MORE: (Item & { mobileOnly?: boolean })[] = [
-  { href: '/clasificaciones', label: 'Clasificaciones' },
   { href: '/jugadores', label: 'Jugadores' },
   { href: '/estadisticas', label: 'Estadísticas' },
   { href: '/comparar', label: 'Comparar jugadores' },
@@ -140,7 +139,6 @@ export function Nav({ teams }: { teams: TeamGroup[] }) {
           <div className={styles.panelHead}>
             <p className={styles.panelTitle}>Equipos por categoría</p>
             <Link href="/equipos" className={styles.panelAll}>Todos los equipos</Link>
-            <Link href="/clasificaciones" className={styles.panelAll}>Clasificaciones</Link>
           </div>
           <div className={styles.columns}>{teams.map(group => <div key={group.category} className={styles.column} style={{ '--cat': group.color } as React.CSSProperties}>
             <p className={styles.columnTitle}>{group.category}</p>

@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: 'Partidos', short_name: 'Partidos', url: '/partidos', icons: [{ src: iconPath('icon-192.png'), sizes: '192x192' }] },
       { name: 'Resultados', short_name: 'Resultados', url: '/partidos?estado=resultados', icons: [{ src: iconPath('icon-192.png'), sizes: '192x192' }] },
-      { name: 'Clasificaciones', short_name: 'Tablas', url: '/clasificaciones', icons: [{ src: iconPath('icon-192.png'), sizes: '192x192' }] },
+      { name: 'Equipos', short_name: 'Equipos', url: '/equipos', icons: [{ src: iconPath('icon-192.png'), sizes: '192x192' }] },
       { name: 'Jugadores', short_name: 'Jugadores', url: '/jugadores', icons: [{ src: iconPath('icon-192.png'), sizes: '192x192' }] },
     ],
   };

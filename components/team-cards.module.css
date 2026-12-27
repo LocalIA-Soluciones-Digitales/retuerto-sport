@@ -1,19 +1,6 @@
 /* Equipos: accesos por categoría, una sección por categoría y fichas con cabecera de color */
 .groups { display: grid; gap: clamp(40px, 5vw, 60px); }
 
-.jump { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 14px; border-bottom: 1px solid var(--line); }
-.jump::-webkit-scrollbar { display: none; }
-.jump a {
-  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
-  border: 1px solid var(--line); border-radius: 999px !important; background: var(--surface); color: var(--text);
-  font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s;
-}
-.jump a:hover { background: var(--club-deep); border-color: var(--club-deep); color: #fff; }
-.jump span { font-weight: 600; opacity: .6; letter-spacing: 0; }
-@media (min-width: 900px) {
-  .jump { position: sticky; z-index: 8; top: calc(70px + env(safe-area-inset-top)); margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter); background: var(--surface); }
-}
-
 .group { display: grid; gap: 18px; scroll-margin-top: 150px; }
 .groupHead { display: flex; align-items: baseline; gap: 12px; }
 .groupHead h2 { font-family: var(--font-display), sans-serif; font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; text-transform: uppercase; line-height: 1; }

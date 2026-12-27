@@ -39,6 +39,10 @@ const config: NextConfig = {
   outputFileTracingIncludes: {
     '/*': ['./public/**/*.{png,svg,PNG,SVG,webp,jpg,jpeg,WEBP,JPG,JPEG}', './data/fvf/season.json', './content/anuncios/**/*.md'],
   },
+  async redirects() {
+    // Las clasificaciones viven ahora en la ficha de cada equipo.
+    return [{ source: '/clasificaciones', destination: '/equipos', permanent: true }];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

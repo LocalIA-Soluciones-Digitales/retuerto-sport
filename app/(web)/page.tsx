@@ -48,7 +48,7 @@ export default async function Home() {
         : <p className="empty">No hay partidos publicados para los próximos días. La federación suele publicar los horarios a mitad de semana.</p>}
     </HomeSection>
 
-    <HomeSection tone="grey" eyebrow={`Temporada ${season}`} title="Cómo vamos" action={{ href: '/clasificaciones', label: 'Clasificaciones' }}>
+    <HomeSection tone="grey" eyebrow={`Temporada ${season}`} title="Cómo vamos" action={{ href: '/equipos', label: 'Todos los equipos' }}>
       <SeasonBoard rows={rows} categories={categories}
         updated={sync.source === 'fvf' ? dateLabel(sync.updatedAt, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : undefined} />
     </HomeSection>
