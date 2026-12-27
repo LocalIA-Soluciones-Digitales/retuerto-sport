@@ -101,6 +101,26 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
 .news b { font-family: var(--font-display), sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; line-height: 1.05; }
 .news span { color: var(--muted); font-size: 14px; line-height: 1.5; }
 
+
+/* ---------- Franja fina de resultados ---------- */
+.ticker { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; overflow: hidden; border-radius: 999px !important; background: var(--surface); box-shadow: 0 1px 2px rgb(20 19 19 / .05), 0 12px 28px -22px rgb(20 19 19 / .35); }
+.tickerLabel { align-self: stretch; display: grid; place-items: center; padding: 0 16px; background: var(--club); color: #fff; font-family: var(--font-display), sans-serif; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.tickerRail { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.tickerRail::-webkit-scrollbar { display: none; }
+.tickerRail[data-auto] { cursor: grab; }
+.tickerRail[data-dragging] { cursor: grabbing; user-select: none; }
+.tickerRail[data-dragging] a { pointer-events: none; }
+.tickerRail:not([data-auto]) > [aria-hidden] { display: none; }
+.tickerRail li { flex: 0 0 auto; }
+.tickerRail li + li { border-left: 1px solid var(--line); }
+.tickerRail a { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; white-space: nowrap; font-size: 13px; color: var(--text); -webkit-user-drag: none; }
+.tickerRail a:hover { background: var(--bg); }
+.tickerRail i { width: 8px; height: 8px; border-radius: 50% !important; background: var(--line); flex: none; }
+.tickerRail small { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tickerRail b { font-family: var(--font-display), sans-serif; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tickerRail .own { color: var(--club); font-weight: 700; }
+.dW { background: #157a43 !important; } .dD { background: #8b8590 !important; } .dL { background: var(--club) !important; }
+
 @media (min-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   .news { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }

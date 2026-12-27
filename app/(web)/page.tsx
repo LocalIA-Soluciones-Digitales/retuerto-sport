@@ -1,6 +1,6 @@
 import { InstagramBand } from '../../components/club-bar';
 import { ClubStructuredData } from '../../components/structured-data';
-import { InicioBand, InicioBody, InicioGrid, LastResult, NewsList, NextMatch, QuickLinks, Standing, type Story } from '../../components/inicio';
+import { InicioBand, InicioBody, InicioGrid, LastResult, NewsList, NextMatch, QuickLinks, ResultsTicker, Standing, type Story } from '../../components/inicio';
 import { isExpired } from '../../lib/announcements';
 import { getClubData } from '../../lib/club';
 import { byDate, homeSchedule, isFinished } from '../../lib/schedule';
@@ -22,6 +22,8 @@ export default async function Home() {
   const own = matches.filter(match => match.teamId === firstTeam?.id);
   const next = homeSchedule(own).upcoming.find(match => match.date);
   const last = own.filter(isFinished).sort((a, b) => byDate(b, a))[0];
+  const seniorIds = new Set(teams.filter(team => team.categoryId === 'senior').map(team => team.id));
+  const seniorResults = matches.filter(match => seniorIds.has(match.teamId) && isFinished(match)).sort((a, b) => byDate(b, a)).slice(0, 10);
   const row = teamRows(data).find(item => item.team.id === firstTeam?.id);
   const season = data.seasons[0]?.name ?? '';
   const news = announcements.filter(item => !isExpired(item)).slice(0, 3);
@@ -39,6 +41,7 @@ export default async function Home() {
       <NextMatch match={next} competition={competitions.find(item => item.id === next?.competitionId)?.name} />
     </InicioBand>
     <InicioBody>
+      <ResultsTicker matches={seniorResults} teams={teams} />
       <InicioGrid>
         <LastResult match={last} />
         <Standing position={row?.position} points={row?.points} played={row?.played ?? 0} competition={row?.competition} />

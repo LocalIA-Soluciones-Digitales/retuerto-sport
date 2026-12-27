@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, House, MapPin, Shirt, Ticket, UserRound } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
-import type { Announcement, Match } from '../lib/models';
+import type { Announcement, Match, Team } from '../lib/models';
 import { formLabel, resultFor } from '../lib/stats';
 import { Countdown } from './live';
 import { Crest } from './players';
+import { ScrollRail } from './scroll-rail';
 import styles from './inicio.module.css';
 
 export interface Story { href: string; tag: string; title: string; photo: string }
@@ -120,4 +121,27 @@ export function InicioGrid({ children }: { children: React.ReactNode }) {
 
 export function InicioBody({ children }: { children: React.ReactNode }) {
   return <div className={styles.body}>{children}</div>;
+}
+
+/** Franja fina de resultados de los aficionados que se mueve sola (se para con el ratón encima). */
+export function ResultsTicker({ matches, teams }: { matches: Match[]; teams: Team[] }) {
+  if (!matches.length) return null;
+  return <section className={styles.ticker} aria-label="Últimos resultados">
+    <p className={styles.tickerLabel}>Resultados</p>
+    <ScrollRail className={styles.tickerRail}>
+      {matches.map(match => {
+        const result = resultFor(match);
+        const team = teams.find(item => item.id === match.teamId);
+        return <li key={match.id}>
+          <Link href={team ? `/equipos/${team.id}` : '/partidos?estado=resultados'}>
+            <i className={result ? styles[`d${result}`] : undefined} aria-label={result ? formLabel[result] : undefined} role="img" />
+            <small>{team?.name ?? 'Retuerto'} · J{match.round}</small>
+            <span className={match.clubSide === 'home' ? styles.own : undefined}>{match.home}</span>
+            <b>{match.score?.home ?? '–'}–{match.score?.away ?? '–'}</b>
+            <span className={match.clubSide === 'away' ? styles.own : undefined}>{match.away}</span>
+          </Link>
+        </li>;
+      })}
+    </ScrollRail>
+  </section>;
 }
