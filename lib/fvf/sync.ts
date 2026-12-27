@@ -7,6 +7,7 @@ import {
 import { aggregatePlayers, clubSheetFrom, type ClubSheet } from './players';
 import { categories, categorize, categoryById, nameTeams } from './teams';
 import { clean, fvfDate, key, madridIso, personName, teamTitle, titleCase } from './text';
+import { compareTeams } from '../team-order';
 
 export interface FvfConfig {
   clubCode: string;
@@ -624,9 +625,7 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
     seasons: [{ id: config.season.id, name: config.season.name, fvfCode: config.season.fvfCode }],
     categories: categories.filter(category => usedCategories.has(category.id)).map(({ id, name, order }) => ({ id, name, order })),
     competitions: [...competitions.values()],
-    teams: teams.sort((a, b) => categoryById(a.categoryId).order - categoryById(b.categoryId).order
-      || Number(b.name === 'Primer equipo') - Number(a.name === 'Primer equipo')
-      || a.name.localeCompare(b.name, 'es', { numeric: true })),
+    teams: teams.sort(compareTeams(categories)),
     matches: matches.sort((a, b) => (a.date ?? '\uffff').localeCompare(b.date ?? '\uffff')),
     tables, scorers, players, results,
   };
