@@ -5,7 +5,7 @@ export interface Horario { id: string; staff_id: string; dia_semana: number; des
 export interface Bloqueo { id: string; staff_id: string; inicio: string; fin: string; motivo: string | null; equipo: string | null; equipo_id: string | null }
 export type EstadoCita = 'pendiente' | 'confirmada' | 'realizada' | 'cancelada' | 'no_presentado';
 export interface Cita {
-  id: string; staff_id: string; inicio: string; fin: string; estado: EstadoCita; origen: 'portal' | 'panel';
+  id: string; staff_id: string; inicio: string; fin: string; estado: EstadoCita; origen: 'portal' | 'panel' | 'entrenador';
   tipo_id: string | null; tipo: string | null; color: string; jugador_id: string | null; titulo: string | null;
   equipo: string | null; motivo: string | null; telefono: string | null; estado_medico: string | null;
 }

@@ -55,6 +55,7 @@ export const SECCIONES: Seccion[] = [
   { href: '/gestion/fisio', label: 'Agenda', icono: 'calendar', grupo: 'fisio', roles: ['fisio', 'coordinacion'] },
   { href: '/gestion/fisio/lesiones', label: 'Lesiones y fichas', icono: 'stethoscope', grupo: 'fisio', roles: ['fisio'], estricta: true },
   { href: '/gestion/fisio/disponibilidad', label: 'Horario y tipos', icono: 'clock', grupo: 'fisio', roles: ['fisio'] },
+  { href: '/gestion/fisio/equipo', label: 'Fisio de mi equipo', icono: 'heart', grupo: 'fisio', roles: ['entrenador', 'coordinacion'] },
 
   { href: '/gestion/contabilidad', label: 'Contabilidad', icono: 'chart', grupo: 'economia', roles: ['presidencia', 'tesoreria'] },
   { href: '/gestion/cobros', label: 'Cobros y cuotas', icono: 'wallet', grupo: 'economia', roles: ['presidencia', 'tesoreria'] },

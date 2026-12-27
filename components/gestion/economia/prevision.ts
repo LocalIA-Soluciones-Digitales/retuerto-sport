@@ -33,18 +33,22 @@ export function prever(meses: Mes[], mesActual: string, presIngresos: number, pr
   const ritmoGastos = cerrados.length ? Math.round(cerrados.reduce((s, m) => s + m.gastos, 0) / cerrados.length) : 0;
   const n = futuros.length;
   const falta = (real: number, pres: number, ritmo: number) => {
-    if (!n) return { porMes: 0, metodo: 'cerrada' as const };
-    if (pres > real) return { porMes: Math.round((pres - real) / n), metodo: 'presupuesto' as const };
-    return { porMes: ritmo, metodo: 'ritmo' as const };
+    if (!n) return { total: 0, mes: () => 0, metodo: 'cerrada' as const };
+    // A partes iguales en céntimos; el último mes se queda el resto para que el total cuadre.
+    if (pres > real) {
+      const total = pres - real, base = Math.floor(total / n);
+      return { total, mes: (i: number) => i === n - 1 ? total - base * (n - 1) : base, metodo: 'presupuesto' as const };
+    }
+    return { total: ritmo * n, mes: () => ritmo, metodo: 'ritmo' as const };
   };
   const fi = falta(ingresos, presIngresos, ritmoIngresos);
   const fg = falta(gastos, presGastos, ritmoGastos);
-  const ingresosCierre = ingresos + fi.porMes * n;
-  const gastosCierre = gastos + fg.porMes * n;
+  const ingresosCierre = ingresos + fi.total;
+  const gastosCierre = gastos + fg.total;
   return {
     reales: reales.length, restantes: n, ritmoIngresos, ritmoGastos,
     ingresosCierre, gastosCierre, resultadoCierre: ingresosCierre - gastosCierre,
     metodoIngresos: fi.metodo, metodoGastos: fg.metodo,
-    meses: [...reales, ...futuros.map(m => ({ mes: m.mes, ingresos: fi.porMes, gastos: fg.porMes, previsto: true }))],
+    meses: [...reales, ...futuros.map((m, i) => ({ mes: m.mes, ingresos: fi.mes(i), gastos: fg.mes(i), previsto: true }))],
   };
 }

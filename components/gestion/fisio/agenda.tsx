@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { Ban, CalendarClock, Check, CheckCheck, ChevronLeft, ChevronRight, CircleAlert, Globe, Minus, Pencil, Phone, Plus, UserX, X } from 'lucide-react';
+import { Ban, CalendarClock, Check, CheckCheck, ChevronLeft, ChevronRight, CircleAlert, Copy, Globe, Minus, Pencil, Phone, Plus, UserX, X } from 'lucide-react';
 import { accion, guardarRecurso } from '@/lib/gestion/acciones';
 import { aIso, aMinutos, diaIso, diasSemana, duracion, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
@@ -105,7 +105,7 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
       id: c.id, inicio: c.inicio, fin: c.fin, color: c.color,
       titulo: c.titulo ?? 'Cita',
       detalle: [c.tipo, c.equipo, visibles.length > 1 ? nombreFisio(c.staff_id) : null].filter(Boolean).join(' · '),
-      marca: c.estado === 'pendiente' ? 'Pendiente' : c.estado === 'no_presentado' ? 'No vino' : c.estado === 'realizada' ? 'Hecha' : c.origen === 'portal' ? 'Web' : undefined,
+      marca: c.estado === 'pendiente' ? 'Pendiente' : c.estado === 'no_presentado' ? 'No vino' : c.estado === 'realizada' ? 'Hecha' : c.origen === 'portal' ? 'Web' : c.origen === 'entrenador' ? 'Entren.' : undefined,
       destacado: c.estado === 'pendiente',
       atenuado: c.estado === 'realizada' || c.estado === 'no_presentado',
       movible: editable && (c.estado === 'pendiente' || c.estado === 'confirmada'),
@@ -177,6 +177,20 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
   const abrirDia = (d: string) => { setAncla(d); setVista('dia'); };
   const vacio = !citasVis.length && !cargando ? (editable ? 'Sin citas. Pulsa un hueco para añadir una.' : 'Sin citas.') : undefined;
 
+  // Lista para el grupo de WhatsApp, en el formato que ya usa el club.
+  const copiarWhatsApp = () => {
+    const dsel = vista === 'semana' ? semana : [ancla];
+    const bloquesTxt = dsel.map(d => {
+      const cs = (porDia.get(d) ?? []).filter(c => ['pendiente', 'confirmada', 'realizada'].includes(c.estado)).sort((a, b) => a.inicio.localeCompare(b.inicio));
+      if (!cs.length) return null;
+      const dia = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)).replace(',', '').toUpperCase();
+      return [`*SESIONES DE FISIO, ${dia}*`, ...cs.map(c => `${hhmm(enMadrid(c.inicio).min).replace(':', '.')} ${[c.titulo, c.equipo, visibles.length > 1 ? `(${nombreFisio(c.staff_id)})` : null].filter(Boolean).join(' ')}`)].join('\n');
+    }).filter(Boolean);
+    if (!bloquesTxt.length) { setAviso({ tipo: 'error', texto: 'No hay citas que copiar en este periodo.' }); return; }
+    navigator.clipboard.writeText(bloquesTxt.join('\n\n')).then(
+      () => setAviso({ tipo: 'ok', texto: 'Lista copiada. Pégala en el grupo de WhatsApp.' }),
+      () => setAviso({ tipo: 'error', texto: 'No se ha podido copiar. Inténtalo de nuevo.' }));
+  };
   const listaDia = (d: string) => <ListaCitas dias={[d]} porDia={porDia} bloqueos={bloqueosVis.filter(b => enMadrid(b.inicio).dia === d)}
     nombreFisio={nombreFisio} multi={visibles.length > 1} onAbrir={abrir} />;
 
@@ -195,6 +209,8 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
         <div className={styles.segmento} role="group" aria-label="Vista">
           {VISTAS.map(([v, l]) => <button key={v} aria-pressed={vista === v} onClick={() => setVista(v)}>{l}</button>)}
         </div>
+        {datos.clinico && <button className={`${ui.btnSec} ${ui.small}`} onClick={copiarWhatsApp} title={vista === 'semana' ? 'Copia las citas de la semana' : 'Copia las citas del día'}>
+          <Copy size={15} aria-hidden />Copiar para WhatsApp</button>}
         {editable && <button className={`${ui.btn} ${ui.small}`} onClick={() => crear(vista === 'semana' && !semana.includes(diaMadrid()) ? semana[0]! : vista === 'semana' ? diaMadrid() : ancla, horaNueva(ancla))}><Plus size={16} aria-hidden />Nueva cita</button>}
       </div>
     </div>
@@ -330,7 +346,7 @@ function CitaRapida({ cita, punto, editable, clinico, fisio, cerrar, editar, cam
     </div>
     <div className={ui.chips}>
       <EstadoBadge estado={cita.estado} />
-      {cita.origen === 'portal' && <span className={`${ui.badge} ${ui.info}`}><Globe size={12} aria-hidden />Pedida por la familia</span>}
+      {cita.origen !== 'panel' && <span className={`${ui.badge} ${ui.info}`}><Globe size={12} aria-hidden />{cita.origen === 'entrenador' ? 'Pedida por el entrenador' : 'Pedida por la familia'}</span>}
       {cita.estado_medico && cita.estado_medico !== 'apto' && <span className={`${ui.badge} ${ui.error}`}>{cita.estado_medico === 'lesionado' ? 'Lesionado' : 'En recuperación'}</span>}
     </div>
     {cita.telefono && <a className={styles.telefono} href={`tel:${cita.telefono.replace(/\s/g, '')}`}><Phone size={14} aria-hidden />{cita.telefono}</a>}
@@ -436,7 +452,7 @@ function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
           <div className={ui.chips}>
             <span className={`${ui.badge} ${ESTADO_TONO[cita.estado]}`}>{ESTADOS_CITA[cita.estado]}</span>
             {cita.equipo && <span className={ui.badge}>{cita.equipo}</span>}
-            {cita.origen === 'portal' && <span className={`${ui.badge} ${ui.info}`}><Globe size={12} aria-hidden />Pedida por la familia</span>}
+            {cita.origen !== 'panel' && <span className={`${ui.badge} ${ui.info}`}><Globe size={12} aria-hidden />{cita.origen === 'entrenador' ? 'Pedida por el entrenador' : 'Pedida por la familia'}</span>}
             {cita.estado_medico && cita.estado_medico !== 'apto' && <span className={`${ui.badge} ${ui.error}`}>{cita.estado_medico === 'lesionado' ? 'Lesionado' : 'En recuperación'}</span>}
           </div>
           {cita.telefono && <a className={styles.telefono} href={`tel:${cita.telefono.replace(/\s/g, '')}`}><Phone size={15} aria-hidden />{cita.telefono}</a>}

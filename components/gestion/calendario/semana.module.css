@@ -2,6 +2,8 @@
 /* Un único contenedor con scroll: la cabecera queda fija arriba y las horas a la izquierda. */
 .scroll { overflow: auto; max-height: min(78vh, 960px); overscroll-behavior: contain; }
 .lienzo { min-width: calc(var(--hora) + var(--dias) * var(--col-min)); }
+/* En escritorio la semana se ajusta al ancho disponible: nunca obliga a desplazarse de lado. */
+@media (min-width: 900px) { .cal { --col-min: 0px !important; } }
 .cabecera, .rejilla { display: grid; grid-template-columns: var(--hora) repeat(var(--dias), minmax(var(--col-min), 1fr)); }
 .rejilla { grid-template-columns: var(--hora) 1fr; position: relative; }
 .cabecera { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--text) 2.5%, var(--surface)); }

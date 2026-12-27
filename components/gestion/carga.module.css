@@ -1,0 +1,12 @@
+.carga { display: grid; gap: 18px; animation: aparece .2s ease .12s both; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.titulo, .sub, .bloque { border-radius: 12px; background: linear-gradient(90deg, color-mix(in srgb, var(--text) 6%, transparent) 25%, color-mix(in srgb, var(--text) 11%, transparent) 50%, color-mix(in srgb, var(--text) 6%, transparent) 75%); background-size: 200% 100%; animation: brillo 1.2s linear infinite; }
+.titulo { width: min(360px, 70%); height: 42px; }
+.sub { width: min(520px, 90%); height: 16px; margin-top: -8px; }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.kpis .bloque { height: 96px; }
+.cuerpo { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.cuerpo .bloque { height: 320px; }
+@keyframes brillo { to { background-position: -200% 0; } }
+@keyframes aparece { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .titulo, .sub, .bloque { animation: none; } }

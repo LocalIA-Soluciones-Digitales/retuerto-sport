@@ -148,7 +148,7 @@ describe('fisio', () => {
     // El mismo hueco ya no aparece y no se puede volver a reservar.
     const despues = await t.rpc<{ staff_id: string; inicio: string }[]>('familia', 'retuerto_portal_huecos', { p_fecha: fecha, p_tipo_id: tipo.id, p_jugador_id: jugador.id });
     assert.ok(!despues.some(x => x.staff_id === h.staff_id && x.inicio === h.inicio));
-    await rechaza(t.rpc('familia', 'retuerto_portal_reservar_cita', { p_jugador_id: jugador.id, p_tipo_id: tipo.id, p_staff_id: h.staff_id, p_inicio: h.inicio }), /ya no está libre/);
+    await rechaza(t.rpc('familia', 'retuerto_portal_reservar_cita', { p_jugador_id: jugador.id, p_tipo_id: tipo.id, p_staff_id: h.staff_id, p_inicio: h.inicio }), /ya no está libre|Ya tiene una cita/);
     const agenda = await t.rpc<{ clinico: boolean; citas: { id: string; motivo: string }[] }>('fisio', 'retuerto_fisio_agenda', { p_desde: fecha, p_hasta: fecha });
     assert.equal(agenda.clinico, true);
     assert.equal(agenda.citas.find(c => c.id === cita.id)?.motivo, 'Molestia en la rodilla');

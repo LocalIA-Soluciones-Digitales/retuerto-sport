@@ -18,10 +18,13 @@ export const CONOCIDOS: Record<string, Conocido> = {
   'fisio.dias_max': { etiqueta: 'Días que se pueden reservar por delante', tipo: 'entero', ayuda: 'Hasta cuántos días vista ven huecos las familias.', defecto: 30, min: 1, max: 180, sufijo: 'días' },
   'fisio.horas_cancelacion': { etiqueta: 'Cancelación de citas por la familia', tipo: 'entero', ayuda: 'Con menos antelación tendrán que llamar al club.', defecto: 24, min: 0, max: 168, sufijo: 'horas antes' },
   'fisio.confirmacion_automatica': { etiqueta: 'Confirmar solas las citas del portal', tipo: 'si_no', ayuda: 'Si lo desactivas, el fisio confirma cada cita a mano desde su agenda.', defecto: true },
+  'fisio.max_citas_activas': { etiqueta: 'Citas activas a la vez por jugador', tipo: 'entero', ayuda: 'Hasta que no pase su cita no puede coger otra. 0 = sin límite.', defecto: 1, min: 0, max: 10, sufijo: 'citas' },
+  'fisio.faltas_max': { etiqueta: 'Faltas sin avisar antes de bloquear la reserva', tipo: 'entero', ayuda: 'Con estas faltas la familia ya no reserva desde Mi club: la cita la pide su entrenador. 0 = desactivado.', defecto: 2, min: 0, max: 10, sufijo: 'faltas' },
+  'fisio.faltas_dias': { etiqueta: 'Periodo en el que cuentan las faltas', tipo: 'entero', ayuda: 'Las faltas más antiguas se olvidan solas.', defecto: 60, min: 7, max: 365, sufijo: 'días' },
   'pagos.instrucciones': { etiqueta: 'Instrucciones de pago para las familias', tipo: 'texto', ayuda: 'Aparece en «Mi club» › Pagos, junto a los cargos pendientes.', defecto: '' },
 };
 
-const GRUPOS = [['General', ['temporada']], ['Fisioterapia', ['fisio.antelacion_horas', 'fisio.dias_max', 'fisio.horas_cancelacion', 'fisio.confirmacion_automatica']], ['Pagos', ['pagos.instrucciones']]] as const;
+const GRUPOS = [['General', ['temporada']], ['Fisioterapia', ['fisio.antelacion_horas', 'fisio.dias_max', 'fisio.horas_cancelacion', 'fisio.confirmacion_automatica', 'fisio.max_citas_activas', 'fisio.faltas_max', 'fisio.faltas_dias']], ['Pagos', ['pagos.instrucciones']]] as const;
 
 export function Ajustes({ ajustes }: { ajustes: Ajuste[] }) {
   const porClave = Object.fromEntries(ajustes.map(a => [a.clave, a]));

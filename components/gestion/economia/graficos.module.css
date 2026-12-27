@@ -1,8 +1,8 @@
 /* Gráficos de contabilidad. Colores por rol (ingresos = serie 1, gastos = serie 2),
    validados en claro y en oscuro (paleta de referencia de la skill dataviz). */
 .viz {
-  --serie-1: #257de0;
-  --serie-2: #f47230;
+  --serie-1: #1a9850;
+  --serie-2: #d73a3a;
   --rejilla: color-mix(in srgb, var(--text) 9%, transparent);
   --eje: var(--muted);
   --referencia: var(--muted);
@@ -11,9 +11,9 @@
   display: grid;
   gap: 12px;
 }
-:global([data-theme=dark]) .viz { --serie-1: #338ced; --serie-2: #e76624; --critico: #ff6b6b; }
+:global([data-theme=dark]) .viz { --serie-1: #3fbf73; --serie-2: #ff6b6b; --critico: #ff6b6b; }
 @media (prefers-color-scheme: dark) {
-  :global([data-theme=system]) .viz { --serie-1: #338ced; --serie-2: #e76624; --critico: #ff6b6b; }
+  :global([data-theme=system]) .viz { --serie-1: #3fbf73; --serie-2: #ff6b6b; --critico: #ff6b6b; }
 }
 
 .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--text); }

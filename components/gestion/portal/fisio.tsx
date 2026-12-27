@@ -10,11 +10,22 @@ import styles from './portal.module.css';
 
 interface Tipo { id: string; nombre: string; minutos: number; precio_centimos: number | null }
 interface Hueco { staff_id: string; fisio: string; inicio: string; fin: string }
+export interface EstadoJugador { id: string; activas: number; proxima: string | null; faltas: number }
 interface Cita { id: string; inicio: string; fin: string; estado: string; jugador: string | null; tipo: string | null; fisio: string | null; motivo: string | null }
 
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
-export function ReservaFisio({ jugadores, tipos, diasMax }: { jugadores: { id: string; nombre: string }[]; tipos: Tipo[]; diasMax: number }) {
+/** Por qué este jugador no puede reservar ahora (o null si puede). */
+export function bloqueoFisio(e: EstadoJugador | undefined, maxActivas: number, faltasMax: number, desdePortal = true): string | null {
+  if (!e) return null;
+  if (maxActivas > 0 && e.activas >= maxActivas) return `Ya tiene cita${e.proxima ? ` el ${fechaCorta(e.proxima)} a las ${hora(e.proxima)}` : ''}. Cuando pase podrá pedir otra.`;
+  if (desdePortal && faltasMax > 0 && e.faltas >= faltasMax) return `Ha faltado a ${e.faltas} citas sin avisar. La próxima tiene que pedirla su entrenador.`;
+  return null;
+}
+
+export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActivas = 0, faltasMax = 0 }: {
+  jugadores: { id: string; nombre: string }[]; tipos: Tipo[]; diasMax: number; estados?: EstadoJugador[]; maxActivas?: number; faltasMax?: number;
+}) {
   const router = useRouter();
   const hoy = diaMadrid();
   const dias = useMemo(() => Array.from({ length: diasMax + 1 }, (_, i) => sumarDias(hoy, i)), [hoy, diasMax]);
@@ -53,6 +64,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax }: { jugadores: { id: s
     return [...m.entries()];
   }, [huecos]);
   const tipoElegido = tipos.find(t => t.id === tipo);
+  const bloqueo = jugador ? bloqueoFisio(estados.find(e => e.id === jugador), maxActivas, faltasMax) : null;
 
   const reservar = () => empezarReserva(async () => {
     if (!elegido) return;
@@ -73,8 +85,10 @@ export function ReservaFisio({ jugadores, tipos, diasMax }: { jugadores: { id: s
     {hecho && <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />{hecho}</p>}
     {jugadores.length > 1 && <div className={styles.paso}>
       <p className={styles.pasoTitulo}><b>1</b>¿Para quién?</p>
-      <div className={styles.opciones}>{jugadores.map(j => <button key={j.id} type="button" className={styles.opcion} aria-pressed={jugador === j.id} onClick={() => { setJugador(j.id); setHecho(''); }}>{j.nombre}</button>)}</div>
+      <div className={styles.opciones}>{jugadores.map(j => <button key={j.id} type="button" className={styles.opcion} aria-pressed={jugador === j.id} onClick={() => { setJugador(j.id); setHecho(''); setDia(''); }}>{j.nombre}
+        {bloqueoFisio(estados.find(e => e.id === j.id), maxActivas, faltasMax) && <small>{estados.find(e => e.id === j.id)!.activas ? 'Ya tiene cita' : 'Por su entrenador'}</small>}</button>)}</div>
     </div>}
+    {bloqueo && <p className={ui.alert} role="status"><TriangleAlert size={18} aria-hidden />{bloqueo}</p>}
     <div className={styles.paso}>
       <p className={styles.pasoTitulo}><b>{jugadores.length > 1 ? 2 : 1}</b>¿Qué necesitas?</p>
       <div className={styles.opciones}>{tipos.map(t => <button key={t.id} type="button" className={styles.opcion} aria-pressed={tipo === t.id} onClick={() => { setTipo(t.id); setHecho(''); }}>
@@ -85,14 +99,14 @@ export function ReservaFisio({ jugadores, tipos, diasMax }: { jugadores: { id: s
       <p className={styles.pasoTitulo}><b>{jugadores.length > 1 ? 3 : 2}</b>Elige el día</p>
       <div className={styles.dias} role="group" aria-label="Días disponibles">{dias.map(d => {
         const f = new Date(`${d}T12:00:00Z`);
-        return <button key={d} type="button" className={styles.dia} aria-pressed={dia === d} disabled={!jugador || !tipo} onClick={() => { setDia(d); setHecho(''); setError(''); }}
+        return <button key={d} type="button" className={styles.dia} aria-pressed={dia === d} disabled={!jugador || !tipo || !!bloqueo} onClick={() => { setDia(d); setHecho(''); setError(''); }}
           aria-label={fechaCorta(d)}>
           <small>{d === hoy ? 'hoy' : DIAS[f.getUTCDay()]}</small><strong>{f.getUTCDate()}</strong>
         </button>;
       })}</div>
       {(!jugador || !tipo) && <p className={ui.help}>Elige antes {!jugador ? 'el jugador' : 'el tipo de cita'}.</p>}
     </div>
-    {dia && <div className={styles.paso} aria-live="polite">
+    {dia && !bloqueo && <div className={styles.paso} aria-live="polite">
       <p className={styles.pasoTitulo}><b>{jugadores.length > 1 ? 4 : 3}</b>Elige la hora · {fechaCorta(dia)}</p>
       {cargando || huecos === null ? <p className={ui.muted}>Buscando horas libres…</p>
         : porFisio.length === 0 ? <p className={ui.empty}>No quedan horas libres este día. Prueba con otro.</p>

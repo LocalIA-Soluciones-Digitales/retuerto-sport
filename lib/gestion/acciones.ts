@@ -42,7 +42,7 @@ export async function borrarRecurso(tabla: string, id: string): Promise<Resultad
 const PERMITIDAS = new Set([
   'retuerto_ajustes_guardar', 'retuerto_usuarios_guardar', 'retuerto_cuotas_emitir', 'retuerto_asistencia_marcar',
   'retuerto_instalaciones_repetir', 'retuerto_fisio_agenda', 'retuerto_fisio_ficha', 'retuerto_admin_opciones',
-  'retuerto_portal_huecos', 'retuerto_portal_reservar_cita', 'retuerto_portal_cancelar_cita', 'retuerto_portal_comprar_loteria',
+  'retuerto_portal_huecos', 'retuerto_entrenador_huecos', 'retuerto_entrenador_reservar_cita', 'retuerto_entrenador_cancelar_cita', 'retuerto_portal_reservar_cita', 'retuerto_portal_cancelar_cita', 'retuerto_portal_comprar_loteria',
   'retuerto_portal_pedir_tienda', 'retuerto_portal_inscribir', 'retuerto_portal_cancelar_inscripcion', 'retuerto_portal_notificaciones_leidas',
   'retuerto_asistencia_resumen',
 ]);

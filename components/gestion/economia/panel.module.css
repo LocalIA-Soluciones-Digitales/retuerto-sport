@@ -1,8 +1,8 @@
 /* Paneles de economía (contabilidad, cobros e inicio): rejilla de 12 columnas,
    KPIs compactos con tendencia y tarjetas con cabecera. Ingresos = serie 1, gastos = serie 2. */
-.panel { --serie-1: #257de0; --serie-2: #f47230; --bien: #12883a; --aviso: #c27c0e; --serio: #e2603a; --critico: #d03a3b;
+.panel { --serie-1: #1a9850; --serie-2: #d73a3a; --bien: #12883a; --aviso: #c27c0e; --serio: #e2603a; --critico: #d03a3b;
   display: grid; gap: 14px; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: stretch; }
-:global([data-theme=dark]) .panel { --serie-1: #338ced; --serie-2: #e76624; --bien: #4fc26e; --aviso: #f3c26b; --critico: #ff6b6b; }
+:global([data-theme=dark]) .panel { --serie-1: #3fbf73; --serie-2: #ff6b6b; --bien: #4fc26e; --aviso: #f3c26b; --critico: #ff6b6b; }
 .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; }
 .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
 .kpis { grid-column: 1 / -1; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }

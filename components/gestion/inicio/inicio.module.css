@@ -3,7 +3,7 @@
 .saludo { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(30px, 4.5vw, 42px); font-weight: 800; line-height: 1; text-transform: uppercase; }
 
 .rejilla {
-  --bien: #0aac23; --aviso: #fbb315; --serio: #f18a59; --critico: #dc3c3d; --serie-1: #257de0; --serie-2: #f47230;
+  --bien: #0aac23; --aviso: #fbb315; --serio: #f18a59; --critico: #dc3c3d; --serie-1: #1a9850; --serie-2: #d73a3a;
   display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start;
 }
 .rejilla, .area { min-width: 0; }
