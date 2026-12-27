@@ -57,6 +57,21 @@ export interface Match {
   confirmation: 'unconfirmed' | 'provisional' | 'confirmed';
 }
 
+/** Un partido de cualquier equipo de un grupo del club (jornadas completas de la liga). */
+export interface LeagueResult {
+  /** Código de acta de la federación. */
+  id: string;
+  competitionId: string;
+  round: number;
+  date: string | null;
+  home: string;
+  away: string;
+  status: MatchStatus;
+  score?: { home: number; away: number };
+  /** Equipo del club que juega el partido, si lo juega alguno. */
+  teamId?: string;
+}
+
 export type FormResult = 'W' | 'D' | 'L';
 
 export interface Standing {
@@ -152,6 +167,8 @@ export interface SportsData {
   tables: Table[];
   scorers: Scorer[];
   players: PlayerStat[];
+  /** Resultados de todos los equipos de cada grupo, jornada a jornada. */
+  results?: LeagueResult[];
 }
 
 export interface ClubData extends SportsData { announcements: Announcement[] }

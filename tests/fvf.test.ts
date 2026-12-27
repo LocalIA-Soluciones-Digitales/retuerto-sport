@@ -5,7 +5,8 @@ import {
   parseClubTeams, parseJsArray, parseMatchSheet, parseScorers, parseStandings, parseTeamPage, parseWeekMatches,
 } from '../lib/fvf/parsers';
 import { aggregatePlayers, clubSheetFrom } from '../lib/fvf/players';
-import { buildSportsData, emptyState, hoursSinceOk, pendingWork, seasonWindows, updateHealth, type FvfConfig } from '../lib/fvf/sync';
+import { buildSportsData, emptyState, hoursSinceOk, pendingWork, seasonWindows, syncLeagues, updateHealth, type FvfConfig, type SyncContext } from '../lib/fvf/sync';
+import type { FvfClient } from '../lib/fvf/client';
 import { staleHours } from '../lib/freshness';
 import { categorize, nameTeams } from '../lib/fvf/teams';
 import { decodeLatin, madridIso, personName, teamTitle } from '../lib/fvf/text';
@@ -165,10 +166,9 @@ test('construye los datos de la web a partir del estado', () => {
   assert.equal(data.players.length, 19);
 });
 
-test('la configuración no publica estadísticas individuales de la cantera', () => {
-  // Activarlas en categorías de menores exige consentimiento (art. 7 y 92 LOPDGDD).
-  assert.deepEqual(config.playerStatsCategories, ['senior']);
-  assert.ok(Object.values(config.teams).every(team => team.playerStats !== true || team.name === 'Primer equipo'));
+test('la configuración publica estadísticas individuales de todas las categorías', () => {
+  // Decisión del club: también la cantera. Publicar datos de menores exige el consentimiento de las familias.
+  assert.deepEqual(config.playerStatsCategories, ['senior', 'juvenil', 'cadete', 'infantil', 'alevin', 'benjamin']);
 });
 
 test('lleva la cuenta de fallos y de la última sincronización correcta', () => {
@@ -210,4 +210,33 @@ test('cuenta el trabajo pendiente de la carga inicial', () => {
   assert.equal(after.groups, 0);
   assert.equal(after.weeks, 0);
   assert.equal(after.teams, 1);
+});
+
+test('descarga las jornadas completas de los grupos del club y las publica', async () => {
+  const state = emptyState('22');
+  for (const team of parseClubTeams(fixture('equipos_exe.html'))) state.teams[team.teamCode] = team;
+  Object.assign(state.teams['13678'], { competition: 'PRIMERA DIVISIÓN 1A / LEHENENGO MAILA', group: 'GRUPO 1', competitionCode: '24058475', groupCode: '24106729' });
+  state.teamPages['13678'] = parseTeamPage(fixture('equipo.html'));
+  const now = new Date('2026-12-26T10:00:00Z');
+  const pending = pendingWork(config, state, now).leagues;
+  assert.ok(pending > 0, 'hay semanas de liga por consultar');
+
+  const paths: string[] = [];
+  const client = { requests: 0, get: async (path: string) => { paths.push(path); return fixture('semana.html'); } } as unknown as FvfClient;
+  const ctx: SyncContext = { client, config, state, now, log: () => {}, warnings: [] };
+  await syncLeagues(ctx);
+  assert.equal(paths.length, pending);
+  assert.ok(paths.every(path => path.includes('Sch_CodCompeticion=24058475') && !path.includes('Club=')));
+  // Solo se guardan los partidos del grupo del club (la consulta de ejemplo trae también otras competiciones).
+  const kept = Object.values(state.leagueMatches ?? {});
+  assert.ok(kept.length > 0);
+  assert.ok(kept.every(row => row.groupCode === '24106729' && row.group === 'GRUPO 1' && row.competition.startsWith('PRIMERA DIVISI')));
+  assert.equal(pendingWork(config, state, now).leagues, 0, 'las semanas consultadas no se repiten');
+
+  const data = buildSportsData(config, state, [], now);
+  const results = data.results ?? [];
+  assert.equal(results.length, kept.length);
+  const own = results.find(result => result.id === '10056147');
+  assert.equal(own?.teamId, 'primer-equipo');
+  assert.deepEqual(own?.score, { home: 2, away: 2 });
 });
