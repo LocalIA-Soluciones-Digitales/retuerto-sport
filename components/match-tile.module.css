@@ -70,3 +70,17 @@
   .venueName { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .row { transition: none; } }
+
+/* Diferenciar local y visitante sin depender únicamente del color. */
+.row[data-side="home"] { box-shadow: inset 3px 0 var(--club); }
+.row:focus-within { background: var(--row-hover); }
+.row a.center:focus-visible::after { outline: 2px solid var(--club); outline-offset: -3px; }
+.where { gap: 7px; }
+.locationBadge { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 4px 8px; border-radius: 5px !important; color: #4a4450; background: #eeecef; font-size: 11px; font-weight: 750; line-height: 1.25; }
+.row[data-side="home"] .locationBadge { color: #9c1231; background: #f9e8ed; }
+.venueName { min-width: 0; }
+.venueName::before { content: none; }
+@media (min-width: 760px) {
+  .where { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .venueName { display: block; max-width: 100%; font-size: 11px; }
+}

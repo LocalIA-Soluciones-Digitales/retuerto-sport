@@ -6,7 +6,7 @@ import { TeamCards } from '../../../components/team-cards';
 import { switcherGroups, teamRows } from '../../../lib/team-rows';
 import { TeamSwitcher } from '../../../components/team-hub';
 import hub from '../../../components/team-hub.module.css';
-import { FormBadges, Heading, StatTiles } from '../../../components/content';
+import { FormBadges, Heading } from '../../../components/content';
 import { NewsIndex } from '../../../components/news';
 import { CompareFromUrl, FixturesFromUrl } from '../../../components/url-state';
 import { InstallGuide } from '../../../components/install';
@@ -17,7 +17,8 @@ import { crest, heroPhoto } from '../../../lib/branding';
 import { getClubData } from '../../../lib/club';
 import type { ClubData } from '../../../lib/models';
 import { pageMetadata } from '../../../lib/site';
-import { average, percent, teamStats } from '../../../lib/stats';
+import { percent, teamStats } from '../../../lib/stats';
+import { ClubOverview } from '../../../components/club-overview';
 import { FactCards, Podiums, ResultBar, ResultsHeatmap } from '../../../components/visual';
 import { funFacts, podiums, teamSummaries, timeline } from '../../../lib/insights';
 
@@ -63,15 +64,7 @@ function Statistics({ data }: { data: ClubData }) {
   return <>
     <section className="block">
       <Heading title="El club en cifras" />
-      <StatTiles items={[
-        ['Partidos jugados', all.played, `${data.teams.length} equipos`],
-        ['Victorias', all.won, percent(all.won, all.played)],
-        ['Empates', all.drawn, percent(all.drawn, all.played)],
-        ['Derrotas', all.lost, percent(all.lost, all.played)],
-        ['Goles a favor', all.goalsFor, `${average(all.goalsFor, all.played)} por partido`],
-        ['Goles en contra', all.goalsAgainst, `${average(all.goalsAgainst, all.played)} por partido`],
-        ['Porterías a cero', all.cleanSheets, percent(all.cleanSheets, all.played)],
-      ]} />
+      <ClubOverview stats={all} teams={data.teams.length} />
     </section>
     <section className="block">
       <Heading title="Los mejores del club" />

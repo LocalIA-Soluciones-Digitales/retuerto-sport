@@ -29,7 +29,7 @@ export function MatchRow({ match, team }: { match: Match; team?: Team }) {
       <Crest name={name} club={own} size={30} />
       <span className={styles.name}>{name}</span>
     </span>;
-  return <li className={styles.row}>
+  return <li className={styles.row} data-side={match.clubSide}>
     <span className={styles.team}>
       {team ? <Link href={`/equipos/${team.id}`}>{team.name}</Link> : <span>Retuerto</span>}
       <small>Jornada {match.round}</small>
@@ -38,9 +38,10 @@ export function MatchRow({ match, team }: { match: Match; team?: Team }) {
     <Link href={matchUrl(match)} className={styles.center} aria-label={`Ficha del partido ${match.home} - ${match.away}`}><Center match={match} /></Link>
     {side(match.away, match.clubSide === 'away', false)}
     <span className={styles.where}>
-      {match.clubSide === 'home'
-        ? <><House size={14} aria-hidden /><b>En casa</b><span className={styles.venueName}>{match.venue}</span></>
-        : <><MapPin size={14} aria-hidden /><span>{match.venue || 'Campo por confirmar'}</span></>}
+      <span className={styles.locationBadge}>
+        {match.clubSide === 'home' ? <><House size={13} aria-hidden />En casa</> : <><MapPin size={13} aria-hidden />Fuera</>}
+      </span>
+      <span className={styles.venueName}>{match.venue || 'Campo por confirmar'}</span>
     </span>
   </li>;
 }
