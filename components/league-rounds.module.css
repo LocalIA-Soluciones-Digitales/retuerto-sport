@@ -1,0 +1,17 @@
+.wrap { display: grid; gap: 12px; }
+.picker { display: flex; align-items: center; gap: 8px; }
+.step { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; cursor: pointer; }
+.step:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+.step:disabled { opacity: .35; cursor: default; }
+.select select { height: 38px; padding: 0 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; font: inherit; font-weight: 800; }
+.table td, .table th { vertical-align: middle; }
+.date { color: var(--muted); white-space: nowrap; font-size: 13px; }
+.home { text-align: right; }
+.home .side { justify-content: flex-end; flex-direction: row-reverse; }
+.score { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pending { color: var(--muted); font-size: 12px; }
+.side { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 640px) {
+  .date { display: none; }
+  .side :global(.crest), .side :global(.crest-img) { display: none; }
+}

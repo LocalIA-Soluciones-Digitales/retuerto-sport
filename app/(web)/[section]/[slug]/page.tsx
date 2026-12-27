@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, GitCompareArrows } from 'lucide-react';
 import { FormBadges, Heading, MatchCard, MatchGrid, MatchList, ScorersTable, Standings, StatTiles } from '../../../../components/content';
 import { Bars, Crest, Dorsal, LeaderCards, Roster, teamLeaders } from '../../../../components/players';
+import { LeagueRounds } from '../../../../components/league-rounds';
 import { Favorite } from '../../../../components/preferences';
 import { BadgeList, CalendarButton, GoalsChart, PointsChart, ResultBar, SeasonStrip } from '../../../../components/visual';
 import { badges, timeline } from '../../../../lib/insights';
@@ -148,6 +149,7 @@ export default async function Detail({ params }: Props) {
   const players = data.players.filter(player => player.teamId === team.id)
     .sort((a, b) => (b.starts + b.subIn) - (a.starts + a.subIn) || b.minutes - a.minutes);
   const scorers = data.scorers.filter(scorer => scorer.competitionId === team.competitionId);
+  const leagueResults = (data.results ?? []).filter(result => result.competitionId === team.competitionId);
   const groupTop = scorers.slice(0, 10);
   const caption = [competition?.name, competition?.groupName].filter(Boolean).join(' · ');
   const fvfLink = team.fvf && competition?.fvf
@@ -163,7 +165,7 @@ export default async function Detail({ params }: Props) {
     <div className="page-intro detail-intro"><div><h1>{team.name}</h1><p>{caption || 'Competición por confirmar'}</p></div><div className="detail-actions">{pending.some(match => match.date) && <CalendarButton team={team} />}<Favorite team={team} /></div></div>
 
     <nav className="subnav" aria-label="Secciones del equipo">
-      <a href="#resumen">Resumen</a>{line.length > 0 && <a href="#temporada">Temporada</a>}<a href="#partidos">Partidos</a>{team.playerStats && <a href="#plantilla">Plantilla</a>}<a href="#clasificacion">Clasificación</a>
+      <a href="#resumen">Resumen</a>{line.length > 0 && <a href="#temporada">Temporada</a>}<a href="#partidos">Partidos</a>{team.playerStats && <a href="#plantilla">Plantilla</a>}<a href="#clasificacion">Clasificación</a>{leagueResults.length > 0 && <a href="#jornadas">Jornadas</a>}
     </nav>
 
     <section className="block anchor" id="resumen">
@@ -211,6 +213,7 @@ export default async function Detail({ params }: Props) {
     </section>}
 
     <section className="block anchor" id="clasificacion"><Heading title="Clasificación" /><Standings caption={caption || 'Clasificación'} rows={table?.rows ?? []} /></section>
+    {leagueResults.length > 0 && <section className="block anchor" id="jornadas"><Heading title="Jornadas de la liga" /><LeagueRounds results={leagueResults} caption={caption || 'Liga'} /></section>}
     {team.playerStats && groupTop.length > 0 && <section className="block"><Heading title="Goleadores del grupo" /><ScorersTable scorers={groupTop} caption={caption} /></section>}
 
     {fvfLink && <p className="note"><a className="external" href={fvfLink}>Ficha del equipo en la Federación Vizcaína de Fútbol <ArrowUpRight size={14} /></a></p>}

@@ -62,7 +62,7 @@ async function main() {
     await runSync({ client, config, state, now, log, warnings });
     const after = pendingWork(config, state, now);
     console.log(`Peticiones realizadas: ${client.requests}`);
-    const describe = (p: typeof after) => `${p.groups} grupos, ${p.weeks} semanas, ${p.teams} equipos, ${p.sheets} actas`;
+    const describe = (p: typeof after) => `${p.groups} grupos, ${p.weeks} semanas, ${p.teams} equipos, ${p.sheets} actas, ${p.leagues} semanas de liga`;
     console.log(`Pendiente antes: ${describe(before)} · después: ${describe(after)}`);
     // Carga inicial: si queda trabajo y esta ejecución ha avanzado, GitHub Actions lanza otra enseguida.
     const catchup = after.total > 0 && after.total < before.total && !state.health?.failures;
