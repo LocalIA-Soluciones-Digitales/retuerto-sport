@@ -21,7 +21,8 @@ export function Countdown({ date }: { date: string }) {
   ] as const;
   return <div className="countdown" role="timer" aria-label="Tiempo que falta para el partido">
     {(parts ?? [[null, 'días'], [null, 'horas'], [null, 'min'], [null, 'seg']]).map(([value, label]) => <span key={label}>
-      <b>{value === null ? '--' : String(value).padStart(2, '0')}</b><small>{label}</small>
+      {/* La clave cambia con el número para poder animar cada cambio. */}
+      <b key={value ?? '-'}>{value === null ? '--' : String(value).padStart(2, '0')}</b><small>{label}</small>
     </span>)}
   </div>;
 }
