@@ -11,12 +11,13 @@ const minuteText = (minute: number | null | undefined) => minute === null || min
 const cardLabel = { yellow: 'Tarjeta amarilla', 'second-yellow': 'Doble amarilla', red: 'Tarjeta roja' };
 const goalLabel = { normal: 'Gol', penalty: 'Gol de penalti', own: 'Gol en propia puerta' };
 
-/** Balón de fútbol (lucide no trae uno). */
+/** Balón de fútbol clásico (pentágonos negros sobre blanco); lucide no trae uno. */
 export function Ball({ size = 14 }: { size?: number }) {
-  return <svg className={styles.ball} width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-    <circle cx="12" cy="12" r="10.5" fill="#fff" stroke="currentColor" strokeWidth="1.6" />
-    <path d="M12 7.2l3.6 2.6-1.4 4.2H9.8L8.4 9.8z" fill="currentColor" />
-    <path d="M12 7.2V2.5M15.6 9.8l4.4-1.4M14.2 14l2.8 3.8M9.8 14L7 17.8M8.4 9.8L4 8.4" stroke="currentColor" strokeWidth="1.4" fill="none" />
+  return <svg className={styles.ball} width={size} height={size} viewBox="0 0 32 32" aria-hidden>
+    <circle cx="16" cy="16" r="15" fill="#fff" stroke="#111" strokeWidth="1.6" />
+    <path d="M16 10.2l5.5 4-2.1 6.5h-6.8l-2.1-6.5z" fill="#111" />
+    <path d="M16 10.2V4.4M21.5 14.2l5.6-1.8M19.4 20.7l3.4 4.7M12.6 20.7l-3.4 4.7M10.5 14.2l-5.6-1.8" stroke="#111" strokeWidth="1.5" fill="none" />
+    <path d="M12.3 1.5L16 4.4l3.7-2.9A15 15 0 0 0 12.3 1.5zM27.1 12.4l3.4 1.6a15 15 0 0 0-2.4-6.6zM22.8 25.4l-.3 4.1a15 15 0 0 0 5.1-4.6zM9.2 25.4l-4.8-.5a15 15 0 0 0 5.1 4.6zM4.9 12.4l-1-4.9a15 15 0 0 0-2.4 6.6z" fill="#111" />
   </svg>;
 }
 
@@ -72,9 +73,9 @@ function Marks({ man }: { man: Man }) {
   const sentOff = man.cards.some(card => card.color !== 'yellow');
   return <>
     {goals.length > 0 && <span className={`${styles.mark} ${styles.markGoal}`} title={goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')}>
-      <Ball size={14} />{goals.length > 1 && <small>{goals.length}</small>}
+      <Ball size={18} />{goals.length > 1 && <small>{goals.length}</small>}
     </span>}
-    {own.length > 0 && <span className={`${styles.mark} ${styles.markOwn}`} title={`Gol en propia puerta ${own.map(goal => minuteText(goal.minute)).join(', ')}`}><Ball size={14} /><small>pp</small></span>}
+    {own.length > 0 && <span className={`${styles.mark} ${styles.markOwn}`} title={`Gol en propia puerta ${own.map(goal => minuteText(goal.minute)).join(', ')}`}><Ball size={18} /><small>pp</small></span>}
     {man.cards.length > 0 && <span className={`${styles.mark} ${styles.markCard}`} title={man.cards.map(card => `${cardLabel[card.color]} ${minuteText(card.minute)}`).join(', ')}>
       <CardIcon color={man.cards.some(card => card.color === 'second-yellow') ? 'second-yellow' : sentOff ? 'red' : 'yellow'} />
     </span>}

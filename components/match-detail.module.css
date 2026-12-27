@@ -71,7 +71,7 @@
 
 /* ---------- Campo ---------- */
 .pitchWrap { margin: 0; }
-.pitchWrap figcaption { margin-top: 10px; font-size: 11.5px; color: var(--muted); text-align: center; }
+.pitchWrap figcaption { margin-top: 8px; font-size: 11.5px; color: var(--muted); text-align: center; }
 .pitchHead { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .pitchTeam { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .pitchTeam:last-child { flex-direction: row-reverse; text-align: right; }
@@ -80,7 +80,7 @@
 
 .page .pitch {
   position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;
-  aspect-ratio: 105 / 60; border-radius: 10px !important;
+  aspect-ratio: 105 / 64; border-radius: 10px !important;
   background:
     radial-gradient(ellipse at center, rgb(255 255 255 / .06), transparent 70%),
     repeating-linear-gradient(90deg, #2e8a49 0 7.142%, #297f43 7.142% 14.285%);
@@ -100,13 +100,13 @@
 .halfEmpty p { margin: 0; padding: 8px 14px; border-radius: 8px !important; background: rgb(0 0 0 / .35); color: #fff; font-size: 13px; font-weight: 600; }
 
 .spot { display: flex; justify-content: center; min-width: 0; max-width: 100%; }
-.page .spotLink { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; max-width: 100%; color: #fff; text-decoration: none; }
+.page .spotLink { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; max-width: 100%; color: #fff; text-decoration: none; }
 .page a.spotLink:hover .spotName { background: #fff; color: #161415; }
 .page .shirt {
-  position: relative; display: grid; place-items: center; width: clamp(30px, 3.4vw, 42px); height: clamp(30px, 3.4vw, 42px);
+  position: relative; display: grid; place-items: center; width: clamp(26px, 2.3vw, 32px); height: clamp(26px, 2.3vw, 32px);
   border-radius: 50% !important; border: 2px solid #fff;
-  font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: clamp(14px, 1.5vw, 18px); font-weight: 800; line-height: 1;
-  box-shadow: 0 3px 8px rgb(0 0 0 / .3);
+  font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: clamp(13px, 1.1vw, 15px); font-weight: 800; line-height: 1;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .3);
 }
 .page .shirtClub { background: var(--club, #b4102f); color: #fff; }
 .page .shirtRival { background: #f4f2f3; color: #2b2829; border-color: #2b2829; }
@@ -114,13 +114,14 @@
 .page .shirtRival.keeper { background: #3a8fd6; color: #fff; border-color: #fff; }
 .spotName {
   max-width: 100%; padding: 2px 6px; border-radius: 4px !important; background: rgb(0 0 0 / .5);
-  font-size: clamp(10px, .95vw, 12px); font-weight: 700; line-height: 1.2; text-align: center;
+  font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: background .15s, color .15s;
 }
 
 .mark { display: inline-flex; align-items: center; gap: 1px; font-family: var(--font-sans), sans-serif; font-size: 10px; font-weight: 800; line-height: 1; }
 .shirt .mark { position: absolute; }
-.page .shirt .markGoal, .page .shirt .markOwn { top: -8px; right: -12px; padding: 2px; border-radius: 999px !important; background: #fff; color: #161415; box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+.page .shirt .markGoal, .page .shirt .markOwn { top: -9px; right: -13px; padding: 0; border-radius: 999px !important; background: #fff; color: #161415; box-shadow: 0 0 0 2px #fff, 0 2px 5px rgb(0 0 0 / .45); }
+.page .shirt .markGoal small, .page .shirt .markOwn small { font-size: 10px; }
 .shirt .markGoal small, .shirt .markOwn small { padding: 0 3px 0 1px; }
 .shirt .markOwn { color: #d9262c; }
 .shirt .markCard { top: -5px; left: -7px; }
@@ -128,7 +129,7 @@
 
 /* Móvil: campo vertical, local arriba y visitante abajo. */
 @media (max-width: 760px) {
-  .page .pitch { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 60 / 105; }
+  .page .pitch { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 68 / 86; }
   .linesWide { display: none; } .linesTall { display: block; }
   .page .pitch { background: repeating-linear-gradient(180deg, #2e8a49 0 7.142%, #297f43 7.142% 14.285%); }
   .home { flex-direction: column; } .away { flex-direction: column-reverse; }
@@ -136,7 +137,9 @@
   .half > li { flex: 1; }
   .line { flex-direction: row; justify-content: space-evenly; align-items: center; }
   .spot { flex: 0 1 25%; }
-  .spotName { font-size: 10px; padding: 1px 4px; }
+  .spotName { font-size: 9px; padding: 1px 3px; max-width: 74px; }
+  .page .shirt { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
+  .pitchTeam strong { font-size: 15px; }
 }
 
 /* ---------- Banquillos ---------- */
@@ -227,3 +230,9 @@
 .pager > a.pagerNext { justify-self: end; text-align: right; }
 .pager > a.acta { justify-self: center; color: var(--club, #b4102f); border-color: transparent; background: transparent; }
 .pager > a:hover { border-color: var(--club); color: var(--club); }
+
+/* Escritorio: el campo comparte fila con las estadísticas para que quepa todo de un vistazo. */
+.top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 1100px) { .top { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+.pitchBlock .blockHead { margin-bottom: 10px; }
+.pitchBlock .legend { font-size: 11px; gap: 3px 10px; }
