@@ -4,9 +4,10 @@
   "updatedAt": "2026-12-27T10:13:08.468Z",
   "seasonId": "2026-27",
   "warnings": [
-   "Sincronización parcial (actas): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+   "No se pudo leer la lista de equipos del club; se usa la última conocida.",
+   "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
   ],
-  "failures": 0
+  "failures": 1
  },
  "seasons": [
   {
@@ -15935,5 +15936,6 @@
    ],
    "number": 2
   }
- ]
+ ],
+ "results": []
 }
