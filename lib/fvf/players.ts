@@ -1,4 +1,4 @@
-import type { PlayerAppearance, PlayerStat } from '../models';
+import type { LineupPlayer, MatchLineup, PlayerAppearance, PlayerStat } from '../models';
 import type { MatchSheet, SheetCard, SheetGoal, SheetPlayer, SheetSub } from './parsers';
 import { key, personName, slugify } from './text';
 
@@ -111,4 +111,61 @@ export function aggregatePlayers(teamId: string, sheets: ClubSheet[], matchMinut
     if (stat) stat.number = [...counts].sort((a, b) => b[1] - a[1])[0][0];
   }
   return [...stats.values()].sort((a, b) => b.minutes - a.minutes || b.called - a.called || a.name.localeCompare(b.name));
+}
+
+/** «RODRIGUEZ HERRERA, JULEN» → «Julen Rodriguez»; «LAS HERAS ESPANTOSO, JON» → «Jon Las Heras». */
+export function shortName(raw: string): string {
+  if (!raw.includes(',')) return personName(raw);
+  const [surnames, given] = raw.split(',', 2);
+  const first = personName(given).split(' ')[0];
+  const words = personName(surnames).split(' ');
+  const out: string[] = [];
+  for (const word of words) {
+    out.push(word);
+    // Partículas y artículos van con el apellido siguiente: «de la Fuente», «Las Heras».
+    if (!/^(de|del|la|las|los|y|da|dos|van|von)$/i.test(word)) break;
+  }
+  return [first, out.join(' ')].filter(Boolean).join(' ');
+}
+
+/** Acta de un partido lista para la ficha: quién jugó, cuándo entró o salió y qué hizo. */
+export function lineupFrom(teamId: string, sheet: ClubSheet): MatchLineup {
+  const idByName = new Map<string, string>();
+  const players: LineupPlayer[] = sheet.players.map(player => {
+    const playerId = player.id ?? slugify(player.name);
+    idByName.set(key(player.name), playerId);
+    return {
+      playerId, name: personName(player.name), short: shortName(player.name),
+      ...(player.number !== undefined ? { number: player.number } : {}),
+      starter: player.starter, goals: [], cards: [],
+    };
+  });
+  const byId = new Map(players.map(player => [player.playerId, player]));
+  const find = (name: string) => byId.get(idByName.get(key(name)) ?? '');
+  const subs: MatchLineup['subs'] = [];
+  for (const sub of sheet.subs) {
+    const inPlayer = find(sub.inName);
+    const outPlayer = find(sub.outName);
+    if (!inPlayer || !outPlayer) continue;
+    inPlayer.in = sub.minute;
+    outPlayer.out = sub.minute;
+    subs.push({ minute: sub.minute, inId: inPlayer.playerId, outId: outPlayer.playerId });
+  }
+  for (const card of sheet.cards) {
+    const player = find(card.name);
+    if (!player) continue;
+    player.cards.push({ minute: card.minute, color: card.color });
+    if (card.color !== 'yellow' && player.out === undefined) player.out = card.minute;
+  }
+  for (const goal of sheet.goals) find(goal.name)?.goals.push({ minute: goal.minute, type: goal.type });
+  return { matchId: sheet.actaId, teamId, players, subs };
+}
+
+/** Actas de los equipos con estadísticas, a partir del estado de la sincronización. */
+export function lineupsFrom(teams: { id: string; playerStats: boolean; fvf?: { teamCode: string } }[], sheets: ClubSheet[]): MatchLineup[] {
+  const teamByCode = new Map(teams.filter(team => team.playerStats && team.fvf).map(team => [team.fvf!.teamCode, team.id]));
+  return sheets.flatMap(sheet => {
+    const teamId = teamByCode.get(sheet.teamCode);
+    return teamId ? [lineupFrom(teamId, sheet)] : [];
+  });
 }

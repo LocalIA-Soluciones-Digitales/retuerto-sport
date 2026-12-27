@@ -7,6 +7,7 @@ import { Favorite } from './preferences';
 import { Crest } from './players';
 import { playerUrl } from '../lib/players';
 import { categoryColor } from '../lib/insights';
+import { matchUrl } from '../lib/match-detail';
 
 export const statusNames = { scheduled: 'Programado', postponed: 'Aplazado', finished: 'Finalizado', pending: 'Pendiente' };
 /** «Pendiente» puede ser «sin fecha» o «jugado, sin resultado publicado»: se distingue para no confundir. */
@@ -33,7 +34,7 @@ export function MatchCard({ match, team, showTeam = true }: { match: Match; team
     </div>
     <div className="match-main">
       <div className="side"><Crest name={match.home} club={match.clubSide === 'home'} size={42} /><strong>{match.home}</strong><small>Local</small></div>
-      <div className="score">{match.score ? `${match.score.home} – ${match.score.away}` : 'VS'}</div>
+      <Link href={matchUrl(match)} className="score match-link" aria-label={`Ficha del partido ${match.home} - ${match.away}`}>{match.score ? `${match.score.home} – ${match.score.away}` : 'VS'}</Link>
       <div className="side"><Crest name={match.away} club={match.clubSide === 'away'} size={42} /><strong>{match.away}</strong><small>Visitante</small></div>
     </div>
     <div className="match-footer"><span><CalendarDays size={14} />{matchDate(match)}</span><span><MapPin size={14} />{match.venue}</span></div>
@@ -63,7 +64,7 @@ export function MatchList({ matches, teams }: { matches: Match[]; teams: Team[] 
         <span className="agenda-team" style={team ? { '--cat': categoryColor[team.categoryId] } as React.CSSProperties : undefined}>{team ? <Link href={`/equipos/${team.id}`}><span className="cat-dot" />{team.name}</Link> : null}</span>
         <span className="agenda-match">
           <span className={match.clubSide === 'home' ? 'agenda-side home club-name' : 'agenda-side home'}><span>{match.home}</span><Crest name={match.home} club={match.clubSide === 'home'} size={30} /></span>
-          <b className={match.score ? 'agenda-score' : 'agenda-score agenda-vs'}>{match.score ? `${match.score.home} - ${match.score.away}` : 'vs'}</b>
+          <Link href={matchUrl(match)} className={match.score ? 'agenda-score match-link' : 'agenda-score agenda-vs match-link'} aria-label={`Ficha del partido ${match.home} - ${match.away}`}>{match.score ? `${match.score.home} - ${match.score.away}` : 'vs'}</Link>
           <span className={match.clubSide === 'away' ? 'agenda-side away club-name' : 'agenda-side away'}><Crest name={match.away} club={match.clubSide === 'away'} size={30} /><span>{match.away}</span></span>
         </span>
         <span className="agenda-venue">{match.venue}</span>

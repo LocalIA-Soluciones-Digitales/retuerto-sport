@@ -4,7 +4,7 @@ import {
   parseClubTeams, parseMatchSheet, parseScorers, parseSelect, parseStandings, parseTeamPage, parseWeekMatches,
   type ClubTeam, type FvfOption, type ScorerRow, type StandingRow, type TeamPage, type WeekMatch,
 } from './parsers';
-import { aggregatePlayers, clubSheetFrom, type ClubSheet } from './players';
+import { aggregatePlayers, clubSheetFrom, lineupsFrom, type ClubSheet } from './players';
 import { categories, categorize, categoryById, nameTeams } from './teams';
 import { clean, fvfDate, key, madridIso, personName, teamTitle, titleCase } from './text';
 import { compareTeams } from '../team-order';
@@ -628,5 +628,6 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
     teams: teams.sort(compareTeams(categories)),
     matches: matches.sort((a, b) => (a.date ?? '\uffff').localeCompare(b.date ?? '\uffff')),
     tables, scorers, players, results,
+    lineups: lineupsFrom(teams, Object.values(state.sheets)),
   };
 }

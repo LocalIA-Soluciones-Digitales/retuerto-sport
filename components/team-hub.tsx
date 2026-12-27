@@ -3,6 +3,7 @@ import { CalendarDays, MapPin, Share2 } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
 import type { Match, Standing } from '../lib/models';
 import { formLabel, formShort, goalsOf, resultFor } from '../lib/stats';
+import { matchUrl } from '../lib/match-detail';
 import { Crest } from './players';
 import styles from './team-hub.module.css';
 
@@ -116,7 +117,7 @@ export function MatchRow({ match }: { match: Match }) {
         : <small>Sin fecha</small>}
     </span>
     <span className={styles.rowMain}>
-      <span className={styles.rowTeams}>{side(match.home)}<i aria-hidden>–</i>{side(match.away)}</span>
+      <Link href={matchUrl(match)} className={styles.rowLink}><span className={styles.rowTeams}>{side(match.home)}<i aria-hidden>–</i>{side(match.away)}</span></Link>
       <small>Jornada {match.round} · {match.clubSide === 'home' ? 'En casa' : 'Fuera'}{match.venue ? ` · ${match.venue}` : ''}</small>
     </span>
     {result && match.score

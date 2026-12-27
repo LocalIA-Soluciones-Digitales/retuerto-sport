@@ -169,8 +169,34 @@ export interface SportsData {
   players: PlayerStat[];
   /** Resultados de todos los equipos de cada grupo, jornada a jornada. */
   results?: LeagueResult[];
+  /** Actas del Retuerto partido a partido: alineación, cambios, goles y tarjetas. */
+  lineups?: MatchLineup[];
 }
 
 export interface ClubData extends SportsData { announcements: Announcement[] }
 
 export interface ClubDataProvider { read(): Promise<SportsData> }
+
+/** Un jugador del Retuerto en el acta de un partido. */
+export interface LineupPlayer {
+  playerId: string;
+  name: string;
+  /** Nombre corto para el campo: «Julen Rodríguez». */
+  short: string;
+  number?: number;
+  starter: boolean;
+  /** Minuto en que entró (suplentes) o salió (cambio o expulsión). */
+  in?: number | null;
+  out?: number | null;
+  goals: { minute: number | null; type: 'normal' | 'penalty' | 'own' }[];
+  cards: { minute: number | null; color: 'yellow' | 'second-yellow' | 'red' }[];
+}
+
+/** Alineación, cambios, goles y tarjetas del Retuerto en un partido (solo datos del club). */
+export interface MatchLineup {
+  /** Código de acta (coincide con Match.externalId). */
+  matchId: string;
+  teamId: string;
+  players: LineupPlayer[];
+  subs: { minute: number | null; inId: string; outId: string }[];
+}

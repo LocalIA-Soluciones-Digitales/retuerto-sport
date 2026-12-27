@@ -1,9 +1,11 @@
+import Link from 'next/link';
 import { Flame, Goal, Shield, Swords, TrendingDown, Trophy } from 'lucide-react';
 import type { TimelinePoint } from '../lib/insights';
 import type { Scorer } from '../lib/models';
 import { formLabel, formShort } from '../lib/stats';
 import type { Evolution, SideSummary } from '../lib/team-stats';
 import { Crest } from './players';
+import { matchUrl } from '../lib/match-detail';
 import styles from './team-stats.module.css';
 
 const colors = { W: '#157a43', D: '#9a7a1c', L: '#b4102f' } as const;
@@ -100,7 +102,7 @@ export function ResultStrip({ line }: { line: TimelinePoint[] }) {
     title={`J${point.match.round} · ${formLabel[point.result]} ${point.own}-${point.rival} ${point.match.clubSide === 'home' ? 'contra' : 'en'} ${point.rivalName}`}>
     <span className={styles.stripRound}>J{point.match.round}</span>
     <Crest name={point.rivalName} size={26} />
-    <b>{point.match.score!.home}-{point.match.score!.away}</b>
+    <Link href={matchUrl(point.match)} className={styles.stripLink}><b>{point.match.score!.home}-{point.match.score!.away}</b></Link>
     <span className={styles.stripMeta}>{point.match.clubSide === 'home' ? 'Casa' : 'Fuera'} · {formShort[point.result]}</span>
   </li>)}</ol>;
 }
