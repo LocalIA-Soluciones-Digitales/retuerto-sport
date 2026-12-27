@@ -308,3 +308,16 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
 .card.next { box-shadow: 0 40px 70px -30px rgb(0 0 0 / .8); }
 .next > .cardLabel, .next > .muted { padding: 18px var(--gutter) 0; }
 .next > .muted:last-child { padding-bottom: 20px; }
+
+/* ---------- Ordenador: hero más bajo y tarjetas a caballo entre el hero y la página ---------- */
+@media (min-width: 1000px) {
+  .band { overflow: visible; }
+  .bandFx { overflow: hidden; }
+  .bandInner { min-height: 0; padding-top: 52px; padding-bottom: 40px; gap: 48px; }
+  .bandCopy { gap: 16px; }
+  .title { font-size: clamp(84px, 7vw, 118px); }
+  .next { margin-bottom: 0; }
+  .stories { padding-bottom: 0; margin-bottom: -150px; }
+  .story, .featured .story { height: 290px; box-shadow: 0 34px 50px -30px rgb(17 14 16 / .65); }
+  .body { padding-top: 196px; }
+}
