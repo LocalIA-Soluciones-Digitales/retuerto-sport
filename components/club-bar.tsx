@@ -1,4 +1,6 @@
-import { ArrowUpRight, Facebook, Instagram, MapPin, Phone, Twitter } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, ChevronRight, Facebook, Instagram, MapPin, Phone, Twitter } from 'lucide-react';
+import { Crest } from './players';
 import data from '../content/patrocinadores.json';
 import styles from './club-bar.module.css';
 
@@ -8,15 +10,33 @@ export const socials = [
   { name: 'X', url: 'https://x.com/SDRetuertoSport', Icon: Twitter },
 ];
 
-/** Franja fina sobre la cabecera: campo, teléfono y redes (solo en pantallas anchas). */
-export function TopBar() {
+/** Próximo partido del primer equipo para la franja superior. */
+export interface TopBarMatch { href: string; home: string; away: string; clubSide: 'home' | 'away'; when: string; competition?: string }
+
+/** Franja fina sobre la cabecera, como en los clubes profesionales: próximo partido, accesos y redes. */
+export function TopBar({ next }: { next?: TopBarMatch }) {
   return <div className={styles.topbar}>
     <div className={styles.topInner}>
-      <span><MapPin size={14} aria-hidden /> Campo de Ibarreta · Jose Vara Kalea, 2 · Barakaldo</span>
-      <span className={styles.hours}>Atención de lunes a viernes, 18:00 – 20:00</span>
-      <a href="tel:+34665710582"><Phone size={14} aria-hidden /> 665 71 05 82</a>
+      {next
+        ? <Link href={next.href} className={styles.ticker}>
+          <span className={styles.tickerLabel}>Próximo partido</span>
+          <span className={styles.tickerMatch}>
+            <Crest name={next.home} club={next.clubSide === 'home'} size={18} /><b>{next.home}</b>
+            <i>vs</i>
+            <b>{next.away}</b><Crest name={next.away} club={next.clubSide === 'away'} size={18} />
+          </span>
+          <span className={styles.tickerWhen}>{next.when}{next.competition ? ` · ${next.competition}` : ''}</span>
+          <ChevronRight size={14} aria-hidden className={styles.tickerArrow} />
+        </Link>
+        : <span className={styles.place}><MapPin size={13} aria-hidden /> Campo de Ibarreta · Barakaldo</span>}
+      <nav className={styles.quick} aria-label="Accesos rápidos">
+        <Link href="/servicios/socios">Hazte socio</Link>
+        <Link href="/familias">Familias</Link>
+        <Link href="/club#contacto">Contacto</Link>
+        <a href="tel:+34665710582" className={styles.phone}><Phone size={13} aria-hidden /> 665 71 05 82</a>
+      </nav>
       <span className={styles.socials}>{socials.map(({ name, url, Icon }) =>
-        <a key={name} href={url} aria-label={name} title={name}><Icon size={15} aria-hidden /></a>)}</span>
+        <a key={name} href={url} aria-label={name} title={name} target="_blank" rel="noopener noreferrer"><Icon size={14} aria-hidden /></a>)}</span>
     </div>
   </div>;
 }

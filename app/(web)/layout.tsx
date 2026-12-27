@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { CloudOff, FlaskConical } from 'lucide-react';
 import { AccessKey, Brand, Nav, type TeamGroup } from '../../components/nav';
-import { Sponsors, TopBar } from '../../components/club-bar';
+import { Sponsors, TopBar, type TopBarMatch } from '../../components/club-bar';
+import { matchUrl } from '../../lib/match-detail';
 import { InstallBanner } from '../../components/install';
 import { crest, iconPath } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
@@ -40,6 +41,21 @@ function teamGroups(data: ClubData): TeamGroup[] {
   }).filter(group => group.teams.length);
 }
 
+/** Próximo partido del primer equipo (o del primer equipo con partido) para la franja superior. */
+function topBarMatch(data: ClubData): TopBarMatch | undefined {
+  const now = Date.now();
+  const upcoming = data.matches
+    .filter(match => match.date && !match.score && match.status !== 'postponed' && new Date(match.date).getTime() > now - 2 * 3_600_000)
+    .sort((a, b) => a.date!.localeCompare(b.date!));
+  const first = data.teams[0];
+  const match = (first && upcoming.find(item => item.teamId === first.id)) ?? upcoming[0];
+  if (!match) return undefined;
+  const competition = data.competitions.find(item => item.id === match.competitionId);
+  const day = dateLabel(match.date!, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+  const when = match.timeTbd ? `${day} · hora por confirmar` : `${day} · ${dateLabel(match.date!, { hour: '2-digit', minute: '2-digit' })}`;
+  return { href: matchUrl(match), home: match.home, away: match.away, clubSide: match.clubSide, when, competition: competition ? `${competition.name} · J${match.round}` : `J${match.round}` };
+}
+
 /** Web pública y portal de familias: cabecera, navegación y pie del club. */
 export default async function WebLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const data = await getClubData();
@@ -47,7 +63,7 @@ export default async function WebLayout({ children }: Readonly<{ children: React
   const stale = staleHours(sync);
   return <>
     <a className="skip" href="#contenido">Saltar al contenido</a>
-    <TopBar />
+    <TopBar next={topBarMatch(data)} />
     <header className="header"><div className="shell header-inner"><Brand crest={crest?.src ?? null} /><Nav teams={teamGroups(data)} crest={crest?.src ?? null} /><AccessKey /></div></header>
     <main className="shell main" id="contenido">
       {sync.source === 'demo' && <aside className="demo"><FlaskConical size={15} aria-hidden /><span><strong>Modo demostración.</strong> Los datos deportivos son ficticios hasta la primera sincronización con la federación (<code>npm run sync</code>).</span></aside>}
