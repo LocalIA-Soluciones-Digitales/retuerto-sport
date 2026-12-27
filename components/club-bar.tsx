@@ -40,8 +40,9 @@ export function Sponsors() {
       <ul className={styles.logos}>{sponsors.map(sponsor => {
         // eslint-disable-next-line @next/next/no-img-element -- logos de terceros con tamaños variados
         const logo = <img src={sponsor.logo} alt={sponsor.name} loading="lazy" decoding="async" />;
-        return <li key={sponsor.name}>{sponsor.url ? <a href={sponsor.url} title={sponsor.name}>{logo}</a> : logo}</li>;
+        return <li key={sponsor.name}>{sponsor.url ? <a href={sponsor.url} title={sponsor.name} target="_blank" rel="noopener">{logo}</a> : logo}</li>;
       })}</ul>
+      <a className={styles.more} href="mailto:retuertosport@hotmail.com?subject=Patrocinio%20SD%20Retuerto%20Sport">Patrocina al club <ArrowUpRight size={14} aria-hidden /></a>
     </div>
   </section>;
 }

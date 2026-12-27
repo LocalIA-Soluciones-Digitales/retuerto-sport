@@ -2,12 +2,14 @@
   "_ayuda": "Patrocinadores y colaboradores del club. Añade uno por empresa: name (nombre), url (su web, opcional), logo (ruta en public/patrocinadores, p. ej. /patrocinadores/empresa.png) y group: 'patrocinador' o 'colaborador'. Mientras la lista esté vacía, la web muestra una invitación a patrocinar.",
   "sponsors": [
     {
-      "name": "Loizaga",
-      "logo": "/patrocinadores/loizaga.png",
+      "name": "Loizaga Construcciones",
+      "url": "https://www.loizagaconstrucciones.com",
+      "logo": "/patrocinadores/loizaga.svg",
       "group": "patrocinador"
     },
     {
       "name": "Pollito · Cervecería tradicional",
+      "url": "https://www.pollito.info",
       "logo": "/patrocinadores/pollito.png",
       "group": "patrocinador"
     }
