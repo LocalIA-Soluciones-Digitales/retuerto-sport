@@ -4,9 +4,10 @@
   "updatedAt": "2026-12-27T01:48:47.673Z",
   "seasonId": "2026-27",
   "warnings": [
-   "Sincronización parcial (semanas anteriores): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+   "No se pudo leer la lista de equipos del club; se usa la última conocida.",
+   "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
   ],
-  "failures": 0
+  "failures": 1
  },
  "seasons": [
   {
@@ -170,25 +171,25 @@
    }
   },
   {
-   "id": "25133647",
+   "id": "25097876",
    "name": "Infantil Liga A",
    "groupName": "Grupo 8",
    "categoryId": "infantil",
    "seasonId": "2026-27",
    "fvf": {
     "competitionCode": "24968343",
-    "groupCode": "25133647"
+    "groupCode": "25097876"
    }
   },
   {
-   "id": "25097876",
+   "id": "25133647",
    "name": "Infantil Liga A",
    "groupName": "Grupo 6",
    "categoryId": "infantil",
    "seasonId": "2026-27",
    "fvf": {
     "competitionCode": "24968343",
-    "groupCode": "25097876"
+    "groupCode": "25133647"
    }
   },
   {
@@ -214,25 +215,25 @@
    }
   },
   {
-   "id": "25215072",
+   "id": "25215075",
    "name": "Benjamin Liga A",
    "groupName": "Grupo 8",
    "categoryId": "benjamin",
    "seasonId": "2026-27",
    "fvf": {
     "competitionCode": "24968775",
-    "groupCode": "25215072"
+    "groupCode": "25215075"
    }
   },
   {
-   "id": "25215075",
+   "id": "25215072",
    "name": "Benjamin Liga A",
    "groupName": "Grupo 5",
    "categoryId": "benjamin",
    "seasonId": "2026-27",
    "fvf": {
     "competitionCode": "24968775",
-    "groupCode": "25215075"
+    "groupCode": "25215072"
    }
   },
   {
@@ -276,7 +277,7 @@
    "fvfName": "RETUERTO \"A\"",
    "categoryId": "juvenil",
    "competitionId": "24153119",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13690"
    }
@@ -287,7 +288,7 @@
    "fvfName": "RETUERTO \"B\"",
    "categoryId": "juvenil",
    "competitionId": "24153433",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13699"
    }
@@ -298,7 +299,7 @@
    "fvfName": "RETUERTO \"A\"",
    "categoryId": "cadete",
    "competitionId": "24187141",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13687"
    }
@@ -309,7 +310,7 @@
    "fvfName": "RETUERTO \"B\"",
    "categoryId": "cadete",
    "competitionId": "24187373",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13696"
    }
@@ -320,7 +321,7 @@
    "fvfName": "RETUERTO \"C\"",
    "categoryId": "cadete",
    "competitionId": "24188571",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13683"
    }
@@ -330,8 +331,8 @@
    "name": "Infantil 2013 B",
    "fvfName": "SD RETUERTO SPORT 2013 B",
    "categoryId": "infantil",
-   "competitionId": "25097876",
-   "playerStats": false,
+   "competitionId": "25133647",
+   "playerStats": true,
    "fvf": {
     "teamCode": "25072044"
    }
@@ -341,8 +342,8 @@
    "name": "Infantil 2014 B",
    "fvfName": "SD RETUERTO SPORT 2014 B",
    "categoryId": "infantil",
-   "competitionId": "25133647",
-   "playerStats": false,
+   "competitionId": "25097876",
+   "playerStats": true,
    "fvf": {
     "teamCode": "25072043"
    }
@@ -353,7 +354,7 @@
    "fvfName": "RETUERTO",
    "categoryId": "infantil",
    "competitionId": "24947243",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13689"
    }
@@ -364,7 +365,7 @@
    "fvfName": "RETUERTO",
    "categoryId": "infantil",
    "competitionId": "24948164",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "13692"
    }
@@ -375,7 +376,7 @@
    "fvfName": "SD RETUERTO SPORT 2015 A",
    "categoryId": "alevin",
    "competitionId": "25044021",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "24986412"
    }
@@ -386,7 +387,7 @@
    "fvfName": "SD RETUERTO SPORT 2015 B",
    "categoryId": "alevin",
    "competitionId": "25195768",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25175489"
    }
@@ -397,7 +398,7 @@
    "fvfName": "SD RETUERTO SPORT 2016 A",
    "categoryId": "alevin",
    "competitionId": "25099367",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25039088"
    }
@@ -408,7 +409,7 @@
    "fvfName": "SD RETUERTO SPORT 2016 B",
    "categoryId": "alevin",
    "competitionId": "25193094",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25186608"
    }
@@ -418,8 +419,8 @@
    "name": "Benjamín 2017 A",
    "fvfName": "SD RETUERTO SPORT 2017 A",
    "categoryId": "benjamin",
-   "competitionId": "25215075",
-   "playerStats": false,
+   "competitionId": "25215072",
+   "playerStats": true,
    "fvf": {
     "teamCode": "25195719"
    }
@@ -430,7 +431,7 @@
    "fvfName": "SD RETUERTO SPORT 2017 B",
    "categoryId": "benjamin",
    "competitionId": "25215111",
-   "playerStats": false,
+   "playerStats": true,
    "fvf": {
     "teamCode": "25199165"
    }
@@ -440,8 +441,8 @@
    "name": "Benjamín 2018",
    "fvfName": "SD RETUERTO SPORT 2018",
    "categoryId": "benjamin",
-   "competitionId": "25215072",
-   "playerStats": false,
+   "competitionId": "25215075",
+   "playerStats": true,
    "fvf": {
     "teamCode": "25195704"
    }
@@ -2958,7 +2959,7 @@
   {
    "id": "10106813",
    "teamId": "benjamin-2017-a",
-   "competitionId": "25215075",
+   "competitionId": "25215072",
    "round": 6,
    "date": "2026-12-19T10:15:00+01:00",
    "home": "C. Portugalete 2017 Beltza",
@@ -2998,7 +2999,7 @@
   {
    "id": "10106965",
    "teamId": "benjamin-2018",
-   "competitionId": "25215072",
+   "competitionId": "25215075",
    "round": 6,
    "date": "2026-12-19T11:30:00+01:00",
    "home": "Sestao River Club 2018 Beltza",
@@ -3118,7 +3119,7 @@
   {
    "id": "10096879",
    "teamId": "infantil-2014-b",
-   "competitionId": "25133647",
+   "competitionId": "25097876",
    "round": 8,
    "date": "2026-12-20T09:00:00+01:00",
    "home": "Gurutzeta Inf. 2014",
@@ -3138,7 +3139,7 @@
   {
    "id": "10094862",
    "teamId": "infantil-2013-b",
-   "competitionId": "25097876",
+   "competitionId": "25133647",
    "round": 8,
    "date": "2026-12-20T10:45:00+01:00",
    "home": "Gurutzeta Inf. 2013",
@@ -3377,7 +3378,7 @@
   {
    "id": "10096884",
    "teamId": "infantil-2014-b",
-   "competitionId": "25133647",
+   "competitionId": "25097876",
    "round": 9,
    "date": "2027-01-09T12:00:00+01:00",
    "timeTbd": true,
@@ -3394,7 +3395,7 @@
   {
    "id": "10094867",
    "teamId": "infantil-2013-b",
-   "competitionId": "25097876",
+   "competitionId": "25133647",
    "round": 9,
    "date": "2027-01-09T12:00:00+01:00",
    "timeTbd": true,
@@ -10080,6 +10081,366 @@
    "club": "Retuerto",
    "teamId": "primer-equipo",
    "played": 9,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Gonzalo Chouza Lebrato",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 10,
+   "goals": 9,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Alain Montero Bordallo",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 12,
+   "goals": 6,
+   "penalties": 1
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Daniel Coello Vargas",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 12,
+   "goals": 5,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Liher Souto Uriarte",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 13,
+   "goals": 5,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Jon Pereda Cano",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 12,
+   "goals": 4,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Gaizka Royano Urkiaga",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 8,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Ibon Cortes Barreiro",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 12,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Markel Lombardero Espeso",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 14,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Karel Landry Fotso Bekono",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 13,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24153119",
+   "name": "Ander Miranda Garcia",
+   "club": "Retuerto A",
+   "teamId": "juvenil-a",
+   "played": 14,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Youssef Bijou",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 11,
+   "goals": 8,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Ibai Flores Gomez",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 10,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Markel Saez Garcia",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 11,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Julen Cuesta Benito",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 6,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Telmo Buque Abelairas",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 7,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Mario Roman Cruz",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 8,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Iker Fonseca Santos",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 10,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Txomin Platero Bejarano",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 10,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Izan Fernandez Peña",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 12,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24188571",
+   "name": "Mikel San Segundo Peña",
+   "club": "Retuerto C",
+   "teamId": "cadete-c",
+   "played": 12,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Aimar Ellauri Calderon",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 5,
+   "goals": 7,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Unax Martinez Becerra",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 7,
+   "goals": 3,
+   "penalties": 1
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Gaizka Hernández Ordóñez",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 6,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Danel Uribe Escribano",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 6,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Oier Ikazuriaga Serrano",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 2,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Erik Fraile Sanz",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 5,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Izei Zarzuelo Herrero",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 6,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Ibai Garcia Santillan",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 6,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24947243",
+   "name": "Unax Alberto Cancho",
+   "club": "Retuerto",
+   "teamId": "infantil-honor",
+   "played": 7,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Julen Zarate Villafruela",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 7,
+   "goals": 13,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Ander Martinez Bilbao",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 6,
+   "goals": 7,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Oier Andres Urtiaga",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 6,
+   "goals": 5,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Iñigo Causo Viota",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 6,
+   "goals": 4,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Aritz Urquijo Eguia",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 5,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Jaret Conejo Sanchez",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 5,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Enai Baz Sánchez",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 6,
+   "goals": 2,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Victor Florian Anton",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 4,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Gaizka Cea Castresana",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 4,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Asier Barros Couto",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 6,
+   "goals": 1,
+   "penalties": 0
+  },
+  {
+   "competitionId": "24948164",
+   "name": "Hugo Pascual Ospina",
+   "club": "Retuerto",
+   "teamId": "infantil-txiki",
+   "played": 6,
    "goals": 1,
    "penalties": 0
   }
