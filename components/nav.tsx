@@ -3,13 +3,16 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { CalendarDays, ChevronDown, HandHeart, House, KeyRound, Landmark, Menu, Shirt, type LucideIcon } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronDown, HandHeart, House, KeyRound, Landmark, Menu, Shirt, type LucideIcon } from 'lucide-react';
 import { SERVICIOS } from '../lib/servicios';
 import { ClubMark } from './club-mark';
 import styles from './nav.module.css';
 
 /** Equipos agrupados por categoría para el desplegable (los prepara el layout con los datos de la federación). */
-export interface TeamGroup { category: string; color: string; teams: { id: string; name: string; sub: string }[] }
+export interface TeamGroup {
+  id: string; category: string; color: string; age: string; born: string;
+  teams: { id: string; name: string; sub: string; position?: number; points?: number }[];
+}
 
 interface Item { href: string; label: string; sub?: string }
 
@@ -95,7 +98,49 @@ function Items({ items, isActive }: { items: Item[]; isActive: (href: string) =>
   </li>)}</ul>;
 }
 
-export function Nav({ teams }: { teams: TeamGroup[] }) {
+/** Megamenú de equipos: el primer equipo destacado y la cantera en escalera, de mayor a menor edad. */
+function TeamsMenu({ groups, crest, pathname }: { groups: TeamGroup[]; crest: string | null; pathname: string }) {
+  const first = groups[0]?.teams[0];
+  const total = groups.reduce((sum, group) => sum + group.teams.length, 0);
+  return <div className={styles.mega}>
+    <div className={styles.megaHead}>
+      <div><p className={styles.panelTitle}>Equipos · temporada en curso</p><p className={styles.megaTitle}>Del primer equipo a los benjamines</p></div>
+      <Link href="/equipos" className={styles.megaAll}>Todos los equipos <span>{total}</span><ArrowRight size={15} aria-hidden /></Link>
+    </div>
+    <div className={styles.megaBody}>
+      {first && <Link href={`/equipos/${first.id}`} className={styles.feature} aria-current={pathname === `/equipos/${first.id}` ? 'page' : undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- escudo del club */}
+        {crest && <img src={crest} alt="" aria-hidden className={styles.featureWatermark} />}
+        <span className={styles.featureKicker}>El más mayor</span>
+        {/* eslint-disable-next-line @next/next/no-img-element -- escudo del club */}
+        {crest && <img src={crest} alt="" aria-hidden width={58} height={58} className={styles.featureCrest} />}
+        <strong className={styles.featureName}>{first.name}</strong>
+        <span className={styles.featureSub}>{first.sub}</span>
+        {first.position && <span className={styles.featureStats}><b>{first.position}º</b> puesto<i aria-hidden />{first.points !== undefined && <><b>{first.points}</b> puntos</>}</span>}
+        <span className={styles.featureCta}>Ver equipo <ArrowRight size={15} aria-hidden /></span>
+      </Link>}
+      <div className={styles.ladderWrap}>
+        <p className={styles.axis} aria-hidden><span>Mayor</span><i /><span>Menor</span></p>
+        <ol className={styles.ladder}>{groups.map((group, index) => <li key={group.id} className={styles.step} style={{ '--cat': group.color } as React.CSSProperties}>
+          <div className={styles.stepHead}>
+            <span className={styles.stepNum}>{String(index + 1).padStart(2, '0')}</span>
+            <span className={styles.stepAge}>{group.age}</span>
+          </div>
+          <p className={styles.stepName}>{group.category}</p>
+          <p className={styles.stepBorn}>{group.born}</p>
+          <ul className={styles.stepTeams}>{group.teams.map(team => <li key={team.id}>
+            <Link href={`/equipos/${team.id}`} aria-current={pathname === `/equipos/${team.id}` ? 'page' : undefined} title={team.sub}>
+              <span className={styles.stepTeam}>{team.name}</span>
+              {team.position ? <span className={styles.stepPos} title={`${team.position}º en su liga`}>{team.position}º</span> : null}
+            </Link>
+          </li>)}</ul>
+        </li>)}</ol>
+      </div>
+    </div>
+  </div>;
+}
+
+export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null }) {
   const pathname = usePathname();
   const more = useRef<HTMLDetailsElement>(null);
   const isActive = (href: string) => {
@@ -136,18 +181,7 @@ export function Nav({ teams }: { teams: TeamGroup[] }) {
       </li>
       <li>
         <Dropdown label="Equipos" short="Equipos" Icon={Shirt} href="/equipos" active={isActive('/equipos')} wide>
-          <div className={styles.panelHead}>
-            <p className={styles.panelTitle}>Equipos por categoría</p>
-            <Link href="/equipos" className={styles.panelAll}>Todos los equipos</Link>
-          </div>
-          <div className={styles.columns}>{teams.map(group => <div key={group.category} className={styles.column} style={{ '--cat': group.color } as React.CSSProperties}>
-            <p className={styles.columnTitle}>{group.category}</p>
-            <ul className={styles.items}>{group.teams.map(team => <li key={team.id}>
-              <Link href={`/equipos/${team.id}`} aria-current={pathname === `/equipos/${team.id}` ? 'page' : undefined}>
-                <span className={styles.itemLabel}>{team.name}</span><span className={styles.itemSub}>{team.sub}</span>
-              </Link>
-            </li>)}</ul>
-          </div>)}</div>
+          <TeamsMenu groups={teams} crest={crest} pathname={pathname} />
         </Dropdown>
       </li>
       <li className={styles.desktopOnly}>

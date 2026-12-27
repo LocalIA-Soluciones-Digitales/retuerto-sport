@@ -10,16 +10,34 @@ import { staleHours } from '../../lib/freshness';
 import { categoryColor } from '../../lib/insights';
 import type { ClubData } from '../../lib/models';
 
-/** Equipos por categoría (del primer equipo a los benjamines) con su competición, para el menú. */
+/** Edad de cada categoría (fútbol federado): límite de edad y años de nacimiento respecto al inicio de la temporada. */
+const AGES: Partial<Record<string, { label: string; from?: number; to?: number }>> = {
+  senior: { label: 'Absoluta' },
+  juvenil: { label: 'Sub-19', from: 18, to: 16 },
+  cadete: { label: 'Sub-16', from: 15, to: 14 },
+  infantil: { label: 'Sub-14', from: 13, to: 12 },
+  alevin: { label: 'Sub-12', from: 11, to: 10 },
+  benjamin: { label: 'Sub-10', from: 9, to: 8 },
+};
+
+/** Equipos por categoría (del primer equipo a los benjamines) con su competición y su puesto, para el menú. */
 function teamGroups(data: ClubData): TeamGroup[] {
-  return [...data.categories].sort((a, b) => a.order - b.order).map(category => ({
-    category: category.name,
-    color: categoryColor[category.id],
-    teams: data.teams.filter(team => team.categoryId === category.id).map(team => {
-      const competition = data.competitions.find(item => item.id === team.competitionId);
-      return { id: team.id, name: team.name, sub: competition ? [competition.name, competition.groupName].filter(Boolean).join(' · ') : '' };
-    }),
-  })).filter(group => group.teams.length);
+  const startYear = Number(data.seasons[0]?.name.slice(0, 4)) || new Date().getFullYear();
+  return [...data.categories].sort((a, b) => a.order - b.order).map(category => {
+    const age = AGES[category.id];
+    return {
+      id: category.id,
+      category: category.name,
+      color: categoryColor[category.id],
+      age: age?.label ?? '',
+      born: age?.from ? `Nacidos ${startYear - age.from}–${startYear - age.to!}` : 'Mayores de 18',
+      teams: data.teams.filter(team => team.categoryId === category.id).map(team => {
+        const competition = data.competitions.find(item => item.id === team.competitionId);
+        const row = data.tables.find(table => table.competitionId === team.competitionId)?.rows.find(item => item.teamId === team.id);
+        return { id: team.id, name: team.name, sub: competition ? [competition.name, competition.groupName].filter(Boolean).join(' · ') : '', position: row?.position, points: row?.points };
+      }),
+    };
+  }).filter(group => group.teams.length);
 }
 
 /** Web pública y portal de familias: cabecera, navegación y pie del club. */
@@ -30,7 +48,7 @@ export default async function WebLayout({ children }: Readonly<{ children: React
   return <>
     <a className="skip" href="#contenido">Saltar al contenido</a>
     <TopBar />
-    <header className="header"><div className="shell header-inner"><Brand crest={crest?.src ?? null} /><Nav teams={teamGroups(data)} /><AccessKey /></div></header>
+    <header className="header"><div className="shell header-inner"><Brand crest={crest?.src ?? null} /><Nav teams={teamGroups(data)} crest={crest?.src ?? null} /><AccessKey /></div></header>
     <main className="shell main" id="contenido">
       {sync.source === 'demo' && <aside className="demo"><FlaskConical size={15} aria-hidden /><span><strong>Modo demostración.</strong> Los datos deportivos son ficticios hasta la primera sincronización con la federación (<code>npm run sync</code>).</span></aside>}
       {stale !== null && <aside className="demo"><CloudOff size={15} aria-hidden /><span><strong>Datos sin actualizar.</strong> La última actualización desde la federación fue el {dateLabel(sync.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}. Los resultados más recientes pueden faltar; se actualizará solo en cuanto vuelva a funcionar.</span></aside>}
