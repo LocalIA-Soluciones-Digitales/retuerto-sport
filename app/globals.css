@@ -1212,3 +1212,7 @@ html.scrolled .header { box-shadow: 0 10px 30px -18px rgb(58 5 18 / .8); }
 
 /* Pie */
 .footer { background: var(--club-ink) !important; }
+
+/* Botón de calendario sobre cabeceras granates: el enlace heredaba texto blanco sobre fondo blanco */
+.page-intro .cal-button { background: transparent; border: 1px solid rgb(255 255 255 / .55); color: #fff !important; }
+.page-intro .cal-button:hover { background: #fff; color: var(--club-ink) !important; border-color: #fff; }

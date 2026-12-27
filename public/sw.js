@@ -1,9 +1,9 @@
 // Service worker: la app funciona sin conexión con lo último que se vio.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const PAGES = `retuerto-pages-${VERSION}`;
 const ASSETS = `retuerto-assets-${VERSION}`;
 const OFFLINE = '/offline.html';
-const PRECACHE = [OFFLINE, '/', '/partidos', '/equipos', '/clasificaciones'];
+const PRECACHE = [OFFLINE, '/', '/partidos', '/equipos'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(PAGES).then(cache => Promise.allSettled(PRECACHE.map(url => cache.add(url)))).then(() => self.skipWaiting()));
