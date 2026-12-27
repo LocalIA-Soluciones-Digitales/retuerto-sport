@@ -12237,6 +12237,868 @@
   ]
  },
  "sheets": {
+  "10086906": {
+   "actaId": "10086906",
+   "teamCode": "24986412",
+   "players": [
+    {
+     "number": 1,
+     "name": "BOLANCOS ETXABE, MARKEL",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "VILLAMONTE MENOR, URTZI",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "MORENO PEUN, IZAN",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "SÁNCHEZ DE MARCOS, AIUR",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "RODRÍGUEZ URELAI, OIHAN",
+     "starter": true
+    },
+    {
+     "number": 9,
+     "name": "HUERTA DEL BLANCO, ERIK",
+     "starter": true
+    },
+    {
+     "number": 16,
+     "name": "FERRERO MUÑOZ, IELTXU",
+     "starter": true
+    },
+    {
+     "number": 13,
+     "name": "GONZÁLEZ UGARTE, ARATZ",
+     "starter": false
+    },
+    {
+     "number": 4,
+     "name": "LINARES IZAGUIRRE, AMETS",
+     "starter": false
+    },
+    {
+     "number": 8,
+     "name": "CASADO GÓMEZ, ANDER",
+     "starter": false
+    },
+    {
+     "number": 10,
+     "name": "EKAURI CALDERÓN, AMARA",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "FONSECA SANTOS, ANDER",
+     "starter": false
+    },
+    {
+     "number": 12,
+     "name": "NIETO VALLE, LUCA",
+     "starter": false
+    },
+    {
+     "number": 14,
+     "name": "RIOBELLO CASTUERA, IBAI",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": false
+     },
+     {
+      "number": 5,
+      "starter": false
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 2,
+      "type": "normal"
+     },
+     {
+      "minute": 11,
+      "type": "normal"
+     },
+     {
+      "minute": 19,
+      "type": "normal"
+     },
+     {
+      "minute": 21,
+      "type": "normal"
+     },
+     {
+      "minute": 22,
+      "type": "normal"
+     },
+     {
+      "minute": 26,
+      "type": "normal"
+     },
+     {
+      "minute": 29,
+      "type": "normal"
+     },
+     {
+      "minute": 37,
+      "type": "normal"
+     },
+     {
+      "minute": 57,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086913": {
+   "actaId": "10086913",
+   "teamCode": "24986412",
+   "players": [
+    {
+     "number": 13,
+     "name": "GONZÁLEZ UGARTE, ARATZ",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "MORENO PEUN, IZAN",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "RODRÍGUEZ URELAI, OIHAN",
+     "starter": true
+    },
+    {
+     "number": 9,
+     "name": "HUERTA DEL BLANCO, ERIK",
+     "starter": true
+    },
+    {
+     "number": 10,
+     "name": "EKAURI CALDERÓN, AMARA",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "NIETO VALLE, LUCA",
+     "starter": true
+    },
+    {
+     "number": 16,
+     "name": "FERRERO MUÑOZ, IELTXU",
+     "starter": true
+    },
+    {
+     "number": 1,
+     "name": "BOLANCOS ETXABE, MARKEL",
+     "starter": false
+    },
+    {
+     "number": 2,
+     "name": "VILLAMONTE MENOR, URTZI",
+     "starter": false
+    },
+    {
+     "number": 4,
+     "name": "LINARES IZAGUIRRE, AMETS",
+     "starter": false
+    },
+    {
+     "number": 6,
+     "name": "SÁNCHEZ DE MARCOS, AIUR",
+     "starter": false
+    },
+    {
+     "number": 8,
+     "name": "CASADO GÓMEZ, ANDER",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "FONSECA SANTOS, ANDER",
+     "starter": false
+    },
+    {
+     "number": 14,
+     "name": "RIOBELLO CASTUERA, IBAI",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 25,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 21,
+      "starter": true
+     },
+     {
+      "number": 23,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     },
+     {
+      "number": 22,
+      "starter": false
+     },
+     {
+      "number": 26,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 2,
+      "type": "normal"
+     },
+     {
+      "minute": 3,
+      "type": "normal"
+     },
+     {
+      "minute": 26,
+      "type": "normal"
+     },
+     {
+      "minute": 29,
+      "type": "normal"
+     },
+     {
+      "minute": 33,
+      "type": "normal"
+     },
+     {
+      "minute": 36,
+      "type": "normal"
+     },
+     {
+      "minute": 47,
+      "type": "normal"
+     },
+     {
+      "minute": 52,
+      "type": "normal"
+     },
+     {
+      "minute": 58,
+      "type": "normal"
+     },
+     {
+      "minute": 60,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086919": {
+   "actaId": "10086919",
+   "teamCode": "24986412",
+   "players": [
+    {
+     "number": 1,
+     "name": "BOLAÑOS ETXABE, MARKEL",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "VILLAMONTE MENOR, URTZI",
+     "starter": true
+    },
+    {
+     "number": 4,
+     "name": "LINARES IZAGUIRRE, AMETS",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "MORENO PEON, IZAN",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "SANCHEZ DE MARCOS, AIUR",
+     "starter": true
+    },
+    {
+     "number": 10,
+     "name": "ELLAURI CALDERÓN , AMARA",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "NIETO VALLE, LUCA",
+     "starter": true
+    },
+    {
+     "number": 3,
+     "name": "MORAN MARTINEZ, JULEN",
+     "starter": false
+    },
+    {
+     "number": 7,
+     "name": "RODRÍGUEZ URZELAI, OIHAN",
+     "starter": false
+    },
+    {
+     "number": 8,
+     "name": "CASADO GOMEZ-MARAÑON, ANER",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "HUERTA DEL BLANCO, ERIK",
+     "starter": false
+    },
+    {
+     "number": 11,
+     "name": "FONSECA SANTOS, ANDER",
+     "starter": false
+    },
+    {
+     "number": 14,
+     "name": "RIOBELLO CASTUERA, IBAI",
+     "starter": false
+    },
+    {
+     "number": 16,
+     "name": "FERRERO MUÑOZ, IELTXU",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 21,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 15,
+      "type": "normal"
+     },
+     {
+      "minute": 29,
+      "type": "normal"
+     },
+     {
+      "minute": 31,
+      "type": "normal"
+     },
+     {
+      "minute": 32,
+      "type": "normal"
+     },
+     {
+      "minute": 41,
+      "type": "normal"
+     },
+     {
+      "minute": 53,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086926": {
+   "actaId": "10086926",
+   "teamCode": "24986412",
+   "players": [
+    {
+     "number": 1,
+     "name": "BOLAÑOS ETXABE, MARKEL",
+     "starter": true
+    },
+    {
+     "number": 4,
+     "name": "LINARES IZAGUIRRE, AMETS",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "RODRÍGUEZ URZELAI, OIHAN",
+     "starter": true
+    },
+    {
+     "number": 8,
+     "name": "CASADO GOMEZ-MARAÑON, ANER",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "FONSECA SANTOS, ANDER",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "NIETO VALLE, LUCA",
+     "starter": true
+    },
+    {
+     "number": 14,
+     "name": "RIOBELLO CASTUERA, IBAI",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "VILLAMONTE MENOR, URTZI",
+     "starter": false
+    },
+    {
+     "number": 3,
+     "name": "MORAN MARTINEZ, JULEN",
+     "starter": false
+    },
+    {
+     "number": 5,
+     "name": "MORENO PEON, IZAN",
+     "starter": false
+    },
+    {
+     "number": 9,
+     "name": "HUERTA DEL BLANCO, ERIK",
+     "starter": false
+    },
+    {
+     "number": 16,
+     "name": "FERRERO MUÑOZ, IELTXU",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 23,
+      "starter": true
+     },
+     {
+      "number": 28,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 8,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 21,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 5,
+      "type": "normal"
+     },
+     {
+      "minute": 15,
+      "type": "normal"
+     },
+     {
+      "minute": 17,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10090984": {
+   "actaId": "10090984",
+   "teamCode": "13692",
+   "players": [
+    {
+     "id": "316523",
+     "number": 13,
+     "name": "CEA CASTRESANA, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "24028935",
+     "number": 3,
+     "name": "SAINZ CÁMARA, AIDEN",
+     "starter": true
+    },
+    {
+     "id": "24028927",
+     "number": 6,
+     "name": "BARROS COUTO, ASIER",
+     "starter": true
+    },
+    {
+     "id": "24028928",
+     "number": 7,
+     "name": "MARTINEZ BILBAO, ANDER",
+     "starter": true
+    },
+    {
+     "id": "24028929",
+     "number": 9,
+     "name": "CAUSO VIOTA, IÑIGO",
+     "starter": true
+    },
+    {
+     "id": "24028931",
+     "number": 10,
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "starter": true
+    },
+    {
+     "id": "24028933",
+     "number": 11,
+     "name": "BAZ SÁNCHEZ, ENAI",
+     "starter": true
+    },
+    {
+     "id": "24028936",
+     "number": 12,
+     "name": "ANDRES URTIAGA, OIER",
+     "starter": true
+    },
+    {
+     "id": "380121",
+     "number": 14,
+     "name": "PEREZ PASCUAL, UNAX",
+     "starter": true
+    },
+    {
+     "id": "393413",
+     "number": 15,
+     "name": "AGUDELO HERNÁNDEZ, JUAN JOSE",
+     "starter": true
+    },
+    {
+     "id": "293188",
+     "number": 16,
+     "name": "CAPETILLO PASTOR, BIKENDI",
+     "starter": true
+    },
+    {
+     "id": "24028925",
+     "number": 1,
+     "name": "URQUIJO EGUIA, ARITZ",
+     "starter": false
+    },
+    {
+     "id": "24028934",
+     "number": 2,
+     "name": "FERNANDEZ RODRIGUEZ, BEÑAT",
+     "starter": false
+    },
+    {
+     "id": "24028932",
+     "number": 4,
+     "name": "AMOR TOVAR, ENEKO",
+     "starter": false
+    },
+    {
+     "id": "24028926",
+     "number": 5,
+     "name": "PASCUAL OSPINA, HUGO",
+     "starter": false
+    },
+    {
+     "id": "24028924",
+     "number": 8,
+     "name": "CONEJO SANCHEZ, JARET",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [
+    {
+     "name": "CAUSO VIOTA, IÑIGO",
+     "minute": 57,
+     "color": "yellow"
+    }
+   ],
+   "goals": [
+    {
+     "name": "CAUSO VIOTA, IÑIGO",
+     "minute": 11,
+     "type": "normal"
+    },
+    {
+     "name": "ANDRES URTIAGA, OIER",
+     "minute": 20,
+     "type": "normal"
+    },
+    {
+     "name": "MARTINEZ BILBAO, ANDER",
+     "minute": 29,
+     "type": "normal"
+    },
+    {
+     "name": "ZARATE VILLAFRUELA, JULEN",
+     "minute": 46,
+     "type": "normal"
+    },
+    {
+     "name": "MARTINEZ BILBAO, ANDER",
+     "minute": 58,
+     "type": "normal"
+    },
+    {
+     "name": "BARROS COUTO, ASIER",
+     "minute": 66,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 21,
+      "starter": true
+     },
+     {
+      "number": 22,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 3,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "number": 21,
+      "minute": 49,
+      "type": "normal"
+     },
+     {
+      "number": 18,
+      "minute": 65,
+      "type": "normal"
+     }
+    ]
+   }
+  },
   "10090991": {
    "actaId": "10090991",
    "teamCode": "13692",
@@ -21474,10 +22336,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T18:23:46.345Z",
+ "updatedAt": "2026-12-27T19:17:36.919Z",
  "health": {
-  "lastOk": "2026-12-27T18:23:46.345Z",
-  "failures": 1,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2026-12-27T19:17:36.919Z",
+  "failures": 0
  }
 }
