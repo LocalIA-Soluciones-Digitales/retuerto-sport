@@ -2,6 +2,7 @@ import { InstagramBand } from '../../components/club-bar';
 import { ClubStructuredData } from '../../components/structured-data';
 import { InicioBand, InicioBody, InicioGrid, LastResult, NewsList, NextMatch, QuickLinks, ResultsTicker, Standing, type Story } from '../../components/inicio';
 import { isExpired } from '../../lib/announcements';
+import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
 import { byDate, homeSchedule, isFinished } from '../../lib/schedule';
 import { teamRows } from '../../lib/team-rows';
@@ -37,7 +38,7 @@ export default async function Home() {
   ];
 
   return <>
-    <InicioBand season={`Temporada ${season}`} stories={stories}>
+    <InicioBand season={`Temporada ${season}`} stories={stories} crest={crest?.src}>
       <NextMatch match={next} competition={competitions.find(item => item.id === next?.competitionId)?.name} />
     </InicioBand>
     <InicioBody>
