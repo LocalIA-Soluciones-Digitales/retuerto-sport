@@ -31,7 +31,7 @@ export function Families({ rows, categories }: { rows: TeamRow[]; categories: Ca
     <ol className={styles.steps} aria-labelledby="familias-pasos">
       <li><h3>Encuentra su equipo</h3><p>Abajo están todos los equipos por categoría, con su próximo partido.</p></li>
       <li><h3>Añade sus partidos al calendario</h3><p>Con «Añadir al calendario» se guardan en el móvil todos los partidos publicados del equipo.</p></li>
-      <li><h3>Márcalo como favorito</h3><p>Con la estrella de su ficha, la portada te enseña su próximo partido, su último resultado y su puesto (se queda guardado en el móvil). <Link href="/ajustes">Instala la web como app</Link> para tenerla a mano.</p></li>
+      <li><h3>Márcalo como favorito</h3><p>Con la estrella (en Equipos o en su ficha; solo uno), la portada te enseña su próximo partido, su último resultado y su puesto (se queda guardado en el móvil). <Link href="/ajustes">Instala la web como app</Link> para tenerla a mano.</p></li>
     </ol>
 
     <section className={styles.section} aria-labelledby="equipos-familias">

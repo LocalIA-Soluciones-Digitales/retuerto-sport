@@ -1235,3 +1235,21 @@ html { overflow-x: clip; }
 
 /* Mientras se ve la intro del escudo, las entradas de la portada esperan a que se abra (ver components/intro.tsx) */
 body:has(#intro:not([data-skip])) { --intro: 1.55s; }
+
+/* Aviso de «ya tienes un equipo favorito» (solo se permite uno). */
+.fav-toast {
+  position: fixed; z-index: 200; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(520px, calc(100% - 24px)); display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: start;
+  padding: 14px 16px; border-radius: 16px; background: var(--brand-ink); color: #fff; box-shadow: 0 24px 48px -16px rgb(0 0 0 / .55);
+  animation: fav-toast-in .25s ease-out;
+}
+.fav-toast > svg { color: #ffc93c; margin-top: 2px; }
+.fav-toast p { margin: 0; font-size: 14px; line-height: 1.4; color: #eadde3; }
+.fav-toast strong { color: #fff; }
+.fav-toast > div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.fav-toast button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .35); background: transparent; color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.fav-toast button.fav-toast-main { background: #fff; border-color: #fff; color: var(--brand-ink); }
+@media (min-width: 900px) { .fav-toast { bottom: 24px; } }
+@keyframes fav-toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (prefers-reduced-motion: reduce) { .fav-toast { animation: none; } }
+
