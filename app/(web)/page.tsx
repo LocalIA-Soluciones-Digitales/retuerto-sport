@@ -1,6 +1,7 @@
 import { InstagramBand } from '../../components/club-bar';
 import { ClubStructuredData } from '../../components/structured-data';
-import { InicioBand, InicioBody, InicioGrid, LastResult, NewsList, NextMatch, QuickLinks, ResultsTicker, Standing, type Story } from '../../components/inicio';
+import { HomeNext, HomeSummary, type HomeTeam } from '../../components/home-team';
+import { InicioBand, InicioBody, InicioGrid, NewsList, QuickLinks, ResultsTicker, type Story } from '../../components/inicio';
 import { isExpired } from '../../lib/announcements';
 import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
@@ -12,7 +13,7 @@ export const revalidate = 3600;
 export const metadata = pageMetadata({ path: '/' });
 
 /**
- * Portada: lo justo y claro. El próximo partido del primer equipo con cuenta atrás,
+ * Portada: lo justo y claro. El próximo partido del primer equipo (o del favorito) con cuenta atrás,
  * su último resultado y su puesto, las noticias y accesos directos. La cantera y el
  * resto de equipos tienen su propio apartado.
  */
@@ -20,12 +21,22 @@ export default async function Home() {
   const data = await getClubData();
   const { matches, teams, announcements, competitions } = data;
   const firstTeam = teams.find(team => team.id === 'primer-equipo') ?? teams[0];
-  const own = matches.filter(match => match.teamId === firstTeam?.id);
-  const next = homeSchedule(own).upcoming.find(match => match.date);
-  const last = own.filter(isFinished).sort((a, b) => byDate(b, a))[0];
+  // Resumen de cada equipo: la portada enseña el primer equipo o el favorito de quien la visita.
+  const rows = teamRows(data);
+  const homeTeams: HomeTeam[] = teams.map(team => {
+    const own = matches.filter(match => match.teamId === team.id);
+    const next = homeSchedule(own).upcoming.find(match => match.date);
+    const row = rows.find(item => item.team.id === team.id);
+    return {
+      id: team.id, name: team.name, next,
+      nextCompetition: competitions.find(item => item.id === next?.competitionId)?.name,
+      last: own.filter(isFinished).sort((a, b) => byDate(b, a))[0],
+      position: row?.position, points: row?.points, played: row?.played ?? 0, competition: row?.competition,
+    };
+  });
+  const defaultId = firstTeam?.id ?? '';
   const seniorIds = new Set(teams.filter(team => team.categoryId === 'senior').map(team => team.id));
   const seniorResults = matches.filter(match => seniorIds.has(match.teamId) && isFinished(match)).sort((a, b) => byDate(b, a)).slice(0, 10);
-  const row = teamRows(data).find(item => item.team.id === firstTeam?.id);
   const season = data.seasons[0]?.name ?? '';
   const news = announcements.filter(item => !isExpired(item)).slice(0, 3);
 
@@ -39,13 +50,12 @@ export default async function Home() {
 
   return <>
     <InicioBand season={season} stories={stories} crest={crest?.src}>
-      <NextMatch match={next} competition={competitions.find(item => item.id === next?.competitionId)?.name} />
+      <HomeNext teams={homeTeams} defaultId={defaultId} />
     </InicioBand>
     <InicioBody>
       <ResultsTicker matches={seniorResults} teams={teams} />
       <InicioGrid>
-        <LastResult match={last} />
-        <Standing position={row?.position} points={row?.points} played={row?.played ?? 0} competition={row?.competition} />
+        <HomeSummary teams={homeTeams} defaultId={defaultId} />
         <QuickLinks />
       </InicioGrid>
       <NewsList items={news} />

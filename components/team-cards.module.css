@@ -65,3 +65,14 @@
   .card.card, .tile.tile, .watermark { transition: none; }
   .card.card:hover, .tile.tile:hover { transform: none; }
 }
+
+/* Estrella de favorito encima de la cabecera de color, fuera del enlace de la tarjeta. */
+.cardWrap { position: relative; display: flex; min-width: 0; }
+.cardWrap > .card { flex: 1; min-width: 0; }
+.fav { position: absolute; top: 8px; right: 8px; z-index: 2; }
+.fav :global(.star) { min-width: 42px; min-height: 42px; border-radius: 50% !important; background: rgb(0 0 0 / .28); color: #fff; backdrop-filter: blur(4px); }
+.fav :global(.star:hover) { background: rgb(0 0 0 / .45); }
+.fav :global(.star[aria-pressed='true']) { background: #fff; color: #e0a100; }
+.fav { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.cardWrap:hover .fav { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .fav { transition: none; } }

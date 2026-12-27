@@ -1,17 +1,67 @@
 /* Portal de familias «Mi club». Móvil primero, sobre el kit ui.module.css. */
 
-.portal { display: grid; gap: 18px; }
-.cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.familia { margin: 0; font-size: 14px; color: var(--muted); }
-.familia strong { color: var(--text); }
-.cabeceraLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.portal { display: grid; gap: 0; }
+.contenido { display: grid; gap: 18px; padding-top: 20px; }
 
-.subnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 2px 4px 6px; }
+/* Franja de Mi club: oscura, con el nombre de la familia, para que se vea que es la zona privada. */
+.banda {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 16px;
+  margin: 0 calc(-1 * var(--gutter, 16px)); padding: 18px var(--gutter, 16px) 0;
+  background: var(--brand-ink); color: #fff; overflow: hidden;
+}
+.banda::before { content: ''; position: absolute; inset: 0 0 auto auto; width: 46%; height: 100%; background: repeating-linear-gradient(115deg, transparent 0 26px, rgb(255 255 255 / .035) 26px 52px); pointer-events: none; }
+.bandaTexto { position: relative; display: grid; gap: 4px; min-width: 0; }
+.bandaKicker { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #f2b8c6; }
+.bandaFamilia { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(24px, 5.5vw, 34px); font-weight: 800; line-height: 1.05; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
+.bandaAcciones { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.bandaAcciones form { margin: 0; }
+.bandaBoton { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .3); background: transparent; color: #fff; font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.bandaBoton:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
+@media (min-width: 900px) { .banda { margin-inline: 0; padding-inline: 24px; border-radius: 0 0 18px 18px; } }
+
+.subnav { position: relative; grid-column: 1 / -1; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 4px calc(-1 * var(--gutter, 16px)) 0; padding: 0 var(--gutter, 16px); }
 .subnav::-webkit-scrollbar { display: none; }
-.subnav a { position: relative; flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.subnav a:hover { border-color: color-mix(in srgb, var(--red) 40%, var(--line)); }
-.subnav a[aria-current='page'] { background: var(--brand-ink); border-color: var(--brand-ink); color: #fff; }
+.subnav a { position: relative; flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 14px; border-radius: 12px 12px 0 0; color: rgb(255 255 255 / .78); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.subnav a:hover { color: #fff; background: rgb(255 255 255 / .08); }
+.subnav a[aria-current='page'] { background: var(--bg, #f6f3ef); color: var(--text); }
+@media (min-width: 900px) { .subnav { margin-inline: -24px; padding-inline: 24px; } }
 .contador { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--brand-action); color: #fff; font-size: 11px; font-weight: 800; }
+
+/* Inicio: lo que hay que hacer */
+.tareas { display: grid; gap: 10px; }
+.tareasTitulo { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tareas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tarea { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+.tarea:hover { border-color: var(--brand-action); transform: translateY(-1px); }
+.tarea > i { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: #fff3d6; color: #9a6400; }
+.tarea[data-tono='urgente'] > i { background: var(--brand-action); color: #fff; }
+.tarea[data-tono='urgente'] { border-color: color-mix(in srgb, var(--brand-action) 45%, var(--line)); }
+.tarea > span { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.tarea strong { font-size: 16px; }
+.tarea small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarea > svg { flex: none; color: var(--brand-action); }
+.alDia { margin: 0; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 16px; background: #e7f5ec; color: #14532d; font-size: 14px; }
+
+/* Inicio: botones grandes de cada sección */
+.accesos { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .accesos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.acceso { display: grid; align-content: start; gap: 4px; min-height: 120px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.acceso:hover { border-color: var(--brand-action); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.acceso > i { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px; border-radius: 12px; background: var(--tint); color: var(--red); }
+.acceso strong { font-size: 16px; line-height: 1.2; }
+.acceso small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.acceso[data-destacado] { grid-column: 1 / -1; background: var(--red); border-color: var(--red); color: #fff; }
+.acceso[data-destacado] > i { background: rgb(255 255 255 / .16); color: #fff; }
+.acceso[data-destacado] small { color: rgb(255 255 255 / .82); }
+@media (min-width: 760px) { .acceso[data-destacado] { grid-column: span 2; } }
+
+/* Próximo partido del equipo de cada jugador */
+.partido { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--brand-ink); color: #fff; text-decoration: none; }
+.partido small { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f2b8c6; }
+.partido strong { font-size: 16px; }
+.partido span { font-size: 13px; color: rgb(255 255 255 / .8); }
+.partidoCampo { display: inline-flex; align-items: center; gap: 5px; }
+.partido:hover { background: var(--red); }
 
 .titulo { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(26px, 6vw, 36px); font-weight: 800; line-height: 1.05; text-transform: uppercase; }
 .intro { margin: 4px 0 0; color: var(--muted); font-size: 15px; max-width: 62ch; }
@@ -35,10 +85,14 @@
 
 .aviso { border-left: 3px solid var(--brand-action); }
 .aviso p { margin: 0; font-size: 14px; white-space: pre-line; }
-.notif { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: inherit; text-decoration: none; }
-.notif[data-nueva] { border-color: color-mix(in srgb, var(--red) 40%, var(--line)); background: var(--tint); }
+.notif { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: inherit; text-decoration: none; }
+.notif > i { grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #e7f5ec; color: #1e8e4e; }
+.notifTexto { display: grid; gap: 1px; min-width: 0; }
 .notif strong { font-size: 14px; }
-.notif span { color: var(--muted); font-size: 13px; }
+.notif span, .notif time { color: var(--muted); font-size: 13px; }
+.notif time { grid-column: 2; font-size: 12px; }
+.notif[data-nueva] { border-left: 3px solid var(--brand-action); }
+.notif[data-nueva] strong::after { content: 'Nuevo'; margin-left: 8px; padding: 1px 6px; border-radius: 99px; background: var(--brand-action); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .04em; vertical-align: 1px; }
 
 /* Reserva de fisio */
 .pasos { display: grid; gap: 18px; }

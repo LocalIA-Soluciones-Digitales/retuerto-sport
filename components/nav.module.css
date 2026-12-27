@@ -83,6 +83,11 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
+/* Con la sesión de familia abierta: «Mi club» en blanco, siempre con texto (también en el móvil). */
+.key.keyIn { position: relative; background: #fff; border-color: #fff; color: var(--red); }
+.key.keyIn:hover, .key.keyIn[aria-current] { background: #fff; box-shadow: 0 0 0 3px #ffffff55; }
+.keyDot { position: absolute; top: -2px; right: -2px; width: 11px; height: 11px; border-radius: 50%; background: #1e9e57; border: 2px solid var(--red); }
+
 @media (max-width: 899px) {
   .keyLabel { display: none; }
   .key { width: 40px; padding: 0; justify-content: center; }
@@ -236,3 +241,7 @@
   .featureCta { margin-left: auto; padding: 0; }
   .ladder { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* La llave con sesión mantiene la etiqueta en todos los anchos. */
+.key.keyIn { width: auto; padding: 0 12px; }
+.key.keyIn .keyLabel { display: inline; }

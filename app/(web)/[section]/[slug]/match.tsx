@@ -6,7 +6,8 @@ import { MatchRows } from '../../../../components/team-hub';
 import { categories as categoryInfo } from '../../../../lib/fvf/teams';
 import { lineupFor, matchUrl, sideNumbers, sidesOf, timelineOf } from '../../../../lib/match-detail';
 import type { ClubData, Match, MatchLineup, Team } from '../../../../lib/models';
-import { byDate } from '../../../../lib/schedule';
+import { byDate, isUpcoming } from '../../../../lib/schedule';
+import { MatchStrip } from '../../../../components/match-strip';
 import { formShort, resultFor } from '../../../../lib/stats';
 import { Crest } from '../../../../components/players';
 
@@ -128,6 +129,7 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
 
   return <>
     <Link className="back" href={`/equipos/${team.id}`}><ArrowLeft size={17} /> {team.name}</Link>
+    <MatchStrip matches={teamMatches} currentId={match.id} upcomingId={teamMatches.find(row => isUpcoming(row))?.id} />
     <MatchHero match={match} teamName={team.name} teamId={team.id} competition={competition?.name} events={events} />
     <div className={styles.page}>{body}</div>
     <nav className={styles.pager} aria-label="Otros partidos del equipo">

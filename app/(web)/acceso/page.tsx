@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CalendarHeart, CreditCard, FlaskConical, IdCard, LayoutDashboard, LogOut, Ticket, TriangleAlert } from 'lucide-react';
+import { CalendarHeart, CreditCard, FlaskConical, IdCard, LayoutDashboard, Ticket, TriangleAlert } from 'lucide-react';
 import { AccesoForm } from '@/components/gestion/acceso-form';
+import { BotonSalir, RecordarSesion } from '@/components/gestion/portal/sesion';
 import ui from '@/components/gestion/ui.module.css';
-import { entrarLocal, salir } from '@/lib/gestion/acciones';
+import { entrarLocal } from '@/lib/gestion/acciones';
 import { PERFILES_LOCALES, PGLITE_ACTIVO } from '@/lib/gestion/dev-pglite';
 import { gestionDisponible, obtenerSesion } from '@/lib/gestion/sesion';
 import styles from './acceso.module.css';
@@ -26,6 +27,7 @@ export default async function Acceso({ searchParams }: Props) {
   return <>
     <div className="page-intro"><div><h1>Acceso</h1><p>Entra en Mi club o en el panel de gestión del club.</p></div></div>
     <div className={styles.wrap}>
+    <RecordarSesion familia={sesion?.familia?.nombre ?? ''} />
     {error && ERRORES[error] && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{ERRORES[error]}</p>}
 
     {sesion ? <section className={ui.card}>
@@ -33,7 +35,7 @@ export default async function Acceso({ searchParams }: Props) {
       <div className={ui.actions} style={{ marginTop: 12 }}>
         {sesion.roles.length > 0 && <Link className={ui.btn} href="/gestion">Ir al panel de gestión</Link>}
         {sesion.familia && <Link className={sesion.roles.length ? ui.btnSec : ui.btn} href="/mi-club">Ir a Mi club</Link>}
-        <form action={salir}><button className={ui.btnGhost}><LogOut size={16} aria-hidden />Salir</button></form>
+        <BotonSalir className={ui.btnGhost} />
       </div>
     </section> : PGLITE_ACTIVO ? <section className={ui.section}>
       <p className={ui.notice}><FlaskConical size={18} aria-hidden /><span><strong>Backend local de pruebas.</strong> Datos ficticios en memoria; se pierden al reiniciar. Elige un perfil para ver lo que ve cada persona.</span></p>

@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, CalendarDays, ChevronDown, HandHeart, House, KeyRound, Landmark, Menu, Shirt, type LucideIcon } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronDown, CircleUserRound, HandHeart, House, KeyRound, Landmark, Menu, Shirt, type LucideIcon } from 'lucide-react';
 import { SERVICIOS } from '../lib/servicios';
 import { ClubMark } from './club-mark';
 import styles from './nav.module.css';
@@ -47,9 +47,34 @@ export function Brand({ crest }: { crest: string | null }) {
   </Link>;
 }
 
-/** Llave de acceso: lleva a la página de entrada (familias, socios y personal del club). */
+/** Pista (solo en este navegador) de que la familia ha entrado en Mi club: nombre de la familia o vacío. */
+export const MI_CLUB_KEY = 'retuerto-mi-club';
+const miClubEvent = 'retuerto-mi-club';
+const subscribeMiClub = (callback: () => void) => {
+  window.addEventListener(miClubEvent, callback);
+  window.addEventListener('storage', callback);
+  return () => { window.removeEventListener(miClubEvent, callback); window.removeEventListener('storage', callback); };
+};
+const readMiClub = () => { try { return localStorage.getItem(MI_CLUB_KEY) ?? ''; } catch { return ''; } };
+/** Guarda o borra la pista de sesión y avisa a la cabecera. */
+export function setMiClub(nombre: string) {
+  try { if (nombre) localStorage.setItem(MI_CLUB_KEY, nombre); else localStorage.removeItem(MI_CLUB_KEY); } catch { return; }
+  window.dispatchEvent(new Event(miClubEvent));
+}
+
+/**
+ * Llave de acceso: lleva a la página de entrada (familias, socios y personal del club).
+ * Si la familia ya ha entrado, se convierte en «Mi club» y la devuelve a su zona desde cualquier página.
+ */
 export function AccessKey() {
   const pathname = usePathname();
+  const familia = useSyncExternalStore(subscribeMiClub, readMiClub, () => '');
+  if (familia) {
+    const dentro = pathname.startsWith('/mi-club');
+    return <Link href="/mi-club" className={`${styles.key} ${styles.keyIn}`} aria-current={dentro ? 'page' : undefined} title={`Mi club · ${familia}`}>
+      <CircleUserRound size={19} aria-hidden /><span className={styles.keyLabel}>Mi club</span><i className={styles.keyDot} aria-hidden />
+    </Link>;
+  }
   const dentro = pathname.startsWith('/acceso') || pathname.startsWith('/mi-club');
   return <Link href="/acceso" className={styles.key} aria-current={dentro ? 'page' : undefined} title="Acceso: Mi club y gestión">
     <KeyRound size={19} aria-hidden /><span className={styles.keyLabel}>Acceso</span>

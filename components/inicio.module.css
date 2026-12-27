@@ -321,3 +321,27 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
   .story, .featured .story { height: 290px; box-shadow: 0 34px 50px -30px rgb(17 14 16 / .65); }
   .body { padding-top: 196px; }
 }
+
+/* ---------- Equipo favorito en la portada ---------- */
+.picker {
+  display: flex; gap: 6px; padding: 10px var(--gutter) 0; overflow-x: auto; scrollbar-width: none;
+  justify-content: flex-start;
+}
+.picker::-webkit-scrollbar { display: none; }
+.picker button {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px !important; background: var(--surface); color: var(--text);
+  font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.picker button svg { color: #d99a00; }
+.picker button[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
+.picker button[aria-pressed='true'] svg { color: #fff; }
+.cardTeam {
+  display: block; margin-top: 6px; font-family: inherit; font-size: 11px; font-weight: 800;
+  letter-spacing: .1em; color: var(--club); text-transform: uppercase;
+}
+.nextLink {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--club); text-decoration: none;
+}
+.nextLink:hover { text-decoration: underline; }
