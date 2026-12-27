@@ -10,11 +10,17 @@ import styles from './inicio.module.css';
 
 export interface Story { href: string; tag: string; title: string; photo: string; excerpt?: string; featured?: boolean }
 
-/** Banda roja de arriba: nombre del club y tarjetas tipo «historia» con lo destacado. */
+/** Fotos del fondo del hero: pasan solas con un zoom lento, como en una retransmisión. */
+const SLIDES = ['/fotos/jugadores.webp', '/fotos/celebracion.webp', '/fotos/duelo.webp'];
+const SLIDE_SECONDS = 6;
+
+/** Hero de la portada: foto del club a sangre, nombre, próximo partido y tarjetas destacadas. */
 export function InicioBand({ season, stories, crest, children }: { season: string; stories: Story[]; crest?: string; children?: React.ReactNode }) {
   return <section className={styles.band}>
     <div className={styles.bandFx} aria-hidden>
-      <span className={styles.bandPhoto} />
+      {SLIDES.map((src, i) => <span key={src} className={styles.slide} style={{ backgroundImage: `url(${src})`, animationDelay: `${i * SLIDE_SECONDS}s` }} />)}
+      <span className={styles.shade} />
+      <span className={styles.slash} />
       {/* eslint-disable-next-line @next/next/no-img-element -- escudo decorativo ya optimizado */}
       {crest && <img src={crest} alt="" className={styles.watermark} />}
     </div>
@@ -28,20 +34,23 @@ export function InicioBand({ season, stories, crest, children }: { season: strin
           <Link href="/partidos" className={styles.ctaMain}>Partidos y resultados <ArrowRight size={16} aria-hidden /></Link>
           <Link href="/servicios/socios" className={styles.ctaGhost}>Hazte socio</Link>
         </div>
+        <div className={styles.dots} aria-hidden>
+          {SLIDES.map((src, i) => <i key={src} style={{ animationDelay: `${i * SLIDE_SECONDS}s` }} />)}
+        </div>
       </div>
       {children}
-      <ul className={styles.stories} aria-label="Destacados">
-        {stories.map(story => <li key={story.href} className={story.featured ? styles.featured : undefined}>
-          <Link href={story.href} className={styles.story}>
-            <span className={styles.storyImg} style={{ backgroundImage: `url(${story.photo})` }} aria-hidden />
-            <small>{story.tag}</small>
-            <b>{story.title}</b>
-            {story.excerpt && <span className={styles.excerpt}>{story.excerpt}</span>}
-            <span className={styles.more}>{story.featured ? 'Leer noticia' : 'Ver más'} <ArrowRight size={15} aria-hidden /></span>
-          </Link>
-        </li>)}
-      </ul>
     </div>
+    <ul className={styles.stories} aria-label="Destacados">
+      {stories.map(story => <li key={story.href} className={story.featured ? styles.featured : undefined}>
+        <Link href={story.href} className={styles.story}>
+          <span className={styles.storyImg} style={{ backgroundImage: `url(${story.photo})` }} aria-hidden />
+          <small>{story.tag}</small>
+          <b>{story.title}</b>
+          {story.excerpt && <span className={styles.excerpt}>{story.excerpt}</span>}
+          <span className={styles.more}>{story.featured ? 'Leer noticia' : 'Ver más'} <ArrowRight size={15} aria-hidden /></span>
+        </Link>
+      </li>)}
+    </ul>
   </section>;
 }
 
