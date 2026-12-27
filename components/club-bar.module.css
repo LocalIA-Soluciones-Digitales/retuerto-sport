@@ -24,10 +24,10 @@
   .cta { justify-self: end; }
 }
 
-.instagram { margin: clamp(40px, 5vw, 72px) calc(-1 * var(--gutter)) -52px; background: linear-gradient(110deg, var(--club-ink), var(--club-deep) 50%, var(--club)); color: #fff; }
+.instagram { margin: clamp(40px, 5vw, 72px) calc(-1 * var(--gutter)) -52px; background: linear-gradient(100deg, var(--club, #b4102f) 0%, #d1173c 100%); color: #fff; }
 .instaInner { display: grid; gap: 16px; align-items: center; padding: clamp(36px, 5vw, 56px) var(--gutter); }
 .instaTitle { font-family: var(--font-display), sans-serif; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; text-transform: uppercase; line-height: 1; margin-bottom: 6px; }
 .instaInner p:not(.instaTitle) { color: #f3dbe3; }
-.instaCta { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--radius) !important; background: #fff; color: #4c1a2b; font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 700; letter-spacing: .03em; }
+.instaCta { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--radius) !important; background: #fff; color: #2c292a; font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 700; letter-spacing: .03em; }
 .instaCta:hover { background: #ffe5ec; }
 @media (min-width: 800px) { .instaInner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; } .instaCta { justify-self: end; } }

@@ -6,7 +6,7 @@
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
   margin-inline: calc(-1 * var(--gutter)); padding: clamp(22px, 3vw, 34px) var(--gutter) clamp(18px, 2.4vw, 26px);
-  background: linear-gradient(100deg, var(--club-ink, #3a0512) 0%, var(--club-deep, #7a0a24) 55%, var(--club, #b4102f) 100%);
+  background: linear-gradient(100deg, var(--club, #b4102f) 0%, #d1173c 100%);
   color: #fff;
 }
 .intro::before {
@@ -62,7 +62,7 @@
 .dash .card, .duo .card, .statsStack .card {
   position: relative; min-width: 0; display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px !important;
-  box-shadow: 0 1px 2px rgb(40 8 18 / .04); padding: 16px 18px;
+  box-shadow: 0 1px 2px rgb(20 19 19 / .04); padding: 16px 18px;
 }
 .cardHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .eyebrow { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--club); }

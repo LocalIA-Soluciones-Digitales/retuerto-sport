@@ -15,7 +15,7 @@
   width: 100vw;
   margin-inline: calc(50% - 50vw);
   color: #fff;
-  background: linear-gradient(180deg, #170a10cc 0%, #170a1099 45%, #170a10f2 100%), var(--club-photo) center / cover no-repeat, var(--brand-ink);
+  background: linear-gradient(180deg, #0f0e0ecc 0%, #0f0e0e99 45%, #0f0e0ef2 100%), var(--club-photo) center / cover no-repeat, var(--brand-ink);
 }
 .heroInner, .facts { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
 .heroInner { padding: clamp(56px, 11vw, 128px) 0 clamp(36px, 6vw, 64px); }

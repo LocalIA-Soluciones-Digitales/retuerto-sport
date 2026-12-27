@@ -9,7 +9,7 @@
 .weekMeta b { color: var(--text); font-weight: 800; }
 
 /* Un día: barra oscura con la fecha y filas blancas debajo */
-.day.day { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius) !important; background: var(--surface); box-shadow: 0 1px 2px rgb(40 8 18 / .05); }
+.day.day { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius) !important; background: var(--surface); box-shadow: 0 1px 2px rgb(20 19 19 / .05); }
 .dayBar {
   display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 16px;
   background: var(--club-deep); color: #fff;
