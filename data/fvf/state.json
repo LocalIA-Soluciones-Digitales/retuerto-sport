@@ -12237,6 +12237,386 @@
   ]
  },
  "sheets": {
+  "10094834": {
+   "actaId": "10094834",
+   "teamCode": "25072044",
+   "players": [
+    {
+     "number": 13,
+     "name": "RUBIO BLANCO, MARKEL",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "ARRARAS GARCIA, OIER",
+     "starter": true
+    },
+    {
+     "number": 3,
+     "name": "MANTECA OLEAGA, HUGO",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "QUINTELA IZAGUIRRE, IZAN",
+     "starter": true
+    },
+    {
+     "number": 6,
+     "name": "GARCIA LOPEZ, ARITZ",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "ESTEBANEZ CENICACELAYA, ANER",
+     "starter": true
+    },
+    {
+     "number": 14,
+     "name": "GARCIA SANCHEZ , IVAN",
+     "starter": true
+    },
+    {
+     "number": 16,
+     "name": "RUIZ ESGUEVA, EÑAUT",
+     "starter": true
+    },
+    {
+     "number": 20,
+     "name": "TANDAZO REINA, HOLGER ISAAC",
+     "starter": true
+    },
+    {
+     "number": 21,
+     "name": "CHOUZA LEBRATO, DIEGO",
+     "starter": true
+    },
+    {
+     "number": 22,
+     "name": "RIVERA RAMOS, IZAN",
+     "starter": true
+    },
+    {
+     "number": 25,
+     "name": "RODRIGUEZ LOPEZ , LIER",
+     "starter": false
+    },
+    {
+     "number": 4,
+     "name": "LASTRA DE MENA, KOLDO",
+     "starter": false
+    },
+    {
+     "number": 7,
+     "name": "LOPEZ GARCIA, OIER",
+     "starter": false
+    },
+    {
+     "number": 8,
+     "name": "CORTES GOMEZ, IORITZ",
+     "starter": false
+    },
+    {
+     "number": 12,
+     "name": "RODRIGUEZ IGLESIAS, UNAI",
+     "starter": false
+    },
+    {
+     "number": 19,
+     "name": "HERRERA RODRIGUEZ , PELLO",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [
+    {
+     "name": "ARRARAS GARCIA, OIER",
+     "minute": 43,
+     "color": "yellow"
+    },
+    {
+     "name": "LASTRA DE MENA, KOLDO",
+     "minute": 53,
+     "color": "yellow"
+    },
+    {
+     "name": "CORTES GOMEZ, IORITZ",
+     "minute": 62,
+     "color": "yellow"
+    },
+    {
+     "name": "HERRERA RODRIGUEZ , PELLO",
+     "minute": 67,
+     "color": "yellow"
+    }
+   ],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 7,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 23,
+      "type": "normal"
+     },
+     {
+      "minute": 38,
+      "type": "normal"
+     },
+     {
+      "minute": 68,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10094839": {
+   "actaId": "10094839",
+   "teamCode": "25072044",
+   "players": [
+    {
+     "number": 1,
+     "name": "DANIEL ARADEI , ANDER",
+     "starter": true
+    },
+    {
+     "number": 2,
+     "name": "ARRARAS GARCIA, OIER",
+     "starter": true
+    },
+    {
+     "number": 5,
+     "name": "QUINTELA IZAGUIRRE, IZAN",
+     "starter": true
+    },
+    {
+     "number": 7,
+     "name": "LOPEZ GARCIA, OIER",
+     "starter": true
+    },
+    {
+     "number": 9,
+     "name": "GARCIA VAZQUEZ, IXAI",
+     "starter": true
+    },
+    {
+     "number": 11,
+     "name": "ESTEBANEZ CENICACELAYA, ANER",
+     "starter": true
+    },
+    {
+     "number": 12,
+     "name": "RODRIGUEZ IGLESIAS, UNAI",
+     "starter": true
+    },
+    {
+     "number": 14,
+     "name": "GARCIA SANCHEZ , IVAN",
+     "starter": true
+    },
+    {
+     "number": 17,
+     "name": "FLORES REDONDO, ENZO",
+     "starter": true
+    },
+    {
+     "number": 19,
+     "name": "HERRERA RODRIGUEZ , PELLO",
+     "starter": true
+    },
+    {
+     "number": 20,
+     "name": "TANDAZO REINA, HOLGER ISAAC",
+     "starter": true
+    },
+    {
+     "number": 4,
+     "name": "LASTRA DE MENA, KOLDO",
+     "starter": false
+    },
+    {
+     "number": 6,
+     "name": "GARCIA LOPEZ, ARITZ",
+     "starter": false
+    },
+    {
+     "number": 13,
+     "name": "RUBIO BLANCO, MARKEL",
+     "starter": false
+    },
+    {
+     "number": 16,
+     "name": "RUIZ ESGUEVA, EÑAUT",
+     "starter": false
+    },
+    {
+     "number": 21,
+     "name": "CHOUZA LEBRATO, DIEGO",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 7,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "minute": 7,
+      "type": "normal"
+     },
+     {
+      "minute": 28,
+      "type": "normal"
+     },
+     {
+      "minute": 39,
+      "type": "normal"
+     },
+     {
+      "minute": 49,
+      "type": "normal"
+     },
+     {
+      "minute": 50,
+      "type": "normal"
+     },
+     {
+      "minute": 64,
+      "type": "normal"
+     },
+     {
+      "minute": 67,
+      "type": "normal"
+     }
+    ]
+   }
+  },
   "10094843": {
    "actaId": "10094843",
    "teamCode": "25072044",
@@ -19809,9 +20189,10 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T17:47:21.578Z",
+ "updatedAt": "2026-12-27T17:22:19.574Z",
  "health": {
-  "lastOk": "2026-12-27T17:47:21.578Z",
-  "failures": 0
+  "lastOk": "2026-12-27T17:22:19.574Z",
+  "failures": 1,
+  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
  }
 }
