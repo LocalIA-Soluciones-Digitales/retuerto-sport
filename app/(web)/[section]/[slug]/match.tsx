@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Info } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Info } from 'lucide-react';
 import { Benches, Compare, Legend, MatchHero, Pitch, Timeline, type BenchSub } from '../../../../components/match-detail';
 import styles from '../../../../components/match-detail.module.css';
 import { MatchRows } from '../../../../components/team-hub';
@@ -131,9 +131,15 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
     <MatchHero match={match} teamName={team.name} teamId={team.id} competition={competition?.name} events={events} />
     <div className={styles.page}>{body}</div>
     <nav className={styles.pager} aria-label="Otros partidos del equipo">
-      {prev ? <Link href={matchUrl(prev)}><ArrowLeft size={15} aria-hidden /><span><small>Jornada {prev.round}</small>{rivalOf(prev)}</span></Link> : <span />}
-      {match.externalId && <a className={styles.acta} href={`https://www.fvf-bff.eus/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=${match.externalId}&cod_acta=${match.externalId}`} target="_blank" rel="noopener noreferrer">Acta oficial <ArrowUpRight size={13} aria-hidden /></a>}
-      {next ? <Link href={matchUrl(next)} className={styles.pagerNext}><span><small>Jornada {next.round}</small>{rivalOf(next)}</span><ArrowRight size={15} aria-hidden /></Link> : <span />}
+      <div className={styles.pagerNav}>
+        {prev ? <Link href={matchUrl(prev)} className={styles.pagerPrev}><ArrowLeft size={16} aria-hidden /><span><small>Anterior · J{prev.round}</small><b>{rivalOf(prev)}</b></span></Link> : <span className={styles.pagerEmpty}>Primer partido</span>}
+        {next ? <Link href={matchUrl(next)} className={styles.pagerNext}><span><small>Siguiente · J{next.round}</small><b>{rivalOf(next)}</b></span><ArrowRight size={16} aria-hidden /></Link> : <span className={styles.pagerEmpty}>Último partido</span>}
+      </div>
+      {match.externalId && <a className={styles.acta} href={`https://www.fvf-bff.eus/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=${match.externalId}&cod_acta=${match.externalId}`} target="_blank" rel="noopener noreferrer">
+        <i aria-hidden><FileText size={17} /></i>
+        <span><b>Acta oficial del partido</b><small>Federación Vizcaína de Fútbol · fvf-bff.eus</small></span>
+        <ArrowUpRight size={16} aria-hidden />
+      </a>}
     </nav>
   </>;
 }
