@@ -37,7 +37,7 @@ export function Ajustes({ ajustes }: { ajustes: Ajuste[] }) {
       <h2 className={ui.sectionTitle}>Otros ajustes</h2>
       <div className={ui.tableWrap}><table className={ui.table}>
         <thead><tr><th scope="col">Clave</th><th scope="col">Valor</th><th scope="col">Para qué</th></tr></thead>
-        <tbody>{otros.map(a => <tr key={a.clave}><td><code>{a.clave}</code></td><td><code>{JSON.stringify(a.valor)}</code></td><td>{a.descripcion ?? '—'}</td></tr>)}</tbody>
+        <tbody>{otros.map(a => <tr key={a.clave}><td><code>{a.clave}</code></td><td data-label="Valor"><code>{JSON.stringify(a.valor)}</code></td><td data-label="Para qué">{a.descripcion ?? '—'}</td></tr>)}</tbody>
       </table></div>
     </section>}
   </>;

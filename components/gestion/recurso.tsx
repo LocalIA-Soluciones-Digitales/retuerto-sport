@@ -78,7 +78,7 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
             const v = f[c.clave];
             const texto = textoValor(c, v, opciones);
             const tono = r.estado?.campo === c.clave ? r.estado.tonos[String(v)] : undefined;
-            return <td key={c.clave} className={c.tipo === 'dinero' || c.tipo === 'numero' ? ui.num : i === 0 ? ui.strong : undefined}>
+            return <td key={c.clave} data-label={c.etiqueta.replace(/ \(€\)$/, '')} className={c.tipo === 'dinero' || c.tipo === 'numero' ? ui.num : i === 0 ? ui.strong : c.tipo === 'textarea' ? ui.ancho : undefined}>
               {tono ? <span className={`${ui.badge} ${ui[tono]}`}>{texto}</span>
                 : c.tipo === 'si_no' ? <span className={`${ui.badge} ${v ? ui.ok : ui.neutro}`}>{texto}</span>
                 : c.tipo === 'color' ? <span className={ui.dot} style={{ background: String(v) }} />

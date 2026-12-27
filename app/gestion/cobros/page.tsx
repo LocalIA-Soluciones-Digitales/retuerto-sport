@@ -56,16 +56,16 @@ async function PorFamilia() {
         <th scope="col" className={ui.num}>Vencido</th><th scope="col" className={ui.num}>Pendiente</th></tr></thead>
       <tbody>{filas.map(f => <tr key={f.familia_id}>
         <td className={ui.strong}>{f.familia}</td>
-        <td className={ui.nowrap}>
+        <td className={ui.nowrap} data-label="Contacto">
           {f.telefono && <a href={`tel:${f.telefono.replace(/\s/g, '')}`} aria-label={`Llamar a ${f.familia}`}><Phone size={14} aria-hidden /> {f.telefono}</a>}
           {f.telefono && f.email && <br />}
           {f.email && <a href={`mailto:${f.email}`} aria-label={`Escribir a ${f.familia}`}><Mail size={14} aria-hidden /> {f.email}</a>}
           {!f.telefono && !f.email && <span className={ui.muted}>Sin contacto</span>}
         </td>
-        <td className={ui.num}>{f.cargos}</td>
-        <td className={ui.nowrap}>{fechaCorta(f.mas_antiguo)}</td>
-        <td className={ui.num}>{f.vencido_centimos > 0 ? <span className={`${ui.badge} ${ui.error}`}>{euros(f.vencido_centimos)}</span> : <span className={ui.muted}>—</span>}</td>
-        <td className={`${ui.num} ${ui.strong}`}>{euros(f.pendiente_centimos)}</td>
+        <td className={ui.num} data-label="Cargos">{f.cargos}</td>
+        <td className={ui.nowrap} data-label="Desde">{fechaCorta(f.mas_antiguo)}</td>
+        <td className={ui.num} data-label="Vencido">{f.vencido_centimos > 0 ? <span className={`${ui.badge} ${ui.error}`}>{euros(f.vencido_centimos)}</span> : <span className={ui.muted}>—</span>}</td>
+        <td className={`${ui.num} ${ui.strong}`} data-label="Pendiente">{euros(f.pendiente_centimos)}</td>
       </tr>)}</tbody>
     </table></div>
   </section>;

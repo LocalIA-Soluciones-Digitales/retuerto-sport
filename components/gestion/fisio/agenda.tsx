@@ -4,12 +4,15 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { CalendarClock, ChevronLeft, ChevronRight, CircleAlert, Globe, Phone, Plus, X } from 'lucide-react';
 import { accion, guardarRecurso } from '@/lib/gestion/acciones';
-import { aIso, aMinutos, diaIso, diasSemana, duracion, enMadrid, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
+import { aIso, aMinutos, diaIso, diasSemana, duracion, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
 import { diaMadrid, fechaHora, lunesDe, sumarDias } from '@/lib/gestion/formato';
+import { etiquetaMes, rejillaMes, SelectorFecha, sumarMeses, useMovil } from '../calendario/mini-calendario';
 import { Semana, type BloqueCal, type Fondo } from '../calendario/semana';
 import ui from '../ui.module.css';
+import { citasPorDia, ocupacionDia, sumar, type Ocupacion } from './metricas';
 import { ESTADOS_CITA, type Agenda, type Cita, type EstadoCita } from './tipos';
+import { ListaCitas, PanelDia, Resumen, VistaMes } from './vistas';
 import styles from './agenda.module.css';
 
 interface Props {
@@ -21,29 +24,36 @@ interface Props {
   miStaffId: string | null;
 }
 
-type Vista = 'semana' | 'dia';
+type Vista = 'mes' | 'semana' | 'dia';
 type Edicion = { cita: Cita } | { nueva: { inicio: string; staff_id: string } };
 
 const ESTADO_TONO: Record<EstadoCita, string> = { pendiente: ui.aviso!, confirmada: ui.ok!, realizada: ui.info!, cancelada: ui.neutro!, no_presentado: ui.error! };
+const VISTAS: [Vista, string][] = [['mes', 'Mes'], ['semana', 'Semana'], ['dia', 'Día']];
+
 
 export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaffId }: Props) {
   const [vista, setVista] = useState<Vista>('semana');
-  const [ancla, setAncla] = useState(desdeInicial);
+  const [ancla, setAncla] = useState(diaMadrid());
   const [datos, setDatos] = useState(inicial);
   const [fisio, setFisio] = useState<string>(() => inicial.fisios.some(f => f.id === miStaffId) ? miStaffId! : 'todos');
   const [edicion, setEdicion] = useState<Edicion | null>(null);
   const [aviso, setAviso] = useState<{ tipo: 'error' | 'ok'; texto: string } | null>(null);
   const [cargando, empezar] = useTransition();
+  const movil = useMovil();
 
-  // En el móvil, vista de día.
+  // En el móvil se abre en la vista de día.
   useEffect(() => {
     if (!window.matchMedia('(max-width: 760px)').matches) return;
-    const id = requestAnimationFrame(() => { setVista('dia'); setAncla(diaMadrid()); });
+    const id = requestAnimationFrame(() => setVista('dia'));
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const dias = useMemo(() => vista === 'semana' ? diasSemana(lunesDe(ancla)) : [ancla], [vista, ancla]);
-  const rango = { desde: dias[0]!, hasta: dias[dias.length - 1]! };
+  const semana = useMemo(() => diasSemana(lunesDe(ancla)), [ancla]);
+  const rejilla = useMemo(() => rejillaMes(ancla), [ancla]);
+  // Días que se pintan y días que se cargan (el día carga su semana: cambiar de día no recarga).
+  const dias = vista === 'mes' ? rejilla : vista === 'semana' ? semana : [ancla];
+  const carga = vista === 'mes' ? rejilla : semana;
+  const rango = { desde: carga[0]!, hasta: carga[carga.length - 1]! };
 
   const recargar = useCallback((desde: string, hasta: string) => empezar(async () => {
     const r = await accion<Agenda>('retuerto_fisio_agenda', { p_desde: desde, p_hasta: hasta });
@@ -51,8 +61,8 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
     else setAviso({ tipo: 'error', texto: r.error ?? 'No se ha podido cargar la agenda.' });
   }), []);
 
-  // La primera semana ya viene del servidor.
-  const cargado = useRef(`${inicialDesde(desdeInicial)}`);
+  // La semana actual ya viene del servidor.
+  const cargado = useRef(`${desdeInicial}|${sumarDias(desdeInicial, 6)}`);
   useEffect(() => {
     const clave = `${rango.desde}|${rango.hasta}`;
     if (cargado.current === clave) return;
@@ -66,6 +76,19 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
   }, [aviso]);
 
   const visibles = fisio === 'todos' ? datos.fisios : datos.fisios.filter(f => f.id === fisio);
+  const idsVisibles = useMemo(() => new Set(visibles.map(f => f.id)), [visibles]);
+  const citasVis = useMemo(() => datos.citas.filter(c => idsVisibles.has(c.staff_id)), [datos.citas, idsVisibles]);
+  const bloqueosVis = useMemo(() => datos.bloqueos.filter(b => idsVisibles.has(b.staff_id)), [datos.bloqueos, idsVisibles]);
+  const porDia = useMemo(() => citasPorDia(citasVis), [citasVis]);
+  const ocupacion = useMemo(() => new Map<string, Ocupacion>(carga.map(d => [d, ocupacionDia(d, datos, idsVisibles)])), [carga, datos, idsVisibles]);
+  const marcas = useMemo(() => Object.fromEntries([...porDia].map(([d, cs]) => [d, cs.length])), [porDia]);
+
+  // Periodo del resumen: el mes (solo sus días), la semana o el día.
+  const periodo = vista === 'mes' ? rejilla.filter(d => d.slice(0, 7) === ancla.slice(0, 7)) : dias;
+  const total = sumar(periodo.map(d => ocupacion.get(d) ?? ocupacionDia(d, datos, idsVisibles)));
+  const citasPeriodo = citasVis.filter(c => periodo.includes(enMadrid(c.inicio).dia));
+  const nombrePeriodo = vista === 'mes' ? etiquetaMes(ancla) : vista === 'semana' ? 'esta semana' : 'este día';
+
   const carril = (staff: string) => {
     const i = visibles.findIndex(f => f.id === staff);
     return visibles.length > 1 && i >= 0 ? { x: i / visibles.length, ancho: 1 / visibles.length } : {};
@@ -73,11 +96,11 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
   const nombreFisio = (id: string) => datos.fisios.find(f => f.id === id)?.nombre ?? '';
 
   const bloques: BloqueCal[] = [
-    ...datos.bloqueos.filter(b => visibles.some(f => f.id === b.staff_id)).map(b => ({
+    ...bloqueosVis.map(b => ({
       id: `b-${b.id}`, inicio: b.inicio, fin: b.fin, rayado: true, color: b.equipo ? '#1f6feb' : '#6b7280',
       titulo: b.equipo ? `Reservado: ${b.equipo}` : b.motivo || 'No disponible', detalle: b.equipo ? b.motivo ?? undefined : undefined, ...carril(b.staff_id),
     })),
-    ...datos.citas.filter(c => visibles.some(f => f.id === c.staff_id)).map(c => ({
+    ...citasVis.map(c => ({
       id: c.id, inicio: c.inicio, fin: c.fin, color: c.color,
       titulo: c.titulo ?? 'Cita',
       detalle: [c.tipo, c.equipo, visibles.length > 1 ? nombreFisio(c.staff_id) : null].filter(Boolean).join(' · '),
@@ -90,7 +113,7 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
   ];
 
   const fondos: Fondo[] = dias.flatMap(d => datos.horario
-    .filter(h => h.dia_semana === diaIso(d) && visibles.some(f => f.id === h.staff_id))
+    .filter(h => h.dia_semana === diaIso(d) && idsVisibles.has(h.staff_id))
     .map(h => ({ dia: d, desde: aMinutos(h.desde), hasta: aMinutos(h.hasta) })));
 
   // Horas visibles: de 8 a 22, ampliando si hay citas o franjas fuera.
@@ -126,24 +149,39 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
     if (!staff) return setAviso({ tipo: 'error', texto: 'No hay ningún fisio dado de alta.' });
     setEdicion({ nueva: { inicio: aIso(dia, min), staff_id: staff } });
   };
+  // Hora por defecto de una cita nueva: el primer hueco del horario de ese día, o las 17:00.
+  const horaNueva = (dia: string) => {
+    const f = datos.horario.filter(h => h.dia_semana === diaIso(dia) && idsVisibles.has(h.staff_id)).map(h => aMinutos(h.desde));
+    return f.length ? Math.min(...f) : 17 * 60;
+  };
 
-  const paso = vista === 'semana' ? 7 : 1;
+  const anterior = () => setAncla(vista === 'mes' ? sumarMeses(ancla, -1) : sumarDias(ancla, vista === 'semana' ? -7 : -1));
+  const siguiente = () => setAncla(vista === 'mes' ? sumarMeses(ancla, 1) : sumarDias(ancla, vista === 'semana' ? 7 : 1));
+  const etiqueta = vista === 'mes' ? etiquetaMes(ancla) : vista === 'semana' ? etiquetaRango(semana[0]!, semana[6]!) : etiquetaLarga(ancla);
+  const nombreVista = { mes: 'Mes', semana: 'Semana', dia: 'Día' }[vista];
   const pendientes = datos.citas.filter(c => c.estado === 'pendiente' && new Date(c.fin) > new Date()).sort((a, b) => a.inicio.localeCompare(b.inicio));
+  const abrirDia = (d: string) => { setAncla(d); setVista('dia'); };
+  const vacio = !citasVis.length && !cargando ? (editable ? 'Sin citas. Pulsa un hueco para añadir una.' : 'Sin citas.') : undefined;
+
+  const listaDia = (d: string) => <ListaCitas dias={[d]} porDia={porDia} bloqueos={bloqueosVis.filter(b => enMadrid(b.inicio).dia === d)}
+    nombreFisio={nombreFisio} multi={visibles.length > 1} onAbrir={abrir} />;
 
   return <div className={styles.agenda}>
     <div className={styles.barra}>
-      <div className={ui.actions}>
+      <div className={styles.nav}>
         <button className={`${ui.btnSec} ${ui.small}`} onClick={() => setAncla(diaMadrid())}>Hoy</button>
-        <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setAncla(sumarDias(ancla, -paso))} aria-label={vista === 'semana' ? 'Semana anterior' : 'Día anterior'}><ChevronLeft size={18} /></button>
-        <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setAncla(sumarDias(ancla, paso))} aria-label={vista === 'semana' ? 'Semana siguiente' : 'Día siguiente'}><ChevronRight size={18} /></button>
-        <h2 className={styles.rango} aria-live="polite">{etiquetaRango(rango.desde, rango.hasta)}{cargando && <span className={styles.cargando} aria-label="Cargando" />}</h2>
+        <span className={styles.flechas}>
+          <button className={`${ui.btnGhost} ${ui.small}`} onClick={anterior} aria-label={`${nombreVista} anterior`}><ChevronLeft size={18} /></button>
+          <button className={`${ui.btnGhost} ${ui.small}`} onClick={siguiente} aria-label={`${nombreVista} siguiente`}><ChevronRight size={18} /></button>
+        </span>
+        <SelectorFecha valor={ancla} etiqueta={etiqueta} onElegir={setAncla} marcas={marcas} rango={{ desde: dias[0]!, hasta: dias[dias.length - 1]! }} />
+        {cargando && <span className={styles.cargando} aria-label="Cargando" />}
       </div>
-      <div className={ui.actions}>
+      <div className={styles.acciones}>
         <div className={styles.segmento} role="group" aria-label="Vista">
-          <button aria-pressed={vista === 'semana'} onClick={() => setVista('semana')}>Semana</button>
-          <button aria-pressed={vista === 'dia'} onClick={() => setVista('dia')}>Día</button>
+          {VISTAS.map(([v, l]) => <button key={v} aria-pressed={vista === v} onClick={() => setVista(v)}>{l}</button>)}
         </div>
-        {editable && <button className={`${ui.btn} ${ui.small}`} onClick={() => crear(vista === 'dia' ? ancla : diaMadrid(), 17 * 60)}><Plus size={16} aria-hidden />Nueva cita</button>}
+        {editable && <button className={`${ui.btn} ${ui.small}`} onClick={() => crear(vista === 'semana' && !semana.includes(diaMadrid()) ? semana[0]! : vista === 'semana' ? diaMadrid() : ancla, horaNueva(ancla))}><Plus size={16} aria-hidden />Nueva cita</button>}
       </div>
     </div>
 
@@ -152,25 +190,42 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
       {datos.fisios.map(f => <button key={f.id} className={ui.chip} aria-pressed={fisio === f.id} onClick={() => setFisio(f.id)}>{f.nombre}</button>)}
     </div>}
 
+    <Resumen total={total} tipos={datos.tipos} citas={citasPeriodo} periodo={nombrePeriodo} />
+
     {vista === 'dia' && <div className={styles.dias} role="group" aria-label="Día de la semana">
-      {diasSemana(lunesDe(ancla)).map(d => <button key={d} aria-pressed={d === ancla} onClick={() => setAncla(d)}>
-        <span>{new Intl.DateTimeFormat('es-ES', { weekday: 'narrow', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))}</span>
+      {semana.map(d => <button key={d} aria-pressed={d === ancla} data-hoy={d === diaMadrid() || undefined} onClick={() => setAncla(d)}>
+        <span>{new Intl.DateTimeFormat('es-ES', { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))}</span>
         <strong>{Number(d.slice(8))}</strong>
+        <i aria-hidden>{(porDia.get(d)?.length ?? 0) > 0 ? porDia.get(d)!.length : ''}</i>
       </button>)}
     </div>}
 
     {!datos.clinico && <p className={ui.notice}><CircleAlert size={17} aria-hidden />Ves la ocupación de la agenda. El motivo de cada cita y los datos de contacto solo los ve fisioterapia.</p>}
 
-    <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined}
-      onMover={editable ? mover : undefined} onCrear={editable ? crear : undefined} onAbrir={abrir} enfoque={enfoque}
-      anchoDia={visibles.length > 1 && vista === 'semana' ? 104 * visibles.length : undefined}
-      etiquetaVacio={!datos.citas.length && !cargando ? (editable ? 'Sin citas. Pulsa un hueco para añadir una.' : 'Sin citas.') : undefined} />
+    {vista === 'mes' ? <div className={styles.conPanel}>
+      <VistaMes dias={rejilla} mes={ancla} seleccionado={ancla} porDia={porDia} ocupacion={ocupacion}
+        onElegir={setAncla} onAbrirDia={abrirDia} onAbrirCita={abrir} />
+      <PanelDia dia={ancla} acciones={<>
+        <button className={`${ui.btnSec} ${ui.small}`} onClick={() => abrirDia(ancla)}>Ver el día</button>
+        {editable && <button className={`${ui.btn} ${ui.small}`} onClick={() => crear(ancla, horaNueva(ancla))}><Plus size={15} aria-hidden />Cita</button>}
+      </>}>{listaDia(ancla)}</PanelDia>
+    </div>
+    : vista === 'semana' && movil ? <ListaCitas dias={semana} porDia={porDia} bloqueos={bloqueosVis} nombreFisio={nombreFisio} multi={visibles.length > 1} onAbrir={abrir} />
+    : vista === 'semana' ? <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined}
+        onMover={editable ? mover : undefined} onCrear={editable ? crear : undefined} onAbrir={abrir} enfoque={enfoque}
+        anchoDia={visibles.length > 1 ? 72 * visibles.length : undefined} etiquetaVacio={vacio} />
+    : <div className={styles.conPanel}>
+      <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined}
+        onMover={editable ? mover : undefined} onCrear={editable ? crear : undefined} onAbrir={abrir} enfoque={enfoque} etiquetaVacio={vacio} />
+      {!movil && <PanelDia dia={ancla}>{listaDia(ancla)}</PanelDia>}
+    </div>}
 
     <div className={styles.leyenda}>
-      {datos.tipos.map(t => <span key={t.id}><i className={ui.dot} style={{ background: t.color }} />{t.nombre} · {t.minutos} min</span>)}
       <span><i className={styles.muestraLibre} />Horario de atención</span>
       <span><i className={styles.muestraBloqueo} />Bloqueado o reservado</span>
-      {editable && <span className={ui.muted}>Arrastra una cita para moverla; tira del borde inferior para alargarla.</span>}
+      <span><i className={styles.muestraPendiente} />Por confirmar</span>
+      {editable && vista !== 'mes' && !(vista === 'semana' && movil) && <span className={ui.muted}>Arrastra una cita para moverla; tira del borde inferior para alargarla.</span>}
+      {vista === 'mes' && <span className={ui.muted}>La barra de cada día es la ocupación de su horario. Doble clic abre el día.</span>}
     </div>
 
     {editable && pendientes.length > 0 && <section className={ui.section}>
@@ -196,7 +251,6 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
   </div>;
 }
 
-const inicialDesde = (lunes: string) => `${lunes}|${sumarDias(lunes, 6)}`;
 const DURACIONES = [15, 20, 30, 45, 60, 75, 90, 120];
 
 function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {

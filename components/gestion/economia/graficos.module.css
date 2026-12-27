@@ -23,6 +23,7 @@
 
 .scroll { overflow-x: auto; overscroll-behavior-x: contain; }
 .lienzo { position: relative; min-width: 560px; }
+@media (max-width: 760px) { .lienzo { min-width: 0; } }
 .svg { width: 100%; height: auto; display: block; overflow: visible; }
 .svg text { fill: var(--eje); font-size: 11px; font-variant-numeric: tabular-nums; }
 .rejilla { stroke: var(--rejilla); stroke-width: 1; }

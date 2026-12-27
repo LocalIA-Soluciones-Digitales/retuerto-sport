@@ -2,7 +2,7 @@
 
 export const ZONA = 'Europe/Madrid';
 
-const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
 export const euros = (centimos: number | string | null | undefined) => centimos == null || centimos === '' ? '—' : eur.format(Number(centimos) / 100);
 
 const fmt = (opciones: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, ...opciones });
