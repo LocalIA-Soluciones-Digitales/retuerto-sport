@@ -17,6 +17,7 @@ import { badges, timeline } from '../../../../lib/insights';
 import { getClubData } from '../../../../lib/club';
 import { lineupFor } from '../../../../lib/match-detail';
 import { MatchDetail } from './match';
+import { NewsArticle } from '../../../../components/news';
 import { dateLabel } from '../../../../lib/dates';
 import { categories as categoryInfo } from '../../../../lib/fvf/teams';
 import type { ClubData, Team } from '../../../../lib/models';
@@ -46,7 +47,7 @@ async function load(params: Props['params']) {
   }
   if (section === 'anuncios') {
     const announcement = data.announcements.find(item => item.slug === slug);
-    if (announcement) return { kind: 'announcement' as const, announcement };
+    if (announcement) return { kind: 'announcement' as const, announcement, data };
   }
   notFound();
 }
@@ -144,14 +145,8 @@ export default async function Detail({ params }: Props) {
   const item = await load(params);
   if (item.kind === 'match') return <MatchDetail data={item.data} match={item.match} team={item.team} />;
   if (item.kind === 'announcement') {
-    const { announcement } = item;
-    return <><Link className="back" href="/anuncios"><ArrowLeft size={17} /> Anuncios</Link>
-      <article className="article panel">
-        <div className="news-meta">{announcement.category} · {dateLabel(announcement.date, { dateStyle: 'long' })}</div>
-        <h1>{announcement.title}</h1>
-        {announcement.excerpt && <p className="excerpt">{announcement.excerpt}</p>}
-        <div className="prose" dangerouslySetInnerHTML={{ __html: announcement.html }} />
-      </article></>;
+    const { announcement, data } = item;
+    return <NewsArticle item={announcement} others={data.announcements.filter(other => other.slug !== announcement.slug)} teams={data.teams} />;
   }
   if (item.kind === 'player') return <PlayerDetail data={item.data} player={item.player} />;
 
