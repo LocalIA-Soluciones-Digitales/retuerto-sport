@@ -8751,7 +8751,8 @@
  ],
  "updatedAt": "2026-12-26T23:48:13.596Z",
  "health": {
-  "lastOk": "2026-12-26T23:48:13.596Z",
-  "failures": 0
+  "lastOk": "2026-12-26T21:54:56.961Z",
+  "failures": 2,
+  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
  }
 }

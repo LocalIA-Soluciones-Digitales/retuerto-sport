@@ -6,7 +6,7 @@
   "warnings": [
    "Sincronización parcial (calendarios y clasificaciones): Se ha alcanzado el máximo de 15 peticiones por ejecución."
   ],
-  "failures": 0
+  "failures": 2
  },
  "seasons": [
   {
