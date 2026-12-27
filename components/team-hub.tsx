@@ -166,6 +166,6 @@ export function MiniStandings({ rows, zones, showUnverified = false }: { rows: S
       })}</tbody>
     </table>
     </div>
-    {zones ? <p className={styles.zoneNote}>Zonas orientativas según la posición actual. Pueden variar por arrastres, vacantes o normativa. <a href={zones.source} target="_blank" rel="noopener noreferrer">Circular FVF {zones.circular} · 2026/27</a></p> : showUnverified && <p className={styles.zoneNote}>Zonas de ascenso y descenso pendientes de verificar con las bases de esta competición.</p>}
+    {zones ? <p className={styles.zoneNote}>Zonas orientativas según la posición actual. Pueden variar por arrastres o cambios de normativa. <a href={zones.source} target="_blank" rel="noopener noreferrer">Circular FVF {zones.circular} · 2026/27</a></p> : showUnverified && <p className={styles.zoneNote}>Zonas de ascenso y descenso pendientes de verificar con las bases de esta competición.</p>}
   </>;
 }
