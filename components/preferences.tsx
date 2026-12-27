@@ -15,17 +15,17 @@ const subscribe = (callback: () => void) => {
     window.removeEventListener('storage', callback);
   };
 };
-function usePreference(key: string, fallback: string) {
+export function usePreference(key: string, fallback: string) {
   const read = () => {
     try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
   };
   return useSyncExternalStore(subscribe, read, () => fallback);
 }
-function update(key: string, value: string) {
+export function update(key: string, value: string) {
   try { localStorage.setItem(key, value); } catch { return; }
   window.dispatchEvent(new Event(changeEvent));
 }
-function useFavorites() {
+export function useFavorites() {
   return usePreference('retuerto-favorites', '').split(',').filter(Boolean);
 }
 export function Favorite({ team }: { team: Team }) {

@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, House, MapPin, Shirt, Ticket, UserRound } fro
 import { dateLabel } from '../lib/dates';
 import type { Announcement, Match, Team } from '../lib/models';
 import { formLabel, resultFor } from '../lib/stats';
+import { matchUrl } from '../lib/match-detail';
 import { Countdown, CountUp } from './live';
 import { Crest } from './players';
 import { ScrollRail } from './scroll-rail';
@@ -57,18 +58,20 @@ export function InicioBand({ season, stories, crest, children }: { season: strin
 const side = (name: string, own: boolean) =>
   <span className={own ? styles.own : undefined}><Crest name={name} club={own} size={64} /><b>{name}</b></span>;
 
-/** Próximo partido del primer equipo con cuenta atrás. */
-export function NextMatch({ match, competition }: { match?: Match; competition?: string }) {
+/** Próximo partido del equipo de la portada (el primer equipo o el favorito) con cuenta atrás. */
+export function NextMatch({ match, competition, teamName, picker }: { match?: Match; competition?: string; teamName?: string; picker?: React.ReactNode }) {
   if (!match) return <article className={`${styles.card} ${styles.next}`}>
     <h2 className={styles.cardLabel}>Próximo partido</h2>
-    <p className={styles.muted}>La federación aún no ha publicado el próximo partido.</p>
+    {picker}
+    <p className={styles.muted}>{teamName ? `${teamName}: la` : 'La'} federación aún no ha publicado el próximo partido.</p>
   </article>;
   const time = match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : 'Hora por confirmar';
   return <article className={`${styles.card} ${styles.next}`}>
     <header className={styles.nextHead}>
       <h2>Próximo partido</h2>
-      <span>{competition ?? 'Liga'} · J{match.round}</span>
+      <span>{teamName ?? competition ?? 'Liga'} · J{match.round}</span>
     </header>
+    {picker}
     <div className={styles.nextBody}>
       {match.date && <div className={styles.countdown}><Countdown date={match.date} /></div>}
       <div className={styles.versus}>
@@ -80,17 +83,18 @@ export function NextMatch({ match, competition }: { match?: Match; competition?:
         {side(match.away, match.clubSide === 'away')}
       </div>
       <p className={styles.venue}>{match.clubSide === 'home' ? <House size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}{match.venue || 'Campo por confirmar'}</p>
+      <Link href={matchUrl(match)} className={styles.nextLink}>Ver previa <ArrowRight size={14} aria-hidden /></Link>
     </div>
   </article>;
 }
 
-/** Último resultado del primer equipo, en grande. */
-export function LastResult({ match }: { match?: Match }) {
+/** Último resultado del equipo de la portada, en grande. */
+export function LastResult({ match, teamName }: { match?: Match; teamName?: string }) {
   if (!match?.score) return null;
   const result = resultFor(match);
-  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.result}`} data-reveal>
+  return <Link href={matchUrl(match)} className={`${styles.card} ${styles.result}`} data-reveal>
     <header>
-      <h2 className={styles.cardLabel}>Último resultado</h2>
+      <h2 className={styles.cardLabel}>Último resultado{teamName && <small className={styles.cardTeam}>{teamName}</small>}</h2>
       {result && <em className={styles[`r${result}`]}>{formLabel[result]}</em>}
     </header>
     <div className={styles.score}>
@@ -103,9 +107,9 @@ export function LastResult({ match }: { match?: Match }) {
 }
 
 /** Posición en la liga, en una frase. */
-export function Standing({ position, points, played, competition }: { position?: number; points?: number; played: number; competition?: string }) {
-  return <Link href="/equipos/primer-equipo" className={`${styles.card} ${styles.standing}`} data-reveal>
-    <h2 className={styles.cardLabel}>Clasificación</h2>
+export function Standing({ position, points, played, competition, teamId = 'primer-equipo', teamName }: { position?: number; points?: number; played: number; competition?: string; teamId?: string; teamName?: string }) {
+  return <Link href={`/equipos/${teamId}`} className={`${styles.card} ${styles.standing}`} data-reveal>
+    <h2 className={styles.cardLabel}>Clasificación{teamName && <small className={styles.cardTeam}>{teamName}</small>}</h2>
     <p className={styles.big}>{position ? <><CountUp value={position} /><span className={styles.ord}>º</span></> : '–'}</p>
     <p className={styles.muted}>{competition ?? 'Liga'}</p>
     <dl><div><dt>Puntos</dt><dd>{points !== undefined ? <CountUp value={points} /> : '–'}</dd></div><div><dt>Jugados</dt><dd><CountUp value={played} /></dd></div></dl>
