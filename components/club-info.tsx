@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ClubMark } from './club-mark';
+import { ClubPeople } from './club-people';
 import styles from './club-info.module.css';
 
 // Fuentes: sdretuertosport.es (historia e instalaciones) y Wikipedia. Solo datos en los que coinciden.
@@ -104,9 +105,11 @@ export function ClubInfo({ crest, photo, teamCount, categories }: { crest: strin
       </div>
     </section>
 
+    <ClubPeople kicker="04 · El club por dentro" />
+
     <section className={styles.section} aria-labelledby="contacto">
       <div className={styles.sectionHead}>
-        <p className={styles.kicker}>04 · Contacto</p>
+        <p className={styles.kicker}>05 · Contacto</p>
         <h2 id="contacto">Habla <em>con el club</em></h2>
         <p className={styles.sectionLead}>Atención {clubContact.hours.toLowerCase()}. ¿Tienes un hijo o hija en el club? Mira la <Link href="/familias">guía para familias</Link>.</p>
       </div>
