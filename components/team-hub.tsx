@@ -30,7 +30,6 @@ function daysUntil(iso: string, now = new Date()) {
   return Math.round((Date.parse(madridDay(new Date(iso))) - Date.parse(madridDay(now))) / 86_400_000);
 }
 const countdown = (days: number) => days <= 0 ? 'Hoy' : days === 1 ? 'Mañana' : `Faltan ${days} días`;
-const clubName = (match: Match) => match.clubSide === 'home' ? match.home : match.away;
 const rivalName = (match: Match) => match.clubSide === 'home' ? match.away : match.home;
 const hourOf = (match: Match) => match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : null;
 
@@ -106,25 +105,42 @@ export function FormCard({ position, points, goalsFor, goalsAgainst, last, gaps 
   </article>;
 }
 
-/** Fila de partido: fecha en bloque, cruce con el Retuerto resaltado, jornada y hora o resultado. */
+/** Fila compacta con escudos, marcador/hora y acceso a la ficha del encuentro. */
 export function MatchRow({ match }: { match: Match }) {
   const result = resultFor(match);
-  const own = clubName(match);
-  const side = (name: string) => name === own ? <b className={styles.own}>{name}</b> : <span>{name}</span>;
   const hour = hourOf(match);
+  const status = match.status === 'postponed' ? 'Aplazado'
+    : match.status === 'pending' ? 'Sin resultado' : hour ?? 'Hora por confirmar';
+  const side = (name: string, home: boolean) => {
+    const own = match.clubSide === (home ? 'home' : 'away');
+    return <span className={`${styles.rowSide} ${home ? styles.rowHome : styles.rowAway}`}>
+      <Crest name={name} club={own} size={22} />
+      <span className={own ? styles.own : undefined}>{name}</span>
+    </span>;
+  };
   return <li className={styles.row}>
     <span className={styles.day}>
       {match.date
         ? <><small>{dateLabel(match.date, { weekday: 'short' }).replace('.', '')}</small><b>{dateLabel(match.date, { day: 'numeric' })} {dateLabel(match.date, { month: 'short' }).replace('.', '')}</b></>
         : <small>Sin fecha</small>}
     </span>
-    <span className={styles.rowMain}>
-      <Link href={matchUrl(match)} className={styles.rowLink}><span className={styles.rowTeams}>{side(match.home)}<i aria-hidden>–</i>{side(match.away)}</span></Link>
+    <div className={styles.rowMain}>
+      <Link href={matchUrl(match)} className={styles.rowLink}
+        aria-label={`${match.home} contra ${match.away}, ${result && match.score ? `${match.score.home}-${match.score.away}, ${formLabel[result]}` : status}`}>
+        <span className={styles.rowTeams}>
+          {side(match.home, true)}
+          <span className={styles.rowCenter}>
+            {result && match.score
+              ? <span className={`${styles.pill} ${styles.score} ${styles[`r${result}`]}`} title={formLabel[result]}>
+                  <span>{match.score.home}–{match.score.away}</span><span className={styles.resultLetter}>{formShort[result]}</span>
+                </span>
+              : <span className={`${styles.pill} ${hour && match.status === 'scheduled' ? styles.time : styles.tbd}`}>{status}</span>}
+          </span>
+          {side(match.away, false)}
+        </span>
+      </Link>
       <small>Jornada {match.round} · {match.clubSide === 'home' ? 'En casa' : 'Fuera'}{match.venue ? ` · ${match.venue}` : ''}</small>
-    </span>
-    {result && match.score
-      ? <span className={`${styles.pill} ${styles.score} ${styles[`r${result}`]}`} title={formLabel[result]}>{match.score.home}-{match.score.away}</span>
-      : <span className={`${styles.pill} ${hour ? styles.time : styles.tbd}`}>{hour ?? (match.status === 'postponed' ? 'Aplazado' : 'Hora por confirmar')}</span>}
+    </div>
   </li>;
 }
 

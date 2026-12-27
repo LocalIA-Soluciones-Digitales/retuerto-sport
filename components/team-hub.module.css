@@ -184,29 +184,44 @@
 @media (max-width: 520px) { .table .wide { display: none; } .table { min-width: 0; } }
 
 /* Lista de partidos */
-.rows { margin: 0 -18px; padding: 0; list-style: none; max-height: 600px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.rows { margin: 0 -18px; padding: 0; list-style: none; max-height: 600px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; container-type: inline-size; }
 .row {
-  display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 12px;
   position: relative; padding: 10px 18px; border-bottom: 1px solid var(--line); transition: background .15s;
 }
 .row:hover { background: var(--row-hover, color-mix(in srgb, var(--club, #b4102f) 4%, transparent)); }
 .rows .rowLink { min-width: 0; color: inherit; text-decoration: none; }
 .rows .rowLink::after { content: ''; position: absolute; inset: 0; }
+.rows .rowLink:focus-visible { outline: none; }
+.rows .rowLink:focus-visible::after { outline: 2px solid var(--club); outline-offset: -2px; }
 .row:last-child { border-bottom: 0; }
 .day { display: grid; line-height: 1.05; text-transform: uppercase; }
 .day small { font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
 .day b { font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: 18px; font-weight: 800; white-space: nowrap; }
-.rowMain { display: grid; gap: 2px; min-width: 0; }
-.rowTeams { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 14px; font-weight: 600; }
-.rowTeams > span, .rowTeams > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rowTeams i { font-style: normal; color: var(--muted); }
+.rowMain { display: grid; gap: 4px; min-width: 0; }
+.rowTeams { display: grid; grid-template-columns: minmax(0, 1fr) 78px minmax(0, 1fr); align-items: center; gap: 8px; min-width: 0; font-size: 14px; font-weight: 600; }
+.rowSide { display: flex; align-items: center; gap: 6px; min-width: 0; line-height: 1.2; }
+.rowSide > span:not(:global(.crest)) { overflow-wrap: anywhere; min-width: 0; }
+.rowSide :global(.crest) { font-size: 9px; }
+.rowHome { flex-direction: row-reverse; text-align: right; }
+.rowAway { text-align: left; }
+.rowCenter { display: grid; justify-items: center; }
 .own { color: var(--club); font-weight: 800; }
 .rowMain small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rows .pill { padding: 5px 8px; border-radius: 4px !important; background: var(--bg); text-align: center; line-height: 1; white-space: nowrap; }
-.rows .score { min-width: 46px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.rows .time { min-width: 46px; color: var(--text); font-size: 13px; font-weight: 800; }
-.rows .tbd { color: var(--muted); font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-@media (max-width: 599px) { .rows .tbd { max-width: 76px; white-space: normal; line-height: 1.2; padding: 4px 6px; } .rowTeams { font-size: 13.5px; } }
+.rows .pill { padding: 5px 8px; border-radius: 4px !important; background: var(--bg); text-align: center; line-height: 1; }
+.rows .score { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.resultLetter { font-size: 10px; border-left: 1px solid rgb(255 255 255 / .4); padding-left: 5px; }
+.rows .score.rD { background: #6b6570 !important; }
+.rows .time { min-width: 46px; color: var(--text); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.rows .tbd { color: var(--muted); font-size: 9.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; padding: 4px 5px; }
+@container (max-width: 510px) {
+  .row { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding-block: 9px; }
+  .rowTeams { grid-template-columns: minmax(0, 1fr) 72px; grid-template-areas: "home center" "away center"; gap: 3px 8px; font-size: 13.5px; }
+  .rowHome { grid-area: home; flex-direction: row; text-align: left; }
+  .rowAway { grid-area: away; }
+  .rowCenter { grid-area: center; }
+  .rowSide :global(.crest), .rowSide :global(.crest-img) { width: 20px; height: 20px; }
+}
 .rounds { margin-inline: -18px; padding-inline: 18px; }
 
 /* ---------- Pestañas ---------- */
@@ -254,7 +269,6 @@
 @media (max-width: 599px) {
   .side :global(.crest-img), .side :global(.crest) { width: 44px; height: 44px; }
   .side strong { font-size: 18px; }
-  .row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; }
   .figures dd { font-size: 34px; }
 }
 
