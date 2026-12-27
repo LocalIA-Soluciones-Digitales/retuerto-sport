@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Cabecera } from '@/components/gestion/pagina';
 import ui from '@/components/gestion/ui.module.css';
 import { fechaHora } from '@/lib/gestion/formato';
@@ -50,7 +51,7 @@ function Cambios({ e }: { e: Entrada }) {
   return <span>{titulo ? corto(titulo) : <span className={ui.muted}>Registro {e.registro_id?.slice(0, 8) ?? ''}</span>}{importe}</span>;
 }
 
-export default async function Pagina({ searchParams }: { searchParams: Promise<{ tabla?: string; quien?: string }> }) {
+export default async function Pagina({ searchParams }: { searchParams: Promise<{ tabla?: string; quien?: string; ver?: string }> }) {
   await exigirSeccion('/gestion/auditoria');
   const q = await searchParams;
   const tabla = q.tabla && /^[a-z_]+$/.test(q.tabla) ? q.tabla : '';
@@ -58,6 +59,9 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
   const { data, error } = await rpc<Entrada[]>('retuerto_admin_listar', { p_tabla: 'auditoria', p_filtros: filtros, p_limite: 300 });
   const quien = (q.quien ?? '').trim().toLowerCase();
   const filas = (data ?? []).filter(e => !quien || (e.email ?? '').toLowerCase().includes(quien));
+  const ver = Math.min(300, Math.max(50, Number(q.ver) || 50));
+  const mostradas = filas.slice(0, ver);
+  const masHref = `?${new URLSearchParams({ ...(tabla ? { tabla } : {}), ...(quien ? { quien: q.quien!.trim() } : {}), ver: String(ver + 50) })}`;
   const tablas = Object.entries(NOMBRE_TABLA).sort((a, b) => a[1].localeCompare(b[1], 'es'));
 
   return <div className={ui.page}>
@@ -76,17 +80,18 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
       : !filas.length ? <p className={ui.empty}>No hay cambios registrados{tabla || quien ? ' con estos filtros' : ''}.</p>
       : <div className={ui.tableWrap}><table className={ui.table}>
         <thead><tr><th scope="col">Cuándo</th><th scope="col">Quién</th><th scope="col">Sección</th><th scope="col">Qué</th><th scope="col">Detalle</th></tr></thead>
-        <tbody>{filas.map(e => {
+        <tbody>{mostradas.map(e => {
           const [txt, tono] = ACCION[e.accion] ?? [e.accion, 'neutro'];
           return <tr key={e.id}>
             <td className={ui.nowrap}>{fechaHora(e.at)}</td>
-            <td>{e.email ?? <span className={ui.muted}>Sistema</span>}</td>
-            <td>{NOMBRE_TABLA[e.tabla] ?? e.tabla}</td>
-            <td><span className={`${ui.badge} ${ui[tono]}`}>{txt}</span></td>
-            <td style={{ minWidth: 220 }}><Cambios e={e} /></td>
+            <td data-label="Quién">{e.email ?? <span className={ui.muted}>Sistema</span>}</td>
+            <td data-label="Sección">{NOMBRE_TABLA[e.tabla] ?? e.tabla}</td>
+            <td data-label="Qué"><span className={`${ui.badge} ${ui[tono]}`}>{txt}</span></td>
+            <td data-label="Detalle" className={ui.ancho} style={{ minWidth: 220 }}><Cambios e={e} /></td>
           </tr>;
         })}</tbody>
       </table></div>}
-    {filas.length >= 300 && <p className={ui.small}>Se muestran los 300 cambios más recientes. Filtra por sección para ver más atrás.</p>}
+    {filas.length > ver && <p className={ui.toolbar}><span className={ui.muted}>Ves {mostradas.length} de {filas.length} cambios.</span><Link className={`${ui.btnSec} ${ui.small}`} href={masHref} scroll={false}>Ver 50 más</Link></p>}
+    {ver >= 300 && filas.length >= 300 && <p className={ui.help}>Se muestran los 300 cambios más recientes. Filtra por sección para ver más atrás.</p>}
   </div>;
 }

@@ -76,7 +76,7 @@
 .strip ul::-webkit-scrollbar { display: none; }
 .rail { scroll-snap-type: none !important; }
 .rail:not([data-auto]) > [aria-hidden] { display: none; }
-.rail[data-auto] { cursor: grab; }
+.rail[data-auto] { cursor: grab; overflow: visible; width: max-content; will-change: transform; touch-action: pan-y; }
 .rail a { -webkit-user-drag: none; }
 .rail[data-dragging] { cursor: grabbing; user-select: none; }
 .rail[data-dragging] a { pointer-events: none; }
