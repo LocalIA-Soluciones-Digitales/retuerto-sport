@@ -275,3 +275,30 @@
 }
 .statsGrid .full { grid-column: 1 / -1; }
 .spaced { margin-top: 10px; }
+
+/* Zonas deportivas: el color de la posición se mantiene incluso en la fila del club. */
+.zoneLegend { display: flex; flex-wrap: wrap; gap: 7px 14px; padding: 8px 0 12px; font-size: 11px; font-weight: 650; color: var(--muted); }
+.zoneLegend span { display: inline-flex; align-items: center; gap: 5px; }
+.zoneSwatch { width: 10px; height: 10px; border-radius: 2px !important; background: var(--zone); }
+.zoneSwatch[data-zone="promotion"], .table tr[data-zone="promotion"] { --zone: #197443; }
+.zoneSwatch[data-zone="playoff"], .table tr[data-zone="playoff"] { --zone: #936408; }
+.zoneSwatch[data-zone="conditional"], .table tr[data-zone="conditional"] { --zone: #7a5a17; }
+.zoneSwatch[data-zone="relegation"], .table tr[data-zone="relegation"] { --zone: #b4102f; }
+.table tr[data-zone] .pos { background: var(--zone); color: #fff; }
+.table tr[data-zone] > :first-child { box-shadow: inset 3px 0 var(--zone); }
+.table tr[data-zone="conditional"] .pos, .zoneSwatch[data-zone="conditional"] { outline: 1px dashed var(--zone); outline-offset: 2px; }
+.table .mine .club a { text-decoration: underline; text-underline-offset: 3px; }
+.zoneNote { margin: 12px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.zoneNote a { color: var(--red); text-decoration: underline; text-underline-offset: 2px; }
+.positionZone { font-size: 11px; font-weight: 750; color: #fff; background: #574049; padding: 4px 8px; border-radius: 4px !important; text-align: center; }
+.dash .form { border-top: 4px solid var(--club); }
+.dash .form .figures { gap: 8px; padding: 14px 0; }
+.dash .form .figures > div { background: var(--bg); padding: 12px 9px; border-radius: 5px !important; }
+.dash .form .figures dd { font-size: clamp(29px, 4vw, 46px); }
+.dash .next .versus { background: linear-gradient(120deg, #261b20, #3c212a); color: #fff; padding: 18px 10px; border-radius: 6px !important; margin: 0 0 10px; }
+.dash .next .side strong { color: #fff; }
+.dash .next .side small { font-size: 10px; font-weight: 750; text-transform: uppercase; color: #e8cfd8; }
+.dash .next .vs { color: #f0c2ce; }
+.dash .form .lastList li { padding: 5px 2px; background: var(--bg); border-radius: 4px !important; }
+.dash .rD, .table .rD { background: #6b6570 !important; }
+@media (max-width: 380px) { .dash .form .figures dt { letter-spacing: 0; } .dash .form .figures dd { font-size: 27px; } }

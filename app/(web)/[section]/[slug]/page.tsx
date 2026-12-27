@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
 import { Heading } from '../../../../components/content';
+import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
 import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
 import { TeamTabs } from '../../../../components/team-tabs';
 import { EvolutionChart, Gauge, GoalBars, HomeAway, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
@@ -212,6 +213,8 @@ export default async function Detail({ params }: Props) {
   const categoryName = data.categories.find(category => category.id === team.categoryId)?.name;
   const upcomingAll = next ? [next, ...later] : later;
   const season = data.seasons[0]?.name;
+  const zones = standingZones(team.competitionId, data.seasons[0]?.id);
+  const positionZone = row ? zoneFor(row.position, zones) : undefined;
   // Rival del próximo partido: su puesto, su racha y el partido de ida, si ya se jugó.
   const norm = (name: string) => name.toLowerCase().replace(/["'.]/g, '').replace(/\s+/g, ' ').trim();
   const rivalOf = (match: typeof next) => match ? (match.clubSide === 'home' ? match.away : match.home) : '';
@@ -223,7 +226,7 @@ export default async function Detail({ params }: Props) {
   const temporada = <div className={hub.duo}>
     <section className={hub.card} id="clasificacion" aria-labelledby="t-clasificacion">
       <div className={hub.panelHead}><div><h2 id="t-clasificacion" className={hub.cardTitle}>Clasificación</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
-      <MiniStandings rows={table?.rows ?? []} />
+      <MiniStandings rows={table?.rows ?? []} zones={zones} showUnverified={['senior', 'juvenil', 'cadete'].includes(team.categoryId)} />
     </section>
     <section className={hub.card} id="partidos" aria-labelledby="t-partidos">
       <div className={hub.panelHead}><div><h2 id="t-partidos" className={hub.cardTitle}>Partidos</h2></div><a className={hub.panelButton} href={`/calendario/${team.id}.ics`} download={`${team.id}.ics`}><CalendarPlus size={15} aria-hidden /> Al calendario</a></div>
@@ -315,7 +318,7 @@ export default async function Detail({ params }: Props) {
 
     <section className={hub.dash} aria-label="Resumen del equipo">
       <NextMatchCard match={next} teamName={team.name} rival={rivalRow} firstLeg={firstLeg} />
-      <FormCard position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent}
+      <FormCard positionZone={positionZone ? zoneLabels[positionZone] : undefined} position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent}
         gaps={[
           ...(row && leader && row.position > 1 ? [`A ${leader.points - row.points} pts del líder`] : row?.position === 1 ? ['Líder del grupo'] : []),
           ...(row && above ? [`A ${above.points - row.points} del ${above.position}º`] : []),

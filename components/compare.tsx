@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 
 import { playerUrl, type PlayerRow } from '../lib/players';
+import styles from './compare-profile.module.css';
 
 const metrics: { key: string; label: string; format?: (value: number) => string; lowerIsBetter?: boolean }[] = [
   { key: 'played', label: 'Partidos jugados' },
@@ -35,8 +36,8 @@ export function Compare({ players, teams, initial }: { players: PlayerRow[]; tea
   }
 
   if (!players.length) return <p className="empty">Todavía no hay jugadores con estadísticas para comparar.</p>;
-  return <div className="compare">
-    <div className="panel compare-picker">
+  return <div className={styles.compare}>
+    <div className={styles.picker}>
       <label>Equipo<select value={team} onChange={event => setTeam(event.target.value)}>{teams.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label>Añadir jugador<select value="" disabled={selected.length >= 3} onChange={event => event.target.value && update([...selected, event.target.value])}>
         <option value="">{selected.length >= 3 ? 'Máximo 3 jugadores' : 'Elige un jugador…'}</option>
@@ -44,22 +45,23 @@ export function Compare({ players, teams, initial }: { players: PlayerRow[]; tea
       </select></label>
     </div>
 
-    {chosen.length > 0 && <div className="compare-chips">{chosen.map((player, index) => <span key={player.id} className="compare-chip" style={{ '--chip': colors[index] } as React.CSSProperties}>
-      <span className="dot" /><Link href={playerUrl(player.id)}>{player.name}</Link><small>{player.teamName}</small>
-      <button type="button" aria-label={`Quitar a ${player.name}`} onClick={() => update(selected.filter(id => id !== player.id))}><X size={15} /></button>
-    </span>)}</div>}
+    {chosen.length > 0 && <div className={styles.players} style={{ '--n': chosen.length } as React.CSSProperties}>{chosen.map((player, index) => <article key={player.id} className={styles.player} style={{ '--chip': colors[index] } as React.CSSProperties}>
+      <div className={styles.playerTop}><span className={styles.dorsal}>{player.number ?? '–'}</span><button type="button" aria-label={`Quitar a ${player.name}`} onClick={() => update(selected.filter(id => id !== player.id))}><X size={17} /></button></div>
+      <Link href={playerUrl(player.id)}>{player.name}</Link><small>{player.teamName}</small>
+      <dl className={styles.primary}><div><dt>PJ</dt><dd>{player.metrics.played}</dd></div><div><dt>Goles</dt><dd>{player.metrics.goals}</dd></div></dl>
+    </article>)}</div>}
 
     {chosen.length < 2
       ? <p className="empty">Elige al menos dos jugadores para compararlos. Puedes mezclar jugadores de distintos equipos.</p>
-      : <div className="compare-table panel" style={{ '--n': chosen.length } as React.CSSProperties}>{metrics.map(metric => {
+      : <div className={styles.metrics} style={{ '--n': chosen.length } as React.CSSProperties}>{metrics.map(metric => {
         const values = chosen.map(player => player.metrics[metric.key] ?? 0);
         const max = Math.max(...values, 0.0001);
         const best = metric.lowerIsBetter ? Math.min(...values) : Math.max(...values);
-        return <div className="compare-row" key={metric.key}>
-          <span className="compare-metric">{metric.label}</span>
-          {chosen.map((player, index) => <span key={player.id} className={values[index] === best && values.some(v => v !== best) ? 'compare-cell best' : 'compare-cell'}>
-            <span className="compare-value">{metric.format ? metric.format(values[index]) : values[index]}</span>
-            <span className="bar-track"><span className="bar-fill" style={{ width: `${(values[index] / max) * 100}%`, background: colors[index] }} /></span>
+        return <div className={styles.metric} key={metric.key}>
+          <span className={styles.metricLabel}>{metric.label}</span>
+          {chosen.map((player, index) => <span key={player.id} className={styles.cell} data-best={values[index] === best && values.some(v => v !== best) || undefined}>
+            <span className={styles.value}>{metric.format ? metric.format(values[index]) : values[index]}</span>
+            <span className={styles.track}><span className={styles.fill} style={{ width: `${(values[index] / max) * 100}%`, background: colors[index] }} /></span>
           </span>)}
         </div>;
       })}</div>}

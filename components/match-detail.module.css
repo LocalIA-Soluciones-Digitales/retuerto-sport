@@ -288,3 +288,18 @@
 .nextMatch span { grid-column: 1; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
 .nextMatch svg { grid-column: 2; grid-row: 1 / 3; }
 .page .nextMatch:hover { background: var(--club, #b4102f); }
+
+/* Marcador más legible y cronología con hitos diferenciados. */
+.hero { border-bottom: 4px solid var(--club, #b4102f); }
+.hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(110deg, transparent 0 60px, rgb(255 255 255 / .025) 60px 100px); pointer-events: none; }
+.heroScore { padding: 12px 14px; background: rgb(0 0 0 / .24); border: 1px solid rgb(255 255 255 / .14); border-radius: 6px !important; }
+.heroScorers li { padding: 4px 6px; border-radius: 3px !important; background: rgb(255 255 255 / .06); }
+.page .timeline .isGoal { background: color-mix(in srgb, #197443 8%, transparent); border-radius: 5px !important; padding-block: 4px; }
+.page .timeline .marker:first-child span, .page .timeline .marker:last-child span { background: #2b2026; color: #fff; border-color: #2b2026; }
+.page .pitch { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2), inset 0 0 40px rgb(0 0 0 / .12); }
+.page .shirtClub:not(.keeper) { background: repeating-linear-gradient(90deg, #b4102f 0 5px, #fff 5px 8px, #b4102f 8px 13px); color: #fff; text-shadow: 0 1px 3px #24161c, 1px 0 2px #24161c, -1px 0 2px #24161c; }
+@media (max-width: 430px) { .heroScore { padding: 8px 5px; gap: 4px 6px; min-width: 86px; } .heroScore b { font-size: 40px; } .heroScore i { font-size: 25px; } .hero .heroStatus { font-size: 9px; letter-spacing: 0; padding: 4px 5px; } }
+.evSide { display: none; }
+@media (max-width: 560px) {
+  .evText .evSide { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+}

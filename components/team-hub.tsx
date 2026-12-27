@@ -4,6 +4,7 @@ import { dateLabel } from '../lib/dates';
 import type { Match, Standing } from '../lib/models';
 import { formLabel, formShort, goalsOf, resultFor } from '../lib/stats';
 import { matchUrl } from '../lib/match-detail';
+import { zoneFor, zoneLabels, type StandingZones } from '../lib/standing-zones';
 import { Crest } from './players';
 import styles from './team-hub.module.css';
 
@@ -54,15 +55,15 @@ export function NextMatchCard({ match, teamName, rival, firstLeg }: { match?: Ma
   const when = match.date ? dateLabel(match.date, { weekday: 'long', day: 'numeric', month: 'short' }) : 'Fecha por confirmar';
   const share = `${match.home} – ${match.away} · ${when}${hour ? ` · ${hour} h` : ''}${match.venue ? ` · ${match.venue}` : ''}`;
   const leg = firstLeg && resultFor(firstLeg);
-  return <article className={`${styles.card} ${styles.next}`} aria-label={`Próximo partido: ${match.home} contra ${match.away}`}>
+  return <article className={`${styles.card} ${styles.next}`} aria-label={`Próximo partido de ${teamName}: ${match.home} contra ${match.away}`}>
     <header className={styles.cardHead}>
-      <p className={styles.eyebrow}>{teamName} · Jornada {match.round}</p>
+      <p className={styles.eyebrow}>Próximo partido · Jornada {match.round}</p>
       {days !== null && <span className={styles.countdown}>{countdown(days)}</span>}
     </header>
     <div className={styles.versus}>
-      <div className={styles.side}><Crest name={match.home} club={match.clubSide === 'home'} size={52} /><strong>{match.home}</strong></div>
+      <div className={styles.side}><Crest name={match.home} club={match.clubSide === 'home'} size={52} /><strong>{match.home}</strong><small>Local</small></div>
       <span className={styles.vs} aria-hidden>VS</span>
-      <div className={styles.side}><Crest name={match.away} club={match.clubSide === 'away'} size={52} /><strong>{match.away}</strong></div>
+      <div className={styles.side}><Crest name={match.away} club={match.clubSide === 'away'} size={52} /><strong>{match.away}</strong><small>Visitante</small></div>
     </div>
     {(rival || firstLeg) && <div className={styles.scout}>
       {rival && <span><small>Rival</small><b>{rival.position}º</b> · {rival.points} pts <Form form={rival.form} /></span>}
@@ -78,11 +79,11 @@ export function NextMatchCard({ match, teamName, rival, firstLeg }: { match?: Ma
 }
 
 /** «Cómo va»: puesto, puntos y goles, distancias en la tabla y los últimos cinco resultados con el escudo del rival. */
-export function FormCard({ position, points, goalsFor, goalsAgainst, last, gaps = [] }: {
-  position?: number; points?: number; goalsFor: number; goalsAgainst: number; last: Match[]; gaps?: string[];
+export function FormCard({ position, points, goalsFor, goalsAgainst, last, gaps = [], positionZone }: {
+  position?: number; points?: number; goalsFor: number; goalsAgainst: number; last: Match[]; gaps?: string[]; positionZone?: string;
 }) {
   return <article className={`${styles.card} ${styles.form}`}>
-    <header className={styles.cardHead}><p className={styles.eyebrow}>Cómo va</p></header>
+    <header className={styles.cardHead}><p className={styles.eyebrow}>Cómo va</p>{positionZone && <span className={styles.positionZone}>{positionZone}</span>}</header>
     <dl className={styles.figures}>
       <div><dt>Puesto</dt><dd>{position ? <>{position}<span className={styles.ord}>º</span></> : '–'}</dd></div>
       <div><dt>Puntos</dt><dd>{points ?? '–'}</dd></div>
@@ -132,10 +133,14 @@ export function MatchRows({ matches, empty }: { matches: Match[]; empty: string 
 }
 
 /** Clasificación compacta: la fila del Retuerto destacada y la racha de cada equipo. */
-export function MiniStandings({ rows }: { rows: Standing[] }) {
+export function MiniStandings({ rows, zones, showUnverified = false }: { rows: Standing[]; zones?: StandingZones; showUnverified?: boolean }) {
   if (!rows.length) return <p className={styles.panelEmpty}>La federación no publica clasificación para esta competición o todavía no se ha sincronizado.</p>;
   const hasForm = rows.some(row => row.form?.length);
-  return <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Clasificación">
+  return <>
+    {zones && <div className={styles.zoneLegend} aria-label="Zonas de clasificación">
+      {(Object.keys(zoneLabels) as (keyof typeof zoneLabels)[]).filter(zone => zones[zone].length > 0).map(zone => <span key={zone}><i className={styles.zoneSwatch} data-zone={zone} aria-hidden />{zoneLabels[zone]}</span>)}
+    </div>}
+    <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Clasificación">
     <table className={styles.table}>
       <thead><tr>
         <th scope="col" title="Posición">#</th><th scope="col" className={styles.left}>Equipo</th>
@@ -147,8 +152,9 @@ export function MiniStandings({ rows }: { rows: Standing[] }) {
       </tr></thead>
       <tbody>{rows.map(row => {
         const diff = row.for - row.against;
-        return <tr key={`${row.position}-${row.club}`} className={row.teamId ? styles.mine : undefined} aria-current={row.teamId ? 'true' : undefined}>
-          <td><span className={`${styles.pos} ${row.position === 1 ? styles.leader : ''}`}>{row.position}</span></td>
+        const zone = zoneFor(row.position, zones);
+        return <tr data-zone={zone} key={`${row.position}-${row.club}`} className={row.teamId ? styles.mine : undefined} aria-current={row.teamId ? 'true' : undefined}>
+          <td><span className={`${styles.pos} ${row.position === 1 ? styles.leader : ''}`} title={zone ? zoneLabels[zone] : undefined}>{row.position}{zone && <span className="sr-only"> · {zoneLabels[zone]}</span>}</span></td>
           <th scope="row" className={styles.left}><span className={styles.club}><Crest name={row.club} club={Boolean(row.teamId)} size={20} />
             {row.teamId ? <Link href={`/equipos/${row.teamId}`}>{row.club}</Link> : <span>{row.club}</span>}</span></th>
           <td>{row.played}</td><td>{row.won}</td><td>{row.drawn}</td><td>{row.lost}</td>
@@ -159,5 +165,7 @@ export function MiniStandings({ rows }: { rows: Standing[] }) {
         </tr>;
       })}</tbody>
     </table>
-  </div>;
+    </div>
+    {zones ? <p className={styles.zoneNote}>Zonas orientativas según la posición actual. Pueden variar por arrastres, vacantes o normativa. <a href={zones.source} target="_blank" rel="noopener noreferrer">Circular FVF {zones.circular} · 2026/27</a></p> : showUnverified && <p className={styles.zoneNote}>Zonas de ascenso y descenso pendientes de verificar con las bases de esta competición.</p>}
+  </>;
 }
