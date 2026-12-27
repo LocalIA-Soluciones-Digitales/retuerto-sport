@@ -30,37 +30,31 @@ export function Resumen({ total, tipos, citas, periodo }: { total: Ocupacion; ti
   const sinTipo = citas.filter(c => !c.tipo_id || !tipos.some(t => t.id === c.tipo_id)).length;
   const libre = Math.max(0, total.disponible - total.ocupado);
   const hechas = citas.filter(c => c.estado === 'realizada').length;
-  return <div className={styles.resumen2} aria-label={`Resumen de ${periodo}`}>
-    <div className={styles.tile}>
+  return <div className={styles.franja} aria-label={`Resumen de ${periodo}`}>
+    <div>
       <span className={styles.tileLabel}>Citas</span>
-      <strong className={styles.tileValor}>{total.citas}</strong>
-      <span className={styles.tileNota}>{total.pendientes ? <span className={`${ui.badge} ${ui.aviso}`}><Hourglass size={12} aria-hidden />{total.pendientes} por confirmar</span>
-        : !total.citas ? 'Sin citas' : hechas === total.citas ? 'Todas hechas' : hechas ? `${hechas} hechas · resto confirmadas` : 'Todas confirmadas'}</span>
+      <span className={styles.franjaValor}>{total.citas}<small>{total.pendientes ? `${total.pendientes} por confirmar`
+        : !total.citas ? 'sin citas' : hechas === total.citas ? 'todas hechas' : hechas ? `${hechas} hechas` : 'confirmadas'}</small></span>
     </div>
-    <div className={`${styles.tile} ${styles.tileHero}`}>
+    <div>
       <span className={styles.tileLabel}>Ocupación</span>
-      <strong className={styles.tileValor}>{pct == null ? '—' : `${Math.round(pct * 100)} %`}</strong>
+      <span className={styles.franjaValor}>{pct == null ? '—' : `${Math.round(pct * 100)} %`}<small>{total.disponible ? `${horas(total.ocupado)} de ${horas(total.disponible)}` : 'sin horario'}</small></span>
       <span className={styles.medidor} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct == null ? 0 : Math.round(pct * 100)} aria-label="Ocupación del horario">
         <i style={{ width: `${(pct ?? 0) * 100}%` }} />
       </span>
-      <span className={styles.tileNota}>{total.disponible ? `${horas(total.ocupado)} de ${horas(total.disponible)} de atención` : 'Sin horario de atención'}</span>
     </div>
-    <div className={styles.tile}>
-      <span className={styles.tileLabel}>Tiempo libre</span>
-      <strong className={styles.tileValor}>{total.disponible ? horas(libre) : '—'}</strong>
-      <span className={styles.tileNota}>Huecos para nuevas citas</span>
+    <div>
+      <span className={styles.tileLabel}>Huecos libres</span>
+      <span className={styles.franjaValor}>{total.disponible ? horas(libre) : '—'}<small>para nuevas citas</small></span>
     </div>
-    <div className={styles.tile}>
+    <div>
       <span className={styles.tileLabel}>Por tipo</span>
       {total.citas ? <>
-        <span className={styles.apilada} aria-hidden>
+        <span className={styles.apilada} role="img" aria-label={[...porTipo.map(t => `${t.nombre}: ${t.n}`), ...(sinTipo ? [`Sin tipo: ${sinTipo}`] : [])].join(', ')}>
           {porTipo.map(t => <i key={t.id} style={{ flexGrow: t.n, background: t.color }} title={`${t.nombre}: ${t.n}`} />)}
           {sinTipo > 0 && <i style={{ flexGrow: sinTipo, background: '#9aa0a6' }} title={`Sin tipo: ${sinTipo}`} />}
         </span>
-        <ul className={styles.tipos}>
-          {porTipo.map(t => <li key={t.id}><i className={ui.dot} style={{ background: t.color }} />{t.nombre}<b>{t.n}</b></li>)}
-          {sinTipo > 0 && <li><i className={ui.dot} style={{ background: '#9aa0a6' }} />Sin tipo<b>{sinTipo}</b></li>}
-        </ul>
+        <span className={styles.tileNota}>{[...porTipo.map(t => `${t.nombre} ${t.n}`), ...(sinTipo ? [`Sin tipo ${sinTipo}`] : [])].join(' · ')}</span>
       </> : <span className={styles.tileNota}>Sin citas en {periodo}</span>}
     </div>
   </div>;

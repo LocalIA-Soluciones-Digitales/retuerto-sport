@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { CalendarClock, ChevronLeft, ChevronRight, CircleAlert, Globe, Phone, Plus, X } from 'lucide-react';
+import { Ban, CalendarClock, Check, CheckCheck, ChevronLeft, ChevronRight, CircleAlert, Globe, Minus, Pencil, Phone, Plus, UserX, X } from 'lucide-react';
 import { accion, guardarRecurso } from '@/lib/gestion/acciones';
 import { aIso, aMinutos, diaIso, diasSemana, duracion, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
@@ -12,7 +12,7 @@ import { Semana, type BloqueCal, type Fondo } from '../calendario/semana';
 import ui from '../ui.module.css';
 import { citasPorDia, ocupacionDia, sumar, type Ocupacion } from './metricas';
 import { ESTADOS_CITA, type Agenda, type Cita, type EstadoCita } from './tipos';
-import { ListaCitas, PanelDia, Resumen, VistaMes } from './vistas';
+import { EstadoBadge, ListaCitas, PanelDia, Resumen, VistaMes } from './vistas';
 import styles from './agenda.module.css';
 
 interface Props {
@@ -37,6 +37,7 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
   const [datos, setDatos] = useState(inicial);
   const [fisio, setFisio] = useState<string>(() => inicial.fisios.some(f => f.id === miStaffId) ? miStaffId! : 'todos');
   const [edicion, setEdicion] = useState<Edicion | null>(null);
+  const [rapida, setRapida] = useState<{ id: string; x: number; y: number; izq: number } | null>(null);
   const [aviso, setAviso] = useState<{ tipo: 'error' | 'ok'; texto: string } | null>(null);
   const [cargando, empezar] = useTransition();
   const movil = useMovil();
@@ -116,10 +117,11 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
     .filter(h => h.dia_semana === diaIso(d) && idsVisibles.has(h.staff_id))
     .map(h => ({ dia: d, desde: aMinutos(h.desde), hasta: aMinutos(h.hasta) })));
 
-  // Horas visibles: de 8 a 22, ampliando si hay citas o franjas fuera.
-  const minutos = [...fondos.flatMap(f => [f.desde, f.hasta]), ...datos.citas.flatMap(c => [enMadrid(c.inicio).min, enMadrid(c.fin).min])];
-  const desdeH = Math.min(8, ...minutos.map(m => Math.floor(m / 60)));
-  const hastaH = Math.max(22, ...minutos.map(m => Math.ceil(m / 60)));
+  // Horas visibles: las del horario y las citas de los días que se ven (así la jornada cabe entera sin scroll).
+  const minutos = [...fondos.flatMap(f => [f.desde, f.hasta]),
+    ...citasVis.filter(c => dias.includes(enMadrid(c.inicio).dia)).flatMap(c => [enMadrid(c.inicio).min, enMadrid(c.fin).min])];
+  const desdeH = minutos.length ? Math.max(0, Math.floor(Math.min(...minutos) / 60)) : 9;
+  const hastaH = minutos.length ? Math.min(24, Math.max(desdeH + 4, Math.ceil(Math.max(...minutos) / 60))) : 21;
   // Desplazar al principio de la jornada: primera cita visible o, si no hay, primera franja de horario.
   const inicios = bloques.filter(x => !x.rayado && dias.includes(enMadrid(x.inicio).dia)).map(x => enMadrid(x.inicio).min);
   const base = inicios.length ? Math.min(...inicios) : fondos.length ? Math.min(...fondos.map(f => f.desde)) : 9 * 60 + 30;
@@ -139,9 +141,21 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
     }
   };
 
+  // Al pulsar una cita se abre un menú rápido junto a ella (en el móvil, abajo).
   const abrir = (id: string) => {
-    const cita = datos.citas.find(c => c.id === id);
-    if (cita) setEdicion({ cita });
+    if (!datos.citas.some(c => c.id === id)) return;
+    const el = document.activeElement as HTMLElement | null;
+    const r = el && el !== document.body ? el.getBoundingClientRect() : null;
+    setRapida(r ? { id, x: r.right, y: r.top, izq: r.left } : { id, x: window.innerWidth / 2, y: 120, izq: window.innerWidth / 2 });
+  };
+  const cambiar = async (id: string, cambios: Partial<Cita>, texto: string) => {
+    const antes = datos;
+    setDatos({ ...datos, citas: datos.citas.map(c => c.id === id ? { ...c, ...cambios } : c) });
+    const r = await guardarRecurso('fisio_citas', { id, ...cambios });
+    if (!r.ok) { setDatos(antes); setAviso({ tipo: 'error', texto: r.error ?? 'No se ha podido guardar.' }); return false; }
+    setAviso({ tipo: 'ok', texto });
+    recargar(rango.desde, rango.hasta);
+    return true;
   };
   const crear = (dia: string, min: number) => {
     if (!editable) return;
@@ -211,11 +225,11 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
       </>}>{listaDia(ancla)}</PanelDia>
     </div>
     : vista === 'semana' && movil ? <ListaCitas dias={semana} porDia={porDia} bloqueos={bloqueosVis} nombreFisio={nombreFisio} multi={visibles.length > 1} onAbrir={abrir} />
-    : vista === 'semana' ? <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined}
+    : vista === 'semana' ? <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined} px={1.2} comprimir
         onMover={editable ? mover : undefined} onCrear={editable ? crear : undefined} onAbrir={abrir} enfoque={enfoque}
         anchoDia={visibles.length > 1 ? 72 * visibles.length : undefined} etiquetaVacio={vacio} />
     : <div className={styles.conPanel}>
-      <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined}
+      <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined} px={Math.min(1.8, Math.max(1, 680 / ((hastaH - desdeH) * 60)))}
         onMover={editable ? mover : undefined} onCrear={editable ? crear : undefined} onAbrir={abrir} enfoque={enfoque} etiquetaVacio={vacio} />
       {!movil && <PanelDia dia={ancla}>{listaDia(ancla)}</PanelDia>}
     </div>}
@@ -234,6 +248,7 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
         <div><p className={ui.listTitle}>{c.titulo} · {fechaHora(c.inicio)}</p><p className={ui.listMeta}>{[c.tipo, c.equipo, c.motivo].filter(Boolean).join(' · ')}</p></div>
         <span className={ui.actions}>
           <button className={`${ui.btnSec} ${ui.small}`} onClick={() => setEdicion({ cita: c })}>Ver</button>
+          <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => cambiar(c.id, { estado: 'cancelada' }, 'Cita rechazada. La familia recibe el aviso.')}>Rechazar</button>
           <button className={`${ui.btn} ${ui.small}`} onClick={async () => {
             const r = await guardarRecurso('fisio_citas', { id: c.id, estado: 'confirmada' });
             setAviso(r.ok ? { tipo: 'ok', texto: 'Cita confirmada. La familia recibe el aviso.' } : { tipo: 'error', texto: r.error ?? 'Error' });
@@ -245,6 +260,14 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
 
     {aviso && <p className={`${styles.toast} ${aviso.tipo === 'error' ? ui.alert : ui.success}`} role={aviso.tipo === 'error' ? 'alert' : 'status'}>{aviso.texto}</p>}
 
+    {rapida && (() => {
+      const c = datos.citas.find(x => x.id === rapida.id);
+      return c ? <CitaRapida key={c.id} cita={c} punto={rapida} editable={editable} clinico={datos.clinico}
+        fisio={visibles.length > 1 ? nombreFisio(c.staff_id) : null}
+        cerrar={() => setRapida(null)} editar={() => { setRapida(null); setEdicion({ cita: c }); }}
+        cambiar={async (cambios, texto) => { if (await cambiar(c.id, cambios, texto)) setRapida(null); }} /> : null;
+    })()}
+
     {edicion && <CitaDrawer edicion={edicion} datos={datos} jugadores={jugadores} editable={editable}
       cerrar={() => setEdicion(null)}
       hecho={texto => { setEdicion(null); setAviso({ tipo: 'ok', texto }); recargar(rango.desde, rango.hasta); }} />}
@@ -252,6 +275,103 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
 }
 
 const DURACIONES = [15, 20, 30, 45, 60, 75, 90, 120];
+
+/** Menú rápido de una cita: estado, mover de día u hora, alargar o acortar, cancelar. */
+function CitaRapida({ cita, punto, editable, clinico, fisio, cerrar, editar, cambiar }: {
+  cita: Cita; punto: { x: number; y: number; izq: number }; editable: boolean; clinico: boolean; fisio: string | null;
+  cerrar: () => void; editar: () => void; cambiar: (cambios: Partial<Cita>, texto: string) => void;
+}) {
+  const ini = enMadrid(cita.inicio);
+  const fin = enMadrid(cita.fin);
+  const dur = duracion(cita.inicio, cita.fin);
+  const [fecha, setFecha] = useState(ini.dia);
+  const [hora, setHora] = useState(hhmm(ini.min));
+  const [cancelar, setCancelar] = useState(false);
+  const caja = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  const activa = cita.estado === 'pendiente' || cita.estado === 'confirmada';
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
+    const fuera = (e: PointerEvent) => { if (caja.current && !caja.current.contains(e.target as Node)) cerrar(); };
+    document.addEventListener('keydown', onKey);
+    const t = setTimeout(() => document.addEventListener('pointerdown', fuera), 0);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', fuera); clearTimeout(t); };
+  }, [cerrar]);
+  // Junto a la cita: a la derecha si cabe; si no, a la izquierda. Siempre dentro de la pantalla.
+  useEffect(() => {
+    const el = caja.current;
+    if (!el || window.matchMedia('(max-width: 760px)').matches) return;
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const left = punto.x + 8 + w < window.innerWidth - 8 ? punto.x + 8 : Math.max(8, punto.izq - 8 - w);
+    setPos({ left, top: Math.min(Math.max(8, punto.y - 6), window.innerHeight - h - 8) });
+  }, [punto]);
+
+  const mover = () => {
+    if (!/^\d{2}:\d{2}$/.test(hora) || !fecha) return;
+    const m = aMinutos(hora);
+    cambiar({ inicio: aIso(fecha, m), fin: aIso(fecha, m + dur) }, `Cita movida a ${fechaHora(aIso(fecha, m))}.`);
+  };
+  const durar = (d: number) => {
+    const nueva = Math.max(10, dur + d);
+    cambiar({ fin: aIso(ini.dia, ini.min + nueva) }, `Cita de ${nueva} min, hasta las ${hhmm(ini.min + nueva)}.`);
+  };
+  const cambiado = fecha !== ini.dia || hora !== hhmm(ini.min);
+
+  return <div ref={caja} className={styles.rapida} role="dialog" aria-label={`Cita: ${cita.titulo ?? 'Cita'}`} data-colocada={pos ? '' : undefined}
+    style={{ ['--color' as string]: cita.color, ...(pos ?? {}) }}>
+    <div className={styles.rapidaCab}>
+      <div>
+        <p className={styles.rapidaTitulo}>{cita.titulo ?? 'Cita'}</p>
+        <p className={styles.rapidaMeta}><CalendarClock size={13} aria-hidden />{etiquetaLarga(ini.dia)} · {hhmm(ini.min)}–{hhmm(fin.min)} · {dur} min</p>
+        <p className={styles.rapidaMeta}>{[cita.tipo ?? 'Sin tipo', cita.equipo, fisio].filter(Boolean).join(' · ')}</p>
+      </div>
+      <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={cerrar} aria-label="Cerrar"><X size={16} aria-hidden /></button>
+    </div>
+    <div className={ui.chips}>
+      <EstadoBadge estado={cita.estado} />
+      {cita.origen === 'portal' && <span className={`${ui.badge} ${ui.info}`}><Globe size={12} aria-hidden />Pedida por la familia</span>}
+      {cita.estado_medico && cita.estado_medico !== 'apto' && <span className={`${ui.badge} ${ui.error}`}>{cita.estado_medico === 'lesionado' ? 'Lesionado' : 'En recuperación'}</span>}
+    </div>
+    {cita.telefono && <a className={styles.telefono} href={`tel:${cita.telefono.replace(/\s/g, '')}`}><Phone size={14} aria-hidden />{cita.telefono}</a>}
+    {clinico && cita.motivo && <p className={styles.rapidaMotivo}>{cita.motivo}</p>}
+
+    {editable && activa && <>
+      <div className={styles.rapidaAcciones}>
+        {cita.estado === 'pendiente' && <button type="button" className={`${ui.btn} ${ui.small}`} onClick={() => cambiar({ estado: 'confirmada' }, 'Cita confirmada. La familia recibe el aviso.')}><Check size={15} aria-hidden />Confirmar</button>}
+        <button type="button" className={`${ui.btnSec} ${ui.small}`} onClick={() => cambiar({ estado: 'realizada' }, 'Cita marcada como hecha.')}><CheckCheck size={15} aria-hidden />Hecha</button>
+        <button type="button" className={`${ui.btnSec} ${ui.small}`} onClick={() => cambiar({ estado: 'no_presentado' }, 'Marcada como no presentada.')}><UserX size={15} aria-hidden />No vino</button>
+      </div>
+      <div className={styles.rapidaMover}>
+        <span className={styles.rapidaEtiqueta}>Mover</span>
+        <input className={ui.input} type="date" value={fecha} onChange={e => setFecha(e.target.value)} aria-label="Nuevo día" />
+        <input className={ui.input} type="time" step={300} value={hora} onChange={e => setHora(e.target.value)} aria-label="Nueva hora" />
+        <button type="button" className={`${ui.btnSec} ${ui.small}`} disabled={!cambiado} onClick={mover}>Mover</button>
+      </div>
+      <div className={styles.rapidaMover}>
+        <span className={styles.rapidaEtiqueta}>Duración</span>
+        <span className={styles.rapidaDur}>
+          <button type="button" className={`${ui.btnSec} ${ui.small}`} disabled={dur <= 15} onClick={() => durar(-15)} aria-label="15 minutos menos"><Minus size={14} aria-hidden />15</button>
+          <b>{dur} min</b>
+          <button type="button" className={`${ui.btnSec} ${ui.small}`} onClick={() => durar(15)} aria-label="15 minutos más"><Plus size={14} aria-hidden />15</button>
+        </span>
+      </div>
+    </>}
+
+    {editable && <div className={styles.rapidaPie}>
+      {activa ? cancelar
+        ? <span className={ui.actions}><button type="button" className={`${ui.btnDanger} ${ui.small}`} onClick={() => cambiar({ estado: 'cancelada' }, 'Cita cancelada. La familia recibe el aviso.')}>Sí, cancelar</button>
+          <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={() => setCancelar(false)}>No</button></span>
+        : <button type="button" className={`${ui.btnGhost} ${ui.small} ${styles.rojo}`} onClick={() => setCancelar(true)}><Ban size={14} aria-hidden />Cancelar cita</button>
+        : <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={() => cambiar({ estado: 'confirmada' }, 'Cita reabierta como confirmada.')}>Reabrir</button>}
+      <span className={ui.actions}>
+        {clinico && cita.jugador_id && <Link className={`${ui.btnGhost} ${ui.small}`} href={`/gestion/fisio/jugador/${cita.jugador_id}`}>Ficha</Link>}
+        <button type="button" className={`${ui.btnSec} ${ui.small}`} onClick={editar}><Pencil size={14} aria-hidden />Editar</button>
+      </span>
+    </div>}
+    {!editable && <p className={ui.help} style={{ margin: 0 }}>Solo fisioterapia puede cambiar las citas.</p>}
+  </div>;
+}
 
 function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
   edicion: Edicion; datos: Agenda; jugadores: Opcion[]; editable: boolean; cerrar: () => void; hecho: (texto: string) => void;

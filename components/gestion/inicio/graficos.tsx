@@ -1,6 +1,6 @@
 // Gráficos pequeños del inicio del panel (se pintan en el servidor, sin JS).
 import Link from 'next/link';
-import { CircleAlert, CircleCheck, OctagonAlert, TriangleAlert } from 'lucide-react';
+import { ChevronRight, CircleAlert, CircleCheck, OctagonAlert, TriangleAlert } from 'lucide-react';
 import styles from './inicio.module.css';
 
 /* ---------- Estados (colores reservados, siempre con icono y texto) ---------- */
@@ -9,7 +9,7 @@ export type Estado = 'bien' | 'aviso' | 'serio' | 'critico';
 const ICONO_ESTADO = { bien: CircleCheck, aviso: TriangleAlert, serio: CircleAlert, critico: OctagonAlert };
 export const ETIQUETA_ESTADO: Record<Estado, string> = { bien: 'Al día', aviso: 'Atención', serio: 'Revisar', critico: 'Urgente' };
 
-export interface Alerta { estado: Exclude<Estado, 'bien'>; texto: string; detalle?: string; href?: string; valor: number }
+export interface Alerta { estado: Exclude<Estado, 'bien'>; cifra: string; texto: string; detalle?: string; href?: string; valor: number }
 
 /** Lista priorizada de lo que hay que atender hoy. */
 export function Atencion({ alertas }: { alertas: Alerta[] }) {
@@ -20,12 +20,13 @@ export function Atencion({ alertas }: { alertas: Alerta[] }) {
     {lista.map(a => {
       const Icono = ICONO_ESTADO[a.estado];
       const cuerpo = <>
-        <span className={styles.estadoIcono} data-estado={a.estado}><Icono size={18} aria-hidden /></span>
+        <span className={styles.estadoIcono} data-estado={a.estado}><Icono size={17} aria-hidden /></span>
         <span className={styles.atencionTexto}>
-          <strong>{a.texto}</strong>
+          <strong><span className={styles.cifra}>{a.cifra}</span> {a.texto}</strong>
           {a.detalle && <span>{a.detalle}</span>}
         </span>
         <span className={styles.estadoChip} data-estado={a.estado}>{ETIQUETA_ESTADO[a.estado]}</span>
+        {a.href && <ChevronRight size={16} aria-hidden className={styles.flecha} />}
       </>;
       return <li key={a.texto}>{a.href ? <Link href={a.href} className={styles.atencionItem}>{cuerpo}</Link> : <div className={styles.atencionItem}>{cuerpo}</div>}</li>;
     })}

@@ -57,8 +57,8 @@ export function Pendientes({ cargos, familias, jugadores, puedeEscribir }: {
             <td className={ui.nowrap}>{c.vence ? <span className={vencido ? `${ui.badge} ${ui.error}` : undefined}>{vencido ? 'Vencido ' : ''}{fechaCorta(c.vence)}</span> : '—'}</td>
             <td className={`${ui.num} ${ui.strong}`}>{euros(c.importe_centimos)}</td>
             {puedeEscribir && <td className={ui.nowrap} style={{ textAlign: 'right' }}>
-              <button type="button" className={ui.btn} onClick={() => { setHecho(null); setAbierto({ cargo: c, modo: 'cobrar' }); }}><Check size={16} aria-hidden /> Cobrar</button>{' '}
-              <button type="button" className={ui.btnGhost} onClick={() => { setHecho(null); setAbierto({ cargo: c, modo: 'anular' }); }}>Anular</button>
+              <button type="button" className={`${ui.btn} ${ui.small}`} onClick={() => { setHecho(null); setAbierto({ cargo: c, modo: 'cobrar' }); }}><Check size={15} aria-hidden /> Cobrar</button>{' '}
+              <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={() => { setHecho(null); setAbierto({ cargo: c, modo: 'anular' }); }}>Anular</button>
             </td>}
           </tr>;
         })}</tbody>

@@ -21,10 +21,14 @@
 .muestra { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .muestraRef { width: 16px; height: 0; border-top: 1.5px dashed var(--referencia); flex: none; }
 
-.scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-.lienzo { position: relative; min-width: 560px; }
-@media (max-width: 760px) { .lienzo { min-width: 0; } }
-.svg { width: 100%; height: auto; display: block; overflow: visible; }
+.lienzo { position: relative; min-width: 0; min-height: 120px; }
+.svg { display: block; overflow: visible; }
+.linea { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: .8; }
+.punto { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.puntoPrev { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.textoPrev { font-style: italic; }
+.muestraLinea { width: 16px; height: 0; border-top: 2px solid var(--text); flex: none; opacity: .8; }
+.muestraPrev { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--muted) 60%, transparent) 0 2px, transparent 2px 5px) !important; border: 1px solid color-mix(in srgb, var(--muted) 50%, transparent); }
 .svg text { fill: var(--eje); font-size: 11px; font-variant-numeric: tabular-nums; }
 .rejilla { stroke: var(--rejilla); stroke-width: 1; }
 .base { stroke: color-mix(in srgb, var(--text) 30%, transparent); stroke-width: 1; }

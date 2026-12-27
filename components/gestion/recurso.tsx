@@ -22,6 +22,8 @@ interface Props {
   titulo?: string;
   vacio?: string;
   error?: string | null;
+  /** Valor inicial del desplegable de filtro (p. ej. el equipo que llega en la URL). */
+  filtroInicial?: string;
 }
 
 /** Filas que se pintan de golpe; el resto con «Mostrar más». */
@@ -32,12 +34,12 @@ const sumarDias = (dia: string, n: number) => new Date(Date.parse(`${dia}T12:00:
 const normal = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 /** Editor genérico: lista con buscador + formulario lateral para crear, editar y borrar. */
-export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEscribir, fijos = {}, columnas, titulo, vacio, error }: Props) {
+export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEscribir, fijos = {}, columnas, titulo, vacio, error, filtroInicial }: Props) {
   const router = useRouter();
   const [filas, setFilas] = useState(iniciales);
   const [busqueda, setBusqueda] = useState('');
   const [estado, setEstado] = useState<string | null>(null);
-  const [filtro, setFiltro] = useState('');
+  const [filtro, setFiltro] = useState(filtroInicial ?? '');
   const [limite, setLimite] = useState(POR_PAGINA);
   const [editando, setEditando] = useState<Fila | 'nuevo' | null>(null);
   // Si el servidor manda filas nuevas (router.refresh), se sustituyen las locales.
@@ -103,7 +105,7 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
 
     {error ? <p className={ui.alert} role="alert">{error}</p> : visibles.length === 0 ? <p className={ui.empty}>{filas.length ? 'Nada coincide con la búsqueda.' : vacio ?? `Todavía no hay ${r.plural.toLowerCase()}.`}</p> :
       <div className={ui.tableWrap}><table className={ui.table}>
-        <thead><tr>{cols.map(c => <th key={c.clave} className={c.tipo === 'dinero' || c.tipo === 'numero' ? ui.num : undefined} scope="col">{c.etiqueta.replace(/ \(€\)$/, '')}</th>)}</tr></thead>
+        <thead><tr>{cols.map((c, i) => <th key={c.clave} className={claseCol(c, i, r)} scope="col">{i === 0 && r.persona ? 'Nombre' : c.etiqueta.replace(/ \(€\)$/, '')}</th>)}</tr></thead>
         <tbody>{visibles.slice(0, limite).map(f => <tr key={String(f.id)} data-click="" tabIndex={0} onClick={() => setEditando(f)}
           onKeyDown={e => { if (e.key === 'Enter') setEditando(f); }}>
           {cols.map((c, i) => {
@@ -111,7 +113,11 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
             const texto = textoValor(c, v, opciones);
             const caducidad = c.vence && typeof v === 'string' && v ? (v < hoy ? 'error' : v <= en30 ? 'aviso' : null) : null;
             const tono = r.estado?.campo === c.clave ? r.estado.tonos[String(v)] : caducidad ?? undefined;
-            return <td key={c.clave} data-label={c.etiqueta.replace(/ \(€\)$/, '')} className={c.tipo === 'dinero' || c.tipo === 'numero' ? ui.num : i === 0 ? ui.strong : c.tipo === 'textarea' ? ui.ancho : undefined}>
+            if (i === 0 && r.persona) {
+              const nombre = r.persona.map(k => String(f[k] ?? '')).filter(Boolean).join(' ');
+              return <td key={c.clave} className={ui.strong}><span className={ui.persona}><Avatar nombre={nombre} />{nombre}</span></td>;
+            }
+            return <td key={c.clave} data-label={c.etiqueta.replace(/ \(€\)$/, '')} className={[claseCol(c, i, r), i === 0 ? ui.strong : c.tipo === 'textarea' ? ui.ancho : ''].filter(Boolean).join(' ') || undefined}>
               {caducidad && !(r.estado?.campo === c.clave) ? <span className={`${ui.badge} ${ui[caducidad]}`} title={caducidad === 'error' ? 'Caducado' : 'Caduca en menos de 30 días'}>{texto}</span>
                 : tono ? <span className={`${ui.badge} ${ui[tono]}`}>{texto}</span>
                 : c.tipo === 'si_no' ? <span className={`${ui.badge} ${v ? ui.ok : ui.neutro}`}>{texto}</span>
@@ -133,6 +139,23 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
         router.refresh();
       }} />}
   </section>;
+}
+
+/** Clase de la columna: números a la derecha; columnas cortas, al ancho justo. */
+function claseCol(c: Recurso['campos'][number], i: number, r: Recurso) {
+  if (i === 0) return undefined;
+  const corta = c.tipo === 'si_no' || c.tipo === 'color' || c.tipo === 'numero' || c.tipo === 'dinero' || c.tipo === 'fecha' || c.tipo === 'hora'
+    || r.estado?.campo === c.clave;
+  return [c.tipo === 'dinero' || c.tipo === 'numero' ? ui.num : '', corta ? ui.ajustada : ''].filter(Boolean).join(' ') || undefined;
+}
+
+/** Iniciales sobre un color estable por nombre. */
+export function Avatar({ nombre }: { nombre: string }) {
+  const partes = nombre.trim().split(/\s+/);
+  const ini = ((partes[0]?.[0] ?? '') + (partes[1]?.[0] ?? '')).toUpperCase();
+  let h = 0;
+  for (const ch of nombre) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return <span className={ui.avatar} style={{ ['--h' as string]: h }} aria-hidden>{ini}</span>;
 }
 
 export function Formulario({ recurso: r, fila, fijos = {}, opciones, puedeEscribir, cerrar, guardado }: {
