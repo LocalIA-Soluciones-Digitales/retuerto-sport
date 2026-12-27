@@ -12237,6 +12237,1332 @@
   ]
  },
  "sheets": {
+  "10062166": {
+   "actaId": "10062166",
+   "teamCode": "13683",
+   "players": [
+    {
+     "id": "385400",
+     "number": 1,
+     "name": "ROMAN CRUZ, MARTIN",
+     "starter": true
+    },
+    {
+     "id": "272449",
+     "number": 2,
+     "name": "FERNANDEZ PEÑA, IZAN",
+     "starter": true
+    },
+    {
+     "id": "294323",
+     "number": 3,
+     "name": "GARCIA VARONA, LANDER",
+     "starter": true
+    },
+    {
+     "id": "500722",
+     "number": 6,
+     "name": "ALEXE, SOLOMON VICTOR",
+     "starter": true
+    },
+    {
+     "id": "347372",
+     "number": 8,
+     "name": "CAUSO VIOTA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "555689",
+     "number": 9,
+     "name": "SAEZ GARCIA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "289327",
+     "number": 11,
+     "name": "ROMAN CRUZ, MARIO",
+     "starter": true
+    },
+    {
+     "id": "272510",
+     "number": 14,
+     "name": "FONSECA SANTOS, IKER",
+     "starter": true
+    },
+    {
+     "id": "24040395",
+     "number": 17,
+     "name": "PLATERO BEJARANO, TXOMIN",
+     "starter": true
+    },
+    {
+     "id": "314790",
+     "number": 19,
+     "name": "SAN SEGUNDO PEÑA, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "370708",
+     "number": 21,
+     "name": "BERLANGA GARCIA, DIEGO",
+     "starter": true
+    },
+    {
+     "id": "294588",
+     "number": 13,
+     "name": "MIGUEL IGLESIAS, OIER",
+     "starter": false
+    },
+    {
+     "id": "372125",
+     "number": 7,
+     "name": "BUQUE ABELAIRAS, TELMO",
+     "starter": false
+    },
+    {
+     "id": "370976",
+     "number": 12,
+     "name": "CUESTA BENITO, JULEN",
+     "starter": false
+    },
+    {
+     "id": "294810",
+     "number": 15,
+     "name": "LASO DE LA VEGA MAESTRO, LUKA",
+     "starter": false
+    },
+    {
+     "id": "372383",
+     "number": 18,
+     "name": "FLORES GOMEZ, IBAI",
+     "starter": false
+    },
+    {
+     "id": "372128",
+     "number": 22,
+     "name": "FERNANDEZ URIARTE, ENAITZ",
+     "starter": false
+    },
+    {
+     "id": "372130",
+     "number": 23,
+     "name": "ALVAREZ BILBAO, LIHER",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "LASO DE LA VEGA MAESTRO, LUKA",
+     "outName": "GARCIA VARONA, LANDER",
+     "minute": 40
+    },
+    {
+     "inName": "CUESTA BENITO, JULEN",
+     "outName": "ROMAN CRUZ, MARIO",
+     "minute": 40
+    },
+    {
+     "inName": "BUQUE ABELAIRAS, TELMO",
+     "outName": "SAEZ GARCIA, MARKEL",
+     "minute": 65
+    },
+    {
+     "inName": "ALVAREZ BILBAO, LIHER",
+     "outName": "PLATERO BEJARANO, TXOMIN",
+     "minute": 65
+    },
+    {
+     "inName": "FLORES GOMEZ, IBAI",
+     "outName": "ALEXE, SOLOMON VICTOR",
+     "minute": 65
+    }
+   ],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 22,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 10,
+      "outNumber": 7,
+      "minute": 49
+     },
+     {
+      "inNumber": 12,
+      "outNumber": 16,
+      "minute": 49
+     },
+     {
+      "inNumber": 17,
+      "outNumber": 22,
+      "minute": 60
+     },
+     {
+      "inNumber": 9,
+      "outNumber": 8,
+      "minute": 65
+     }
+    ],
+    "cards": [
+     {
+      "number": 8,
+      "minute": 53,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 16,
+      "minute": 12,
+      "type": "normal"
+     },
+     {
+      "number": 14,
+      "minute": 18,
+      "type": "normal"
+     },
+     {
+      "number": 11,
+      "minute": 63,
+      "type": "normal"
+     },
+     {
+      "number": 11,
+      "minute": 79,
+      "type": "normal"
+     },
+     {
+      "number": 11,
+      "minute": 81,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10062174": {
+   "actaId": "10062174",
+   "teamCode": "13683",
+   "players": [
+    {
+     "id": "385400",
+     "number": 1,
+     "name": "ROMAN CRUZ, MARTIN",
+     "starter": true
+    },
+    {
+     "id": "272449",
+     "number": 2,
+     "name": "FERNANDEZ PEÑA, IZAN",
+     "starter": true
+    },
+    {
+     "id": "500722",
+     "number": 6,
+     "name": "ALEXE, SOLOMON VICTOR",
+     "starter": true
+    },
+    {
+     "id": "347372",
+     "number": 8,
+     "name": "CAUSO VIOTA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "555689",
+     "number": 9,
+     "name": "SAEZ GARCIA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "22471295",
+     "number": 10,
+     "name": "BIJOU, YOUSSEF",
+     "starter": true
+    },
+    {
+     "id": "272510",
+     "number": 14,
+     "name": "FONSECA SANTOS, IKER",
+     "starter": true
+    },
+    {
+     "id": "24040395",
+     "number": 17,
+     "name": "PLATERO BEJARANO, TXOMIN",
+     "starter": true
+    },
+    {
+     "id": "314790",
+     "number": 19,
+     "name": "SAN SEGUNDO PEÑA, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "370708",
+     "number": 21,
+     "name": "BERLANGA GARCIA, DIEGO",
+     "starter": true
+    },
+    {
+     "id": "372128",
+     "number": 22,
+     "name": "FERNANDEZ URIARTE, ENAITZ",
+     "starter": true
+    },
+    {
+     "id": "294588",
+     "number": 13,
+     "name": "MIGUEL IGLESIAS, OIER",
+     "starter": false
+    },
+    {
+     "id": "372125",
+     "number": 7,
+     "name": "BUQUE ABELAIRAS, TELMO",
+     "starter": false
+    },
+    {
+     "id": "289327",
+     "number": 11,
+     "name": "ROMAN CRUZ, MARIO",
+     "starter": false
+    },
+    {
+     "id": "370976",
+     "number": 12,
+     "name": "CUESTA BENITO, JULEN",
+     "starter": false
+    },
+    {
+     "id": "294810",
+     "number": 15,
+     "name": "LASO DE LA VEGA MAESTRO, LUKA",
+     "starter": false
+    },
+    {
+     "id": "372383",
+     "number": 18,
+     "name": "FLORES GOMEZ, IBAI",
+     "starter": false
+    },
+    {
+     "id": "372130",
+     "number": 23,
+     "name": "ALVAREZ BILBAO, LIHER",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "CUESTA BENITO, JULEN",
+     "outName": "FERNANDEZ PEÑA, IZAN",
+     "minute": 54
+    },
+    {
+     "inName": "FLORES GOMEZ, IBAI",
+     "outName": "ALEXE, SOLOMON VICTOR",
+     "minute": 59
+    },
+    {
+     "inName": "ROMAN CRUZ, MARIO",
+     "outName": "FERNANDEZ URIARTE, ENAITZ",
+     "minute": 69
+    },
+    {
+     "inName": "LASO DE LA VEGA MAESTRO, LUKA",
+     "outName": "PLATERO BEJARANO, TXOMIN",
+     "minute": 69
+    }
+   ],
+   "cards": [],
+   "goals": [
+    {
+     "name": "SAEZ GARCIA, MARKEL",
+     "minute": 45,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 14,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     },
+     {
+      "number": 20,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 14,
+      "outNumber": 10,
+      "minute": 48
+     },
+     {
+      "inNumber": 16,
+      "outNumber": 8,
+      "minute": 48
+     },
+     {
+      "inNumber": 17,
+      "outNumber": 7,
+      "minute": 60
+     },
+     {
+      "inNumber": 9,
+      "outNumber": 15,
+      "minute": 70
+     },
+     {
+      "inNumber": 20,
+      "outNumber": 11,
+      "minute": 70
+     }
+    ],
+    "cards": [
+     {
+      "number": 16,
+      "minute": 67,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 11,
+      "minute": 10,
+      "type": "normal"
+     },
+     {
+      "number": 14,
+      "minute": 64,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10062181": {
+   "actaId": "10062181",
+   "teamCode": "13683",
+   "players": [
+    {
+     "id": "385400",
+     "number": 1,
+     "name": "ROMAN CRUZ, MARTIN",
+     "starter": true
+    },
+    {
+     "id": "272449",
+     "number": 2,
+     "name": "FERNANDEZ PEÑA, IZAN",
+     "starter": true
+    },
+    {
+     "id": "347372",
+     "number": 8,
+     "name": "CAUSO VIOTA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "555689",
+     "number": 9,
+     "name": "SAEZ GARCIA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "22471295",
+     "number": 10,
+     "name": "BIJOU, YOUSSEF",
+     "starter": true
+    },
+    {
+     "id": "370976",
+     "number": 12,
+     "name": "CUESTA BENITO, JULEN",
+     "starter": true
+    },
+    {
+     "id": "272510",
+     "number": 14,
+     "name": "FONSECA SANTOS, IKER",
+     "starter": true
+    },
+    {
+     "id": "24040395",
+     "number": 17,
+     "name": "PLATERO BEJARANO, TXOMIN",
+     "starter": true
+    },
+    {
+     "id": "314790",
+     "number": 19,
+     "name": "SAN SEGUNDO PEÑA, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "370708",
+     "number": 22,
+     "name": "BERLANGA GARCIA, DIEGO",
+     "starter": true
+    },
+    {
+     "id": "372128",
+     "number": 23,
+     "name": "FERNANDEZ URIARTE, ENAITZ",
+     "starter": true
+    },
+    {
+     "id": "294588",
+     "number": 13,
+     "name": "MIGUEL IGLESIAS, OIER",
+     "starter": false
+    },
+    {
+     "id": "294323",
+     "number": 3,
+     "name": "GARCIA VARONA, LANDER",
+     "starter": false
+    },
+    {
+     "id": "294237",
+     "number": 5,
+     "name": "ALVAREZ ROLDAN, UNAX",
+     "starter": false
+    },
+    {
+     "id": "500722",
+     "number": 6,
+     "name": "ALEXE, SOLOMON VICTOR",
+     "starter": false
+    },
+    {
+     "id": "372125",
+     "number": 7,
+     "name": "BUQUE ABELAIRAS, TELMO",
+     "starter": false
+    },
+    {
+     "id": "289327",
+     "number": 11,
+     "name": "ROMAN CRUZ, MARIO",
+     "starter": false
+    },
+    {
+     "id": "24040394",
+     "number": 20,
+     "name": "CASTRO MIGUELEZ, ASIER",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "ROMAN CRUZ, MARIO",
+     "outName": "FERNANDEZ PEÑA, IZAN",
+     "minute": 60
+    },
+    {
+     "inName": "ALEXE, SOLOMON VICTOR",
+     "outName": "CUESTA BENITO, JULEN",
+     "minute": 60
+    },
+    {
+     "inName": "BUQUE ABELAIRAS, TELMO",
+     "outName": "PLATERO BEJARANO, TXOMIN",
+     "minute": 74
+    },
+    {
+     "inName": "GARCIA VARONA, LANDER",
+     "outName": "BIJOU, YOUSSEF",
+     "minute": 77
+    }
+   ],
+   "cards": [
+    {
+     "name": "BERLANGA GARCIA, DIEGO",
+     "minute": 70,
+     "color": "yellow"
+    }
+   ],
+   "goals": [
+    {
+     "name": "BIJOU, YOUSSEF",
+     "minute": 16,
+     "type": "normal"
+    },
+    {
+     "name": "SAEZ GARCIA, MARKEL",
+     "minute": 75,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 15,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 21,
+      "starter": true
+     },
+     {
+      "number": 22,
+      "starter": true
+     },
+     {
+      "number": 23,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 2,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 16,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 11,
+      "outNumber": 15,
+      "minute": 40
+     },
+     {
+      "inNumber": 6,
+      "outNumber": 8,
+      "minute": 40
+     },
+     {
+      "inNumber": 18,
+      "outNumber": 23,
+      "minute": 60
+     },
+     {
+      "inNumber": 19,
+      "outNumber": 20,
+      "minute": 66
+     },
+     {
+      "inNumber": 2,
+      "outNumber": 5,
+      "minute": 72
+     }
+    ],
+    "cards": [
+     {
+      "number": 5,
+      "minute": 58,
+      "color": "yellow"
+     },
+     {
+      "number": 2,
+      "minute": 74,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 9,
+      "minute": 65,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10062189": {
+   "actaId": "10062189",
+   "teamCode": "13683",
+   "players": [
+    {
+     "id": "385400",
+     "number": 1,
+     "name": "ROMAN CRUZ, MARTIN",
+     "starter": true
+    },
+    {
+     "id": "272449",
+     "number": 2,
+     "name": "FERNANDEZ PEÑA, IZAN",
+     "starter": true
+    },
+    {
+     "id": "347372",
+     "number": 8,
+     "name": "CAUSO VIOTA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "555689",
+     "number": 9,
+     "name": "SAEZ GARCIA, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "22471295",
+     "number": 10,
+     "name": "BIJOU, YOUSSEF",
+     "starter": true
+    },
+    {
+     "id": "370976",
+     "number": 12,
+     "name": "CUESTA BENITO, JULEN",
+     "starter": true
+    },
+    {
+     "id": "272510",
+     "number": 14,
+     "name": "FONSECA SANTOS, IKER",
+     "starter": true
+    },
+    {
+     "id": "24040395",
+     "number": 17,
+     "name": "PLATERO BEJARANO, TXOMIN",
+     "starter": true
+    },
+    {
+     "id": "314790",
+     "number": 19,
+     "name": "SAN SEGUNDO PEÑA, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "370708",
+     "number": 21,
+     "name": "BERLANGA GARCIA, DIEGO",
+     "starter": true
+    },
+    {
+     "id": "372128",
+     "number": 22,
+     "name": "FERNANDEZ URIARTE, ENAITZ",
+     "starter": true
+    },
+    {
+     "id": "294588",
+     "number": 13,
+     "name": "MIGUEL IGLESIAS, OIER",
+     "starter": false
+    },
+    {
+     "id": "294323",
+     "number": 3,
+     "name": "GARCIA VARONA, LANDER",
+     "starter": false
+    },
+    {
+     "id": "294237",
+     "number": 5,
+     "name": "ALVAREZ ROLDAN, UNAX",
+     "starter": false
+    },
+    {
+     "id": "289327",
+     "number": 11,
+     "name": "ROMAN CRUZ, MARIO",
+     "starter": false
+    },
+    {
+     "id": "294810",
+     "number": 15,
+     "name": "LASO DE LA VEGA MAESTRO, LUKA",
+     "starter": false
+    },
+    {
+     "id": "372383",
+     "number": 18,
+     "name": "FLORES GOMEZ, IBAI",
+     "starter": false
+    },
+    {
+     "id": "372130",
+     "number": 23,
+     "name": "ALVAREZ BILBAO, LIHER",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "ALVAREZ ROLDAN, UNAX",
+     "outName": "FERNANDEZ PEÑA, IZAN",
+     "minute": 53
+    },
+    {
+     "inName": "ROMAN CRUZ, MARIO",
+     "outName": "PLATERO BEJARANO, TXOMIN",
+     "minute": 61
+    },
+    {
+     "inName": "LASO DE LA VEGA MAESTRO, LUKA",
+     "outName": "CUESTA BENITO, JULEN",
+     "minute": 61
+    },
+    {
+     "inName": "ALVAREZ BILBAO, LIHER",
+     "outName": "SAEZ GARCIA, MARKEL",
+     "minute": 70
+    }
+   ],
+   "cards": [
+    {
+     "name": "CUESTA BENITO, JULEN",
+     "minute": 56,
+     "color": "yellow"
+    }
+   ],
+   "goals": [
+    {
+     "name": "BIJOU, YOUSSEF",
+     "minute": 43,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 6,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 12,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 22,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 15,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     },
+     {
+      "number": 18,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     },
+     {
+      "number": 21,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 17,
+      "outNumber": 22,
+      "minute": 49
+     },
+     {
+      "inNumber": 21,
+      "outNumber": 5,
+      "minute": 49
+     },
+     {
+      "inNumber": 18,
+      "outNumber": 20,
+      "minute": 58
+     },
+     {
+      "inNumber": 11,
+      "outNumber": 16,
+      "minute": 73
+     }
+    ],
+    "cards": [
+     {
+      "number": 8,
+      "minute": 1,
+      "color": "yellow"
+     },
+     {
+      "number": 12,
+      "minute": 4,
+      "color": "yellow"
+     },
+     {
+      "number": 11,
+      "minute": 79,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 2,
+      "minute": 78,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10086289": {
+   "actaId": "10086289",
+   "teamCode": "13689",
+   "players": [
+    {
+     "id": "370963",
+     "number": 1,
+     "name": "RODRIGUEZ BARRENETXEA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370969",
+     "number": 3,
+     "name": "ANGUIANO CENICACELAYA, ANER",
+     "starter": true
+    },
+    {
+     "id": "370964",
+     "number": 4,
+     "name": "GARCIA DIEGO, PEIO",
+     "starter": true
+    },
+    {
+     "id": "370970",
+     "number": 5,
+     "name": "ZARZUELO HERRERO, IZEI",
+     "starter": true
+    },
+    {
+     "id": "371862",
+     "number": 6,
+     "name": "ALBERTO CANCHO, UNAX",
+     "starter": true
+    },
+    {
+     "id": "374537",
+     "number": 7,
+     "name": "QUINTANILLA MONTAÑA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "372452",
+     "number": 10,
+     "name": "MARTINEZ BECERRA, UNAX",
+     "starter": true
+    },
+    {
+     "id": "370966",
+     "number": 11,
+     "name": "RAZQUIN MORO, JON",
+     "starter": true
+    },
+    {
+     "id": "372954",
+     "number": 12,
+     "name": "GARCIA SANTILLAN, IBAI",
+     "starter": true
+    },
+    {
+     "id": "370965",
+     "number": 17,
+     "name": "SANCHEZ QUINTAS, MIKEL",
+     "starter": true
+    },
+    {
+     "id": "387325",
+     "number": 20,
+     "name": "HERNÁNDEZ ORDÓÑEZ, GAIZKA",
+     "starter": true
+    },
+    {
+     "id": "372782",
+     "number": 13,
+     "name": "BALLESTEROS RAMOS, MIKEL",
+     "starter": false
+    },
+    {
+     "id": "370962",
+     "number": 8,
+     "name": "NEGRO FANO, IZEI",
+     "starter": false
+    },
+    {
+     "id": "370968",
+     "number": 9,
+     "name": "ELLAURI CALDERON, AIMAR",
+     "starter": false
+    },
+    {
+     "id": "373437",
+     "number": 14,
+     "name": "FRAILE SANZ, ERIK",
+     "starter": false
+    },
+    {
+     "id": "314956",
+     "number": 19,
+     "name": "URIBE ESCRIBANO, DANEL",
+     "starter": false
+    }
+   ],
+   "subs": [],
+   "cards": [],
+   "goals": [],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 4,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 10,
+      "starter": true
+     },
+     {
+      "number": 11,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 17,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 3,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 7,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 20,
+      "starter": false
+     },
+     {
+      "number": 21,
+      "starter": false
+     }
+    ],
+    "subs": [],
+    "cards": [],
+    "goals": [
+     {
+      "number": 17,
+      "minute": 5,
+      "type": "normal"
+     },
+     {
+      "number": 19,
+      "minute": 11,
+      "type": "normal"
+     },
+     {
+      "number": 18,
+      "minute": 13,
+      "type": "normal"
+     },
+     {
+      "number": 8,
+      "minute": 16,
+      "type": "normal"
+     },
+     {
+      "number": 4,
+      "minute": 18,
+      "type": "normal"
+     },
+     {
+      "number": 11,
+      "minute": 19,
+      "type": "normal"
+     },
+     {
+      "number": 2,
+      "minute": 24,
+      "type": "normal"
+     },
+     {
+      "number": 19,
+      "minute": 25,
+      "type": "normal"
+     },
+     {
+      "number": 10,
+      "minute": 27,
+      "type": "normal"
+     },
+     {
+      "number": 17,
+      "minute": 32,
+      "type": "normal"
+     },
+     {
+      "number": 11,
+      "minute": 34,
+      "type": "normal"
+     }
+    ]
+   }
+  },
   "10086296": {
    "actaId": "10086296",
    "teamCode": "13689",
@@ -24550,9 +25876,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-27T21:10:55.027Z",
+ "updatedAt": "2026-12-27T22:01:38.214Z",
  "health": {
-  "lastOk": "2026-12-27T21:10:55.027Z",
+  "lastOk": "2026-12-27T22:01:38.214Z",
   "failures": 0
  }
 }
