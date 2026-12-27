@@ -60,6 +60,8 @@ La web es una PWA: en Android (Chrome) aparece un aviso con el botón **Instalar
 
 Los marcadores se toman solo de las vistas donde la federación los publica en claro (horarios, ficha de equipo y clasificación). En las actas y en la vista por jornada la federación los ofusca y **no se intenta descifrarlos**.
 
+Las jornadas completas de cada grupo (los partidos de todos los equipos, no solo del Retuerto) se leen de la misma consulta de horarios, filtrada por competición en semanas de 7 días (el máximo que admite). Se consultan solo las semanas con jornada, después de las actas, y una semana se da por cerrada tres días después de terminar.
+
 ### Uso prudente
 
 La plataforma deja de responder (páginas vacías) si recibe muchas peticiones seguidas. El cliente (`lib/fvf/client.ts`):
