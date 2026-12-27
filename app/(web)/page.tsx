@@ -30,7 +30,7 @@ export default async function Home() {
   const news = announcements.filter(item => !isExpired(item)).slice(0, 3);
 
   const stories: Story[] = [
-    ...news.slice(0, 2).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, photo: '/campo.webp' })),
+    ...news.slice(0, 1).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, excerpt: item.excerpt, photo: '/campo.webp', featured: true })),
     { href: '/servicios/socios', tag: 'Club', title: 'Hazte socio', photo: '/hero-ibarreta.webp' },
     { href: '/equipos', tag: 'Cantera', title: `${teams.length} equipos`, photo: '/campo.webp' },
     { href: '/servicios/loteria', tag: 'Club', title: 'Lotería', photo: '/hero-ibarreta.webp' },
@@ -38,7 +38,7 @@ export default async function Home() {
   ];
 
   return <>
-    <InicioBand season={`Temporada ${season}`} stories={stories} crest={crest?.src}>
+    <InicioBand season={season} stories={stories} crest={crest?.src}>
       <NextMatch match={next} competition={competitions.find(item => item.id === next?.competitionId)?.name} />
     </InicioBand>
     <InicioBody>

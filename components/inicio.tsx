@@ -8,7 +8,7 @@ import { Crest } from './players';
 import { ScrollRail } from './scroll-rail';
 import styles from './inicio.module.css';
 
-export interface Story { href: string; tag: string; title: string; photo: string }
+export interface Story { href: string; tag: string; title: string; photo: string; excerpt?: string; featured?: boolean }
 
 /** Banda roja de arriba: nombre del club y tarjetas tipo «historia» con lo destacado. */
 export function InicioBand({ season, stories, crest, children }: { season: string; stories: Story[]; crest?: string; children?: React.ReactNode }) {
@@ -21,19 +21,21 @@ export function InicioBand({ season, stories, crest, children }: { season: strin
     </div>
     <div className={styles.bandInner}>
       <div className={styles.bandCopy}>
-        <p className={styles.kicker}><i aria-hidden />Barakaldo · Desde 1923 · {season}</p>
+        <p className={styles.kicker}><i aria-hidden />Barakaldo · Desde 1923<span className={styles.season}> · Temporada {season}</span></p>
         <h1 className={styles.title}><span className={styles.word}>Retuerto</span> <span className={`${styles.word} ${styles.outline}`}>Sport</span></h1>
-        <ul className={styles.stories} aria-label="Destacados">
-          {stories.map(story => <li key={story.href}>
-            <Link href={story.href} className={styles.story}>
-              <span className={styles.storyImg} style={{ backgroundImage: `url(${story.photo})` }} aria-hidden />
-              <small>{story.tag}</small>
-              <b>{story.title}</b>
-            </Link>
-          </li>)}
-        </ul>
+        <p className={styles.seasonPill}>Temporada {season}</p>
       </div>
       {children}
+      <ul className={styles.stories} aria-label="Destacados">
+        {stories.map(story => <li key={story.href} className={story.featured ? styles.featured : undefined}>
+          <Link href={story.href} className={styles.story}>
+            <span className={styles.storyImg} style={{ backgroundImage: `url(${story.photo})` }} aria-hidden />
+            <small>{story.tag}</small>
+            <b>{story.title}</b>
+            {story.excerpt && <span className={styles.excerpt}>{story.excerpt}</span>}
+          </Link>
+        </li>)}
+      </ul>
     </div>
   </section>;
 }
