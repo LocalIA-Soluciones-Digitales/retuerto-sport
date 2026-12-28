@@ -82,7 +82,12 @@ async function loadClubList(saved: ClubCrest[]): Promise<{ code: string; name: s
 }
 
 async function fetchImage(url: string): Promise<Buffer | null> {
-  const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
+  let response = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
+  // Wikimedia limita las peticiones seguidas (429): se reintenta con espera creciente.
+  for (let attempt = 1; (response.status === 429 || response.status >= 500) && attempt <= 4; attempt++) {
+    await sleep(Number(response.headers.get('retry-after')) * 1000 || 2000 * 2 ** attempt);
+    response = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
+  }
   if (!response.ok || !(response.headers.get('content-type') ?? '').startsWith('image/')) return null;
   return Buffer.from(await response.arrayBuffer());
 }
@@ -93,6 +98,7 @@ async function download(code: string): Promise<Buffer | null> {
   if (better?.startsWith('http')) {
     const image = await fetchImage(better).catch(() => null);
     if (image) return image;
+    console.warn(`  ! ${code}: no se pudo descargar ${better}; se usa el de la federación (de baja calidad)`);
   }
   return fetchImage(CREST_URL(code));
 }

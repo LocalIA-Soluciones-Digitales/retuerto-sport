@@ -7,6 +7,27 @@ export const CREST_SIZE = 256;
 const isSvg = (input: Buffer) => /^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<(svg|!DOCTYPE svg)/i.test(input.subarray(0, 2048).toString('utf8'));
 
 /**
+ * Muchos SVG traen un viewBox ajustado al trazado, sin contar el grosor del contorno,
+ * y al rasterizarlos se pierde el borde (p. ej. la punta del mástil del Portugalete).
+ * Se amplía un 4 % por cada lado; el margen transparente sobrante se recorta después.
+ */
+function padSvg(input: Buffer): Buffer {
+  const text = input.toString('utf8');
+  const tag = text.match(/<svg\b[^>]*>/i);
+  const box = tag?.[0].match(/viewBox\s*=\s*["']([^"']+)["']/i);
+  if (!tag || !box) return input;
+  const [x, y, w, h] = box[1].trim().split(/[\s,]+/).map(Number);
+  if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0) return input;
+  const pad = Math.max(w, h) * 0.04;
+  const W = w + 2 * pad, H = h + 2 * pad;
+  const newTag = tag[0]
+    .replace(box[0], `viewBox="${x - pad} ${y - pad} ${W} ${H}"`)
+    .replace(/\s(width|height)\s*=\s*["'][^"']*["']/gi, '')
+    .replace(/^<svg/i, `<svg width="${W}" height="${H}"`);
+  return Buffer.from(text.replace(tag[0], newTag), 'utf8');
+}
+
+/**
  * Recorta un escudo: vuelve transparente el fondo blanco o transparente que toca
  * los bordes (relleno por inundación, para no borrar el blanco del interior),
  * ajusta al contenido y lo centra en un lienzo cuadrado transparente.
@@ -14,6 +35,7 @@ const isSvg = (input: Buffer) => /^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<(s
 export async function cropCrest(input: Buffer, size = CREST_SIZE): Promise<Buffer> {
   let source = sharp(input);
   if (isSvg(input)) {
+    input = padSvg(input);
     const { width = 300, height = 300 } = await sharp(input).metadata();
     source = sharp(input, { density: Math.min(2400, Math.round(72 * 1024 / Math.max(width, height))) });
   }
