@@ -28,6 +28,11 @@ export default async function Acceso({ searchParams }: Props) {
     <div className="page-intro"><div><h1>Acceso</h1><p>Entra en Mi club o en el panel de gestión del club.</p></div></div>
     <div className={styles.wrap}>
     <RecordarSesion familia={sesion?.familia?.nombre ?? ''} />
+    {process.env.RETUERTO_PORTAL_DEMO === '1' && <section className={ui.card}>
+      <h2 className={ui.sectionTitle}>Prueba Mi club sin iniciar sesión</h2>
+      <p className={ui.muted}>Explora el portal de una familia ficticia. No necesitas cuenta y ninguna gestión se envía al club.</p>
+      <div className={ui.actions}><Link className={ui.btn} href="/mi-club-demo"><FlaskConical size={17} aria-hidden />Entrar en modo demostración</Link></div>
+    </section>}
     {error && ERRORES[error] && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{ERRORES[error]}</p>}
 
     {sesion ? <section className={ui.card}>

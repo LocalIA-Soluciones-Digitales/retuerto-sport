@@ -42,7 +42,7 @@ export function MatchHero({ match, teamName, teamId, competition, events }: { ma
     <small>{label}</small>
     {scorers(key)}
   </div>;
-  return <header className={styles.hero}>
+  return <header key={match.id} className={styles.hero} data-preview-motion={!match.score && (match.status === "scheduled" || match.status === "postponed") ? true : undefined}>
     <div className={styles.heroMeta}>
       <Link href={`/equipos/${teamId}`} className={styles.heroTeam}>{teamName}</Link>
       <span><Trophy size={13} aria-hidden /> {competition ? `${competition} · ` : ''}Jornada {match.round}</span>
@@ -179,7 +179,7 @@ export function Timeline({ match, events, halfAt }: { match: Match; events: Time
   const item = (event: TimelineEvent, index: number) => <li key={index} className={`${styles.event} ${styles[event.side]} ${event.kind === 'goal' ? styles.isGoal : ''}`}>
     <span className={styles.evMinute}>{minuteText(event.minute) || '–'}</span>
     <EventIcon event={event} />
-    <span className={styles.evText}><EventBody event={event} /></span>
+    <span className={styles.evText}><small className={styles.evSide}>{event.side === 'home' ? 'Local' : 'Visitante'}</small><EventBody event={event} /></span>
     {event.score && <span className={styles.evScore}>{event.score[0]}-{event.score[1]}</span>}
   </li>;
   return <ol className={styles.timeline}>

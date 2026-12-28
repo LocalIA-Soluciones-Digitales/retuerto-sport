@@ -1,15 +1,17 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
-import { Heading, StatTiles } from '../../../../components/content';
+import { Heading } from '../../../../components/content';
+import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
 import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
 import { TeamTabs } from '../../../../components/team-tabs';
 import { EvolutionChart, Gauge, GoalBars, HomeAway, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
 import ts from '../../../../components/team-stats.module.css';
 import { currentRun, evolution, records, sideSummary } from '../../../../lib/team-stats';
 import hub from '../../../../components/team-hub.module.css';
+import profile from '../../../../components/player-profile.module.css';
 import { switcherGroups } from '../../../../lib/team-rows';
-import { Bars, Crest, Dorsal, LeaderCards, Roster, teamLeaders } from '../../../../components/players';
+import { Bars, Crest, LeaderCards, Roster, teamLeaders } from '../../../../components/players';
 import { LeagueRounds } from '../../../../components/league-rounds';
 import { Favorite } from '../../../../components/preferences';
 import { BadgeList } from '../../../../components/visual';
@@ -86,29 +88,59 @@ function PlayerDetail({ data, player }: { data: ClubData; player: ClubPlayer }) 
   const rows = appearanceRows(player.stats, data.matches, data.teams);
   const buckets = goalBuckets(appearances, matchMinutes(player.team));
   const goalMatches = appearances.filter(item => item.goals > 0).length;
+  const rate = Math.min(100, Math.max(0, Math.round(extra.startRate * 100)));
+  const recent = rows.filter(row => row.match?.date).slice(0, 12).reverse();
+  const maxMinutes = Math.max(1, ...recent.map(row => Math.max(row.appearance.minutes, matchMinutes(row.team ?? player.team))));
   return <>
     <Link className="back" href={`/equipos/${player.team.id}#plantilla`}><ArrowLeft size={17} /> {player.team.name}</Link>
-    <div className="player-hero">
-      <Dorsal number={player.number} size="lg" />
-      <div>
-        <h1>{player.name}</h1>
-        <p>{player.teams.map((team, index) => <span key={team.id}>{index > 0 && ' · '}<Link href={`/equipos/${team.id}`}>{team.name}</Link></span>)} · temporada {data.seasons[0]?.name}</p>
+    <div className={profile.profile}>
+      <section className={profile.hero} aria-label="Resumen de la temporada">
+        <header className={profile.identity}>
+          <div className={profile.dorsal} aria-label={player.number === undefined ? 'Dorsal no disponible' : `Dorsal ${player.number}`}>{player.number ?? '–'}</div>
+          <div className={profile.identityText}>
+            <h1>{player.name}</h1>
+            <p>{player.teams.map((team, index) => <span key={team.id}>{index > 0 && ' · '}<Link href={`/equipos/${team.id}`}>{team.name}</Link></span>)} · Temporada {data.seasons[0]?.name}</p>
+          </div>
+          <Link className={profile.compare} href={`/comparar?j=${encodeURIComponent(player.id)}`}><GitCompareArrows size={16} aria-hidden /> Comparar</Link>
+        </header>
+        <dl className={profile.primary}>
+          <div><dt>Partidos</dt><dd>{total.played}<small>{total.starts} titular · {total.subIn} suplente</small></dd></div>
+          <div><dt>Minutos</dt><dd>{total.minutes.toLocaleString('es-ES')}<small>{extra.minutesPerMatch} por partido</small></dd></div>
+          <div><dt>Goles</dt><dd>{total.goals}<small>{total.penaltyGoals ? `${total.penaltyGoals} de penalti` : goalMatches ? `en ${goalMatches} partidos` : 'Sin goles registrados'}</small></dd></div>
+        </dl>
+      </section>
+      <div className={profile.panels}>
+        <section className={profile.panel}>
+          <h2>Participación</h2>
+          <div className={profile.participationTop}><strong>{total.called ? `${rate} %` : '–'}</strong><span>De titular en las convocatorias</span></div>
+          <div className={profile.track} aria-hidden="true"><i style={{ width: `${rate}%` }} /></div>
+          <dl className={profile.roles}>
+            <div><dt>Convocatorias</dt><dd>{total.called}</dd></div>
+            <div><dt>Titularidades</dt><dd>{total.starts}</dd></div>
+            <div><dt>Desde el banquillo</dt><dd>{total.subIn}</dd></div>
+          </dl>
+        </section>
+        <section className={profile.panel}>
+          <h2>Rendimiento y disciplina</h2>
+          <dl className={profile.details}>
+            <div><dt>Cada cuánto marca</dt><dd>{extra.minutesPerGoal !== null ? `${extra.minutesPerGoal}′` : '–'}<small>{extra.minutesPerGoal !== null ? 'Minutos por gol' : 'Sin goles'}</small></dd></div>
+            <div><dt>Goles cada 90′</dt><dd>{extra.goalsPer90.toLocaleString('es-ES', { maximumFractionDigits: 2 })}</dd></div>
+            <div><dt>Amarillas</dt><dd><i className={profile.yellow} aria-hidden />{total.yellow}</dd></div>
+            <div><dt>Rojas</dt><dd><i className={profile.red} aria-hidden />{total.red}</dd></div>
+          </dl>
+        </section>
+        {recent.length > 0 && <figure className={`${profile.panel} ${profile.history}`}>
+          <figcaption><h2>Minutos por partido</h2><p>Últimas {recent.length} actas con fecha · minutos aproximados · escala de 0 a {maxMinutes} min</p></figcaption>
+          <div className={profile.barScroll} tabIndex={0} role="region" aria-label="Minutos aproximados en partidos registrados">
+            <ol className={profile.bars}>{recent.map(({ appearance, match, team }) => <li key={`${team?.id}-${appearance.matchId}`}>
+              <strong>{appearance.minutes}<span className="sr-only"> minutos</span></strong>
+              <span className={profile.barTrack} aria-hidden="true"><i className={profile.barFill} data-zero={appearance.minutes === 0 || undefined} style={{ height: `${appearance.minutes / maxMinutes * 100}%` }} /></span>
+              <small>{match?.date ? dateLabel(match.date, { day: 'numeric', month: 'short' }) : '–'}</small>
+            </li>)}</ol>
+          </div>
+        </figure>}
       </div>
-      <Link className="button primary" href={`/comparar?j=${encodeURIComponent(player.id)}`}><GitCompareArrows size={16} /> Comparar</Link>
     </div>
-
-    <section className="block">
-      <StatTiles items={[
-        ['Partidos', total.played, `${total.starts} de titular · ${total.subIn} desde el banquillo`],
-        ['Minutos', total.minutes, `${extra.minutesPerMatch} por partido`],
-        ['Goles', total.goals, total.penaltyGoals ? `${total.penaltyGoals} de penalti` : goalMatches ? `marcó en ${goalMatches} partidos` : 'Sin goles todavía'],
-        ['Cada cuánto marca', extra.minutesPerGoal ? `${extra.minutesPerGoal}′` : '–', extra.minutesPerGoal ? 'minutos por gol' : 'Sin goles'],
-        ['Convocatorias', total.called, `titular en el ${Math.round(extra.startRate * 100)} %`],
-        ['Goles cada 90′', extra.goalsPer90.toLocaleString('es-ES', { maximumFractionDigits: 2 })],
-        ['Amarillas', total.yellow],
-        ['Rojas', total.red],
-      ]} />
-    </section>
 
     {buckets.some(item => item.goals > 0) && <section className="block"><Heading title="¿Cuándo marca?" /><div className="panel"><Bars items={buckets.map(item => ({ label: item.label, value: item.goals }))} /><p className="note">Goles por tramos de 15 minutos, según el minuto del acta.</p></div></section>}
 
@@ -181,6 +213,8 @@ export default async function Detail({ params }: Props) {
   const categoryName = data.categories.find(category => category.id === team.categoryId)?.name;
   const upcomingAll = next ? [next, ...later] : later;
   const season = data.seasons[0]?.name;
+  const zones = standingZones(team.competitionId, data.seasons[0]?.id);
+  const positionZone = row ? zoneFor(row.position, zones) : undefined;
   // Rival del próximo partido: su puesto, su racha y el partido de ida, si ya se jugó.
   const norm = (name: string) => name.toLowerCase().replace(/["'.]/g, '').replace(/\s+/g, ' ').trim();
   const rivalOf = (match: typeof next) => match ? (match.clubSide === 'home' ? match.away : match.home) : '';
@@ -192,7 +226,7 @@ export default async function Detail({ params }: Props) {
   const temporada = <div className={hub.duo}>
     <section className={hub.card} id="clasificacion" aria-labelledby="t-clasificacion">
       <div className={hub.panelHead}><div><h2 id="t-clasificacion" className={hub.cardTitle}>Clasificación</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
-      <MiniStandings rows={table?.rows ?? []} />
+      <MiniStandings rows={table?.rows ?? []} zones={zones} showUnverified={['senior', 'juvenil', 'cadete'].includes(team.categoryId)} />
     </section>
     <section className={hub.card} id="partidos" aria-labelledby="t-partidos">
       <div className={hub.panelHead}><div><h2 id="t-partidos" className={hub.cardTitle}>Partidos</h2></div><a className={hub.panelButton} href={`/calendario/${team.id}.ics`} download={`${team.id}.ics`}><CalendarPlus size={15} aria-hidden /> Al calendario</a></div>
@@ -273,7 +307,7 @@ export default async function Detail({ params }: Props) {
   </div> : null;
 
   return <>
-    <header className={hub.intro}>
+    <header key={`intro-${team.id}`} className={hub.intro}>
       <div className={hub.introText}>
         <h1>{team.name}</h1>
         <p>{categoryName && <span className={hub.introTag}>{categoryName}</span>}{caption || 'Competición por confirmar'}{season && <span className={hub.introSeason}>Temporada {season}</span>}</p>
@@ -282,9 +316,9 @@ export default async function Detail({ params }: Props) {
     </header>
     <TeamSwitcher groups={switcherGroups(data)} current={team.id} />
 
-    <section className={hub.dash} aria-label="Resumen del equipo">
+    <section key={`summary-${team.id}`} className={hub.dash} aria-label="Resumen del equipo">
       <NextMatchCard match={next} teamName={team.name} rival={rivalRow} firstLeg={firstLeg} />
-      <FormCard position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent}
+      <FormCard positionZone={positionZone ? zoneLabels[positionZone] : undefined} position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent}
         gaps={[
           ...(row && leader && row.position > 1 ? [`A ${leader.points - row.points} pts del líder`] : row?.position === 1 ? ['Líder del grupo'] : []),
           ...(row && above ? [`A ${above.points - row.points} del ${above.position}º`] : []),

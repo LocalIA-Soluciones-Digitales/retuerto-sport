@@ -76,3 +76,42 @@
 .fav { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 .cardWrap:hover .fav { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { .fav { transition: none; } }
+
+/* Fichas: composición adaptable al número de equipos de cada categoría. */
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.groups { gap: clamp(28px, 4vw, 48px); }
+.cardWrap { container-type: inline-size; }
+.card .cover {
+  min-height: 108px; padding: 18px 62px 14px 18px;
+  background: linear-gradient(110deg, #96112b, #b4102f 68%, #cf2043);
+}
+.card .cover h3 { font-size: clamp(25px, 5vw, 32px); overflow-wrap: anywhere; }
+.card .watermark { width: 126px; right: 12px; top: -22px; opacity: .20; }
+.card .stripes { width: 56%; }
+.body { gap: 10px; }
+.figure { flex-wrap: wrap; gap: 9px; }
+.big { gap: 5px; font-size: 39px; }
+.big small { line-height: 1.25; }
+.form { gap: 3px; flex: none; }
+.form i { width: 22px; height: 22px; }
+/* El empate mantiene su letra E; el mismo gris que se utiliza en los resultados. */
+.fD { background: #6b6570; }
+.matches dd small { white-space: nowrap; }
+.card .more { min-height: 36px; }
+.card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@container (min-width: 460px) {
+  .card .body { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 10px 18px; }
+  .card .league { grid-column: 1 / -1; }
+  .card .figure { flex-direction: column; align-items: flex-start; grid-column: 1; }
+  .card .matches { grid-column: 2; grid-row: 2 / span 2; border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 18px; }
+  .card .more { grid-column: 1; }
+}
+@media (max-width: 599px) {
+  .group { gap: 10px; }
+  .grid { gap: 12px; }
+  .card .body { padding: 12px 14px; }
+  .card .cover { min-height: 94px; padding-left: 14px; }
+  .card .more { min-height: 28px; }
+  .groupHead h2 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .cardWrap:hover .fav { transform: none; } }

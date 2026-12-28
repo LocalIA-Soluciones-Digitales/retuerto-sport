@@ -1,0 +1,28 @@
+/* Una gramática de interacción para el portal de familias, con los tokens del club. */
+.progreso { display: flex; padding: 12px 0 16px; margin: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.progreso li { flex: 1; min-width: 0; position: relative; display: grid; justify-items: center; gap: 7px; color: var(--muted); text-align: center; }
+.progreso li:not(:last-child)::after { content: ''; position: absolute; top: 16px; left: calc(50% + 20px); width: calc(100% - 40px); height: 2px; background: var(--line); }
+.progreso li[data-completo]::after { background: var(--brand-action); }
+.progreso li > span { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; font-size: 15px; font-weight: 750; background: var(--bg); }
+.progreso li[data-completo] > span { background: #e5f4e9; border-color: #b7d9be; color: #17653a; }
+.progreso li[aria-current='step'] > span { color: white; background: var(--brand-action); border-color: var(--brand-action); }
+.progreso li[aria-current='step'] strong, .progreso li[data-completo] strong { color: var(--text); }
+.progreso strong { padding-inline: 3px; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
+.resumen, .resultado { display: grid; gap: 14px; padding: clamp(14px, 3vw, 22px); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.resumen { animation: entrada .18s ease-out both; }
+.resumen h3, .resultado h3 { margin: 0; font-family: inherit; font-size: 20px; font-weight: 780; line-height: 1.25; text-transform: none; letter-spacing: 0; }
+.resumen dl, .resultadoDatos { margin: 0; padding: 0; }
+.resumen dl > div, .resultadoDatos > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); text-align: left; }
+.resumen dt, .resultadoDatos dt { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.resumen dd, .resultadoDatos dd { margin: 0; color: var(--text); text-align: right; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.resumen dl > div:last-child, .resultadoDatos > div:last-child { padding-bottom: 0; }
+.resultado { max-width: 560px; width: 100%; justify-self: center; text-align: center; justify-items: center; padding-block: 24px; }
+.resultadoIcono { display: grid; place-items: center; width: 66px; height: 66px; color: #17653a; background: #e5f4e9; border-radius: 50%; animation: confirmacion .24s ease-out both; }
+.resultado[data-pendiente] .resultadoIcono { color: #855000; background: #fff0d4; }
+.resultado p { margin: 8px 0 0; color: var(--muted); line-height: 1.5; font-size: 15px; }
+.resultadoDatos, .resultadoAcciones { width: 100%; }
+.resultadoAcciones { display: grid; gap: 8px; }
+.resultadoAcciones > * { justify-content: center; min-height: 46px; }
+@keyframes entrada { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes confirmacion { from { opacity: .4; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .resumen, .resultadoIcono { animation: none; } }

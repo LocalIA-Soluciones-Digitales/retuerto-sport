@@ -30,27 +30,36 @@ export function Countdown({ date }: { date: string }) {
 /** Número que cuenta desde cero cuando aparece en pantalla. */
 export function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
+  const [animated, setAnimated] = useState<{ value: number; shown: number } | null>(null);
+  const shown = animated?.value === value ? animated.shown : value;
   useEffect(() => {
     const element = ref.current;
-    if (!element || !value || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!element || !value || preference.matches || !('IntersectionObserver' in window)) return;
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       const start = performance.now();
       const step = (time: number) => {
-        const progress = Math.min(1, (time - start) / 1100);
-        setShown(Math.round(value * (1 - (1 - progress) ** 3)));
+        const progress = Math.min(1, (time - start) / 980);
+        setAnimated({ value, shown: Math.round(value * (1 - (1 - progress) ** 1.7)) });
         if (progress < 1) frame = requestAnimationFrame(step);
       };
-      setShown(0);
+      setAnimated({ value, shown: 0 });
       frame = requestAnimationFrame(step);
     }, { threshold: 0.4 });
+    const onPreference = () => {
+      if (!preference.matches) return;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      setAnimated({ value, shown: value });
+    };
+    preference.addEventListener('change', onPreference);
     observer.observe(element);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); preference.removeEventListener('change', onPreference); };
   }, [value]);
-  return <span ref={ref}>{shown.toLocaleString('es-ES')}{suffix}</span>;
+  return <span ref={ref}><span aria-hidden>{shown.toLocaleString('es-ES')}{suffix}</span><span className="sr-only">{value.toLocaleString('es-ES')}{suffix}</span></span>;
 }
 
 export interface PorraMatch {

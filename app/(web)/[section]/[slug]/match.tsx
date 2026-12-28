@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Info } from 'lucide-reac
 import { Benches, Compare, Legend, MatchHero, Pitch, Timeline, type BenchSub } from '../../../../components/match-detail';
 import styles from '../../../../components/match-detail.module.css';
 import { MatchRows } from '../../../../components/team-hub';
+import { MatchPreview } from '../../../../components/match-preview';
 import { categories as categoryInfo } from '../../../../lib/fvf/teams';
 import { lineupFor, matchUrl, sideNumbers, sidesOf, timelineOf } from '../../../../lib/match-detail';
 import type { ClubData, Match, MatchLineup, Team } from '../../../../lib/models';
@@ -115,6 +116,20 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
       </div>
       <p className={styles.note}><Info size={13} aria-hidden /><span>Datos del acta oficial de la federación. El acta no recoge asistencias ni posiciones; del rival se muestran solo los dorsales{hasRival ? '' : ' y se completarán en la próxima sincronización'}.</span></p>
     </>;
+  } else if (!match.score && (isUpcoming(match) || match.status === 'postponed' || (!match.date && match.status === 'scheduled'))) {
+    const previousMeetings = meetings.filter(row => row.score && (match.date ? byDate(row, match) < 0 : true));
+    body = <div className={`${styles.grid} ${styles.previewGrid}`}>
+      <MatchPreview match={match} tables={data.tables} />
+      <div className={styles.stack}>
+        {previousMeetings.length > 0 && <section className={styles.block}>
+          <div className={styles.blockHead}><h2>Últimos enfrentamientos</h2><span>Esta temporada</span></div>
+          <MatchRows matches={previousMeetings} empty="" />
+        </section>}
+        <section className={`${styles.block} ${styles.previewActa}`}>
+          <FileText size={22} aria-hidden /><div><h2>Acta del partido</h2><p>Las alineaciones, goles, tarjetas y cambios estarán disponibles después del encuentro, cuando se publique y sincronice el acta.</p></div>
+        </section>
+      </div>
+    </div>;
   } else {
     body = <div className={styles.grid}>
       <section className={`${styles.block} ${styles.pending}`}>
