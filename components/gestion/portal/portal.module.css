@@ -534,3 +534,91 @@
 @media (prefers-reduced-motion: no-preference) {
   .agendaCelda, .selectorFamilia > a, .fichaAcciones > a { transition: background-color .15s, color .15s, border-color .15s; }
 }
+
+/* Notificaciones: una bandeja legible, un acceso persistente en la cabecera. */
+.campanaPortal { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid #ffffff50; border-radius: 50%; color: #fff; text-decoration: none; }
+.campanaPortal > span { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 4px; display: grid; place-items: center; background: #bb1037; color: #fff; border: 2px solid var(--brand-ink); border-radius: 99px; font-size: 10px; font-weight: 800; }
+.campanaPortal:hover { background: #ffffff20; }
+.campanaPortal:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.centroNotif { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.centroNotif:has(> .pestanas) { width: 100%; max-width: 760px; margin-inline: auto; }
+.notifCabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.notifCabecera h2 { margin: 0; }
+.marcarLeidas, .verNotificaciones { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font: inherit; font-size: 13px; font-weight: 750; color: var(--red); text-decoration: none; border: 0; padding: 4px 0; background: transparent; cursor: pointer; }
+.marcarLeidas:disabled { opacity: .6; }
+.notifGrupo { display: grid; gap: 7px; }
+.notifGrupo > h2 { font-size: 14px; margin: 0; color: var(--muted); font-weight: 750; }
+.notifLista { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; overflow: hidden; }
+.notifFila + .notifFila { border-top: 1px solid var(--line); }
+.notifContenido { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: start; color: var(--text); padding: 14px 12px; text-decoration: none; }
+.notifFila[data-nueva] { box-shadow: inset 3px 0 var(--brand-action); }
+.notifContenido:hover { background: var(--bg); }
+.notifIcono { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 9px; background: var(--tint); color: var(--red); }
+.notifIcono[data-tipo='fisio'] { background: #e7f5ec; color: #17653a; }
+.notifIcono[data-tipo='pago'] { background: #fff1d8; color: #86560d; }
+.notifIcono[data-tipo='documento'] { background: #e8eef9; color: #284f88; }
+.notifCuerpo { display: grid; gap: 4px; min-width: 0; }
+.notifMeta { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.notifMeta time { font-weight: 400; }
+.notifCuerpo > strong { font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.notifMensaje { font-size: 14px; line-height: 1.45; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+.notifNueva { display: flex; align-items: center; gap: 5px; color: var(--red); font-weight: 750; font-size: 11px; }
+.notifNueva::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-action); }
+.notifFlecha { align-self: center; color: var(--muted); }
+.vacioNotificaciones { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 28px 14px; background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; }
+.vacioNotificaciones > svg { color: var(--red); }
+.vacioNotificaciones > p { margin: 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { .bandaAcciones { max-width: 156px; } .campanaPortal { width: 42px; height: 42px; } }
+@media (max-width: 360px) { .notifContenido { gap: 8px; padding: 12px 9px; } .notifIcono { width: 36px; height: 36px; } }
+
+/* Cartera familiar: resumen, filtros y una acción de pago inequívoca. */
+.cartera { display: grid; gap: 16px; max-width: 840px; width: 100%; margin-inline: auto; min-width: 0; }
+.carteraResumen { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0,1fr); gap: 10px; }
+.carteraSaldo { background: #30202a; color: #fff; border-radius: 12px; padding: 18px; display: grid; align-content: start; gap: 7px; }
+.carteraSaldo > div, .carteraVencidos { display: flex; align-items: center; gap: 8px; color: #f2dce4; font-size: 13px; }
+.carteraSaldo > strong { font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(35px, 6vw, 52px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.carteraSaldo > span { font-size: 13px; }
+.carteraVencidos { padding-top: 8px; border-top: 1px solid #ffffff30; }
+.carteraPagado { display: flex; align-items: start; gap: 10px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.carteraPagado > svg { color: #278248; flex: none; }
+.carteraPagado > div { display: grid; gap: 7px; min-width: 0; }
+.carteraPagado span, .carteraPagado small { color: var(--muted); font-size: 13px; }
+.carteraPagado strong { font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(30px, 5vw, 43px); line-height: 1; color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+.carteraFiltros { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+.carteraFiltros > svg { align-self: center; flex: none; color: var(--muted); }
+.carteraFiltros label { display: grid; gap: 4px; flex: 1 1 120px; min-width: 0; }
+.carteraFiltros label span { font-size: 12px; color: var(--muted); font-weight: 700; }
+.carteraFiltros select { min-width: 0; width: 100%; min-height: 44px; padding: 8px; font: inherit; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.carteraFiltros button { min-height: 44px; }
+.carteraLista { display: grid; gap: 12px; min-width: 0; }
+.carteraLista .listaCabecera h2 { margin: 0; font-size: 17px; }
+.carteraCargos, .historialFilas { display: grid; margin: 0; padding: 0; list-style: none; border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.carteraCargo { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 11px; padding: 14px 12px; min-height: 77px; cursor: pointer; }
+.carteraCargo + .carteraCargo, .historialFilas li + li { border-top: 1px solid var(--line); }
+.carteraCargo[data-seleccionado] { background: var(--tint); }
+.carteraCargo[data-vencido] { box-shadow: inset 3px 0 var(--brand-action); }
+.carteraCargo[data-vencido] .carteraConcepto > span { color: var(--red); font-weight: 750; }
+.carteraCargo input { width: 21px; height: 21px; accent-color: var(--brand-action); }
+.carteraConcepto { display: grid; gap: 4px; min-width: 0; }
+.carteraConcepto > strong { font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.carteraConcepto small, .carteraConcepto > span { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.carteraImporte { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.carteraCheckout { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-hover); }
+.carteraCheckout > div { display: grid; gap: 3px; }
+.carteraCheckout small { color: var(--muted); font-size: 12px; }
+.carteraCheckout strong { font-size: 25px; color: var(--text); line-height: 1; }
+.carteraCheckout > button { min-height: 46px; }
+.carteraSimulado { display: flex; gap: 10px; align-items: center; padding: 15px; border-radius: 10px; background: #e7f5ec; color: #14532d; }
+.carteraSimulado svg { flex: none; }
+.carteraSimulado p { margin: 5px 0 0; font-size: 13px; }
+.historialTotal { color: var(--muted); font-size: 13px; }
+.historialMes { display: grid; gap: 7px; }
+.historialMes h3 { margin: 0; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; text-transform: capitalize; }
+.historialMes h3 span { color: var(--text); font-variant-numeric: tabular-nums; }
+.historialFilas li { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; padding: 13px 12px; gap: 10px; }
+.historialIcono { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; color: #17653a; background: #e7f5ec; }
+.historialImporte { display: grid; justify-items: end; gap: 5px; }
+.historialImporte strong { font-size: 16px; white-space: nowrap; }
+.historialImporte small { display: flex; align-items: center; gap: 3px; color: var(--muted); font-size: 11px; font-weight: 700; }
+@media (max-width: 520px) { .carteraResumen { grid-template-columns: minmax(0,1fr); } .carteraPagado { padding: 13px; align-items: center; } .carteraPagado > div { grid-template-columns: minmax(0,1fr) auto; flex: 1; align-items: center; gap: 2px 8px; } .carteraPagado strong { grid-column: 2; grid-row: 1 / 3; } .carteraPagado small { grid-column: 1; } .carteraFiltros > svg { display: none; } .carteraCheckout > button { flex: 1; } .carteraCargo, .historialFilas li { gap: 8px; padding: 11px 9px; } }
+@media (min-width: 900px) { .carteraCheckout { bottom: 16px; } }

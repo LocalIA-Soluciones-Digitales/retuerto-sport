@@ -162,12 +162,10 @@ export function InicioPanel({ tutor, datos, pagos, matches, eventos, demo = fals
   const agenda = entradas.filter(e => e.dia >= hoy).sort((a,b) => a.dia.localeCompare(b.dia) || (a.hora ?? '99:99').localeCompare(b.hora ?? '99:99') || a.id.localeCompare(b.id));
   const oportunidades = (eventos?.eventos ?? []).filter(e => e.abierta && fechaValida(e.inicio) && diaMadrid(new Date(e.inicio)) >= hoy &&
     !eventos?.inscripciones.some(i => i.evento_id === e.id && (!seleccionado || i.jugador_id === seleccionado.id))).sort((a,b) => Date.parse(a.inicio) - Date.parse(b.inicio));
-  const nuevas = datos.notificaciones.filter(n => !n.leida).length;
 
   return <div className={styles.inicioPanel}>
     <div className={styles.bienvenida}>
       <div><h1 className={styles.titulo}>Hola{nombre ? `, ${nombre}` : ''}</h1></div>
-      {nuevas > 0 && <a className={styles.novedadesLink} href="#notificaciones"><Bell size={18} aria-hidden /><span>{nuevas} {nuevas === 1 ? 'novedad' : 'novedades'}</span></a>}
     </div>
     {datos.jugadores.length > 1 && <section className={styles.selectorFamilia} aria-label="Filtrar el inicio por jugador">
       <Link href={base} scroll={false} aria-current={!seleccionado ? 'true' : undefined}><Users size={20} aria-hidden /><span>Todos</span></Link>

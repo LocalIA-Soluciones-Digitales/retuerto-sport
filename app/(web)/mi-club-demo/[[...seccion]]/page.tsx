@@ -1,17 +1,18 @@
 import { notFound } from 'next/navigation';
+import { Notificaciones } from '@/components/gestion/portal/notificaciones';
+import { demoNotificaciones } from '@/components/gestion/portal/demo-notificaciones';
 import { InicioPanel } from '@/components/gestion/portal/inicio-panel';
 import { JugadoresPanel } from '@/components/gestion/portal/jugadores-panel';
 import { SocioPanel } from '@/components/gestion/portal/socio-panel';
 import { FisioPanel } from '@/components/gestion/portal/fisio';
-import { PagarPendientes } from '@/components/gestion/portal/pagos';
+import { PagosPanel } from '@/components/gestion/portal/pagos';
 import { CompraLoteria, type Sorteo } from '@/components/gestion/portal/loteria';
 import { TarjetaEvento, type Evento, type Inscripcion } from '@/components/gestion/portal/eventos';
 import { Tienda, type Producto } from '@/components/gestion/portal/tienda';
 import type { InicioPortal, CargoPortal } from '@/components/gestion/portal/datos';
 import type { Match } from '@/lib/models';
-import { diaMadrid, sumarDias, madridAIso, euros, fecha } from '@/lib/gestion/formato';
+import { diaMadrid, sumarDias, madridAIso } from '@/lib/gestion/formato';
 import styles from '@/components/gestion/portal/portal.module.css';
-import ui from '@/components/gestion/ui.module.css';
 
 // Datos íntegramente ficticios, sin cookies, sesiones, Supabase ni RPC.
 export default async function Demo({ params, searchParams }: { params: Promise<{ seccion?: string[] }>; searchParams: Promise<{ vista?: string; jugador?: string; dia?: string }> }) {
@@ -26,6 +27,8 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
   const cargos: CargoPortal[] = [
     { id: 'demo-cuota', concepto: 'Cuota mensual · Alex', origen: 'cuota', importe_centimos: 4500, vence: dia(5), estado: 'pendiente', metodo: null, pagado_at: null, jugador: 'Alex' },
     { id: 'demo-evento', concepto: 'Inscripción campus · Dani', origen: 'evento', importe_centimos: 2500, vence: dia(8), estado: 'pendiente', metodo: null, pagado_at: null, jugador: 'Dani' },
+    { id: 'demo-pagado-alex', concepto: 'Cuota mensual', origen: 'cuota', importe_centimos: 4500, vence: dia(-25), estado: 'pagado', metodo: 'transferencia', pagado_at: dia(-35), jugador: 'Alex' },
+    { id: 'demo-pagado-dani', concepto: 'Cuota mensual', origen: 'cuota', importe_centimos: 2500, vence: dia(-25), estado: 'pagado', metodo: 'online', pagado_at: dia(-35), jugador: 'Dani' },
     { id: 'demo-pagado', concepto: 'Cuota de socio', origen: 'socio', importe_centimos: 6000, vence: null, estado: 'pagado', metodo: 'transferencia', pagado_at: dia(-12), jugador: null },
   ];
   const datos: InicioPortal = {
@@ -44,10 +47,7 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
       { id: 'demo-aviso', titulo: 'Recordatorio de entrenamientos', cuerpo: 'Traed ropa de abrigo y una botella de agua a los entrenamientos de esta semana.', fijado: true, equipo: 'Todo el club', created_at: iso(-1, '12:00') },
       { id: 'demo-aviso2', titulo: 'Inscripciones abiertas', cuerpo: 'Ya puedes consultar el campus deportivo en Eventos.', fijado: false, equipo: null, created_at: iso(-2, '10:00') },
     ],
-    notificaciones: [
-      { id: 'demo-notif', titulo: 'Cita de fisio confirmada', cuerpo: 'Alex tiene una cita de ejemplo esta semana.', enlace: '/mi-club-demo/fisio', leida: false, created_at: iso(-1, '17:00') },
-      { id: 'demo-notif2', titulo: 'Nueva cuota disponible', cuerpo: 'Consulta los importes de demostración en Pagos.', enlace: '/mi-club-demo/pagos', leida: false, created_at: iso(-2, '09:00') },
-    ],
+    notificaciones: demoNotificaciones(),
   };
   const matches: Match[] = [
     { id: 'demo-partido-1', teamId: 'demo-infantil', competitionId: 'demo', round: 15, date: iso(5, '11:30'), home: 'Retuerto Sport', away: 'Barakaldo', clubSide: 'home', venue: 'Ibarreta', status: 'scheduled', source: 'demo', updatedAt: iso(-1, '12:00'), confirmation: 'confirmed' },
@@ -66,13 +66,13 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
   const titulo = (nombre: string, intro: string) => <div><h1 className={styles.titulo}>{nombre}</h1><p className={styles.intro}>{intro}</p></div>;
   switch (seccion[0]) {
     case undefined: return <InicioPanel tutor="Patricia" datos={datos} pagos={{ cargos }} matches={matches} loteria={{ sorteos: [sorteo], pedidos: [] }} eventos={{ eventos: [evento, convivencia], inscripciones }} jugadorId={jugador} diaSeleccionado={diaSeleccionado} demo />;
+    case 'notificaciones': return <Notificaciones lista={datos.notificaciones} completa demo />;
     case 'jugadores': return <JugadoresPanel inicio={datos} pagos={{ cargos }} matches={matches} demo />;
     case 'socio': return <SocioPanel data={{ familia: datos.familia.nombre, socio: true, numero_socio: 128, tutores: ['Patricia Ejemplo'], solicitud: null, cuotas: [{ concepto: 'Cuota anual de socio', importe_centimos: 6000, estado: 'pagado', vence: null }] }} />;
     case 'fisio': return <FisioPanel vistaInicial={vista === 'citas' ? 'citas' : 'reservar'} jugadores={jugadores} tipos={[{ id: 'demo-tratamiento', nombre: 'Tratamiento', minutos: 30, precio_centimos: null }, { id: 'demo-valoracion', nombre: 'Valoración', minutos: 20, precio_centimos: null }]} diasMax={14} estados={[{ id: 'demo-alex', activas: 1, proxima: cita.inicio, faltas: 0 }]} maxActivas={1} citas={[cita]} horasCancelacion={12} demo />;
     case 'pagos': return <>
       {titulo('Pagos', 'Cuotas, lotería, tienda, eventos y fisio: todo lo pendiente en un solo sitio.')}
-      <PagarPendientes cargos={cargos.filter(c => c.estado === 'pendiente')} instrucciones="Estas son cuotas ficticias. No realices transferencias ni pagos reales." demo />
-      <section className={ui.section}><h2 className={ui.sectionTitle}>Pagos hechos</h2><ul className={ui.list}>{cargos.filter(c => c.estado === 'pagado').map(c => <li key={c.id} className={ui.listItem}><div><p className={ui.listTitle}>{c.concepto}</p><p className={ui.listMeta}>{fecha(c.pagado_at)} · Transferencia</p></div><strong>{euros(c.importe_centimos)}</strong></li>)}</ul></section>
+      <PagosPanel cargos={cargos} instrucciones="Estas son cuotas ficticias. No realices transferencias ni pagos reales." demo />
     </>;
     case 'loteria': return <>{titulo('Lotería del club', 'Prueba cómo se reservan participaciones a nombre de cada persona.')}<div className={styles.tarjetas}><CompraLoteria sorteo={sorteo} personas={['Patricia', 'Alex', 'Dani']} demo /></div></>;
     case 'eventos': return <>{titulo('Eventos y campus', 'Torneos, campus y actividades del club. Inscribe a cada jugador por separado.')}<div className={styles.tarjetas}>{[convivencia, evento].map(e => <TarjetaEvento key={e.id} evento={e} jugadores={jugadores} inscripciones={inscripciones} demo />)}</div></>;
