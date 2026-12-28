@@ -351,3 +351,17 @@
   .previewMetric { grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr); }
   .page .previewResult { width: 17px; height: 21px; }
 }
+
+/* Entrada de previa deportiva. No toca marcadores de encuentros finalizados. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-preview-motion] .heroMain > .heroSide:first-child { --team-entry: -44px; animation: versusTeam 620ms 60ms cubic-bezier(.18,.75,.25,1) backwards; }
+  .hero[data-preview-motion] .heroMain > .heroSide:last-child { --team-entry: 44px; animation: versusTeam 620ms 60ms cubic-bezier(.18,.75,.25,1) backwards; }
+  .hero[data-preview-motion] .heroScore { animation: versusCenter 480ms 280ms cubic-bezier(.18,.75,.25,1) backwards; }
+  .hero[data-preview-motion] .heroFoot { animation: versusDetails 350ms 370ms ease-out backwards; }
+  .previewGoals[data-chart-visible] .previewBars span:first-child i { transform-origin: right center; animation: previewGrow 950ms cubic-bezier(.3,.55,.3,1) both; }
+  .previewGoals[data-chart-visible] .previewBars span:last-child i { transform-origin: left center; animation: previewGrow 950ms cubic-bezier(.3,.55,.3,1) both; }
+  @keyframes versusTeam { from { opacity: .12; transform: translateX(var(--team-entry)) scale(.82); } to { opacity: 1; transform: translateX(0) scale(1); } }
+  @keyframes versusCenter { from { opacity: .2; transform: scale(.65); } 75% { opacity: 1; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+  @keyframes versusDetails { from { opacity: .3; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes previewGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}

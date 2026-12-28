@@ -62,5 +62,22 @@ export function Motion() {
     return () => { window.clearTimeout(later); observer.disconnect(); };
   }, [pathname]);
 
+  // Los gráficos están en pestañas que pueden empezar ocultas; el observador
+  // espera a que sean visibles, aunque el usuario abra la pestaña más tarde.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute('data-chart-visible', 'true');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    const scan = () => document.querySelectorAll('[data-animate-chart]:not([data-chart-visible])').forEach(element => observer.observe(element));
+    scan();
+    const later = window.setTimeout(scan, 600);
+    return () => { window.clearTimeout(later); observer.disconnect(); };
+  }, [pathname]);
+
   return null;
 }

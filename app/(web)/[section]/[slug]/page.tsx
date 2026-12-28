@@ -307,7 +307,7 @@ export default async function Detail({ params }: Props) {
   </div> : null;
 
   return <>
-    <header className={hub.intro}>
+    <header key={`intro-${team.id}`} className={hub.intro}>
       <div className={hub.introText}>
         <h1>{team.name}</h1>
         <p>{categoryName && <span className={hub.introTag}>{categoryName}</span>}{caption || 'Competición por confirmar'}{season && <span className={hub.introSeason}>Temporada {season}</span>}</p>
@@ -316,7 +316,7 @@ export default async function Detail({ params }: Props) {
     </header>
     <TeamSwitcher groups={switcherGroups(data)} current={team.id} />
 
-    <section className={hub.dash} aria-label="Resumen del equipo">
+    <section key={`summary-${team.id}`} className={hub.dash} aria-label="Resumen del equipo">
       <NextMatchCard match={next} teamName={team.name} rival={rivalRow} firstLeg={firstLeg} />
       <FormCard positionZone={positionZone ? zoneLabels[positionZone] : undefined} position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent}
         gaps={[

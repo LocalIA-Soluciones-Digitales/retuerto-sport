@@ -10,9 +10,12 @@ export function TeamTabs({ tabs, initial, variant = 'line' }: { tabs: TabItem[];
   const [active, setActive] = useState(initial && tabs.some(tab => tab.id === initial) ? initial : tabs[0]?.id);
   const base = useId();
   const listRef = useRef<HTMLDivElement>(null);
-  const [interacted, setInteracted] = useState(false);
+  const [direction, setDirection] = useState<"forward" | "backward" | null>(null);
   const select = (id: string) => {
-    if (id !== active) { setInteracted(true); setActive(id); }
+    if (id !== active) {
+      setDirection(tabs.findIndex(tab => tab.id === id) > tabs.findIndex(tab => tab.id === active) ? 'forward' : 'backward');
+      setActive(id);
+    }
   };
   // El indicador sigue la pestaña incluso si cambia su ancho o hay desplazamiento horizontal.
   useLayoutEffect(() => {
@@ -48,7 +51,7 @@ export function TeamTabs({ tabs, initial, variant = 'line' }: { tabs: TabItem[];
         {tab.label}{tab.count !== undefined && <span>{tab.count}</span>}
       </button>)}
     </div>
-    {tabs.map(tab => <div key={tab.id} id={`${base}-${tab.id}`} role="tabpanel" aria-labelledby={`${base}-${tab.id}-tab`} hidden={tab.id !== active} data-enter={interacted && tab.id === active ? true : undefined} className={styles.tabPanel}>
+    {tabs.map(tab => <div key={tab.id} id={`${base}-${tab.id}`} role="tabpanel" aria-labelledby={`${base}-${tab.id}-tab`} hidden={tab.id !== active} data-enter={tab.id === active ? direction ?? undefined : undefined} className={styles.tabPanel}>
       {tab.content}
     </div>)}
   </>;

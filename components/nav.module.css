@@ -250,17 +250,18 @@
 @media (max-width: 899px) {
   .list { position: relative; }
   .list[data-mobile-active]::before {
-    content: ''; position: absolute; top: 0; left: 6%; width: 8%; height: 2px;
+    content: ''; position: absolute; top: 0; left: 5%; width: 10%; height: 3px;
     background: var(--brand-action); pointer-events: none; z-index: 1;
-    transform: translateX(calc(var(--nav-index) * 250%));
-    transition: transform 240ms cubic-bezier(.22,.75,.22,1), opacity 150ms ease;
+    transform: translateX(calc(var(--nav-index) * 200%));
+    transition: transform 340ms cubic-bezier(.22,.75,.22,1), opacity 150ms ease;
   }
   .list[data-mobile-active="-1"]::before { opacity: 0; }
   .list[data-mobile-active] .link::before { display: none; }
   .list[data-mobile-active="4"] > li:last-child > .more > summary { color: var(--club); }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
-  .link .icon { transition: transform 150ms ease; }
+  .link .icon { transition: transform 320ms cubic-bezier(.2,.8,.2,1.2); }
+  .link[aria-current] .icon, .list[data-mobile-active="4"] > li:last-child > .more > summary .icon { transform: translateY(-2px) scale(1.16); }
   .link:active .icon { transform: scale(.88); }
 }
 @media (prefers-reduced-motion: reduce) {

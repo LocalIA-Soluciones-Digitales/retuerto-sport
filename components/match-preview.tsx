@@ -48,7 +48,7 @@ export function MatchPreview({ match, tables }: { match: Match; tables: Table[] 
         <div className={styles.previewForms}><RecentForm row={home} name={match.home} /><RecentForm row={away} name={match.away} /></div>
         <small>V Victoria · E Empate · D Derrota</small>
       </div>
-      <ul className={styles.previewGoals} data-club-side={match.clubSide}>
+      <ul className={styles.previewGoals} data-club-side={match.clubSide} data-animate-chart>
         {goals.map(goal => {
           const max = Math.max(goal.home ?? 0, goal.away ?? 0, 1);
           return <li key={goal.label}>

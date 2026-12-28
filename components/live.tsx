@@ -42,8 +42,8 @@ export function CountUp({ value, suffix = '' }: { value: number; suffix?: string
       observer.disconnect();
       const start = performance.now();
       const step = (time: number) => {
-        const progress = Math.min(1, (time - start) / 550);
-        setAnimated({ value, shown: Math.round(value * (1 - (1 - progress) ** 3)) });
+        const progress = Math.min(1, (time - start) / 980);
+        setAnimated({ value, shown: Math.round(value * (1 - (1 - progress) ** 1.7)) });
         if (progress < 1) frame = requestAnimationFrame(step);
       };
       setAnimated({ value, shown: 0 });

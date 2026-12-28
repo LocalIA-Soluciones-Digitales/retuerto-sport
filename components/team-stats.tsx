@@ -30,7 +30,7 @@ export function EvolutionChart({ data }: { data: Evolution }) {
   const pace = kind === 'points' && leaderPace
     ? `M${x(0).toFixed(1)},${y(leaderPace * points[0]!.round).toFixed(1)} L${x(n - 1).toFixed(1)},${y(leaderPace * lastRound).toFixed(1)}` : null;
   const best = kind === 'position' ? Math.min(...points.map(point => point.value)) : null;
-  return <figure className={styles.evolution}>
+  return <figure className={styles.evolution} data-animate-chart>
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={kind === 'position'
       ? `Puesto jornada a jornada: ${points.map(point => `jornada ${point.round}, ${point.label}`).join('; ')}`
       : `Puntos acumulados: ${points.map(point => `jornada ${point.round}, ${point.value}`).join('; ')}`}>
@@ -44,9 +44,9 @@ export function EvolutionChart({ data }: { data: Evolution }) {
         <line x1={left} x2={W - right} y1={y(tick)} y2={y(tick)} className={styles.grid} />
         <text x={left - 8} y={y(tick) + 4} className={styles.axis} textAnchor="end">{kind === 'position' ? `${tick}º` : tick}</text>
       </g>)}
-      {kind === 'points' && <path d={area} fill="url(#evo-fill)" />}
+      {kind === 'points' && <path d={area} fill="url(#evo-fill)" className={styles.area} />}
       {pace && <><path d={pace} className={styles.pace} /><text x={W - right} y={y(leaderPace! * lastRound) - 8} textAnchor="end" className={styles.paceLabel}>Ritmo del líder</text></>}
-      <path d={path} className={styles.line} />
+      <path d={path} pathLength={1} className={styles.line} />
       {points.map((point, i) => <g key={point.round}>
         <circle cx={x(i)} cy={y(point.value)} r={i === n - 1 ? 6 : 4.5} className={styles.dot}
           style={point.result ? { stroke: colors[point.result] } : undefined} data-best={point.value === best || undefined} />
@@ -60,10 +60,10 @@ export function EvolutionChart({ data }: { data: Evolution }) {
 /** Contador circular (porcentaje) con la cifra en el centro. */
 export function Gauge({ value, label, detail, tone = 'club' }: { value: number; label: string; detail: string; tone?: 'club' | 'green' | 'dark' }) {
   const r = 34, c = 2 * Math.PI * r, pct = Math.max(0, Math.min(1, value));
-  return <div className={styles.gauge}>
+  return <div className={styles.gauge} data-animate-chart>
     <svg viewBox="0 0 84 84" aria-hidden>
       <circle cx="42" cy="42" r={r} className={styles.gaugeTrack} />
-      <circle cx="42" cy="42" r={r} className={`${styles.gaugeValue} ${styles[tone]}`} strokeDasharray={`${(pct * c).toFixed(1)} ${c.toFixed(1)}`} transform="rotate(-90 42 42)" />
+      <circle cx="42" cy="42" r={r} className={`${styles.gaugeValue} ${styles[tone]}`} strokeDasharray={`${(pct * c).toFixed(1)} ${c.toFixed(1)}`} style={{ "--arc-length": (pct * c).toFixed(1), "--arc-circle": c.toFixed(1) } as React.CSSProperties} transform="rotate(-90 42 42)" />
       <text x="42" y="47" textAnchor="middle" className={styles.gaugeText}>{Math.round(pct * 100)}%</text>
     </svg>
     <p><strong>{label}</strong><span>{detail}</span></p>
@@ -87,7 +87,7 @@ export function HomeAway({ home, away }: { home: SideSummary; away: SideSummary 
 export function GoalBars({ buckets }: { buckets: { label: string; goals: number }[] }) {
   const max = Math.max(1, ...buckets.map(bucket => bucket.goals));
   const top = buckets.reduce((a, b) => (b.goals > a.goals ? b : a), buckets[0]!);
-  return <div className={styles.goalBars}>
+  return <div className={styles.goalBars} data-animate-chart>
     {buckets.map(bucket => <div key={bucket.label} className={styles.goalRow} data-top={bucket === top && bucket.goals > 0 || undefined}>
       <span>{bucket.label}</span>
       <span className={styles.goalTrack}><i style={{ width: `${(bucket.goals / max) * 100}%` }} /></span>

@@ -42,7 +42,7 @@ export function MatchHero({ match, teamName, teamId, competition, events }: { ma
     <small>{label}</small>
     {scorers(key)}
   </div>;
-  return <header className={styles.hero}>
+  return <header key={match.id} className={styles.hero} data-preview-motion={!match.score && (match.status === "scheduled" || match.status === "postponed") ? true : undefined}>
     <div className={styles.heroMeta}>
       <Link href={`/equipos/${teamId}`} className={styles.heroTeam}>{teamName}</Link>
       <span><Trophy size={13} aria-hidden /> {competition ? `${competition} · ` : ''}Jornada {match.round}</span>
