@@ -198,7 +198,8 @@
   "2026-11-16": "2026-12-27T07:05:18.728Z",
   "2026-11-23": "2026-12-27T07:05:18.728Z",
   "2026-11-30": "2026-12-27T07:05:18.728Z",
-  "2026-12-07": "2026-12-27T07:05:18.728Z"
+  "2026-12-07": "2026-12-27T07:05:18.728Z",
+  "2026-12-14": "2026-12-28T12:27:30.940Z"
  },
  "weekMatches": {
   "10056026": {
@@ -52249,11 +52250,10 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-28T11:41:05.465Z",
+ "updatedAt": "2026-12-28T12:27:30.940Z",
  "health": {
-  "lastOk": "2026-12-28T10:12:20.520Z",
-  "failures": 1,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2026-12-28T12:27:30.940Z",
+  "failures": 0
  },
  "leagueMatches": {
   "10056026": {
@@ -52477,6 +52477,122 @@
    "resultText": "2 - 2",
    "groupCode": "24106729"
   },
+  "10056140": {
+   "actaId": "10056140",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "UGERAGA",
+   "away": "ASKARTZA",
+   "venue": "URKO-LARRABASTERRA 1",
+   "time": "18:30",
+   "round": 14,
+   "score": {
+    "home": 7,
+    "away": 0
+   },
+   "resultText": "7 - 0",
+   "groupCode": "24106729"
+  },
+  "10056141": {
+   "actaId": "10056141",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "GURUTZETA",
+   "away": "TRAPAGARAN",
+   "venue": "LA SIEBE",
+   "time": "18:45",
+   "round": 14,
+   "score": {
+    "home": 3,
+    "away": 0
+   },
+   "resultText": "3 - 0",
+   "groupCode": "24106729"
+  },
+  "10056142": {
+   "actaId": "10056142",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "GALEA",
+   "away": "ARRONTEGI",
+   "venue": "BOLUE 3",
+   "time": "17:50",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "resultText": "1 - 1",
+   "groupCode": "24106729"
+  },
+  "10056143": {
+   "actaId": "10056143",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "UNION SPORT",
+   "away": "LARRAMENDI",
+   "venue": "SAN VICENTE C.D.M.",
+   "time": "15:30",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 0
+   },
+   "resultText": "1 - 0",
+   "groupCode": "24106729"
+  },
+  "10056144": {
+   "actaId": "10056144",
+   "date": "20-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "ACERO",
+   "away": "ARANGUREN",
+   "venue": "IPARRALDE",
+   "time": "11:30",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 3
+   },
+   "resultText": "1 - 3",
+   "groupCode": "24106729"
+  },
+  "10056145": {
+   "actaId": "10056145",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "PLENTZIA",
+   "away": "BERANGO",
+   "venue": "ERROTABARRI",
+   "time": "18:30",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 2
+   },
+   "resultText": "1 - 2",
+   "groupCode": "24106729"
+  },
+  "10056146": {
+   "actaId": "10056146",
+   "date": "20-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "GAZTELUZARRA",
+   "away": "ZORROZA",
+   "venue": "SARRIENA 1",
+   "time": "17:30",
+   "round": 14,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24106729"
+  },
   "10056147": {
    "actaId": "10056147",
    "date": "19-12-2026",
@@ -52484,7 +52600,7 @@
    "group": "GRUPO 1",
    "home": "RETUERTO",
    "away": "LOIU",
-   "venue": "",
+   "venue": "IBARRETA",
    "time": "18:00",
    "round": 14,
    "score": {
@@ -52492,6 +52608,23 @@
     "away": 2
    },
    "resultText": "2 - 2",
+   "groupCode": "24106729"
+  },
+  "10056148": {
+   "actaId": "10056148",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
+   "group": "GRUPO 1",
+   "home": "ARRAULTZALDEON",
+   "away": "GALLARTA",
+   "venue": "BOLUE 2",
+   "time": "18:30",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 3
+   },
+   "resultText": "1 - 3",
    "groupCode": "24106729"
   },
   "10056639": {
@@ -52953,6 +53086,142 @@
    "resultText": "1 - 1",
    "groupCode": "24153119"
   },
+  "10057786": {
+   "actaId": "10057786",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "DEUSTO \"B\"",
+   "away": "ABADIÑO \"A\"",
+   "venue": "ETXEZURI",
+   "time": "17:00",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "resultText": "1 - 1",
+   "groupCode": "24153119"
+  },
+  "10057787": {
+   "actaId": "10057787",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "PADURA \"A\"",
+   "away": "ERANDIO \"A\"",
+   "venue": "SANTO CRISTO 1",
+   "time": "10:50",
+   "round": 14,
+   "score": {
+    "home": 0,
+    "away": 0
+   },
+   "resultText": "0 - 0",
+   "groupCode": "24153119"
+  },
+  "10057788": {
+   "actaId": "10057788",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BASCONIA \"A\"",
+   "away": "CULTURAL DURANGO \"B\"",
+   "venue": "SOLOARTE",
+   "time": "13:15",
+   "round": 14,
+   "score": {
+    "home": 2,
+    "away": 0
+   },
+   "resultText": "2 - 0",
+   "groupCode": "24153119"
+  },
+  "10057789": {
+   "actaId": "10057789",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "GALDAKAO \"A\"",
+   "away": "ITZUBALTZETA",
+   "venue": "SANTA BARBARA",
+   "time": "15:30",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "resultText": "1 - 1",
+   "groupCode": "24153119"
+  },
+  "10057790": {
+   "actaId": "10057790",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "AURRERA DE ONDARROA",
+   "away": "BALMASEDA \"A\"",
+   "venue": "ZALDUPE",
+   "time": "18:30",
+   "round": 14,
+   "score": {
+    "home": 3,
+    "away": 0
+   },
+   "resultText": "3 - 0",
+   "groupCode": "24153119"
+  },
+  "10057791": {
+   "actaId": "10057791",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BARAKALDO \"B\"",
+   "away": "BERMEO \"A\"",
+   "venue": "C.D.SAN VICENTE",
+   "time": "11:00",
+   "round": 14,
+   "score": {
+    "home": 4,
+    "away": 2
+   },
+   "resultText": "4 - 2",
+   "groupCode": "24153119"
+  },
+  "10057792": {
+   "actaId": "10057792",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "GORLIZ \"A\"",
+   "away": "GETXO \"A\"",
+   "venue": "M. URESARANSE 1",
+   "time": "19:00",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 4
+   },
+   "resultText": "1 - 4",
+   "groupCode": "24153119"
+  },
+  "10057793": {
+   "actaId": "10057793",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ASTRABUDUAKO \"A\"",
+   "away": "BEGOÑA \"A\"",
+   "venue": "SAN LORENZO",
+   "time": "10:00",
+   "round": 14,
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "resultText": "2 - 1",
+   "groupCode": "24153119"
+  },
   "10057794": {
    "actaId": "10057794",
    "date": "19-12-2026",
@@ -52960,7 +53229,7 @@
    "group": "GRUPO 1",
    "home": "RETUERTO \"A\"",
    "away": "PORTUGALETE \"A\"",
-   "venue": "",
+   "venue": "IBARRETA",
    "time": "15:45",
    "round": 14,
    "score": {
@@ -53412,6 +53681,142 @@
    "resultText": "3 - 1",
    "groupCode": "24187141"
   },
+  "10061294": {
+   "actaId": "10061294",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ITURRIGORRI \"A\"",
+   "away": "ROMO",
+   "venue": "LA ROSETA",
+   "time": "09:00",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 3
+   },
+   "resultText": "1 - 3",
+   "groupCode": "24187141"
+  },
+  "10061295": {
+   "actaId": "10061295",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ARENAS \"A\"",
+   "away": "BIZKERRE",
+   "venue": "GOBELA",
+   "time": "17:30",
+   "round": 14,
+   "score": {
+    "home": 3,
+    "away": 0
+   },
+   "resultText": "3 - 0",
+   "groupCode": "24187141"
+  },
+  "10061296": {
+   "actaId": "10061296",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "SANTUTXU \"B\"",
+   "away": "ABADIÑO \"A\"",
+   "venue": "MAIONA A",
+   "time": "16:00",
+   "round": 14,
+   "score": {
+    "home": 0,
+    "away": 1
+   },
+   "resultText": "0 - 1",
+   "groupCode": "24187141"
+  },
+  "10061297": {
+   "actaId": "10061297",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BASKAURI \"A\"",
+   "away": "INDARTSU \"A\"",
+   "venue": "ARTUNDUAGA 2",
+   "time": "17:15",
+   "round": 14,
+   "score": {
+    "home": 2,
+    "away": 5
+   },
+   "resultText": "2 - 5",
+   "groupCode": "24187141"
+  },
+  "10061298": {
+   "actaId": "10061298",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "GURUTZETA \"A\"",
+   "away": "LEKEITIO \"A\"",
+   "venue": "LA SIEBE",
+   "time": "14:15",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "resultText": "1 - 1",
+   "groupCode": "24187141"
+  },
+  "10061299": {
+   "actaId": "10061299",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ATHLETIC \"B\"",
+   "away": "LEIOA \"B\"",
+   "venue": "LEZAMA 8",
+   "time": "11:30",
+   "round": 14,
+   "score": {
+    "home": 0,
+    "away": 1
+   },
+   "resultText": "0 - 1",
+   "groupCode": "24187141"
+  },
+  "10061300": {
+   "actaId": "10061300",
+   "date": "19-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "AMOREBIETA \"A\"",
+   "away": "GERNIKA \"A\"",
+   "venue": "TXOLON",
+   "time": "17:45",
+   "round": 14,
+   "score": {
+    "home": 1,
+    "away": 4
+   },
+   "resultText": "1 - 4",
+   "groupCode": "24187141"
+  },
+  "10061301": {
+   "actaId": "10061301",
+   "date": "20-12-2026",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ASTRABUDUAKO \"A\"",
+   "away": "DANOK BAT \"B\"",
+   "venue": "SAN LORENZO",
+   "time": "12:30",
+   "round": 14,
+   "score": {
+    "home": 4,
+    "away": 2
+   },
+   "resultText": "4 - 2",
+   "groupCode": "24187141"
+  },
   "10061302": {
    "actaId": "10061302",
    "date": "20-12-2026",
@@ -53419,7 +53824,7 @@
    "group": "GRUPO 1",
    "home": "RETUERTO \"A\"",
    "away": "PORTUGALETE \"A\"",
-   "venue": "",
+   "venue": "IBARRETA",
    "time": "16:00",
    "round": 14,
    "score": {
@@ -53854,6 +54259,108 @@
    "resultText": "1 - 2",
    "groupCode": "24188571"
   },
+  "10062183": {
+   "actaId": "10062183",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1C / LEHEN MAILA",
+   "group": "GRUPO 1",
+   "home": "SANTURTZI \"A\"",
+   "away": "SODUPE \"A\"",
+   "venue": "SAN JORGE",
+   "time": "12:31",
+   "round": 12,
+   "score": {
+    "home": 2,
+    "away": 2
+   },
+   "resultText": "2 - 2",
+   "groupCode": "24188571"
+  },
+  "10062184": {
+   "actaId": "10062184",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1C / LEHEN MAILA",
+   "group": "GRUPO 1",
+   "home": "IBARREKO \"A\"",
+   "away": "DEUSTO \"B\"",
+   "venue": "P.M. SAN IGNACIO",
+   "time": "16:00",
+   "round": 12,
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "resultText": "2 - 1",
+   "groupCode": "24188571"
+  },
+  "10062185": {
+   "actaId": "10062185",
+   "date": "20-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1C / LEHEN MAILA",
+   "group": "GRUPO 1",
+   "home": "SOMORROSTRO \"A\"",
+   "away": "ZUAZO \"A\"",
+   "venue": "SAN PEDRO DE KABIEZES",
+   "time": "16:00",
+   "round": 12,
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "resultText": "1 - 1",
+   "groupCode": "24188571"
+  },
+  "10062186": {
+   "actaId": "10062186",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1C / LEHEN MAILA",
+   "group": "GRUPO 1",
+   "home": "INDAUTXU \"C\"",
+   "away": "SESTAO RIVER \"B\"",
+   "venue": "IPARRALDE",
+   "time": "15:40",
+   "round": 12,
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "resultText": "2 - 1",
+   "groupCode": "24188571"
+  },
+  "10062187": {
+   "actaId": "10062187",
+   "date": "20-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1C / LEHEN MAILA",
+   "group": "GRUPO 1",
+   "home": "BALMASEDA \"B\"",
+   "away": "ARANGUREN \"A\"",
+   "venue": "SALINILLAS",
+   "time": "12:00",
+   "round": 12,
+   "score": {
+    "home": 1,
+    "away": 2
+   },
+   "resultText": "1 - 2",
+   "groupCode": "24188571"
+  },
+  "10062188": {
+   "actaId": "10062188",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1C / LEHEN MAILA",
+   "group": "GRUPO 1",
+   "home": "PEÑA ATH. SANTURTZI \"A\"",
+   "away": "BASURTO \"A\"",
+   "venue": "BENJAMIN MARTINEZ",
+   "time": "15:30",
+   "round": 12,
+   "score": {
+    "home": 6,
+    "away": 1
+   },
+   "resultText": "6 - 1",
+   "groupCode": "24188571"
+  },
   "10062189": {
    "actaId": "10062189",
    "date": "20-12-2026",
@@ -53861,7 +54368,7 @@
    "group": "GRUPO 1",
    "home": "RETUERTO \"C\"",
    "away": "ABANTO",
-   "venue": "",
+   "venue": "IBARRETA",
    "time": "18:00",
    "round": 12,
    "score": {
@@ -53869,6 +54376,23 @@
     "away": 1
    },
    "resultText": "1 - 1",
+   "groupCode": "24188571"
+  },
+  "10062190": {
+   "actaId": "10062190",
+   "date": "19-12-2026",
+   "competition": "PRIMERA DIVISIÓN 1C / LEHEN MAILA",
+   "group": "GRUPO 1",
+   "home": "PORTUGALETE \"C\"",
+   "away": "IBARSUSI \"A\"",
+   "venue": "LAS CARMENES BARRIA",
+   "time": "11:30",
+   "round": 12,
+   "score": {
+    "home": 4,
+    "away": 2
+   },
+   "resultText": "4 - 2",
    "groupCode": "24188571"
   },
   "10086289": {
@@ -53973,6 +54497,57 @@
    "resultText": "1 - 5",
    "groupCode": "24947243"
   },
+  "10086328": {
+   "actaId": "10086328",
+   "date": "19-12-2026",
+   "competition": "HONOR / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ATHLETIC \"A\"",
+   "away": "SANTUTXU",
+   "venue": "LEZAMA 8",
+   "time": "09:06",
+   "round": 8,
+   "score": {
+    "home": 3,
+    "away": 1
+   },
+   "resultText": "3 - 1",
+   "groupCode": "24947243"
+  },
+  "10086329": {
+   "actaId": "10086329",
+   "date": "19-12-2026",
+   "competition": "HONOR / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "UNION SPORT SAN VICENTE",
+   "away": "SANTURTZI",
+   "venue": "SAN VICENTE C.D.M.",
+   "time": "19:30",
+   "round": 8,
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "resultText": "1 - 1",
+   "groupCode": "24947243"
+  },
+  "10086330": {
+   "actaId": "10086330",
+   "date": "19-12-2026",
+   "competition": "HONOR / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BEGOÑA",
+   "away": "PORTUGALETE",
+   "venue": "MAIONA B",
+   "time": "15:30",
+   "round": 8,
+   "score": {
+    "home": 1,
+    "away": 4
+   },
+   "resultText": "1 - 4",
+   "groupCode": "24947243"
+  },
   "10086332": {
    "actaId": "10086332",
    "date": "19-12-2026",
@@ -53980,7 +54555,7 @@
    "group": "GRUPO 1",
    "home": "RETUERTO",
    "away": "SPORTING DE LUTXANA",
-   "venue": "",
+   "venue": "IBARRETA",
    "time": "11:00",
    "round": 8,
    "score": {
@@ -53988,6 +54563,23 @@
     "away": 2
    },
    "resultText": "3 - 2",
+   "groupCode": "24947243"
+  },
+  "10086333": {
+   "actaId": "10086333",
+   "date": "19-12-2026",
+   "competition": "HONOR / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BALMASEDA F.C.",
+   "away": "TRAPAGARAN C.F.",
+   "venue": "SALINILLAS",
+   "time": "09:00",
+   "round": 8,
+   "score": {
+    "home": 3,
+    "away": 4
+   },
+   "resultText": "3 - 4",
    "groupCode": "24947243"
   },
   "10086880": {
@@ -72300,5 +72892,11 @@
    "groupCode": "25215111"
   }
  },
- "leagueWeeks": {}
+ "leagueWeeks": {
+  "24058475|2026-12-14": "2026-12-28T12:27:30.940Z",
+  "24058486|2026-12-14": "2026-12-28T12:27:30.940Z",
+  "24058484|2026-12-14": "2026-12-28T12:27:30.940Z",
+  "24058468|2026-12-14": "2026-12-28T12:27:30.940Z",
+  "24058478|2026-12-14": "2026-12-28T12:27:30.940Z"
+ }
 }

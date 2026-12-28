@@ -1,10 +1,12 @@
 {
  "sync": {
   "source": "fvf",
-  "updatedAt": "2026-12-28T11:41:05.465Z",
+  "updatedAt": "2026-12-28T12:27:30.940Z",
   "seasonId": "2026-27",
-  "warnings": [],
-  "failures": 1
+  "warnings": [
+   "Sincronización parcial (resultados de las ligas): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  ],
+  "failures": 0
  },
  "seasons": [
   {
@@ -463,7 +465,7 @@
    },
    "externalId": "10061179",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -483,7 +485,7 @@
    },
    "externalId": "10061487",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -503,7 +505,7 @@
    },
    "externalId": "10057979",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -523,7 +525,7 @@
    },
    "externalId": "10057671",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -543,7 +545,7 @@
    },
    "externalId": "10056639",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -563,7 +565,7 @@
    },
    "externalId": "10056026",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -583,7 +585,7 @@
    },
    "externalId": "10057988",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -603,7 +605,7 @@
    },
    "externalId": "10056036",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -623,7 +625,7 @@
    },
    "externalId": "10061496",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -643,7 +645,7 @@
    },
    "externalId": "10056648",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -663,7 +665,7 @@
    },
    "externalId": "10061189",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -683,7 +685,7 @@
    },
    "externalId": "10057681",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -703,7 +705,7 @@
    },
    "externalId": "10062098",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -723,7 +725,7 @@
    },
    "externalId": "10061504",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -743,7 +745,7 @@
    },
    "externalId": "10061198",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -763,7 +765,7 @@
    },
    "externalId": "10056656",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -783,7 +785,7 @@
    },
    "externalId": "10057996",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -803,7 +805,7 @@
    },
    "externalId": "10057690",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -823,7 +825,7 @@
    },
    "externalId": "10056045",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -843,7 +845,7 @@
    },
    "externalId": "10057700",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -863,7 +865,7 @@
    },
    "externalId": "10062107",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -883,7 +885,7 @@
    },
    "externalId": "10061208",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -903,7 +905,7 @@
    },
    "externalId": "10056055",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -923,7 +925,7 @@
    },
    "externalId": "10058005",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -943,7 +945,7 @@
    },
    "externalId": "10056665",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -963,7 +965,7 @@
    },
    "externalId": "10061513",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -983,7 +985,7 @@
    },
    "externalId": "10057709",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1003,7 +1005,7 @@
    },
    "externalId": "10061217",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1023,7 +1025,7 @@
    },
    "externalId": "10061521",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1043,7 +1045,7 @@
    },
    "externalId": "10056673",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1063,7 +1065,7 @@
    },
    "externalId": "10056064",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1083,7 +1085,7 @@
    },
    "externalId": "10058013",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1103,7 +1105,7 @@
    },
    "externalId": "10062115",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1123,7 +1125,7 @@
    },
    "externalId": "10086880",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1143,7 +1145,7 @@
    },
    "externalId": "10057719",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1163,7 +1165,7 @@
    },
    "externalId": "10096483",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1183,7 +1185,7 @@
    },
    "externalId": "10086289",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1203,7 +1205,7 @@
    },
    "externalId": "10094834",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1223,7 +1225,7 @@
    },
    "externalId": "10061227",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1243,7 +1245,7 @@
    },
    "externalId": "10096851",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1263,7 +1265,7 @@
    },
    "externalId": "10062124",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1283,7 +1285,7 @@
    },
    "externalId": "10056074",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1303,7 +1305,7 @@
    },
    "externalId": "10090984",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1323,7 +1325,7 @@
    },
    "externalId": "10056682",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1343,7 +1345,7 @@
    },
    "externalId": "10061530",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1363,7 +1365,7 @@
    },
    "externalId": "10058022",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1383,7 +1385,7 @@
    },
    "externalId": "10096856",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1403,7 +1405,7 @@
    },
    "externalId": "10086887",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1423,7 +1425,7 @@
    },
    "externalId": "10096489",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1443,7 +1445,7 @@
    },
    "externalId": "10106336",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1463,7 +1465,7 @@
    },
    "externalId": "10094839",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1483,7 +1485,7 @@
    },
    "externalId": "10062132",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1503,7 +1505,7 @@
    },
    "externalId": "10103276",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1523,7 +1525,7 @@
    },
    "externalId": "10090991",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1543,7 +1545,7 @@
    },
    "externalId": "10061236",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1563,7 +1565,7 @@
    },
    "externalId": "10056083",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1583,7 +1585,7 @@
    },
    "externalId": "10061538",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1603,7 +1605,7 @@
    },
    "externalId": "10057728",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1623,7 +1625,7 @@
    },
    "externalId": "10058030",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1643,7 +1645,7 @@
    },
    "externalId": "10086296",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1663,7 +1665,7 @@
    },
    "externalId": "10056690",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1683,7 +1685,7 @@
    },
    "externalId": "10096494",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1703,7 +1705,7 @@
    },
    "externalId": "10106950",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1722,7 +1724,7 @@
     "away": 1
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1742,7 +1744,7 @@
    },
    "externalId": "10086893",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1762,7 +1764,7 @@
    },
    "externalId": "10103281",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1782,7 +1784,7 @@
    },
    "externalId": "10106793",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1802,7 +1804,7 @@
    },
    "externalId": "10096860",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1822,7 +1824,7 @@
    },
    "externalId": "10090997",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1842,7 +1844,7 @@
    },
    "externalId": "10106342",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1862,7 +1864,7 @@
    },
    "externalId": "10086302",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1882,7 +1884,7 @@
    },
    "externalId": "10094843",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1902,7 +1904,7 @@
    },
    "externalId": "10056093",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1922,7 +1924,7 @@
    },
    "externalId": "10061547",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1942,7 +1944,7 @@
    },
    "externalId": "10061246",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1962,7 +1964,7 @@
    },
    "externalId": "10056699",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -1982,7 +1984,7 @@
    },
    "externalId": "10057738",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2002,7 +2004,7 @@
    },
    "externalId": "10062141",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2022,7 +2024,7 @@
    },
    "externalId": "10058039",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2042,7 +2044,7 @@
    },
    "externalId": "10086900",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2062,7 +2064,7 @@
    },
    "externalId": "10096865",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2082,7 +2084,7 @@
    },
    "externalId": "10106797",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2102,7 +2104,7 @@
    },
    "externalId": "10106347",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2122,7 +2124,7 @@
    },
    "externalId": "10103285",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2141,7 +2143,7 @@
     "away": 6
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2161,7 +2163,7 @@
    },
    "externalId": "10096500",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2181,7 +2183,7 @@
    },
    "externalId": "10061555",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2201,7 +2203,7 @@
    },
    "externalId": "10106954",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2221,7 +2223,7 @@
    },
    "externalId": "10057747",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2241,7 +2243,7 @@
    },
    "externalId": "10062149",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2261,7 +2263,7 @@
    },
    "externalId": "10058047",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2281,7 +2283,7 @@
    },
    "externalId": "10061255",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2301,7 +2303,7 @@
    },
    "externalId": "10056707",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2321,7 +2323,7 @@
    },
    "externalId": "10056102",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2341,7 +2343,7 @@
    },
    "externalId": "10094848",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2361,7 +2363,7 @@
    },
    "externalId": "10106957",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2381,7 +2383,7 @@
    },
    "externalId": "10106800",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2401,7 +2403,7 @@
    },
    "externalId": "10096869",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2421,7 +2423,7 @@
    },
    "externalId": "10106353",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2441,7 +2443,7 @@
    },
    "externalId": "10086906",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2457,7 +2459,7 @@
    "venue": "Por confirmar",
    "status": "pending",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2473,7 +2475,7 @@
    "venue": "Por confirmar",
    "status": "pending",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2493,7 +2495,7 @@
    },
    "externalId": "10061265",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2513,7 +2515,7 @@
    },
    "externalId": "10103290",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2532,7 +2534,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2552,7 +2554,7 @@
    },
    "externalId": "10057757",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2572,7 +2574,7 @@
    },
    "externalId": "10058056",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2592,7 +2594,7 @@
    },
    "externalId": "10091008",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2612,7 +2614,7 @@
    },
    "externalId": "10056716",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2632,7 +2634,7 @@
    },
    "externalId": "10062158",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2652,7 +2654,7 @@
    },
    "externalId": "10086315",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2672,7 +2674,7 @@
    },
    "externalId": "10061564",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2692,7 +2694,7 @@
    },
    "externalId": "10056112",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2712,7 +2714,7 @@
    },
    "externalId": "10106960",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2732,7 +2734,7 @@
    },
    "externalId": "10096510",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2752,7 +2754,7 @@
    },
    "externalId": "10086913",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2772,7 +2774,7 @@
    },
    "externalId": "10106358",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2791,7 +2793,7 @@
     "away": 2
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2811,7 +2813,7 @@
    },
    "externalId": "10091014",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2827,7 +2829,7 @@
    "venue": "Por confirmar",
    "status": "pending",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2847,7 +2849,7 @@
    },
    "externalId": "10103294",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2867,7 +2869,7 @@
    },
    "externalId": "10094856",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2887,7 +2889,7 @@
    },
    "externalId": "10086321",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2907,7 +2909,7 @@
    },
    "externalId": "10096873",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2927,7 +2929,7 @@
    },
    "externalId": "10062166",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2947,7 +2949,7 @@
    },
    "externalId": "10061573",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2964,7 +2966,7 @@
    "status": "pending",
    "externalId": "10058065",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -2984,7 +2986,7 @@
    },
    "externalId": "10056121",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3004,7 +3006,7 @@
    },
    "externalId": "10061274",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3024,7 +3026,7 @@
    },
    "externalId": "10057766",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3044,7 +3046,7 @@
    },
    "externalId": "10056725",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3064,7 +3066,7 @@
    },
    "externalId": "10056130",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3084,7 +3086,7 @@
    },
    "externalId": "10057776",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3104,7 +3106,7 @@
    },
    "externalId": "10062174",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3124,7 +3126,7 @@
    },
    "externalId": "10061583",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3144,7 +3146,7 @@
    },
    "externalId": "10056735",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3164,7 +3166,7 @@
    },
    "externalId": "10061284",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3184,7 +3186,7 @@
    },
    "externalId": "10058075",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3204,7 +3206,7 @@
    },
    "externalId": "10096514",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3224,7 +3226,7 @@
    },
    "externalId": "10094859",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3244,7 +3246,7 @@
    },
    "externalId": "10103299",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3264,7 +3266,7 @@
    },
    "externalId": "10106962",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3284,7 +3286,7 @@
    },
    "externalId": "10106364",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3303,7 +3305,7 @@
     "away": 4
    },
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3323,7 +3325,7 @@
    },
    "externalId": "10086919",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3343,7 +3345,7 @@
    },
    "externalId": "10106808",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3363,7 +3365,7 @@
    },
    "externalId": "10061592",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3383,7 +3385,7 @@
    },
    "externalId": "10086326",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3403,7 +3405,7 @@
    },
    "externalId": "10091019",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3423,7 +3425,7 @@
    },
    "externalId": "10062181",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3443,7 +3445,7 @@
    },
    "externalId": "10061293",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3463,7 +3465,7 @@
    },
    "externalId": "10057785",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3483,7 +3485,7 @@
    },
    "externalId": "10058084",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3503,7 +3505,7 @@
    },
    "externalId": "10096876",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3523,7 +3525,7 @@
    },
    "externalId": "10056744",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3543,7 +3545,7 @@
    },
    "externalId": "10056138",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3563,7 +3565,7 @@
    },
    "externalId": "10086926",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3583,7 +3585,7 @@
    },
    "externalId": "10103303",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3603,7 +3605,7 @@
    },
    "externalId": "10096519",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3623,7 +3625,7 @@
    },
    "externalId": "10106369",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3643,7 +3645,7 @@
    },
    "externalId": "10061602",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3663,7 +3665,7 @@
    },
    "externalId": "10106813",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3683,7 +3685,7 @@
    },
    "externalId": "10086332",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3703,7 +3705,7 @@
    },
    "externalId": "10106965",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3719,7 +3721,7 @@
    "venue": "Por confirmar",
    "status": "pending",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3739,7 +3741,7 @@
    },
    "externalId": "10115823",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3759,7 +3761,7 @@
    },
    "externalId": "10057794",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3779,7 +3781,7 @@
    },
    "externalId": "10056147",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3799,7 +3801,7 @@
    },
    "externalId": "10058094",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3819,7 +3821,7 @@
    },
    "externalId": "10056754",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3839,7 +3841,7 @@
    },
    "externalId": "10096879",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3859,7 +3861,7 @@
    },
    "externalId": "10094862",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3879,7 +3881,7 @@
    },
    "externalId": "10061302",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3899,7 +3901,7 @@
    },
    "externalId": "10062189",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3915,7 +3917,7 @@
    "status": "scheduled",
    "externalId": "10061611",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3931,7 +3933,7 @@
    "status": "scheduled",
    "externalId": "10058103",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3947,7 +3949,7 @@
    "status": "scheduled",
    "externalId": "10056763",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3963,7 +3965,7 @@
    "status": "scheduled",
    "externalId": "10056155",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3979,7 +3981,7 @@
    "status": "scheduled",
    "externalId": "10057802",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -3995,7 +3997,7 @@
    "status": "scheduled",
    "externalId": "10062196",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4011,7 +4013,7 @@
    "status": "scheduled",
    "externalId": "10061310",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4028,7 +4030,7 @@
    "status": "scheduled",
    "externalId": "10086337",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4045,7 +4047,7 @@
    "status": "scheduled",
    "externalId": "10091030",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4061,7 +4063,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4078,7 +4080,7 @@
    "status": "scheduled",
    "externalId": "10096523",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4095,7 +4097,7 @@
    "status": "scheduled",
    "externalId": "10096884",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4112,7 +4114,7 @@
    "status": "scheduled",
    "externalId": "10094867",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4129,7 +4131,7 @@
    "status": "scheduled",
    "externalId": "10056164",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4146,7 +4148,7 @@
    "status": "scheduled",
    "externalId": "10062204",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4163,7 +4165,7 @@
    "status": "scheduled",
    "externalId": "10061319",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4180,7 +4182,7 @@
    "status": "scheduled",
    "externalId": "10057811",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4197,7 +4199,7 @@
    "status": "scheduled",
    "externalId": "10061621",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4214,7 +4216,7 @@
    "status": "scheduled",
    "externalId": "10058113",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4231,7 +4233,7 @@
    "status": "scheduled",
    "externalId": "10056773",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4248,7 +4250,7 @@
    "status": "scheduled",
    "externalId": "10086343",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4265,7 +4267,7 @@
    "status": "scheduled",
    "externalId": "10091036",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4282,7 +4284,7 @@
    "status": "scheduled",
    "externalId": "10086938",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4299,7 +4301,7 @@
    "status": "scheduled",
    "externalId": "10096528",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4316,7 +4318,7 @@
    "status": "scheduled",
    "externalId": "10096888",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4333,7 +4335,7 @@
    "status": "scheduled",
    "externalId": "10094871",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4350,7 +4352,7 @@
    "status": "scheduled",
    "externalId": "10106374",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4367,7 +4369,7 @@
    "status": "scheduled",
    "externalId": "10103308",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4384,7 +4386,7 @@
    "status": "scheduled",
    "externalId": "10106969",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4401,7 +4403,7 @@
    "status": "scheduled",
    "externalId": "10106817",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4417,7 +4419,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4434,7 +4436,7 @@
    "status": "scheduled",
    "externalId": "10056172",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4451,7 +4453,7 @@
    "status": "scheduled",
    "externalId": "10062211",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4468,7 +4470,7 @@
    "status": "scheduled",
    "externalId": "10061327",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4485,7 +4487,7 @@
    "status": "scheduled",
    "externalId": "10057819",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4502,7 +4504,7 @@
    "status": "scheduled",
    "externalId": "10061630",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4519,7 +4521,7 @@
    "status": "scheduled",
    "externalId": "10058122",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4536,7 +4538,7 @@
    "status": "scheduled",
    "externalId": "10056782",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4552,7 +4554,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4568,7 +4570,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4584,7 +4586,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4600,7 +4602,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4616,7 +4618,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4632,7 +4634,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4648,7 +4650,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4664,7 +4666,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4680,7 +4682,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4696,7 +4698,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4712,7 +4714,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4728,7 +4730,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4744,7 +4746,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4760,7 +4762,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4776,7 +4778,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4792,7 +4794,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4808,7 +4810,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4824,7 +4826,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4840,7 +4842,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4856,7 +4858,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4872,7 +4874,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4888,7 +4890,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4904,7 +4906,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4920,7 +4922,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4936,7 +4938,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4952,7 +4954,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4968,7 +4970,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -4984,7 +4986,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5000,7 +5002,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5016,7 +5018,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5032,7 +5034,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5048,7 +5050,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5064,7 +5066,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5080,7 +5082,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5096,7 +5098,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5112,7 +5114,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5128,7 +5130,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5144,7 +5146,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5160,7 +5162,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5176,7 +5178,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5192,7 +5194,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5208,7 +5210,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5224,7 +5226,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5240,7 +5242,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5256,7 +5258,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5272,7 +5274,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5288,7 +5290,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5304,7 +5306,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5319,7 +5321,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5335,7 +5337,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5351,7 +5353,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5367,7 +5369,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5383,7 +5385,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5399,7 +5401,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5415,7 +5417,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5431,7 +5433,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5447,7 +5449,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5463,7 +5465,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5479,7 +5481,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5495,7 +5497,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5511,7 +5513,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5527,7 +5529,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5543,7 +5545,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5559,7 +5561,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5575,7 +5577,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5591,7 +5593,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5607,7 +5609,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5623,7 +5625,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5639,7 +5641,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5655,7 +5657,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5671,7 +5673,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5687,7 +5689,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5703,7 +5705,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5719,7 +5721,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5735,7 +5737,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5751,7 +5753,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5767,7 +5769,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5783,7 +5785,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5799,7 +5801,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5815,7 +5817,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5831,7 +5833,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5847,7 +5849,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5863,7 +5865,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5879,7 +5881,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5895,7 +5897,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5911,7 +5913,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5927,7 +5929,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5943,7 +5945,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5959,7 +5961,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5975,7 +5977,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -5991,7 +5993,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6007,7 +6009,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6023,7 +6025,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6039,7 +6041,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6055,7 +6057,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6071,7 +6073,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6087,7 +6089,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6103,7 +6105,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6119,7 +6121,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6135,7 +6137,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6151,7 +6153,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6167,7 +6169,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6183,7 +6185,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6199,7 +6201,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6215,7 +6217,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6231,7 +6233,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6247,7 +6249,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6263,7 +6265,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6279,7 +6281,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6295,7 +6297,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6311,7 +6313,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6327,7 +6329,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6343,7 +6345,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6359,7 +6361,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6375,7 +6377,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6391,7 +6393,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6407,7 +6409,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6423,7 +6425,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6439,7 +6441,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6455,7 +6457,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6471,7 +6473,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6487,7 +6489,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6503,7 +6505,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6519,7 +6521,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6535,7 +6537,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6551,7 +6553,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6567,7 +6569,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6583,7 +6585,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6599,7 +6601,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6615,7 +6617,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6631,7 +6633,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6647,7 +6649,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6663,7 +6665,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6679,7 +6681,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6695,7 +6697,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6711,7 +6713,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6727,7 +6729,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6743,7 +6745,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6759,7 +6761,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6775,7 +6777,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6791,7 +6793,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6807,7 +6809,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6823,7 +6825,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6839,7 +6841,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6855,7 +6857,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6871,7 +6873,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6887,7 +6889,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6903,7 +6905,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6919,7 +6921,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6935,7 +6937,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6951,7 +6953,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6967,7 +6969,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6983,7 +6985,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -6999,7 +7001,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7015,7 +7017,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7030,7 +7032,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7046,7 +7048,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7062,7 +7064,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7078,7 +7080,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7094,7 +7096,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7110,7 +7112,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7126,7 +7128,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7142,7 +7144,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7158,7 +7160,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7174,7 +7176,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7190,7 +7192,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7206,7 +7208,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7222,7 +7224,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7238,7 +7240,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7254,7 +7256,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7270,7 +7272,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7286,7 +7288,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7302,7 +7304,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7318,7 +7320,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7334,7 +7336,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7350,7 +7352,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7366,7 +7368,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7382,7 +7384,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7398,7 +7400,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7414,7 +7416,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7430,7 +7432,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7446,7 +7448,7 @@
    "venue": "Por confirmar",
    "status": "scheduled",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7461,7 +7463,7 @@
    "venue": "Por confirmar",
    "status": "pending",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   },
   {
@@ -7476,14 +7478,14 @@
    "venue": "Por confirmar",
    "status": "pending",
    "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "confirmation": "confirmed"
   }
  ],
  "tables": [
   {
    "competitionId": "24106729",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -7814,7 +7816,7 @@
   },
   {
    "competitionId": "24109531",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -8145,7 +8147,7 @@
   },
   {
    "competitionId": "24153119",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -8476,7 +8478,7 @@
   },
   {
    "competitionId": "24153433",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -8800,7 +8802,7 @@
   },
   {
    "competitionId": "24187141",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -9131,7 +9133,7 @@
   },
   {
    "competitionId": "24187373",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -9462,7 +9464,7 @@
   },
   {
    "competitionId": "24188571",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -9757,7 +9759,7 @@
   },
   {
    "competitionId": "24947243",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -9962,7 +9964,7 @@
   },
   {
    "competitionId": "24948164",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -10167,7 +10169,7 @@
   },
   {
    "competitionId": "25044021",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -10372,7 +10374,7 @@
   },
   {
    "competitionId": "25097876",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -10523,7 +10525,7 @@
   },
   {
    "competitionId": "25099367",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -10692,7 +10694,7 @@
   },
   {
    "competitionId": "25133647",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -10825,7 +10827,7 @@
   },
   {
    "competitionId": "25193094",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -11012,7 +11014,7 @@
   },
   {
    "competitionId": "25195768",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -11199,7 +11201,7 @@
   },
   {
    "competitionId": "25215072",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -11332,7 +11334,7 @@
   },
   {
    "competitionId": "25215075",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -11447,7 +11449,7 @@
   },
   {
    "competitionId": "25215111",
-   "updatedAt": "2026-12-28T11:41:05.465Z",
+   "updatedAt": "2026-12-28T12:27:30.940Z",
    "rows": [
     {
      "position": 1,
@@ -45816,6 +45818,32 @@
    "teamId": "primer-equipo"
   },
   {
+   "id": "10056143",
+   "competitionId": "24106729",
+   "round": 14,
+   "date": "2026-12-19T15:30:00+01:00",
+   "home": "Union Sport",
+   "away": "Larramendi",
+   "status": "finished",
+   "score": {
+    "home": 1,
+    "away": 0
+   }
+  },
+  {
+   "id": "10056142",
+   "competitionId": "24106729",
+   "round": 14,
+   "date": "2026-12-19T17:50:00+01:00",
+   "home": "Galea",
+   "away": "Arrontegi",
+   "status": "finished",
+   "score": {
+    "home": 1,
+    "away": 1
+   }
+  },
+  {
    "id": "10056147",
    "competitionId": "24106729",
    "round": 14,
@@ -45830,36 +45858,10 @@
    "teamId": "primer-equipo"
   },
   {
-   "id": "L24106729-14-117",
+   "id": "10056140",
    "competitionId": "24106729",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
-   "home": "Union Sport",
-   "away": "Larramendi",
-   "status": "finished",
-   "score": {
-    "home": 1,
-    "away": 0
-   }
-  },
-  {
-   "id": "L24106729-14-118",
-   "competitionId": "24106729",
-   "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
-   "home": "Galea",
-   "away": "Arrontegi",
-   "status": "finished",
-   "score": {
-    "home": 1,
-    "away": 1
-   }
-  },
-  {
-   "id": "L24106729-14-120",
-   "competitionId": "24106729",
-   "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T18:30:00+01:00",
    "home": "Ugeraga",
    "away": "Askartza",
    "status": "finished",
@@ -45869,10 +45871,10 @@
    }
   },
   {
-   "id": "L24106729-14-121",
+   "id": "10056145",
    "competitionId": "24106729",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T18:30:00+01:00",
    "home": "Plentzia",
    "away": "Berango",
    "status": "finished",
@@ -45882,10 +45884,10 @@
    }
   },
   {
-   "id": "L24106729-14-122",
+   "id": "10056148",
    "competitionId": "24106729",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T18:30:00+01:00",
    "home": "Arraultzaldeon",
    "away": "Gallarta",
    "status": "finished",
@@ -45895,10 +45897,10 @@
    }
   },
   {
-   "id": "L24106729-14-123",
+   "id": "10056141",
    "competitionId": "24106729",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T18:45:00+01:00",
    "home": "Gurutzeta",
    "away": "Trapagaran",
    "status": "finished",
@@ -45908,10 +45910,10 @@
    }
   },
   {
-   "id": "L24106729-14-124",
+   "id": "10056144",
    "competitionId": "24106729",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T11:30:00+01:00",
    "home": "Acero",
    "away": "Aranguren",
    "status": "finished",
@@ -45919,6 +45921,15 @@
     "home": 1,
     "away": 3
    }
+  },
+  {
+   "id": "10056146",
+   "competitionId": "24106729",
+   "round": 14,
+   "date": "2026-12-20T17:30:00+01:00",
+   "home": "Gazteluzarra",
+   "away": "Zorroza",
+   "status": "pending"
   },
   {
    "id": "L24106729-15-125",
@@ -49133,6 +49144,45 @@
    }
   },
   {
+   "id": "10057787",
+   "competitionId": "24153119",
+   "round": 14,
+   "date": "2026-12-19T10:50:00+01:00",
+   "home": "Padura \"A\"",
+   "away": "Erandio \"A\"",
+   "status": "finished",
+   "score": {
+    "home": 0,
+    "away": 0
+   }
+  },
+  {
+   "id": "10057788",
+   "competitionId": "24153119",
+   "round": 14,
+   "date": "2026-12-19T13:15:00+01:00",
+   "home": "Basconia \"A\"",
+   "away": "Cultural Durango \"B\"",
+   "status": "finished",
+   "score": {
+    "home": 2,
+    "away": 0
+   }
+  },
+  {
+   "id": "10057789",
+   "competitionId": "24153119",
+   "round": 14,
+   "date": "2026-12-19T15:30:00+01:00",
+   "home": "Galdakao \"A\"",
+   "away": "Itzubaltzeta",
+   "status": "finished",
+   "score": {
+    "home": 1,
+    "away": 1
+   }
+  },
+  {
    "id": "10057794",
    "competitionId": "24153119",
    "round": 14,
@@ -49147,49 +49197,10 @@
    "teamId": "juvenil-a"
   },
   {
-   "id": "L24153119-14-117",
+   "id": "10057790",
    "competitionId": "24153119",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
-   "home": "Padura \"A\"",
-   "away": "Erandio \"A\"",
-   "status": "finished",
-   "score": {
-    "home": 0,
-    "away": 0
-   }
-  },
-  {
-   "id": "L24153119-14-118",
-   "competitionId": "24153119",
-   "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
-   "home": "Basconia \"A\"",
-   "away": "Cultural Durango \"B\"",
-   "status": "finished",
-   "score": {
-    "home": 2,
-    "away": 0
-   }
-  },
-  {
-   "id": "L24153119-14-119",
-   "competitionId": "24153119",
-   "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
-   "home": "Galdakao \"A\"",
-   "away": "Itzubaltzeta",
-   "status": "finished",
-   "score": {
-    "home": 1,
-    "away": 1
-   }
-  },
-  {
-   "id": "L24153119-14-121",
-   "competitionId": "24153119",
-   "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T18:30:00+01:00",
    "home": "Aurrera de Ondarroa",
    "away": "Balmaseda \"A\"",
    "status": "finished",
@@ -49199,10 +49210,10 @@
    }
   },
   {
-   "id": "L24153119-14-122",
+   "id": "10057792",
    "competitionId": "24153119",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T19:00:00+01:00",
    "home": "Gorliz \"A\"",
    "away": "Getxo \"A\"",
    "status": "finished",
@@ -49212,10 +49223,10 @@
    }
   },
   {
-   "id": "L24153119-14-123",
+   "id": "10057793",
    "competitionId": "24153119",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T10:00:00+01:00",
    "home": "Astrabuduako \"A\"",
    "away": "Begoña \"A\"",
    "status": "finished",
@@ -49225,10 +49236,10 @@
    }
   },
   {
-   "id": "L24153119-14-124",
+   "id": "10057791",
    "competitionId": "24153119",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T11:00:00+01:00",
    "home": "Barakaldo \"B\"",
    "away": "Bermeo \"A\"",
    "status": "finished",
@@ -49238,10 +49249,10 @@
    }
   },
   {
-   "id": "L24153119-14-125",
+   "id": "10057786",
    "competitionId": "24153119",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T17:00:00+01:00",
    "home": "Deusto \"B\"",
    "away": "Abadiño \"A\"",
    "status": "finished",
@@ -52306,10 +52317,10 @@
    }
   },
   {
-   "id": "L24187141-14-117",
+   "id": "10061298",
    "competitionId": "24187141",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T14:15:00+01:00",
    "home": "Gurutzeta \"A\"",
    "away": "Lekeitio \"A\"",
    "status": "finished",
@@ -52319,10 +52330,10 @@
    }
   },
   {
-   "id": "L24187141-14-118",
+   "id": "10061297",
    "competitionId": "24187141",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T17:15:00+01:00",
    "home": "Baskauri \"A\"",
    "away": "Indartsu \"A\"",
    "status": "finished",
@@ -52332,10 +52343,10 @@
    }
   },
   {
-   "id": "L24187141-14-119",
+   "id": "10061300",
    "competitionId": "24187141",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T17:45:00+01:00",
    "home": "Amorebieta \"A\"",
    "away": "Gernika \"A\"",
    "status": "finished",
@@ -52345,10 +52356,10 @@
    }
   },
   {
-   "id": "L24187141-14-120",
+   "id": "10061294",
    "competitionId": "24187141",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T09:00:00+01:00",
    "home": "Iturrigorri \"A\"",
    "away": "Romo",
    "status": "finished",
@@ -52358,10 +52369,10 @@
    }
   },
   {
-   "id": "L24187141-14-121",
+   "id": "10061299",
    "competitionId": "24187141",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T11:30:00+01:00",
    "home": "Athletic \"B\"",
    "away": "Leioa \"B\"",
    "status": "finished",
@@ -52371,10 +52382,10 @@
    }
   },
   {
-   "id": "L24187141-14-122",
+   "id": "10061301",
    "competitionId": "24187141",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T12:30:00+01:00",
    "home": "Astrabuduako \"A\"",
    "away": "Danok Bat \"B\"",
    "status": "finished",
@@ -52384,29 +52395,16 @@
    }
   },
   {
-   "id": "L24187141-14-123",
+   "id": "10061296",
    "competitionId": "24187141",
    "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T16:00:00+01:00",
    "home": "Santutxu \"B\"",
    "away": "Abadiño \"A\"",
    "status": "finished",
    "score": {
     "home": 0,
     "away": 1
-   }
-  },
-  {
-   "id": "L24187141-14-125",
-   "competitionId": "24187141",
-   "round": 14,
-   "date": "2026-12-20T12:00:00+01:00",
-   "home": "Arenas \"A\"",
-   "away": "Bizkerre",
-   "status": "finished",
-   "score": {
-    "home": 3,
-    "away": 0
    }
   },
   {
@@ -52422,6 +52420,19 @@
     "away": 1
    },
    "teamId": "cadete-a"
+  },
+  {
+   "id": "10061295",
+   "competitionId": "24187141",
+   "round": 14,
+   "date": "2026-12-20T17:30:00+01:00",
+   "home": "Arenas \"A\"",
+   "away": "Bizkerre",
+   "status": "finished",
+   "score": {
+    "home": 3,
+    "away": 0
+   }
   },
   {
    "id": "L24187141-15-126",
@@ -55244,10 +55255,10 @@
    }
   },
   {
-   "id": "L24188571-12-88",
+   "id": "10062190",
    "competitionId": "24188571",
    "round": 12,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T11:30:00+01:00",
    "home": "Portugalete \"C\"",
    "away": "Ibarsusi \"A\"",
    "status": "finished",
@@ -55257,10 +55268,10 @@
    }
   },
   {
-   "id": "L24188571-12-89",
+   "id": "10062183",
    "competitionId": "24188571",
    "round": 12,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T12:31:00+01:00",
    "home": "Santurtzi \"A\"",
    "away": "Sodupe \"A\"",
    "status": "finished",
@@ -55270,10 +55281,10 @@
    }
   },
   {
-   "id": "L24188571-12-90",
+   "id": "10062188",
    "competitionId": "24188571",
    "round": 12,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T15:30:00+01:00",
    "home": "Peña Ath. Santurtzi \"A\"",
    "away": "Basurto \"A\"",
    "status": "finished",
@@ -55283,10 +55294,10 @@
    }
   },
   {
-   "id": "L24188571-12-91",
+   "id": "10062186",
    "competitionId": "24188571",
    "round": 12,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T15:40:00+01:00",
    "home": "Indautxu \"C\"",
    "away": "Sestao River \"B\"",
    "status": "finished",
@@ -55296,10 +55307,10 @@
    }
   },
   {
-   "id": "L24188571-12-92",
+   "id": "10062184",
    "competitionId": "24188571",
    "round": 12,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-19T16:00:00+01:00",
    "home": "Ibarreko \"A\"",
    "away": "Deusto \"B\"",
    "status": "finished",
@@ -55309,7 +55320,7 @@
    }
   },
   {
-   "id": "L24188571-12-93",
+   "id": "10062187",
    "competitionId": "24188571",
    "round": 12,
    "date": "2026-12-20T12:00:00+01:00",
@@ -55322,10 +55333,10 @@
    }
   },
   {
-   "id": "L24188571-12-94",
+   "id": "10062185",
    "competitionId": "24188571",
    "round": 12,
-   "date": "2026-12-20T12:00:00+01:00",
+   "date": "2026-12-20T16:00:00+01:00",
    "home": "Somorrostro \"A\"",
    "away": "Zuazo \"A\"",
    "status": "finished",
@@ -55797,6 +55808,32 @@
    "teamId": "infantil-honor"
   },
   {
+   "id": "10086333",
+   "competitionId": "24947243",
+   "round": 8,
+   "date": "2026-12-19T09:00:00+01:00",
+   "home": "Balmaseda F.C.",
+   "away": "Trapagaran C.F.",
+   "status": "finished",
+   "score": {
+    "home": 3,
+    "away": 4
+   }
+  },
+  {
+   "id": "10086328",
+   "competitionId": "24947243",
+   "round": 8,
+   "date": "2026-12-19T09:06:00+01:00",
+   "home": "Athletic \"A\"",
+   "away": "Santutxu",
+   "status": "finished",
+   "score": {
+    "home": 3,
+    "away": 1
+   }
+  },
+  {
    "id": "10086332",
    "competitionId": "24947243",
    "round": 8,
@@ -55811,36 +55848,10 @@
    "teamId": "infantil-honor"
   },
   {
-   "id": "L24947243-8-34",
+   "id": "10086330",
    "competitionId": "24947243",
    "round": 8,
-   "date": "2026-12-19T12:00:00+01:00",
-   "home": "Balmaseda F.C.",
-   "away": "Trapagaran C.F.",
-   "status": "finished",
-   "score": {
-    "home": 3,
-    "away": 4
-   }
-  },
-  {
-   "id": "L24947243-8-35",
-   "competitionId": "24947243",
-   "round": 8,
-   "date": "2026-12-19T12:00:00+01:00",
-   "home": "Athletic \"A\"",
-   "away": "Santutxu",
-   "status": "finished",
-   "score": {
-    "home": 3,
-    "away": 1
-   }
-  },
-  {
-   "id": "L24947243-8-37",
-   "competitionId": "24947243",
-   "round": 8,
-   "date": "2026-12-19T12:00:00+01:00",
+   "date": "2026-12-19T15:30:00+01:00",
    "home": "Begoña",
    "away": "Portugalete",
    "status": "finished",
@@ -55850,10 +55861,10 @@
    }
   },
   {
-   "id": "L24947243-8-38",
+   "id": "10086329",
    "competitionId": "24947243",
    "round": 8,
-   "date": "2026-12-19T12:00:00+01:00",
+   "date": "2026-12-19T19:30:00+01:00",
    "home": "Union Sport San Vicente",
    "away": "Santurtzi",
    "status": "finished",
