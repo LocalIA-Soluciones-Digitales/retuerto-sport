@@ -252,3 +252,123 @@
   .inicioPanel a { transition: none; }
   .inicioPanel .tarea:hover { transform: none; }
 }
+
+/* Gestión familiar: acciones visibles, estados claros y controles táctiles. */
+.contenido { min-width: 0; gap: 20px; }
+.contenido > :is(div,section) { min-width: 0; }
+.contenido > div:has(> .titulo) { padding-block: 4px; }
+.contenido button:focus-visible, .contenido a:focus-visible { outline: 2px solid var(--brand-action); outline-offset: 3px; }
+.subnav { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; overflow: visible; }
+.subnav a { flex-direction: column; justify-content: center; gap: 5px; padding: 8px 3px; min-height: 64px; text-align: center; white-space: normal; font-size: 13px; }
+.subnav a > svg { flex: none; width: 21px; height: 21px; }
+.subnav .contador { position: absolute; top: 3px; right: 6px; min-width: 17px; height: 17px; font-size: 10px; padding-inline: 4px; }
+@media (max-width: 760px) {
+  .subnav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+  .subnav a { min-height: 55px; border-radius: 8px; font-size: 12px; }
+  .subnav a[aria-current='page'] { background: #fff; color: #a70d30; }
+  .banda { padding-bottom: 5px; }
+  .bandaAcciones { justify-content: flex-end; }
+  .bandaBoton { min-height: 32px; }
+}
+/* Pagos */
+.saldo { display: flex; align-items: flex-start; gap: 14px; padding: 20px; background: #30202a; color: white; border-radius: 13px; }
+.saldo > svg { flex: none; color: #f2b8c6; margin-top: 2px; }
+.saldo > div { display: grid; gap: 6px; }
+.saldo h2 { margin: 0; font-size: 14px; font-weight: 650; color: #f2dce4; }
+.saldo strong { font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(42px, 7vw, 58px); line-height: 1; font-variant-numeric: tabular-nums; }
+.saldo span { font-size: 13px; color: #f2dce4; }
+.listaCabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.listaCabecera h3 { margin: 0; font-size: 17px; }
+.enlaceBoton { border: 0; background: transparent; color: var(--red); font: inherit; font-size: 13px; font-weight: 750; padding: 8px 0; min-height: 44px; cursor: pointer; }
+.cargo { min-height: 76px; }
+.cargo[data-seleccionado] { background: var(--tint); border-color: var(--brand-action); }
+.cargo[data-vencido] { border-left: 4px solid var(--brand-action); }
+.cargo .importe { color: var(--text); font-size: 17px; }
+.totalElegido { display: grid; gap: 2px; }
+.totalElegido small { color: var(--muted); font-size: 12px; }
+.resumen button { min-height: 46px; }
+@media (max-width: 480px) { .cargo { padding: 12px 9px; gap: 8px; } .cargo strong { font-size: 14px; } .cargo .importe { font-size: 15px; } }
+/* Fichas y documentación */
+.fichasJugadores { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 340px),1fr)); gap: 14px; }
+.fichaJugador { display: grid; gap: 12px; align-content: start; padding: 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 13px; border-top: 3px solid var(--brand-action); min-width: 0; }
+.fichaCabecera { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start; gap: 10px; }
+.fichaCabecera h2 { font-size: 20px; margin: 0; line-height: 1.15; overflow-wrap: anywhere; }
+.docResumen { display: flex; gap: 10px; align-items: center; background: #e7f5ec; color: #14532d; border-radius: 8px; padding: 10px; }
+.docResumen[data-pendiente] { background: #fff3d6; color: #845500; }
+.docResumen > svg { flex: none; }
+.docResumen span { display: grid; gap: 2px; }
+.docResumen small { font-size: 12px; }
+.fichaJugador .docs { border-top: 0; }
+.fichaJugador .docs li:last-child { border-bottom: 0; padding-bottom: 0; }
+/* Actividades */
+.eventoCard, .loteriaCard { display: grid; align-content: start; gap: 13px; min-width: 0; padding: 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 13px; }
+.eventoHeader { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; }
+.eventoHeader h3 { margin: 6px 0 0; font-size: 23px; line-height: 1.1; overflow-wrap: anywhere; }
+.eventoFecha { background: #30202a; color: #fff; min-width: 65px; min-height: 78px; display: grid; place-content: center; text-align: center; border-radius: 8px; }
+.eventoFecha strong { font-family: var(--font-display),system-ui,sans-serif; font-size: 38px; line-height: 1; }
+.eventoFecha span { font-size: 12px; text-transform: uppercase; color: #f2b8c6; }
+.eventoDescripcion { margin: 0; font-size: 14px; line-height: 1.5; }
+.eventoPrecio { margin: 0; padding: 12px; background: var(--bg); border-radius: 8px; }
+.plazas { height: 6px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.plazas span { display: block; height: 100%; background: var(--brand-action); }
+.subseccion { margin: 0; font-size: 15px; border-top: 1px solid var(--line); padding-top: 13px; }
+.inscripcionJugador { display: grid; gap: 9px; border: 1px solid var(--line); padding: 11px; border-radius: 8px; }
+.inscripcionJugador button { min-height: 42px; }
+.nombreInscrito { display: flex; align-items: center; gap: 6px; }
+.nombreInscrito svg { color: var(--red); }
+/* Lotería: información del boleto separada de la reserva */
+.billete { display: grid; gap: 14px; padding: 16px; background: #30202a; color: white; border-radius: 9px; border-bottom: 2px dashed #b78a9c; }
+.billete h3 { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0; }
+.billete .numero { color: white; text-align: center; letter-spacing: .12em; font-size: clamp(40px, 9vw, 55px); }
+.billete .datos { border-top: 1px solid #6f4a58; padding-top: 10px; }
+.billete .datos dt, .billete .filaEntre > span { color: #e7cbd6; }
+.compraCantidad { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.compraCantidad > div:first-child, .totalLoteria { display: grid; gap: 5px; }
+.totalLoteria { text-align: right; }
+.totalLoteria > span { font-size: 12px; color: var(--muted); }
+.loteriaCard > button { min-height: 48px; }
+.loteriaCard :is(select,input) { min-height: 46px; }
+/* Equipación: catálogo y revisión separados */
+.pestanas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.pestanas > button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 45px; font: inherit; font-size: 14px; font-weight: 750; background: transparent; color: var(--muted); border: 0; border-radius: 7px; cursor: pointer; }
+.pestanas > button[aria-pressed='true'] { background: var(--brand-action); color: #fff; }
+.pestanas > button[aria-pressed='true'] .contador { background: white; color: #a70d30; }
+.catalogo, .pedidoPanel { display: grid; gap: 14px; min-width: 0; }
+.catalogo[hidden], .pedidoPanel[hidden] { display: none; }
+.productoCabecera { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 10px; align-items: start; }
+.productoCabecera > .precio { grid-column: 2; color: var(--red); }
+.productoIcono { grid-row: span 2; display: grid; place-items: center; width: 46px; height: 46px; background: var(--tint); color: var(--red); border-radius: 9px; }
+.tallas { display: flex; flex-wrap: wrap; gap: 6px; }
+.tallas button { min-height: 44px; min-width: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--text); background: var(--surface); font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
+.tallas button[aria-pressed='true'] { background: var(--tint); border-color: var(--brand-action); color: var(--red); box-shadow: inset 0 0 0 1px var(--brand-action); }
+.producto .filaEntre > button { min-height: 46px; flex: 1; }
+.revisarPedido { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 4; width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: var(--brand-action); color: white; border: 0; border-radius: 11px; font: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow-hover); }
+.revisarPedido span { flex: 1; display: grid; gap: 3px; }
+.revisarPedido small { font-size: 12px; }
+@media(min-width: 900px) { .revisarPedido { bottom: 16px; } }
+.vacioPedido { display: grid; justify-items: center; text-align: center; gap: 12px; border: 1px dashed var(--line); padding: 28px 16px; background: var(--surface); border-radius: 12px; }
+.vacioPedido svg { color: var(--red); }
+.carrito { border: 1px solid var(--line); border-top: 3px solid var(--brand-action); }
+.lineaCarrito > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lineaCarrito button { min-height: 44px; }
+.cierrePedido { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; flex-wrap: wrap; }
+.cierrePedido > span { display: grid; gap: 2px; color: var(--muted); font-size: 13px; }
+.cierrePedido strong { color: var(--text); font-size: 26px; }
+.cierrePedido button { min-height: 48px; }
+/* Carnet */
+.socioVista { display: grid; gap: 18px; align-items: start; }
+.socioVista .carnet { width: 100%; max-width: 440px; min-height: 210px; aspect-ratio: auto; gap: 9px; }
+.carnet .carnetIcono { position: absolute; right: 19px; bottom: 20px; color: #f0cdd8; opacity: .8; }
+.carnetNombre, .carnetMeta { padding-right: 32px; overflow-wrap: anywhere; }
+.cuotasSocio { display: grid; gap: 13px; align-content:start; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.cuotasSocio h2 > svg { color: var(--red); }
+@media(min-width: 800px) { .socioVista { grid-template-columns: minmax(0,440px) minmax(0,1fr); } }
+@media(max-width: 360px) {
+  .pestanas > button { font-size: 12px; gap: 4px; }
+  .producto .filaEntre { align-items: stretch; }
+  .producto .filaEntre > button { flex-basis: 100%; }
+  .lineaCarrito { flex-wrap: wrap; }
+}
+.tarjetas:has(> .eventoCard), .tarjetas:has(> .loteriaCard) { grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); }
+.eventoCard, .loteriaCard { max-width: 650px; width: 100%; }
+@media (max-width: 540px) { .eventoCard, .loteriaCard, .fichaJugador { padding: 13px; } .subnav .contador { right: 4px; } }

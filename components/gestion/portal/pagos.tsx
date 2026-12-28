@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { CreditCard, Info, TriangleAlert } from 'lucide-react';
+import { CreditCard, Info, TriangleAlert, Wallet, CircleCheck } from 'lucide-react';
 import { diaMadrid, euros, fecha } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
 import styles from './portal.module.css';
@@ -27,6 +27,9 @@ export function PagarPendientes({ cargos, instrucciones, demo = false }: { cargo
   const hoy = diaMadrid();
   const total = useMemo(() => cargos.filter(c => elegidos.has(c.id)).reduce((s, c) => s + c.importe_centimos, 0), [cargos, elegidos]);
 
+  const totalPendiente = cargos.reduce((s, c) => s + c.importe_centimos, 0);
+  const vencidos = cargos.filter(c => c.vence && c.vence < hoy).length;
+  const todos = cargos.length > 0 && cargos.every(c => elegidos.has(c.id));
   const alternar = (id: string) => setElegidos(prev => {
     const n = new Set(prev);
     if (n.has(id)) n.delete(id); else n.add(id);
@@ -41,8 +44,12 @@ export function PagarPendientes({ cargos, instrucciones, demo = false }: { cargo
   };
 
   return <section className={ui.section} aria-labelledby="pendientes">
-    <h2 className={ui.sectionTitle} id="pendientes">Pendiente de pago</h2>
-    <div className={ui.list}>{cargos.map(c => <label key={c.id} className={styles.cargo}>
+    <div className={styles.saldo}>
+      <Wallet size={29} aria-hidden />
+      <div><h2 id="pendientes">Total pendiente</h2><strong>{euros(totalPendiente)}</strong><span>{cargos.length} {cargos.length === 1 ? 'pago pendiente' : 'pagos pendientes'}{vencidos > 0 && ` · ${vencidos} vencidos`}</span></div>
+    </div>
+    <div className={styles.listaCabecera}><h3>Selecciona los pagos</h3><button type="button" className={styles.enlaceBoton} onClick={() => setElegidos(todos ? new Set() : new Set(cargos.map(c => c.id)))}>{todos ? 'Quitar selección' : 'Seleccionar todos'}</button></div>
+    <div className={ui.list}>{cargos.map(c => <label key={c.id} className={styles.cargo} data-seleccionado={elegidos.has(c.id) || undefined} data-vencido={Boolean(c.vence && c.vence < hoy) || undefined}>
       <input type="checkbox" checked={elegidos.has(c.id)} onChange={() => alternar(c.id)} />
       <div>
         <strong>{c.concepto}</strong>
@@ -51,10 +58,10 @@ export function PagarPendientes({ cargos, instrucciones, demo = false }: { cargo
       <span className={styles.importe}>{euros(c.importe_centimos)}</span>
     </label>)}</div>
     <div className={styles.resumen}>
-      <span>Total elegido<br /><strong className={styles.precio}>{euros(total)}</strong></span>
+      <span className={styles.totalElegido}><small>{elegidos.size} {elegidos.size === 1 ? 'pago seleccionado' : 'pagos seleccionados'}</small><strong className={styles.precio}>{euros(total)}</strong></span>
       <button className={ui.btn} onClick={pagar} disabled={!elegidos.size || enviando}><CreditCard size={17} aria-hidden />{enviando ? 'Abriendo el pago…' : demo ? 'Simular pago' : 'Pagar online'}</button>
     </div>
-    {simulado && <p className={ui.success} role="status">Pago de demostración: no se ha realizado ningún cargo.</p>}
+    {simulado && <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Pago de demostración: no se ha realizado ningún cargo.</p>}
     {error && <p className={inactivo ? ui.notice : ui.alert} role="alert">{inactivo ? <Info size={18} aria-hidden /> : <TriangleAlert size={18} aria-hidden />}
       {inactivo ? 'El pago online todavía no está activo. Puedes pagar en el club, como se explica abajo.' : error}</p>}
     {instrucciones && <p className={ui.notice}><Info size={18} aria-hidden /><span><strong>Otras formas de pago.</strong> {instrucciones}</span></p>}

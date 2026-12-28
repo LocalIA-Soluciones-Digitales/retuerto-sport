@@ -95,6 +95,15 @@ export function InicioPanel({ tutor, datos, pagos, matches, loteria, eventos, de
       </section>
       : <p className={styles.alDia}><CircleCheck size={20} aria-hidden /><span><strong>Todo al día.</strong> No tienes gestiones pendientes.</span></p>}
 
+    <section className={styles.serviciosPanel} aria-labelledby="servicios">
+      <h2 className={styles.seccionTitulo} id="servicios">Gestiones y servicios</h2>
+      <nav className={styles.serviciosGrid} aria-label="Gestiones y servicios">
+        {accesos.map(a => <Link key={a.href} href={a.href} className={styles.servicio} data-destacado={a.destacado || undefined}>
+          <i aria-hidden><a.Icon size={22} /></i>
+          <span><strong>{a.titulo}</strong><small>{a.estado}</small></span><ArrowRight size={17} aria-hidden />
+        </Link>)}
+      </nav>
+    </section>
     <section className={ui.section} aria-labelledby="jugadores">
       <div className={styles.cabeceraSeccion}><h2 className={styles.seccionTitulo} id="jugadores">Mis jugadores</h2><Link href={`${base}/jugadores`}>Ver fichas <ArrowRight size={15} aria-hidden /></Link></div>
       {datos.jugadores.length ? <div className={styles.jugadoresPanel}>{datos.jugadores.map(j => {
@@ -121,15 +130,6 @@ export function InicioPanel({ tutor, datos, pagos, matches, loteria, eventos, de
       })}</div> : <p className={ui.empty}>Todavía no hay jugadores en tu ficha. Habla con secretaría.</p>}
     </section>
 
-    <section className={styles.serviciosPanel} aria-labelledby="servicios">
-      <h2 className={styles.seccionTitulo} id="servicios">Gestiones y servicios</h2>
-      <nav className={styles.serviciosGrid} aria-label="Gestiones y servicios">
-        {accesos.map(a => <Link key={a.href} href={a.href} className={styles.servicio} data-destacado={a.destacado || undefined}>
-          <i aria-hidden><a.Icon size={22} /></i>
-          <span><strong>{a.titulo}</strong><small>{a.estado}</small></span><ArrowRight size={17} aria-hidden />
-        </Link>)}
-      </nav>
-    </section>
       </div>
       <aside className={styles.panelLateral} aria-label="Comunicaciones del club">
     {datos.avisos.length > 0 && <section className={ui.section} aria-labelledby="avisos">

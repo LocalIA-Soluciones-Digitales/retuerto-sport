@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
-import { Calendar, MapPin, TriangleAlert, Users } from 'lucide-react';
+import { Calendar, MapPin, TriangleAlert, Users, UserRound, ChevronRight } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
-import { euros, fechaHora } from '@/lib/gestion/formato';
+import { euros, fechaHora, diaMadrid } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
 import styles from './portal.module.css';
 
@@ -50,9 +50,9 @@ function FilaJugador({ evento, jugador, inscripcion: inicial, demo = false }: { 
     router.refresh();
   });
 
-  return <div className={styles.paso} style={{ gap: 8 }}>
+  return <div className={styles.inscripcionJugador}>
     <div className={styles.filaEntre}>
-      <strong>{jugador.nombre}</strong>
+      <strong className={styles.nombreInscrito}><UserRound size={17} aria-hidden />{jugador.nombre}</strong>
       {inscripcion ? <span className={ui.actions}>
         <span className={`${ui.badge} ${ESTADO[inscripcion.estado][1]}`}>{ESTADO[inscripcion.estado][0]}</span>
         {inscripcion.estado === 'pendiente_pago' && <Link className={`${ui.btn} ${ui.small}`} href={demo ? "/mi-club-demo/pagos" : "/mi-club/pagos"}>Pagar</Link>}
@@ -61,7 +61,7 @@ function FilaJugador({ evento, jugador, inscripcion: inicial, demo = false }: { 
               <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setSeguro(false)}>No</button></>
           : <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setSeguro(true)}>Cancelar</button>}
       </span> : evento.abierta
-        ? !abierto && <button className={`${ui.btnSec} ${ui.small}`} onClick={() => { setAbierto(true); setMensaje(''); }}>Inscribir</button>
+        ? !abierto && <button className={`${ui.btnSec} ${ui.small}`} onClick={() => { setAbierto(true); setMensaje(''); }}>Inscribir <ChevronRight size={16} aria-hidden /></button>
         : <span className={ui.muted} style={{ fontSize: 14 }}>Inscripción cerrada</span>}
     </div>
     {abierto && !inscripcion && <>
@@ -81,18 +81,22 @@ function FilaJugador({ evento, jugador, inscripcion: inicial, demo = false }: { 
 
 export function TarjetaEvento({ evento: e, jugadores, inscripciones, demo = false }: { evento: Evento; jugadores: { id: string; nombre: string }[]; inscripciones: Inscripcion[]; demo?: boolean }) {
   const libres = e.plazas == null ? null : Math.max(0, e.plazas - e.ocupadas);
-  return <article className={styles.tarjeta}>
-    <div className={styles.filaEntre}>
-      <h3>{e.titulo}</h3>
-      <span className={`${ui.badge} ${e.abierta ? ui.ok : ui.neutro}`}>{e.abierta ? 'Inscripción abierta' : 'Cerrada'}</span>
+  const fechaInicio = diaMadrid(new Date(e.inicio));
+  return <article className={styles.eventoCard}>
+    <div className={styles.eventoHeader}>
+      <div className={styles.eventoFecha}><strong>{fechaInicio.slice(-2)}</strong><span>{new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: 'Europe/Madrid' }).format(new Date(e.inicio))}</span></div>
+      <div><span className={`${ui.badge} ${e.abierta ? ui.ok : ui.neutro}`}>{e.abierta ? 'Inscripción abierta' : 'Cerrada'}</span><h3>{e.titulo}</h3></div>
     </div>
     <p className={`${styles.tarjetaMeta} ${styles.metaIconos}`}>
       <span><Calendar size={15} aria-hidden /> {fechaHora(e.inicio)}</span>
       {e.lugar && <span><MapPin size={15} aria-hidden /> {e.lugar}</span>}
       <span><Users size={15} aria-hidden /> {libres == null ? 'Sin límite de plazas' : libres ? `${libres} de ${e.plazas} plazas libres` : 'Completo · lista de espera'}</span>
     </p>
-    {e.descripcion && <p style={{ fontSize: 15 }}>{e.descripcion}</p>}
-    <p><strong className={styles.precio}>{e.precio_centimos ? euros(e.precio_centimos) : 'Gratis'}</strong>{e.precio_centimos > 0 && <span className={ui.muted}> por jugador</span>}</p>
+    {libres != null && e.plazas != null && e.plazas > 0 && <div className={styles.plazas} role="meter" aria-label="Plazas ocupadas" aria-valuemin={0} aria-valuemax={e.plazas} aria-valuenow={Math.min(e.ocupadas,e.plazas)}><span style={{ width: `${Math.min(100, Math.max(0, e.ocupadas / e.plazas * 100))}%` }} /></div>}
+    {e.descripcion && <p className={styles.eventoDescripcion}>{e.descripcion}</p>}
+    <p className={styles.eventoPrecio}><strong className={styles.precio}>{e.precio_centimos ? euros(e.precio_centimos) : 'Gratis'}</strong>{e.precio_centimos > 0 && <span className={ui.muted}> por jugador</span>}</p>
+    <h4 className={styles.subseccion}>Inscripciones de tu familia</h4>
+    {jugadores.length === 0 && <p className={ui.help}>No tienes jugadores vinculados.</p>}
     {jugadores.map(j => <FilaJugador key={j.id} evento={e} jugador={j} demo={demo} inscripcion={inscripciones.find(i => i.evento_id === e.id && i.jugador_id === j.id)} />)}
   </article>;
 }

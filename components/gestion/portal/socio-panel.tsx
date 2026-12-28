@@ -1,4 +1,4 @@
-import { CircleCheck, Clock } from 'lucide-react';
+import { CircleCheck, Clock, IdCard, CreditCard } from 'lucide-react';
 import { ClubMark } from '@/components/club-mark';
 import { SolicitarSocio } from '@/components/gestion/portal/socio';
 import styles from '@/components/gestion/portal/portal.module.css';
@@ -38,7 +38,7 @@ export function SocioPanel({ data }: { data: PortalSocio }) {
       <h1 className={styles.titulo}>Tu carnet de socio</h1>
       <p className={styles.intro}>Enséñalo desde el móvil cuando el club lo pida.</p>
     </div>
-    <article className={styles.carnet} aria-label="Carnet de socio">
+    <div className={styles.socioVista}><article className={styles.carnet} aria-label="Carnet de socio">
       <div className={styles.carnetCabecera}>
         <ClubMark crest={crest?.src ?? null} size={44} />
         <p><strong>SD Retuerto Sport</strong><span>Socio · temporada {temporada()}</span></p>
@@ -46,13 +46,14 @@ export function SocioPanel({ data }: { data: PortalSocio }) {
       <p className={styles.carnetNumero}><span>Nº</span>{data.numero_socio ?? '—'}</p>
       <p className={styles.carnetNombre}>{data.familia}</p>
       {data.tutores.length > 0 && <p className={styles.carnetMeta}>{data.tutores.join(' · ')}</p>}
+      <IdCard className={styles.carnetIcono} size={24} aria-hidden />
     </article>
-    <section className={ui.section} aria-labelledby="cuotas">
-      <h2 className={ui.sectionTitle} id="cuotas">Cuotas de socio</h2>
+    <section className={styles.cuotasSocio} aria-labelledby="cuotas">
+      <h2 className={ui.sectionTitle} id="cuotas"><CreditCard size={19} aria-hidden />Cuotas de socio</h2>
       {data.cuotas.length ? <ul className={ui.list}>{data.cuotas.map((c, i) => <li key={i} className={ui.listItem}>
         <div><p className={ui.listTitle}>{c.concepto}</p><p className={ui.listMeta}>{euros(c.importe_centimos)}{c.vence ? ` · vence el ${fecha(c.vence)}` : ''}</p></div>
         <span className={`${ui.badge} ${c.estado === 'pagado' ? ui.ok : ui.aviso}`}>{c.estado === 'pagado' ? <><CircleCheck size={13} aria-hidden /> Pagada</> : 'Pendiente'}</span>
       </li>)}</ul> : <p className={ui.empty}>No hay cuotas de socio registradas.</p>}
-    </section>
+    </section></div>
   </>;
 }
