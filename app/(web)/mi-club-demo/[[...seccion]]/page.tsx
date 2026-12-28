@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { InicioPanel } from '@/components/gestion/portal/inicio-panel';
 import { JugadoresPanel } from '@/components/gestion/portal/jugadores-panel';
 import { SocioPanel } from '@/components/gestion/portal/socio-panel';
-import { MisCitas, ReservaFisio } from '@/components/gestion/portal/fisio';
+import { FisioPanel } from '@/components/gestion/portal/fisio';
 import { PagarPendientes } from '@/components/gestion/portal/pagos';
 import { CompraLoteria, type Sorteo } from '@/components/gestion/portal/loteria';
 import { TarjetaEvento, type Evento } from '@/components/gestion/portal/eventos';
@@ -65,11 +65,7 @@ export default async function Demo({ params }: { params: Promise<{ seccion?: str
     case undefined: return <InicioPanel tutor="Patricia" datos={datos} pagos={{ cargos }} matches={matches} loteria={{ sorteos: [sorteo], pedidos: [] }} eventos={{ eventos: [evento] }} demo />;
     case 'jugadores': return <JugadoresPanel inicio={datos} demo />;
     case 'socio': return <SocioPanel data={{ familia: datos.familia.nombre, socio: true, numero_socio: 128, tutores: ['Patricia Ejemplo'], solicitud: null, cuotas: [{ concepto: 'Cuota anual de socio', importe_centimos: 6000, estado: 'pagado', vence: null }] }} />;
-    case 'fisio': return <>
-      {titulo('Cita con fisio', 'Elige jugador, tipo de cita, día y hora.')}
-      <ReservaFisio jugadores={jugadores} tipos={[{ id: 'demo-tratamiento', nombre: 'Tratamiento', minutos: 30, precio_centimos: null }, { id: 'demo-valoracion', nombre: 'Valoración', minutos: 20, precio_centimos: null }]} diasMax={14} estados={[{ id: 'demo-alex', activas: 1, proxima: cita.inicio, faltas: 0 }]} maxActivas={1} demo />
-      <MisCitas citas={[cita]} horasCancelacion={12} demo />
-    </>;
+    case 'fisio': return <FisioPanel jugadores={jugadores} tipos={[{ id: 'demo-tratamiento', nombre: 'Tratamiento', minutos: 30, precio_centimos: null }, { id: 'demo-valoracion', nombre: 'Valoración', minutos: 20, precio_centimos: null }]} diasMax={14} estados={[{ id: 'demo-alex', activas: 1, proxima: cita.inicio, faltas: 0 }]} maxActivas={1} citas={[cita]} horasCancelacion={12} demo />;
     case 'pagos': return <>
       {titulo('Pagos', 'Cuotas, lotería, tienda, eventos y fisio: todo lo pendiente en un solo sitio.')}
       <PagarPendientes cargos={cargos.filter(c => c.estado === 'pendiente')} instrucciones="Estas son cuotas ficticias. No realices transferencias ni pagos reales." demo />
