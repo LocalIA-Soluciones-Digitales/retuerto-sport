@@ -14,8 +14,14 @@ const parsedPath = process.argv[2];
 const write = process.argv.includes('--write');
 if (!parsedPath) { console.error('Falta parsed-jornadas.json'); process.exit(1); }
 
-// Grupos validados contra la clasificación (parse2.mjs → MISS:0).
-const OK_GROUPS = new Set(['24106729', '24153119', '24187141', '24188571', '24947243', '24948164', '25215111']);
+// Grupos validados contra la clasificación (parse2.mjs → MISS:0 en los 17 grupos
+// con equipos activos; en 24153433 el único "miss" es ZALLA "A", retirado y anulado
+// en la clasificación —sus rivales conservan el resultado real, que sí cuadra—).
+const OK_GROUPS = new Set([
+  '24106729', '24109531', '24153119', '24153433', '24187141', '24187373',
+  '24188571', '24947243', '24948164', '25044021', '25097876', '25099367',
+  '25133647', '25193094', '25195768', '25215072', '25215075', '25215111',
+]);
 
 const state = JSON.parse(readFileSync(statePath, 'utf8'));
 const parsed = JSON.parse(readFileSync(parsedPath, 'utf8')) as Record<string, { file: string; matches: { round: number; date: string; home: string; away: string; s1: number; s2: number }[] }>;

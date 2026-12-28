@@ -604,9 +604,19 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
   }
 
   // Jornadas completas de cada grupo: todos los partidos, también los que no juega el Retuerto.
-  const results: LeagueResult[] = [];
+  // Un mismo partido puede venir del raspado y de una captura manual (id "L…"); si coinciden,
+  // gana el raspado (id real y con marcador), para no duplicar filas en la vista de resultados.
+  const rank = (row: WeekMatch & { groupCode: string }) =>
+    (String(row.actaId).startsWith('L') ? 0 : 2) + (row.score ? 1 : 0);
+  const byFixture = new Map<string, WeekMatch & { groupCode: string }>();
   for (const row of Object.values(state.leagueMatches ?? {})) {
     if (!competitions.has(row.groupCode)) continue;
+    const fk = `${row.groupCode}|${row.round}|${key(row.home)}|${key(row.away)}`;
+    const prev = byFixture.get(fk);
+    if (!prev || rank(row) > rank(prev)) byFixture.set(fk, row);
+  }
+  const results: LeagueResult[] = [];
+  for (const row of byFixture.values()) {
     const when = madridIso(row.date, row.time);
     const clubTeam = teams.find(team => team.competitionId === row.groupCode && (key(row.home) === key(team.fvfName) || key(row.away) === key(team.fvfName)));
     results.push({
