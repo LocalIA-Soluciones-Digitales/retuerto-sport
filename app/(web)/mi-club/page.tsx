@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, CalendarHeart, CircleCheck, CreditCard, FileWarning, House, IdCard, MapPin, PartyPopper, Pin, ShoppingBag, Ticket, TriangleAlert, Users, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Bell, CalendarHeart, CircleCheck, CreditCard, FileWarning, House, IdCard, MapPin, PartyPopper, Pin, ShoppingBag, Ticket, TriangleAlert, Users, type LucideIcon } from 'lucide-react';
 import { DOCUMENTOS, ESTADO_MEDICO, portalInicio, portalPagos } from '@/components/gestion/portal/datos';
 import type { Evento, Inscripcion } from '@/components/gestion/portal/eventos';
+import { Crest, initials } from '@/components/players';
 import { Notificaciones } from '@/components/gestion/portal/notificaciones';
 import styles from '@/components/gestion/portal/portal.module.css';
 import ui from '@/components/gestion/ui.module.css';
@@ -72,15 +73,31 @@ export default async function MiClub() {
     ? club.matches.filter(m => m.teamId === slug && isUpcoming(m)).sort(byDate)[0]
     : undefined;
 
-  return <>
-    <div>
-      <h1 className={styles.titulo}>Hola{nombre ? `, ${nombre}` : ''}</h1>
-      <p className={styles.intro}>¿Qué necesitas hoy?</p>
+  const nuevas = datos.notificaciones.filter(n => !n.leida).length;
+  return <div className={styles.inicioPanel}>
+    <div className={styles.bienvenida}>
+      <div>
+        <h1 className={styles.titulo}>Hola{nombre ? `, ${nombre}` : ''}</h1>
+        <p className={styles.intro}>Tu día a día en el Retuerto Sport.</p>
+      </div>
+      {nuevas > 0 && <a className={styles.novedadesLink} href="#notificaciones"><Bell size={18} aria-hidden /><span>{nuevas} {nuevas === 1 ? 'novedad' : 'novedades'}</span></a>}
     </div>
-
+    <div className={styles.resumenFamilia} aria-label="Resumen de tu familia">
+      <Link href="/mi-club/pagos" className={styles.indicador} data-pendiente={datos.pendiente_centimos > 0 || undefined}>
+        <CreditCard size={19} aria-hidden /><strong>{euros(datos.pendiente_centimos)}</strong><small>Pagos pendientes</small>
+      </Link>
+      <Link href="/mi-club/fisio" className={styles.indicador}>
+        <CalendarHeart size={19} aria-hidden /><strong>{datos.proximas_citas.length}</strong><small>{datos.proximas_citas.length === 1 ? 'Cita' : 'Citas'} de fisio</small>
+      </Link>
+      <Link href="/mi-club/jugadores" className={styles.indicador}>
+        <Users size={19} aria-hidden /><strong>{datos.jugadores.length}</strong><small>{datos.jugadores.length === 1 ? 'Jugador' : 'Jugadores'}</small>
+      </Link>
+    </div>
+    <div className={styles.panelColumnas}>
+      <div className={styles.panelPrincipal}>
     {tareas.length > 0
       ? <section className={styles.tareas} aria-labelledby="tareas">
-        <h2 className={styles.tareasTitulo} id="tareas">Tienes que hacer</h2>
+        <h2 className={styles.tareasTitulo} id="tareas">Pendiente de tu atención <span className={styles.contador}>{tareas.length}</span></h2>
         <ul>{tareas.map(t => <li key={t.href}>
           <Link href={t.href} className={styles.tarea} data-tono={t.tono}>
             <i aria-hidden><t.Icon size={20} /></i>
@@ -89,43 +106,47 @@ export default async function MiClub() {
           </Link>
         </li>)}</ul>
       </section>
-      : <p className={styles.alDia}><CircleCheck size={20} aria-hidden /><span><strong>Todo al día.</strong> No tienes pagos ni papeles pendientes.</span></p>}
-
-    <nav className={styles.accesos} aria-label="¿Qué quieres hacer?">
-      {accesos.map(a => <Link key={a.href} href={a.href} className={styles.acceso} data-destacado={a.destacado || undefined}>
-        <i aria-hidden><a.Icon size={24} /></i>
-        <strong>{a.titulo}</strong>
-        <small>{a.estado}</small>
-      </Link>)}
-    </nav>
+      : <p className={styles.alDia}><CircleCheck size={20} aria-hidden /><span><strong>Todo al día.</strong> No tienes gestiones pendientes.</span></p>}
 
     <section className={ui.section} aria-labelledby="jugadores">
-      <h2 className={ui.sectionTitle} id="jugadores">Tus jugadores</h2>
-      {datos.jugadores.length ? <div className={styles.tarjetas}>{datos.jugadores.map(j => {
+      <div className={styles.cabeceraSeccion}><h2 className={styles.seccionTitulo} id="jugadores">Mis jugadores</h2><Link href="/mi-club/jugadores">Ver fichas <ArrowRight size={15} aria-hidden /></Link></div>
+      {datos.jugadores.length ? <div className={styles.jugadoresPanel}>{datos.jugadores.map(j => {
         const partido = proximo(j.equipo_slug);
         const rival = partido ? (partido.clubSide === 'home' ? partido.away : partido.home) : '';
-        return <article key={j.id} className={styles.tarjeta}>
-          <div className={styles.filaEntre}>
-            <h3>{j.nombre} {j.apellidos}</h3>
-            <span className={`${ui.badge} ${TONO_MEDICO[j.estado_medico]}`}>{ESTADO_MEDICO[j.estado_medico]}</span>
+        return <article key={j.id} className={styles.jugadorCard}>
+          <div className={styles.jugadorHeader}>
+            <span className={styles.jugadorAvatar} aria-hidden>{j.dorsal != null ? j.dorsal : initials(j.nombre + ' ' + j.apellidos)}</span>
+            <div className={styles.jugadorIdentidad}>
+              <h3>{j.nombre} {j.apellidos}</h3>
+              <p>{j.equipo ? j.equipo_slug ? <Link href={`/equipos/${j.equipo_slug}`}>{j.equipo}</Link> : j.equipo : 'Sin equipo asignado'}{j.dorsal != null && ` · Dorsal ${j.dorsal}`}</p>
+              <span className={`${ui.badge} ${TONO_MEDICO[j.estado_medico]}`}>{ESTADO_MEDICO[j.estado_medico]}</span>
+            </div>
+            <Crest name="Retuerto Sport" club size={34} />
           </div>
-          <p className={styles.tarjetaMeta}>
-            {j.equipo ? j.equipo_slug ? <Link href={`/equipos/${j.equipo_slug}`}>{j.equipo}</Link> : j.equipo : 'Sin equipo asignado'}
-            {j.dorsal != null && ` · dorsal ${j.dorsal}`}
-          </p>
-          {partido && <Link href={matchUrl(partido)} className={styles.partido}>
+          {partido ? <Link href={matchUrl(partido)} className={styles.partidoFamilia}>
             <small>Próximo partido</small>
-            <strong>{/por confirmar/i.test(rival) ? 'Rival por confirmar' : `${partido.clubSide === 'home' ? 'vs' : 'en'} ${rival}`}</strong>
+            <div className={styles.partidoRival}><Crest name={rival} size={36} /><strong>{/por confirmar/i.test(rival) ? 'Rival por confirmar' : rival}</strong><ArrowRight size={17} aria-hidden /></div>
             <span>{partido.date ? dateLabel(partido.date, { weekday: 'long', day: 'numeric', month: 'short' }) : 'Fecha por confirmar'}
               {partido.date && !partido.timeTbd ? ` · ${dateLabel(partido.date, { hour: '2-digit', minute: '2-digit' })}` : ''}</span>
-            <span className={styles.partidoCampo}>{partido.clubSide === 'home' ? <House size={13} aria-hidden /> : <MapPin size={13} aria-hidden />}{partido.venue || 'Campo por confirmar'}</span>
-          </Link>}
+            <span className={styles.partidoCampo}>{partido.clubSide === 'home' ? <House size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}{partido.clubSide === 'home' ? 'En casa' : 'Fuera'} · {partido.venue || 'Campo por confirmar'}</span>
+          </Link> : <p className={styles.sinPartido}>Sin próximo partido confirmado</p>}
         </article>;
       })}</div> : <p className={ui.empty}>Todavía no hay jugadores en tu ficha. Habla con secretaría.</p>}
     </section>
 
+    <section className={styles.serviciosPanel} aria-labelledby="servicios">
+      <h2 className={styles.seccionTitulo} id="servicios">Gestiones y servicios</h2>
+      <nav className={styles.serviciosGrid} aria-label="Gestiones y servicios">
+        {accesos.map(a => <Link key={a.href} href={a.href} className={styles.servicio} data-destacado={a.destacado || undefined}>
+          <i aria-hidden><a.Icon size={22} /></i>
+          <span><strong>{a.titulo}</strong><small>{a.estado}</small></span><ArrowRight size={17} aria-hidden />
+        </Link>)}
+      </nav>
+    </section>
+      </div>
+      <aside className={styles.panelLateral} aria-label="Comunicaciones del club">
     {datos.avisos.length > 0 && <section className={ui.section} aria-labelledby="avisos">
-      <h2 className={ui.sectionTitle} id="avisos">Avisos del club</h2>
+      <h2 className={styles.seccionTitulo} id="avisos">Avisos del club</h2>
       <div className={ui.list}>{datos.avisos.map(a => <article key={a.id} className={`${styles.tarjeta} ${styles.aviso}`}>
         <div className={styles.filaEntre}>
           <h3>{a.fijado && <Pin size={15} aria-label="Fijado" style={{ marginRight: 6, verticalAlign: '-2px' }} />}{a.titulo}</h3>
@@ -136,5 +157,10 @@ export default async function MiClub() {
     </section>}
 
     <Notificaciones lista={datos.notificaciones} />
-  </>;
+    {!datos.avisos.length && !datos.notificaciones.length && <section className={styles.vacioComunicaciones}>
+      <Bell size={25} aria-hidden /><h2 className={styles.seccionTitulo}>Comunicaciones</h2><p>No tienes avisos ni novedades del club por ahora.</p>
+    </section>}
+      </aside>
+    </div>
+  </div>;
 }

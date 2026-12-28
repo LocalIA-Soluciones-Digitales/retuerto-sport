@@ -164,3 +164,91 @@
 .carnetNumero span { font-size: 20px; margin-right: 6px; opacity: .8; }
 .carnetNombre { font-size: 18px; font-weight: 800; }
 .carnetMeta { font-size: 13px; color: #f1dde4; }
+
+/* Área privada: identidad compartida en todas las páginas y un inicio orientado a familias. */
+.banda { padding-top: 20px; background: linear-gradient(120deg, #25191d 0%, #38212a 70%, #681c32 100%); }
+.bandaIdentidad { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.bandaIdentidad > :first-child { flex: none; }
+.bandaFamilia { font-size: clamp(20px, 4vw, 29px); overflow-wrap: anywhere; }
+.bandaKicker { letter-spacing: .075em; font-size: 11px; }
+.subnav { gap: 5px; margin-top: 10px; scrollbar-width: thin; scrollbar-color: #9c6274 transparent; }
+.subnav a { min-height: 47px; font-size: 14px; padding-inline: 13px; }
+.subnav a:focus-visible, .bandaBoton:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+@media (max-width: 580px) {
+  .banda { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; }
+  .bandaAcciones { justify-content: flex-start; }
+  .bandaBoton { min-height: 36px; }
+  .subnav { margin-top: 0; }
+}
+.inicioPanel { display: grid; gap: 22px; min-width: 0; }
+.bienvenida { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.novedadesLink { display: inline-flex; gap: 7px; align-items: center; padding: 8px 12px; min-height: 44px; border: 1px solid var(--line); background: var(--surface); color: var(--red); border-radius: 999px; font-size: 13px; font-weight: 750; text-decoration: none; }
+.resumenFamilia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.indicador { position: relative; display: grid; gap: 5px; align-content: start; min-width: 0; padding: 15px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 14px; text-decoration: none; transition: border-color .2s, box-shadow .2s; box-shadow: var(--shadow); }
+.indicador > svg { color: var(--red); }
+.indicador strong { font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.12; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.indicador small { color: var(--muted); line-height: 1.2; font-size: 12px; font-weight: 650; }
+.indicador[data-pendiente] { border-top: 3px solid var(--brand-action); }
+.indicador[data-pendiente] strong { color: var(--red); }
+.indicador:hover { border-color: var(--brand-action); }
+.panelColumnas, .panelPrincipal, .panelLateral { display: grid; align-content: start; gap: 22px; min-width: 0; }
+.seccionTitulo { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 25px; line-height: 1.15; font-weight: 800; text-transform: uppercase; }
+.cabeceraSeccion { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cabeceraSeccion > a { display: inline-flex; align-items: center; gap: 5px; color: var(--red); font-size: 13px; font-weight: 750; text-decoration: none; min-height: 44px; }
+.inicioPanel .tareasTitulo { display: flex; gap: 8px; align-items: center; color: var(--text); letter-spacing: 0; font-size: 16px; text-transform: none; }
+.inicioPanel .tarea { border-radius: 12px; padding: 12px; }
+.inicioPanel .tarea small { white-space: normal; overflow-wrap: anywhere; }
+.inicioPanel .alDia { border-radius: 12px; }
+.inicioPanel .alDia > svg { flex: none; }
+.jugadoresPanel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.jugadorCard { display: grid; align-content: start; min-width: 0; gap: 12px; padding: 15px; border: 1px solid var(--line); border-top: 3px solid var(--brand-action); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.jugadorHeader { display: grid; align-items: start; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+.jugadorAvatar { display: grid; place-items: center; width: 48px; height: 54px; border-radius: 8px 8px 12px 12px; background: linear-gradient(135deg,#92102d,#bf2144); color: #fff; font-family: var(--font-display), system-ui, sans-serif; font-size: 25px; font-weight: 800; }
+.jugadorIdentidad { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.jugadorIdentidad h3 { margin: 0; font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
+.jugadorIdentidad p { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.jugadorIdentidad p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.partidoFamilia { display: grid; gap: 6px; padding: 12px; background: #30202a; border-radius: 11px; color: #fff; text-decoration: none; transition: background .2s; }
+.partidoFamilia:hover { background: #522337; }
+.partidoFamilia > small { font-size: 10px; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; color: #f5bbca; }
+.partidoFamilia > span { color: #f1e4eb; font-size: 13px; line-height: 1.4; }
+.partidoRival { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.partidoRival strong { overflow-wrap: anywhere; font-size: 17px; }
+.sinPartido { color: var(--muted); background: var(--bg); border-radius: 9px; font-size: 13px; padding: 12px; margin: 0; }
+.serviciosPanel { display: grid; gap: 12px; }
+.serviciosGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.servicio { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; min-width: 0; min-height: 76px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+.servicio > i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--tint); color: var(--red); }
+.servicio > span { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.servicio strong { font-size: 14px; line-height: 1.25; }
+.servicio small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.servicio > svg { color: var(--muted); }
+.servicio:hover { border-color: var(--brand-action); box-shadow: var(--shadow-hover); }
+.servicio[data-destacado] { grid-column: 1 / -1; color: white; background: #a70d30; border-color: #a70d30; }
+.servicio[data-destacado] > i { background: rgb(255 255 255 / .15); color: white; }
+.servicio[data-destacado] small, .servicio[data-destacado] > svg { color: #fff; }
+.panelLateral { padding: 0; }
+.panelLateral .aviso .filaEntre { align-items: flex-start; flex-direction: column; gap: 4px; }
+.vacioComunicaciones { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; color: var(--muted); }
+.vacioComunicaciones > svg { color: var(--red); }
+.vacioComunicaciones h2 { color: var(--text); }
+.vacioComunicaciones p { margin: 0; font-size: 14px; }
+.inicioPanel a:focus-visible { outline: 2px solid var(--brand-action); outline-offset: 3px; }
+@media (min-width: 900px) {
+  .panelColumnas { grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 24px; }
+  .panelLateral { padding: 0 0 0 20px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 540px) {
+  .inicioPanel { gap: 17px; }
+  .resumenFamilia { gap: 6px; }
+  .indicador { padding: 10px 8px; gap: 5px; }
+  .indicador strong { font-size: clamp(20px, 5.2vw, 28px); }
+  .indicador small { font-size: 11px; }
+  .panelColumnas, .panelPrincipal, .panelLateral { gap: 19px; }
+  .serviciosGrid { grid-template-columns: 1fr; gap: 7px; }
+  .servicio { min-height: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inicioPanel a { transition: none; }
+  .inicioPanel .tarea:hover { transform: none; }
+}

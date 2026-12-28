@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { CalendarHeart, CreditCard, House, IdCard, PartyPopper, ShoppingBag, Ticket, Users } from 'lucide-react';
 import styles from './portal.module.css';
@@ -18,7 +19,16 @@ const ENLACES = [
 
 export function Subnav({ pendientes }: { pendientes: number }) {
   const pathname = usePathname();
-  return <nav className={styles.subnav} aria-label="Secciones de Mi club">
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const container = nav.current;
+    const active = container?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!container || !active) return;
+    if (active.offsetLeft < container.scrollLeft || active.offsetLeft + active.offsetWidth > container.scrollLeft + container.clientWidth) {
+      container.scrollLeft = Math.max(0, active.offsetLeft - 12);
+    }
+  }, [pathname]);
+  return <nav ref={nav} className={styles.subnav} aria-label="Secciones de Mi club">
     {ENLACES.map(({ href, label, Icon }) => {
       const activo = href === '/mi-club' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
       return <Link key={href} href={href} aria-current={activo ? 'page' : undefined}>
