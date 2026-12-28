@@ -68,7 +68,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
   const [seleccion, setSeleccion] = useState<Hueco | null>(null);
   const [motivo, setMotivo] = useState('');
   const [error, setError] = useState('');
-  const [hecho, setHecho] = useState('');
+  const [hecho, setHecho] = useState<{ titulo: string; detalle: string; hueco: Hueco; jugador: string; tipo: string } | null>(null);
   const [recarga, setRecarga] = useState(0);
   const [cargando, empezarCarga] = useTransition();
   const [reservando, empezarReserva] = useTransition();
@@ -105,13 +105,13 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
 
   const reservar = () => empezarReserva(async () => {
     if (!elegido || bloqueo) return;
-    if (demo) { setHecho(`Cita simulada: ${fechaCorta(elegido.inicio)} a las ${hora(elegido.inicio)}. No se ha reservado ninguna cita real.`); setElegido(null); setResultado(null); setDia(''); setMotivo(''); return; }
+    if (demo) { setHecho({ titulo: '¡Reserva simulada!', detalle: 'No se ha reservado ninguna cita real.', hueco: elegido, jugador: jugadores.find(j => j.id === jugador)?.nombre ?? '', tipo: tipoElegido?.nombre ?? '' }); setElegido(null); setResultado(null); setDia(''); setMotivo(''); return; }
     const r = await accion<{ estado: string }>('retuerto_portal_reservar_cita', {
       p_jugador_id: jugador, p_tipo_id: tipo, p_staff_id: elegido.staff_id, p_inicio: elegido.inicio, p_motivo: motivo.trim() || null,
     });
     // Si el hueco se ha ocupado mientras tanto, se vuelven a pedir las horas libres.
     if (!r.ok) { setError(r.error ?? 'No se ha podido reservar.'); setRecarga(n => n + 1); return; }
-    setHecho(`Cita ${r.data?.estado === 'confirmada' ? 'confirmada' : 'pedida (la fisio la confirmará)'}: ${fechaCorta(elegido.inicio)} a las ${hora(elegido.inicio)} con ${elegido.fisio}.`);
+    setHecho({ titulo: r.data?.estado === 'confirmada' ? '¡Cita confirmada!' : 'Solicitud registrada', detalle: r.data?.estado === 'confirmada' ? 'Ya puedes consultarla en Mis citas.' : 'La fisioterapeuta debe confirmar la solicitud.', hueco: elegido, jugador: jugadores.find(j => j.id === jugador)?.nombre ?? '', tipo: tipoElegido?.nombre ?? '' });
     setElegido(null); setResultado(null); setDia(''); setMotivo('');
     router.refresh();
   });
@@ -122,7 +122,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
   const pasos = ['Jugador', 'Tratamiento', 'Día y hora'];
   const nombreJugador = jugadores.find(j => j.id === jugador)?.nombre;
   const reiniciar = () => {
-    setHecho(''); setError(''); setDia(''); setElegido(null); setSemana(0);
+    setHecho(null); setError(''); setDia(''); setElegido(null); setSemana(0);
     setJugador(jugadores.length === 1 ? jugadores[0]!.id : '');
     setTipo(tipos.length === 1 ? tipos[0]!.id : '');
     setPaso(inicioPaso);
@@ -131,7 +131,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
     if (bloqueo || (paso === 0 && !jugador) || (paso === 1 && !tipo)) return;
     setPaso(p => Math.min(2, p + 1));
   };
-  const cambiarDia = (d: string) => { if (d === dia) return; setDia(d); setElegido(null); setHecho(''); setError(''); };
+  const cambiarDia = (d: string) => { if (d === dia) return; setDia(d); setElegido(null); setHecho(null); setError(''); };
   const cambiarSemana = (n: number) => { setSemana(n); setDia(''); setElegido(null); setError(''); };
   const mesInicio = diasSemana[0] ? mes.format(diaCalendario(diasSemana[0])) : '';
   const mesFin = diasSemana.length ? mes.format(diaCalendario(diasSemana[diasSemana.length - 1])) : '';
@@ -147,8 +147,15 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
     </ol>
     {hecho ? <div className={styles.exito}>
       <CircleCheck size={42} aria-hidden />
-      <h3>{demo ? 'Reserva simulada' : 'Solicitud registrada'}</h3>
-      <p role="status">{hecho}</p>
+      <h3 role="status">{hecho.titulo}</h3>
+      <p>{hecho.detalle}</p>
+      <dl className={styles.exitoDetalles}>
+        <div><UserRound size={20} aria-hidden /><dt>Jugador</dt><dd>{hecho.jugador}</dd></div>
+        <div><Activity size={20} aria-hidden /><dt>Tratamiento</dt><dd>{hecho.tipo}</dd></div>
+        <div><CalendarDays size={20} aria-hidden /><dt>Fecha</dt><dd>{fechaCorta(hecho.hueco.inicio)}</dd></div>
+        <div><Clock size={20} aria-hidden /><dt>Hora</dt><dd>{hora(hecho.hueco.inicio)} – {hora(hecho.hueco.fin)}</dd></div>
+        <div><Stethoscope size={20} aria-hidden /><dt>Profesional</dt><dd>{hecho.hueco.fisio}</dd></div>
+      </dl>
       <button type="button" className={styles.confirmar} onClick={reiniciar}>Reservar otra cita</button>
     </div> : <>
     {paso > 0 && <div className={styles.selecciones}><span><UserRound size={16} aria-hidden />{nombreJugador}</span>{paso > 1 && <span><Activity size={16} aria-hidden />{tipoElegido?.nombre} · {tipoElegido?.minutos} min</span>}</div>}
@@ -161,7 +168,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
           const info = estados.find(e => e.id === j.id);
           const motivoBloqueo = bloqueoFisio(info, maxActivas, faltasMax);
           return <button key={j.id} type="button" className={styles.jugador} aria-pressed={jugador === j.id}
-            onClick={() => { if (jugador === j.id) return; setJugador(j.id); setHecho(''); setDia(''); setMotivo(''); setElegido(null); setError(''); setSemana(0); }}>
+            onClick={() => { if (jugador === j.id) return; setJugador(j.id); setHecho(null); setDia(''); setMotivo(''); setElegido(null); setError(''); setSemana(0); }}>
             <span className={styles.avatar}><UserRound size={23} aria-hidden /></span>
             <span className={styles.opcionTexto}><strong>{j.nombre}</strong><small>{motivoBloqueo ? (info?.activas ? 'Ya tiene cita' : 'Por su entrenador') : 'Puede pedir cita'}</small></span>
             <span className={styles.radio}>{jugador === j.id && <Check size={14} aria-hidden />}</span>
@@ -174,7 +181,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
       <h3>¿Qué necesitas?</h3>
       <div className={styles.opciones} role="group" aria-label="Tipo de tratamiento">
         {tipos.map(t => <button key={t.id} type="button" className={styles.tratamiento} aria-pressed={tipo === t.id}
-          onClick={() => { if (tipo === t.id) return; setTipo(t.id); setHecho(''); setElegido(null); setError(''); }}>
+          onClick={() => { if (tipo === t.id) return; setTipo(t.id); setHecho(null); setElegido(null); setError(''); }}>
           <span className={styles.tipoIcono}><Activity size={21} aria-hidden /></span>
           <span className={styles.opcionTexto}><strong>{t.nombre}</strong><small><Clock size={13} aria-hidden />{t.minutos} min{t.precio_centimos != null ? ' · ' + (t.precio_centimos === 0 ? 'Gratis' : euros(t.precio_centimos)) : ''}</small></span>
           <span className={styles.radio}>{tipo === t.id && <Check size={14} aria-hidden />}</span>

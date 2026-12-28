@@ -14,10 +14,10 @@ import styles from '@/components/gestion/portal/portal.module.css';
 import ui from '@/components/gestion/ui.module.css';
 
 // Datos íntegramente ficticios, sin cookies, sesiones, Supabase ni RPC.
-export default async function Demo({ params, searchParams }: { params: Promise<{ seccion?: string[] }>; searchParams: Promise<{ vista?: string }> }) {
+export default async function Demo({ params, searchParams }: { params: Promise<{ seccion?: string[] }>; searchParams: Promise<{ vista?: string; jugador?: string; dia?: string }> }) {
   if (process.env.RETUERTO_PORTAL_DEMO !== '1') notFound();
   const { seccion = [] } = await params;
-  const { vista } = await searchParams;
+  const { vista, jugador, dia: diaSeleccionado } = await searchParams;
   if (seccion.length > 1) notFound();
   const hoy = diaMadrid();
   const dia = (n: number) => sumarDias(hoy, n);
@@ -65,8 +65,8 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
   ];
   const titulo = (nombre: string, intro: string) => <div><h1 className={styles.titulo}>{nombre}</h1><p className={styles.intro}>{intro}</p></div>;
   switch (seccion[0]) {
-    case undefined: return <InicioPanel tutor="Patricia" datos={datos} pagos={{ cargos }} matches={matches} loteria={{ sorteos: [sorteo], pedidos: [] }} eventos={{ eventos: [evento, convivencia], inscripciones }} demo />;
-    case 'jugadores': return <JugadoresPanel inicio={datos} demo />;
+    case undefined: return <InicioPanel tutor="Patricia" datos={datos} pagos={{ cargos }} matches={matches} loteria={{ sorteos: [sorteo], pedidos: [] }} eventos={{ eventos: [evento, convivencia], inscripciones }} jugadorId={jugador} diaSeleccionado={diaSeleccionado} demo />;
+    case 'jugadores': return <JugadoresPanel inicio={datos} pagos={{ cargos }} matches={matches} demo />;
     case 'socio': return <SocioPanel data={{ familia: datos.familia.nombre, socio: true, numero_socio: 128, tutores: ['Patricia Ejemplo'], solicitud: null, cuotas: [{ concepto: 'Cuota anual de socio', importe_centimos: 6000, estado: 'pagado', vence: null }] }} />;
     case 'fisio': return <FisioPanel vistaInicial={vista === 'citas' ? 'citas' : 'reservar'} jugadores={jugadores} tipos={[{ id: 'demo-tratamiento', nombre: 'Tratamiento', minutos: 30, precio_centimos: null }, { id: 'demo-valoracion', nombre: 'Valoración', minutos: 20, precio_centimos: null }]} diasMax={14} estados={[{ id: 'demo-alex', activas: 1, proxima: cita.inicio, faltas: 0 }]} maxActivas={1} citas={[cita]} horasCancelacion={12} demo />;
     case 'pagos': return <>

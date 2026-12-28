@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
-import { Calendar, MapPin, TriangleAlert, Users, UserRound, ChevronRight } from 'lucide-react';
+import { Calendar, MapPin, TriangleAlert, Users, UserRound, ChevronRight, CircleCheck } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { euros, fechaHora, diaMadrid } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
@@ -74,7 +74,7 @@ function FilaJugador({ evento, jugador, inscripcion: inicial, demo = false }: { 
         <button className={ui.btnGhost} onClick={() => setAbierto(false)}>Cancelar</button>
       </div>
     </>}
-    {mensaje && <p className={ui.help} role="status">{mensaje}</p>}
+    {mensaje && <p className={inscripcion ? ui.success : ui.help} role="status">{inscripcion && <CircleCheck size={18} aria-hidden />}{mensaje}</p>}
     {error && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{error}</p>}
   </div>;
 }

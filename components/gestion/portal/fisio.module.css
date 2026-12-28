@@ -176,3 +176,10 @@
   .pestanas button { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .pasoContenido { animation: none; } }
+.exito > svg { box-sizing: content-box; padding: 12px; background: #e7f5ec; border-radius: 50%; }
+.exitoDetalles { display: grid; width: min(100%, 400px); text-align: left; margin: 8px 0; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.exitoDetalles > div { display: grid; grid-template-columns: 24px minmax(0,1fr); align-items: center; gap: 2px 9px; padding: 9px 13px; }
+.exitoDetalles > div + div { border-top: 1px solid var(--line); }
+.exitoDetalles svg { grid-row: span 2; color: var(--red); }
+.exitoDetalles dt { color: var(--muted); font-size: 12px; }
+.exitoDetalles dd { margin: 0; font-weight: 750; color: var(--text); font-size: 14px; }
