@@ -372,3 +372,122 @@
 .tarjetas:has(> .eventoCard), .tarjetas:has(> .loteriaCard) { grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); }
 .eventoCard, .loteriaCard { max-width: 650px; width: 100%; }
 @media (max-width: 540px) { .eventoCard, .loteriaCard, .fichaJugador { padding: 13px; } .subnav .contador { right: 4px; } }
+
+/* Mi club: agenda de la familia, menos cajas y navegación de una sola fila. */
+.avisoDemo { margin: 0 0 8px; padding: 8px 10px; font-size: 12px; }
+.avisoDemo > svg { flex: none; }
+.banda { padding-top: 12px; gap: 7px 12px; }
+.bandaIdentidad { gap: 9px; }
+.bandaFamilia { font-size: clamp(20px, 3vw, 27px); }
+.bandaKicker { font-size: 10px; }
+.bandaAcciones { align-items: center; }
+.bandaBoton { min-height: 36px; }
+.subnav { margin-top: 3px; gap: 3px; }
+.navSecundaria { display: contents; }
+.navMas { display: none; }
+.subnav a { min-height: 50px; gap: 3px; padding-block: 6px; }
+.subnav a > svg { width: 19px; height: 19px; }
+.subnav .contador { top: 2px; right: 7px; }
+@media (max-width: 760px) {
+  .banda { grid-template-columns: minmax(0,1fr) auto; gap: 6px 8px; padding-top: 10px; padding-bottom: 4px; }
+  .bandaIdentidad { gap: 7px; }
+  .bandaIdentidad > :first-child { width: 34px !important; height: 34px !important; }
+  .bandaFamilia { font-size: clamp(18px, 4.5vw, 23px); line-height: 1.05; }
+  .bandaKicker { font-size: 9px; letter-spacing: .03em; }
+  .bandaAcciones { gap: 4px; justify-content: flex-end; max-width: 130px; }
+  .bandaBoton { min-height: 38px; padding: 0 8px; font-size: 12px; white-space: normal; }
+  .subnav { grid-template-columns: repeat(5,minmax(0,1fr)); margin-bottom: 0; gap: 3px; }
+  .subnav a, .navMas { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 48px; padding: 5px 2px; border-radius: 6px; font: inherit; font-size: 11px; font-weight: 750; line-height: 1.1; color: #f1e4eb; text-align: center; }
+  .navMas { background: transparent; border: 0; cursor: pointer; }
+  .navMas[data-activo], .navMas[aria-expanded='true'] { background: #fff; color: #a70d30; }
+  .navMas:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .navSecundaria { display: none; }
+  .subnav[data-abierto] .navSecundaria { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; padding-top: 4px; border-top: 1px solid #ffffff24; }
+  .subnav .contador { right: 3px; }
+  .contenido { padding-top: 13px; gap: 16px; }
+}
+.inicioPanel { gap: 17px; }
+.inicioPanel .bienvenida { gap: 6px; }
+.inicioPanel .bienvenida .titulo { font-size: clamp(29px, 5vw, 38px); }
+.novedadesLink { min-height: 36px; padding: 5px 10px; }
+.panelPrincipal, .panelLateral { gap: 21px; }
+.inicioPanel .tareas { gap: 8px; }
+.inicioPanel .tareas ul { gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.inicioPanel .tarea { border: 0; border-radius: 0; padding: 11px; min-height: 64px; }
+.inicioPanel .tareas li + li { border-top: 1px solid var(--line); }
+.inicioPanel .tarea:hover { transform: none; background: var(--tint); }
+.inicioPanel .tarea > i { width: 38px; height: 38px; border-radius: 7px; }
+.agendaFamiliar { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--brand-action); border-radius: 12px; overflow: hidden; }
+.agendaCabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+.agendaCabecera h2 { font-size: 29px; }
+.agendaCabecera p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.agendaCabecera > svg { flex: none; color: var(--red); }
+.agendaDias { display: grid; padding: 0 15px; }
+.agendaDia { display: grid; grid-template-columns: 50px minmax(0,1fr); gap: 10px; border-top: 1px solid var(--line); padding: 13px 0; }
+.agendaFecha { display: grid; justify-items: center; align-content: center; align-self: start; gap: 1px; min-height: 64px; background: #30202a; color: white; border-radius: 7px; }
+.agendaFecha strong { font-family: var(--font-display),system-ui,sans-serif; font-size: 33px; line-height: 1; }
+.agendaFecha span { color: #f2c4d2; font-size: 11px; text-transform: uppercase; }
+.agendaDiaCuerpo { min-width: 0; }
+.agendaDiaCuerpo h3 { margin: 0 0 5px; font-size: 14px; font-weight: 800; text-transform: none; text-transform: capitalize; }
+.agendaDiaCuerpo ul, .jugadoresCompactos ul { margin: 0; padding: 0; list-style: none; }
+.agendaDiaCuerpo li + li { border-top: 1px solid var(--line); }
+.agendaEntrada { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 9px; align-items: start; text-decoration: none; color: var(--text); padding: 9px 0; min-height: 57px; }
+.agendaEntrada:hover .agendaTexto strong { color: var(--red); }
+.agendaEntrada > svg { color: var(--muted); align-self: center; }
+.agendaIcono { width: 34px; min-height: 34px; display: grid; place-items: center; color: var(--red); background: var(--tint); border-radius: 7px; }
+.agendaEntrada[data-tipo='partido'] .agendaIcono { background: transparent; }
+.agendaTexto { display: grid; gap: 3px; min-width: 0; }
+.agendaMeta { font-size: 12px; font-weight: 650; color: var(--muted); line-height: 1.3; }
+.agendaTexto strong { font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.agendaTexto small { font-size: 12px; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+.agendaCampo { display: flex; align-items: center; gap: 4px; }
+.agendaCampo svg { flex: none; }
+.agendaEstado { display: block; width: fit-content; color: var(--red); font-size: 11px; font-weight: 750; background: var(--tint); padding: 3px 6px; border-radius: 5px; }
+.agendaVacia, .agendaNota { margin: 0; padding: 10px 16px 16px; color: var(--muted); font-size: 14px; }
+.agendaNota { padding: 8px 15px; background: var(--tint); }
+.agendaMas { border-top: 1px solid var(--line); }
+.agendaMas summary { padding: 14px 16px; cursor: pointer; font-size: 14px; font-weight: 750; color: var(--text); }
+.agendaMas summary > span { color: var(--muted); margin-left: 5px; font-size: 12px; font-weight: 500; }
+.agendaOportunidades { border-top: 1px solid var(--line); padding: 13px 15px; background: var(--bg); }
+.agendaOportunidades h3 { margin: 0 0 7px; font-size: 14px; }
+.agendaOportunidad { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 9px; color: var(--text); text-decoration: none; padding: 8px 0; }
+.agendaOportunidad > svg { color: var(--red); }
+.agendaOportunidad span { display: grid; gap: 2px; }
+.agendaOportunidad small { color: var(--muted); font-size: 12px; }
+.jugadoresCompactos { display: grid; gap: 9px; }
+.jugadoresCompactos ul { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.jugadoresCompactos li + li { border-top: 1px solid var(--line); }
+.jugadorFila { display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: 9px; padding: 10px; color: var(--text); text-decoration: none; }
+.jugadorFila > span:nth-child(2) { display: grid; gap: 2px; min-width: 0; }
+.jugadorFila strong { font-size: 14px; overflow-wrap: anywhere; }
+.jugadorFila small { font-size: 12px; color: var(--muted); }
+.jugadorFila .jugadorAvatar { width: 38px; height: 43px; font-size: 22px; }
+.jugadorFila > svg { color: var(--muted); }
+.accionesRapidas { display: grid; gap: 6px; }
+.accionesRapidas a { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 11px 12px; min-height: 46px; background: var(--surface); color: var(--text); font-weight: 750; font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; }
+.accionesRapidas a:first-child { background: var(--brand-action); color: white; border-color: var(--brand-action); }
+.accionesRapidas a:not(:first-child) svg { color: var(--red); }
+.avisosCompactos { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+.avisoCompacto { padding: 12px; display: grid; gap: 4px; }
+.avisoCompacto + .avisoCompacto { border-top: 1px solid var(--line); }
+.avisoCompacto h3 { margin: 0; font-size: 15px; display: flex; gap: 6px; align-items: center; }
+.avisoCompacto h3 svg { color: var(--red); flex: none; }
+.avisoCompacto small { font-size: 12px; color: var(--muted); }
+.avisoCompacto p { margin: 0; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+@media (max-width: 540px) {
+  .inicioPanel { gap: 13px; }
+  .panelPrincipal, .panelLateral { gap: 17px; }
+  .agendaCabecera { padding: 12px; }
+  .agendaCabecera h2 { font-size: 26px; }
+  .agendaDias { padding: 0 10px; }
+  .agendaDia { grid-template-columns: 42px minmax(0,1fr); gap: 8px; padding: 11px 0; }
+  .agendaFecha { min-height: 56px; }
+  .agendaFecha strong { font-size: 28px; }
+  .agendaEntrada { gap: 7px; }
+  .agendaIcono { width: 28px; min-height: 30px; }
+  .agendaEntrada[data-tipo='partido'] .agendaIcono > * { max-width: 28px; }
+  .agendaTexto strong { font-size: 14px; }
+  .jugadorFila { grid-template-columns: auto minmax(0,1fr) auto; }
+  .jugadorFila > svg { display: none; }
+  .jugadorFila > span:nth-child(3) { font-size: 10px; white-space: normal; text-align: center; max-width: 78px; }
+}

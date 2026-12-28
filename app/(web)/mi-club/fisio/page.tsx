@@ -18,11 +18,12 @@ interface PortalFisio {
   citas: { id: string; inicio: string; fin: string; estado: string; jugador: string | null; tipo: string | null; fisio: string | null; motivo: string | null }[];
 }
 
-export default async function Fisio() {
+export default async function Fisio({ searchParams }: { searchParams: Promise<{ vista?: string }> }) {
+  const { vista } = await searchParams;
   await exigirFamilia('/mi-club/fisio');
   const [{ data }, inicio] = await Promise.all([rpc<PortalFisio>('retuerto_portal_fisio'), portalInicio()]);
   if (!data || !inicio) return <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />No hemos podido cargar la agenda. Inténtalo de nuevo.</p>;
-  return <FisioPanel jugadores={inicio.jugadores.map(j => ({ id: j.id, nombre: j.nombre }))} tipos={data.tipos} diasMax={data.dias_max}
+  return <FisioPanel vistaInicial={vista === 'citas' ? 'citas' : 'reservar'} jugadores={inicio.jugadores.map(j => ({ id: j.id, nombre: j.nombre }))} tipos={data.tipos} diasMax={data.dias_max}
     estados={data.jugadores ?? []} maxActivas={data.max_activas ?? 0} faltasMax={data.faltas_max ?? 0}
     citas={data.citas} horasCancelacion={data.horas_cancelacion} />;
 }

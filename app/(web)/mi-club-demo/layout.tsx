@@ -13,13 +13,13 @@ export const dynamic = 'force-dynamic';
 export default function DemoLayout({ children }: { children: React.ReactNode }) {
   if (process.env.RETUERTO_PORTAL_DEMO !== '1') notFound();
   return <div className={styles.portal}>
-    <p className={ui.notice} style={{ margin: '0 0 12px' }}><FlaskConical size={18} aria-hidden /><span><strong>Modo demostración.</strong> Familia y datos ficticios. Los cambios son simulados y no se guardan en el club.</span></p>
+    <p className={`${ui.notice} ${styles.avisoDemo}`}><FlaskConical size={18} aria-hidden /><span><strong>Modo demostración.</strong> Datos ficticios; no se guardan cambios reales.</span></p>
     <header className={styles.banda}>
       <div className={styles.bandaIdentidad}><Crest name="Retuerto Sport" club size={45} /><div className={styles.bandaTexto}>
         <p className={styles.bandaKicker}><FlaskConical size={13} aria-hidden />Mi club · demostración</p>
         <p className={styles.bandaFamilia}>Familia de ejemplo</p>
       </div></div>
-      <div className={styles.bandaAcciones}><Link className={styles.bandaBoton} href="/acceso"><ArrowLeft size={15} aria-hidden />Salir de la demo</Link></div>
+      <div className={styles.bandaAcciones}><Link className={styles.bandaBoton} href="/acceso"><ArrowLeft size={15} aria-hidden /><span>Salir</span></Link></div>
       <Subnav pendientes={2} demo />
     </header>
     <div className={styles.contenido}>{children}</div>

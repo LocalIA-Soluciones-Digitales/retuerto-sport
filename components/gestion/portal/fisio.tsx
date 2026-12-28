@@ -24,8 +24,8 @@ interface ReservaProps {
 }
 
 /** Una misma agenda para el portal privado y su demostración. */
-export function FisioPanel({ citas, horasCancelacion, ...reserva }: ReservaProps & { citas: Cita[]; horasCancelacion: number }) {
-  const [tab, setTab] = useState<'reservar' | 'citas'>('reservar');
+export function FisioPanel({ citas, horasCancelacion, vistaInicial = 'reservar', ...reserva }: ReservaProps & { citas: Cita[]; horasCancelacion: number; vistaInicial?: 'reservar' | 'citas' }) {
+  const [tab, setTab] = useState<'reservar' | 'citas'>(vistaInicial);
   const [canceladasDemo, setCanceladasDemo] = useState<string[]>([]);
   // eslint-disable-next-line react-hooks/purity -- las próximas citas se cuentan según la hora actual
   const ahora = Date.now();

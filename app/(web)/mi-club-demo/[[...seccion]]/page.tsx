@@ -5,7 +5,7 @@ import { SocioPanel } from '@/components/gestion/portal/socio-panel';
 import { FisioPanel } from '@/components/gestion/portal/fisio';
 import { PagarPendientes } from '@/components/gestion/portal/pagos';
 import { CompraLoteria, type Sorteo } from '@/components/gestion/portal/loteria';
-import { TarjetaEvento, type Evento } from '@/components/gestion/portal/eventos';
+import { TarjetaEvento, type Evento, type Inscripcion } from '@/components/gestion/portal/eventos';
 import { Tienda, type Producto } from '@/components/gestion/portal/tienda';
 import type { InicioPortal, CargoPortal } from '@/components/gestion/portal/datos';
 import type { Match } from '@/lib/models';
@@ -14,9 +14,10 @@ import styles from '@/components/gestion/portal/portal.module.css';
 import ui from '@/components/gestion/ui.module.css';
 
 // Datos íntegramente ficticios, sin cookies, sesiones, Supabase ni RPC.
-export default async function Demo({ params }: { params: Promise<{ seccion?: string[] }> }) {
+export default async function Demo({ params, searchParams }: { params: Promise<{ seccion?: string[] }>; searchParams: Promise<{ vista?: string }> }) {
   if (process.env.RETUERTO_PORTAL_DEMO !== '1') notFound();
   const { seccion = [] } = await params;
+  const { vista } = await searchParams;
   if (seccion.length > 1) notFound();
   const hoy = diaMadrid();
   const dia = (n: number) => sumarDias(hoy, n);
@@ -54,6 +55,8 @@ export default async function Demo({ params }: { params: Promise<{ seccion?: str
   ];
   const jugadores = datos.jugadores.map(j => ({ id: j.id, nombre: j.nombre }));
   const evento: Evento = { id: 'demo-campus', titulo: 'Campus de fútbol', descripcion: 'Entrenamientos, juegos y convivencia para la cantera.', tipo: 'campus', inicio: iso(14, '09:30'), fin: iso(18, '13:00'), lugar: 'Ibarreta', precio_centimos: 2500, plazas: 30, ocupadas: 18, abierta: true, equipo_ids: [] };
+  const convivencia: Evento = { ...evento, id: "demo-convivencia", titulo: "Jornada de convivencia", descripcion: "Actividad de ejemplo para las familias y jugadores.", tipo: "evento", inicio: iso(4, "11:00"), fin: iso(4, "13:00"), precio_centimos: 0, plazas: null, ocupadas: 1, abierta: false };
+  const inscripciones: Inscripcion[] = [{ id: "demo-inscripcion", evento_id: convivencia.id, jugador_id: jugadores[0]!.id, jugador: jugadores[0]!.nombre, estado: "confirmada" }];
   const sorteo: Sorteo = { id: 'demo-loteria', nombre: 'Sorteo de ejemplo', numero: '52814', fecha_sorteo: dia(30), formato: 'participacion', precio_centimos: 500, juega_centimos: 400, max_por_compra: 10, disponibles: 48 };
   const productos: Producto[] = [
     { id: 'demo-camiseta', nombre: 'Camiseta de entrenamiento', descripcion: 'Equipación de entrenamiento del club.', precio_centimos: 1800, tallas: ['XS','S','M','L','XL'], personalizable: true, agotado: false },
@@ -62,17 +65,17 @@ export default async function Demo({ params }: { params: Promise<{ seccion?: str
   ];
   const titulo = (nombre: string, intro: string) => <div><h1 className={styles.titulo}>{nombre}</h1><p className={styles.intro}>{intro}</p></div>;
   switch (seccion[0]) {
-    case undefined: return <InicioPanel tutor="Patricia" datos={datos} pagos={{ cargos }} matches={matches} loteria={{ sorteos: [sorteo], pedidos: [] }} eventos={{ eventos: [evento] }} demo />;
+    case undefined: return <InicioPanel tutor="Patricia" datos={datos} pagos={{ cargos }} matches={matches} loteria={{ sorteos: [sorteo], pedidos: [] }} eventos={{ eventos: [evento, convivencia], inscripciones }} demo />;
     case 'jugadores': return <JugadoresPanel inicio={datos} demo />;
     case 'socio': return <SocioPanel data={{ familia: datos.familia.nombre, socio: true, numero_socio: 128, tutores: ['Patricia Ejemplo'], solicitud: null, cuotas: [{ concepto: 'Cuota anual de socio', importe_centimos: 6000, estado: 'pagado', vence: null }] }} />;
-    case 'fisio': return <FisioPanel jugadores={jugadores} tipos={[{ id: 'demo-tratamiento', nombre: 'Tratamiento', minutos: 30, precio_centimos: null }, { id: 'demo-valoracion', nombre: 'Valoración', minutos: 20, precio_centimos: null }]} diasMax={14} estados={[{ id: 'demo-alex', activas: 1, proxima: cita.inicio, faltas: 0 }]} maxActivas={1} citas={[cita]} horasCancelacion={12} demo />;
+    case 'fisio': return <FisioPanel vistaInicial={vista === 'citas' ? 'citas' : 'reservar'} jugadores={jugadores} tipos={[{ id: 'demo-tratamiento', nombre: 'Tratamiento', minutos: 30, precio_centimos: null }, { id: 'demo-valoracion', nombre: 'Valoración', minutos: 20, precio_centimos: null }]} diasMax={14} estados={[{ id: 'demo-alex', activas: 1, proxima: cita.inicio, faltas: 0 }]} maxActivas={1} citas={[cita]} horasCancelacion={12} demo />;
     case 'pagos': return <>
       {titulo('Pagos', 'Cuotas, lotería, tienda, eventos y fisio: todo lo pendiente en un solo sitio.')}
       <PagarPendientes cargos={cargos.filter(c => c.estado === 'pendiente')} instrucciones="Estas son cuotas ficticias. No realices transferencias ni pagos reales." demo />
       <section className={ui.section}><h2 className={ui.sectionTitle}>Pagos hechos</h2><ul className={ui.list}>{cargos.filter(c => c.estado === 'pagado').map(c => <li key={c.id} className={ui.listItem}><div><p className={ui.listTitle}>{c.concepto}</p><p className={ui.listMeta}>{fecha(c.pagado_at)} · Transferencia</p></div><strong>{euros(c.importe_centimos)}</strong></li>)}</ul></section>
     </>;
     case 'loteria': return <>{titulo('Lotería del club', 'Prueba cómo se reservan participaciones a nombre de cada persona.')}<div className={styles.tarjetas}><CompraLoteria sorteo={sorteo} personas={['Patricia', 'Alex', 'Dani']} demo /></div></>;
-    case 'eventos': return <>{titulo('Eventos y campus', 'Torneos, campus y actividades del club. Inscribe a cada jugador por separado.')}<div className={styles.tarjetas}><TarjetaEvento evento={evento} jugadores={jugadores} inscripciones={[]} demo /></div></>;
+    case 'eventos': return <>{titulo('Eventos y campus', 'Torneos, campus y actividades del club. Inscribe a cada jugador por separado.')}<div className={styles.tarjetas}>{[convivencia, evento].map(e => <TarjetaEvento key={e.id} evento={e} jugadores={jugadores} inscripciones={inscripciones} demo />)}</div></>;
     case 'tienda': return <>{titulo('Tienda del club', 'Equipación y ropa del club. Prueba a añadir productos al carrito.')}<Tienda productos={productos} jugadores={jugadores} demo /></>;
     default: notFound();
   }
