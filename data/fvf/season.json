@@ -5,9 +5,9 @@
   "seasonId": "2026-27",
   "warnings": [
    "No se pudo leer la lista de equipos del club; se usa la última conocida.",
-   "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+   "Sincronización parcial (actas): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
   ],
-  "failures": 1
+  "failures": 2
  },
  "seasons": [
   {
@@ -17156,20 +17156,56 @@
   },
   {
    "teamId": "cadete-b",
-   "playerId": "24040393",
-   "name": "Eder Rodríguez Urzelai",
-   "called": 3,
-   "starts": 3,
+   "playerId": "289351",
+   "name": "Xabier Lage Epalza",
+   "called": 10,
+   "starts": 10,
    "subIn": 0,
-   "minutes": 240,
-   "goals": 0,
+   "minutes": 711,
+   "goals": 11,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
     {
-     "matchId": "10061583",
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 80,
+     "goals": 2,
+     "goalMinutes": [
+      7,
+      80
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 46,
+     "goals": 2,
+     "goalMinutes": [
+      25,
+      29
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 40,
+     "goals": 2,
+     "goalMinutes": [
+      23,
+      33
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
      "started": true,
      "minutes": 80,
      "goals": 0,
@@ -17178,53 +17214,29 @@
      "red": 0
     },
     {
-     "matchId": "10061592",
-     "started": true,
-     "minutes": 80,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    },
-    {
-     "matchId": "10061602",
-     "started": true,
-     "minutes": 80,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    }
-   ],
-   "number": 4
-  },
-  {
-   "teamId": "cadete-b",
-   "playerId": "314444",
-   "name": "Iker Fernandez Martin",
-   "called": 3,
-   "starts": 3,
-   "subIn": 0,
-   "minutes": 240,
-   "goals": 1,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 1,
-   "red": 0,
-   "appearances": [
-    {
-     "matchId": "10061583",
+     "matchId": "10061555",
      "started": true,
      "minutes": 80,
      "goals": 1,
      "goalMinutes": [
-      76
+      30
      ],
-     "yellow": 1,
+     "yellow": 0,
      "red": 0
     },
     {
-     "matchId": "10061592",
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 80,
+     "goals": 1,
+     "goalMinutes": [
+      51
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
      "started": true,
      "minutes": 80,
      "goals": 0,
@@ -17232,32 +17244,6 @@
      "yellow": 0,
      "red": 0
     },
-    {
-     "matchId": "10061602",
-     "started": true,
-     "minutes": 80,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    }
-   ],
-   "number": 15
-  },
-  {
-   "teamId": "cadete-b",
-   "playerId": "289351",
-   "name": "Xabier Lage Epalza",
-   "called": 3,
-   "starts": 3,
-   "subIn": 0,
-   "minutes": 225,
-   "goals": 3,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0,
-   "appearances": [
     {
      "matchId": "10061583",
      "started": true,
@@ -17295,20 +17281,40 @@
   },
   {
    "teamId": "cadete-b",
-   "playerId": "294585",
-   "name": "Leo Cortes Barreiro",
-   "called": 3,
-   "starts": 2,
+   "playerId": "289350",
+   "name": "Jon Bideguren Ibarra",
+   "called": 10,
+   "starts": 9,
    "subIn": 1,
-   "minutes": 179,
-   "goals": 0,
+   "minutes": 657,
+   "goals": 1,
    "penaltyGoals": 0,
    "ownGoals": 0,
-   "yellow": 0,
+   "yellow": 1,
    "red": 0,
    "appearances": [
     {
-     "matchId": "10061583",
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 80,
+     "goals": 1,
+     "goalMinutes": [
+      53
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 46,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
      "started": true,
      "minutes": 80,
      "goals": 0,
@@ -17317,84 +17323,41 @@
      "red": 0
     },
     {
-     "matchId": "10061592",
+     "matchId": "10061547",
      "started": true,
-     "minutes": 69,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    },
-    {
-     "matchId": "10061602",
-     "started": false,
-     "minutes": 30,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    }
-   ],
-   "number": 14
-  },
-  {
-   "teamId": "cadete-b",
-   "playerId": "314325",
-   "name": "Liher Insa Lopez",
-   "called": 3,
-   "starts": 2,
-   "subIn": 1,
-   "minutes": 168,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 1,
-   "red": 0,
-   "appearances": [
-    {
-     "matchId": "10061583",
-     "started": false,
-     "minutes": 49,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    },
-    {
-     "matchId": "10061592",
-     "started": true,
-     "minutes": 69,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    },
-    {
-     "matchId": "10061602",
-     "started": true,
-     "minutes": 50,
+     "minutes": 70,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 1,
      "red": 0
-    }
-   ],
-   "number": 5
-  },
-  {
-   "teamId": "cadete-b",
-   "playerId": "289350",
-   "name": "Jon Bideguren Ibarra",
-   "called": 3,
-   "starts": 2,
-   "subIn": 1,
-   "minutes": 160,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0,
-   "appearances": [
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 61,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061583",
      "started": false,
@@ -17427,18 +17390,402 @@
   },
   {
    "teamId": "cadete-b",
-   "playerId": "293246",
-   "name": "Alain Alvarez Santillan",
-   "called": 2,
-   "starts": 2,
-   "subIn": 0,
-   "minutes": 160,
+   "playerId": "372126",
+   "name": "Xabier Ferreiro Rodriguez",
+   "called": 9,
+   "starts": 7,
+   "subIn": 2,
+   "minutes": 618,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 68,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": false,
+     "minutes": 35,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": true,
+     "minutes": 75,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": false,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 17
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "314444",
+   "name": "Iker Fernandez Martin",
+   "called": 9,
+   "starts": 8,
+   "subIn": 0,
+   "minutes": 611,
+   "goals": 5,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 1,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 51,
+     "goals": 1,
+     "goalMinutes": [
+      46
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 80,
+     "goals": 3,
+     "goalMinutes": [
+      57,
+      59,
+      79
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": true,
+     "minutes": 80,
+     "goals": 1,
+     "goalMinutes": [
+      76
+     ],
+     "yellow": 1,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061602",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 15
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "24040393",
+   "name": "Eder Rodríguez Urzelai",
+   "called": 10,
+   "starts": 7,
+   "subIn": 3,
+   "minutes": 609,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 1,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061521",
+     "started": false,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": false,
+     "minutes": 12,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 1,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 72,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": false,
+     "minutes": 35,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061602",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 4
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "293246",
+   "name": "Alain Alvarez Santillan",
+   "called": 9,
+   "starts": 8,
+   "subIn": 1,
+   "minutes": 605,
+   "goals": 6,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 2,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 40,
+     "goals": 1,
+     "goalMinutes": [
+      17
+     ],
+     "yellow": 1,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 50,
+     "goals": 2,
+     "goalMinutes": [
+      22,
+      50
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 80,
+     "goals": 2,
+     "goalMinutes": [
+      7,
+      35
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": false,
+     "minutes": 35,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 1,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 80,
+     "goals": 1,
+     "goalMinutes": [
+      33
+     ],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061583",
      "started": true,
@@ -17462,20 +17809,44 @@
   },
   {
    "teamId": "cadete-b",
-   "playerId": "294906",
-   "name": "Alex Parada Villalvilla",
-   "called": 2,
-   "starts": 2,
-   "subIn": 0,
-   "minutes": 160,
-   "goals": 0,
-   "penaltyGoals": 0,
+   "playerId": "289349",
+   "name": "Iker Bideguren Ibarra",
+   "called": 8,
+   "starts": 6,
+   "subIn": 2,
+   "minutes": 521,
+   "goals": 6,
+   "penaltyGoals": 1,
    "ownGoals": 0,
-   "yellow": 0,
+   "yellow": 1,
    "red": 0,
    "appearances": [
     {
-     "matchId": "10061583",
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 80,
+     "goals": 2,
+     "goalMinutes": [
+      3,
+      68
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": false,
+     "minutes": 30,
+     "goals": 2,
+     "goalMinutes": [
+      79,
+      79
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
      "started": true,
      "minutes": 80,
      "goals": 0,
@@ -17484,35 +17855,123 @@
      "red": 0
     },
     {
-     "matchId": "10061602",
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 61,
+     "goals": 1,
+     "goalMinutes": [
+      26
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
      "started": true,
      "minutes": 80,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": false,
+     "minutes": 30,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 1,
+     "red": 0
+    },
+    {
+     "matchId": "10061602",
+     "started": true,
+     "minutes": 80,
+     "goals": 1,
+     "goalMinutes": [
+      14
+     ],
+     "yellow": 0,
+     "red": 0
     }
    ],
-   "number": 13
+   "number": 7
   },
   {
    "teamId": "cadete-b",
-   "playerId": "294611",
-   "name": "Alex Alvarez Romero",
-   "called": 3,
-   "starts": 2,
-   "subIn": 1,
-   "minutes": 156,
-   "goals": 0,
+   "playerId": "294585",
+   "name": "Leo Cortes Barreiro",
+   "called": 8,
+   "starts": 5,
+   "subIn": 3,
+   "minutes": 488,
+   "goals": 2,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
     {
+     "matchId": "10061521",
+     "started": false,
+     "minutes": 29,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 80,
+     "goals": 2,
+     "goalMinutes": [
+      33,
+      65
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": false,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
      "matchId": "10061583",
      "started": true,
-     "minutes": 50,
+     "minutes": 80,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
@@ -17521,7 +17980,7 @@
     {
      "matchId": "10061592",
      "started": true,
-     "minutes": 80,
+     "minutes": 69,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
@@ -17530,64 +17989,94 @@
     {
      "matchId": "10061602",
      "started": false,
-     "minutes": 26,
+     "minutes": 30,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
     }
    ],
-   "number": 3
+   "number": 14
   },
   {
    "teamId": "cadete-b",
-   "playerId": "305870",
-   "name": "Neco Casares Mons",
-   "called": 2,
-   "starts": 2,
-   "subIn": 0,
-   "minutes": 145,
-   "goals": 0,
+   "playerId": "294453",
+   "name": "Iker Marquiz Rincon",
+   "called": 10,
+   "starts": 4,
+   "subIn": 6,
+   "minutes": 428,
+   "goals": 1,
    "penaltyGoals": 0,
    "ownGoals": 0,
-   "yellow": 0,
+   "yellow": 1,
    "red": 0,
    "appearances": [
     {
-     "matchId": "10061592",
-     "started": true,
-     "minutes": 65,
+     "matchId": "10061521",
+     "started": false,
+     "minutes": 29,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
     },
     {
-     "matchId": "10061602",
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 60,
+     "goals": 1,
+     "goalMinutes": [
+      53
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": false,
+     "minutes": 28,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": false,
+     "minutes": 26,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 1,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
      "started": true,
      "minutes": 80,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
-    }
-   ],
-   "number": 11
-  },
-  {
-   "teamId": "cadete-b",
-   "playerId": "294453",
-   "name": "Iker Marquiz Rincon",
-   "called": 3,
-   "starts": 1,
-   "subIn": 2,
-   "minutes": 125,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0,
-   "appearances": [
+    },
+    {
+     "matchId": "10061573",
+     "started": false,
+     "minutes": 30,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061583",
      "started": false,
@@ -17620,134 +18109,163 @@
   },
   {
    "teamId": "cadete-b",
-   "playerId": "372126",
-   "name": "Xabier Ferreiro Rodriguez",
-   "called": 2,
-   "starts": 1,
-   "subIn": 1,
-   "minutes": 115,
-   "goals": 0,
+   "playerId": "305870",
+   "name": "Neco Casares Mons",
+   "called": 7,
+   "starts": 5,
+   "subIn": 2,
+   "minutes": 422,
+   "goals": 1,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
     {
-     "matchId": "10061583",
-     "started": true,
-     "minutes": 75,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    },
-    {
-     "matchId": "10061592",
+     "matchId": "10061521",
      "started": false,
      "minutes": 40,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
-    }
-   ],
-   "number": 17
-  },
-  {
-   "teamId": "cadete-b",
-   "playerId": "289349",
-   "name": "Iker Bideguren Ibarra",
-   "called": 2,
-   "starts": 1,
-   "subIn": 1,
-   "minutes": 110,
-   "goals": 1,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 1,
-   "red": 0,
-   "appearances": [
+    },
     {
-     "matchId": "10061592",
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 80,
+     "goals": 1,
+     "goalMinutes": [
+      15
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
      "started": false,
-     "minutes": 30,
+     "minutes": 28,
      "goals": 0,
      "goalMinutes": [],
-     "yellow": 1,
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 62,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 67,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": true,
+     "minutes": 65,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
      "red": 0
     },
     {
      "matchId": "10061602",
      "started": true,
      "minutes": 80,
-     "goals": 1,
-     "goalMinutes": [
-      14
-     ],
-     "yellow": 0,
-     "red": 0
-    }
-   ],
-   "number": 7
-  },
-  {
-   "teamId": "cadete-b",
-   "playerId": "315719",
-   "name": "Danel Olmos Gonzalo",
-   "called": 3,
-   "starts": 1,
-   "subIn": 2,
-   "minutes": 95,
-   "goals": 0,
-   "penaltyGoals": 0,
-   "ownGoals": 0,
-   "yellow": 0,
-   "red": 0,
-   "appearances": [
-    {
-     "matchId": "10061583",
-     "started": false,
-     "minutes": 30,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    },
-    {
-     "matchId": "10061592",
-     "started": true,
-     "minutes": 50,
-     "goals": 0,
-     "goalMinutes": [],
-     "yellow": 0,
-     "red": 0
-    },
-    {
-     "matchId": "10061602",
-     "started": false,
-     "minutes": 15,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
     }
    ],
-   "number": 12
+   "number": 11
   },
   {
    "teamId": "cadete-b",
    "playerId": "316678",
    "name": "Aitor Carril Rodriguez",
-   "called": 3,
-   "starts": 1,
+   "called": 10,
+   "starts": 5,
    "subIn": 0,
-   "minutes": 80,
+   "minutes": 400,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061583",
      "started": false,
@@ -17780,18 +18298,161 @@
   },
   {
    "teamId": "cadete-b",
-   "playerId": "293307",
-   "name": "Asier Yesa Iglesias",
-   "called": 3,
-   "starts": 1,
-   "subIn": 1,
-   "minutes": 80,
+   "playerId": "294906",
+   "name": "Alex Parada Villalvilla",
+   "called": 8,
+   "starts": 5,
+   "subIn": 0,
+   "minutes": 400,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10061521",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061602",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 13
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "294611",
+   "name": "Alex Alvarez Romero",
+   "called": 9,
+   "starts": 5,
+   "subIn": 3,
+   "minutes": 376,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 1,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 56,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 1,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": false,
+     "minutes": 20,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": false,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 54,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061583",
      "started": true,
@@ -17803,8 +18464,8 @@
     },
     {
      "matchId": "10061592",
-     "started": false,
-     "minutes": 0,
+     "started": true,
+     "minutes": 80,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
@@ -17813,29 +18474,92 @@
     {
      "matchId": "10061602",
      "started": false,
-     "minutes": 30,
+     "minutes": 26,
      "goals": 0,
      "goalMinutes": [],
      "yellow": 0,
      "red": 0
     }
    ],
-   "number": 2
+   "number": 3
   },
   {
    "teamId": "cadete-b",
    "playerId": "22013705",
    "name": "Andoni Vivanco Blazquez",
-   "called": 3,
-   "starts": 1,
-   "subIn": 2,
-   "minutes": 70,
+   "called": 10,
+   "starts": 5,
+   "subIn": 3,
+   "minutes": 327,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10061521",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": true,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 45,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": false,
+     "minutes": 12,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061583",
      "started": false,
@@ -17868,18 +18592,165 @@
   },
   {
    "teamId": "cadete-b",
+   "playerId": "370977",
+   "name": "Ander Zarraga Fernandez",
+   "called": 8,
+   "starts": 4,
+   "subIn": 4,
+   "minutes": 309,
+   "goals": 2,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061521",
+     "started": false,
+     "minutes": 24,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": true,
+     "minutes": 60,
+     "goals": 1,
+     "goalMinutes": [
+      50
+     ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 52,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": false,
+     "minutes": 30,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": true,
+     "minutes": 54,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": false,
+     "minutes": 19,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": false,
+     "minutes": 30,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": true,
+     "minutes": 40,
+     "goals": 1,
+     "goalMinutes": [
+      19
+     ],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 16
+  },
+  {
+   "teamId": "cadete-b",
    "playerId": "316013",
    "name": "Xabier García Gali",
-   "called": 2,
-   "starts": 1,
-   "subIn": 1,
-   "minutes": 61,
+   "called": 8,
+   "starts": 4,
+   "subIn": 4,
+   "minutes": 295,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": false,
+     "minutes": 20,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 52,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": false,
+     "minutes": 19,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": false,
+     "minutes": 18,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 45,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061592",
      "started": false,
@@ -17903,12 +18774,92 @@
   },
   {
    "teamId": "cadete-b",
-   "playerId": "370977",
-   "name": "Ander Zarraga Fernandez",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 40,
+   "playerId": "293307",
+   "name": "Asier Yesa Iglesias",
+   "called": 7,
+   "starts": 3,
+   "subIn": 3,
+   "minutes": 284,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061547",
+     "started": false,
+     "minutes": 30,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": false,
+     "minutes": 26,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 80,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 68,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061602",
+     "started": false,
+     "minutes": 30,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 2
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "315719",
+   "name": "Danel Olmos Gonzalo",
+   "called": 8,
+   "starts": 3,
+   "subIn": 4,
+   "minutes": 250,
    "goals": 1,
    "penaltyGoals": 0,
    "ownGoals": 0,
@@ -17916,33 +18867,239 @@
    "red": 0,
    "appearances": [
     {
-     "matchId": "10061583",
+     "matchId": "10061521",
      "started": true,
-     "minutes": 40,
+     "minutes": 51,
      "goals": 1,
      "goalMinutes": [
-      19
+      32
      ],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": false,
+     "minutes": 34,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": false,
+     "minutes": 13,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 57,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": false,
+     "minutes": 30,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061602",
+     "started": false,
+     "minutes": 15,
+     "goals": 0,
+     "goalMinutes": [],
      "yellow": 0,
      "red": 0
     }
    ],
-   "number": 16
+   "number": 12
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "314325",
+   "name": "Liher Insa Lopez",
+   "called": 7,
+   "starts": 2,
+   "subIn": 3,
+   "minutes": 218,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 1,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061538",
+     "started": false,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": false,
+     "minutes": 10,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061583",
+     "started": false,
+     "minutes": 49,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061592",
+     "started": true,
+     "minutes": 69,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061602",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 1,
+     "red": 0
+    }
+   ],
+   "number": 5
   },
   {
    "teamId": "cadete-b",
    "playerId": "373637",
    "name": "Julen Lombilla Puente",
-   "called": 1,
-   "starts": 1,
-   "subIn": 0,
-   "minutes": 31,
+   "called": 8,
+   "starts": 4,
+   "subIn": 2,
+   "minutes": 198,
    "goals": 0,
    "penaltyGoals": 0,
    "ownGoals": 0,
    "yellow": 0,
    "red": 0,
    "appearances": [
+    {
+     "matchId": "10061521",
+     "started": true,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061530",
+     "started": false,
+     "minutes": 34,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061538",
+     "started": true,
+     "minutes": 40,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061547",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061555",
+     "started": false,
+     "minutes": 8,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061564",
+     "started": true,
+     "minutes": 45,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
+    {
+     "matchId": "10061573",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    },
     {
      "matchId": "10061583",
      "started": true,
@@ -17954,6 +19111,84 @@
     }
    ],
    "number": 18
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "370970",
+   "name": "Izei Zarzuelo Herrero",
+   "called": 1,
+   "starts": 1,
+   "subIn": 0,
+   "minutes": 50,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061573",
+     "started": true,
+     "minutes": 50,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 11
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "22471295",
+   "name": "Youssef Bijou",
+   "called": 1,
+   "starts": 0,
+   "subIn": 1,
+   "minutes": 23,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061573",
+     "started": false,
+     "minutes": 23,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 7
+  },
+  {
+   "teamId": "cadete-b",
+   "playerId": "370963",
+   "name": "Unax Rodriguez Barrenetxea",
+   "called": 1,
+   "starts": 0,
+   "subIn": 0,
+   "minutes": 0,
+   "goals": 0,
+   "penaltyGoals": 0,
+   "ownGoals": 0,
+   "yellow": 0,
+   "red": 0,
+   "appearances": [
+    {
+     "matchId": "10061538",
+     "started": false,
+     "minutes": 0,
+     "goals": 0,
+     "goalMinutes": [],
+     "yellow": 0,
+     "red": 0
+    }
+   ],
+   "number": 13
   },
   {
    "teamId": "alevin-2015-a",
@@ -27873,6 +29108,2744 @@
  ],
  "results": [],
  "lineups": [
+  {
+   "matchId": "10061521",
+   "teamId": "cadete-b",
+   "players": [
+    {
+     "playerId": "316678",
+     "name": "Aitor Carril Rodriguez",
+     "short": "Aitor Carril",
+     "number": 1,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294611",
+     "name": "Alex Alvarez Romero",
+     "short": "Alex Alvarez",
+     "number": 3,
+     "starter": true,
+     "goals": [],
+     "cards": [
+      {
+       "minute": 50,
+       "color": "yellow"
+      }
+     ],
+     "out": 56
+    },
+    {
+     "playerId": "289349",
+     "name": "Iker Bideguren Ibarra",
+     "short": "Iker Bideguren",
+     "number": 7,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 3,
+       "type": "normal"
+      },
+      {
+       "minute": 68,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "289350",
+     "name": "Jon Bideguren Ibarra",
+     "short": "Jon Bideguren",
+     "number": 8,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 53,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "289351",
+     "name": "Xabier Lage Epalza",
+     "short": "Xabier Lage",
+     "number": 9,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 7,
+       "type": "normal"
+      },
+      {
+       "minute": 80,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "293246",
+     "name": "Alain Alvarez Santillan",
+     "short": "Alain Alvarez",
+     "number": 10,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 17,
+       "type": "normal"
+      }
+     ],
+     "cards": [
+      {
+       "minute": 41,
+       "color": "yellow"
+      }
+     ],
+     "out": 40
+    },
+    {
+     "playerId": "315719",
+     "name": "Danel Olmos Gonzalo",
+     "short": "Danel Olmos",
+     "number": 12,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 32,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "out": 51
+    },
+    {
+     "playerId": "314444",
+     "name": "Iker Fernandez Martin",
+     "short": "Iker Fernandez",
+     "number": 15,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 46,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "out": 51
+    },
+    {
+     "playerId": "372126",
+     "name": "Xabier Ferreiro Rodriguez",
+     "short": "Xabier Ferreiro",
+     "number": 17,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "373637",
+     "name": "Julen Lombilla Puente",
+     "short": "Julen Lombilla",
+     "number": 18,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 40
+    },
+    {
+     "playerId": "316013",
+     "name": "Xabier García Gali",
+     "short": "Xabier García",
+     "number": 19,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294906",
+     "name": "Alex Parada Villalvilla",
+     "short": "Alex Parada",
+     "number": 13,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "24040393",
+     "name": "Eder Rodríguez Urzelai",
+     "short": "Eder Rodríguez",
+     "number": 4,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 40
+    },
+    {
+     "playerId": "294453",
+     "name": "Iker Marquiz Rincon",
+     "short": "Iker Marquiz",
+     "number": 6,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 51
+    },
+    {
+     "playerId": "305870",
+     "name": "Neco Casares Mons",
+     "short": "Neco Casares",
+     "number": 11,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 40
+    },
+    {
+     "playerId": "294585",
+     "name": "Leo Cortes Barreiro",
+     "short": "Leo Cortes",
+     "number": 14,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 51
+    },
+    {
+     "playerId": "370977",
+     "name": "Ander Zarraga Fernandez",
+     "short": "Ander Zarraga",
+     "number": 16,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 56
+    },
+    {
+     "playerId": "22013705",
+     "name": "Andoni Vivanco Blazquez",
+     "short": "Andoni Vivanco",
+     "number": 20,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    }
+   ],
+   "subs": [
+    {
+     "minute": 40,
+     "inId": "305870",
+     "outId": "373637"
+    },
+    {
+     "minute": 40,
+     "inId": "24040393",
+     "outId": "293246"
+    },
+    {
+     "minute": 51,
+     "inId": "294453",
+     "outId": "314444"
+    },
+    {
+     "minute": 51,
+     "inId": "294585",
+     "outId": "315719"
+    },
+    {
+     "minute": 56,
+     "inId": "370977",
+     "outId": "294611"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 25,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 68,
+        "color": "yellow"
+       }
+      ]
+     },
+     {
+      "number": 3,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 6,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 27,
+        "color": "yellow"
+       }
+      ],
+      "out": 40
+     },
+     {
+      "number": 8,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 56,
+        "color": "red"
+       }
+      ],
+      "out": 56
+     },
+     {
+      "number": 9,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 51,
+        "type": "normal"
+       }
+      ],
+      "cards": [
+       {
+        "minute": 73,
+        "color": "yellow"
+       }
+      ]
+     },
+     {
+      "number": 10,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 51,
+        "color": "yellow"
+       }
+      ],
+      "out": 57
+     },
+     {
+      "number": 11,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 14,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 17,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 57
+     },
+     {
+      "number": 20,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 57
+     },
+     {
+      "number": 24,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 40,
+        "type": "normal"
+       }
+      ],
+      "cards": [],
+      "out": 57
+     },
+     {
+      "number": 2,
+      "starter": false,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 75,
+        "color": "yellow"
+       }
+      ],
+      "in": 57
+     },
+     {
+      "number": 4,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 40
+     },
+     {
+      "number": 7,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 13,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 19,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 57
+     },
+     {
+      "number": 21,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 57
+     },
+     {
+      "number": 22,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 57
+     }
+    ],
+    "subs": [
+     {
+      "minute": 40,
+      "inNumber": 4,
+      "outNumber": 6
+     },
+     {
+      "minute": 57,
+      "inNumber": 21,
+      "outNumber": 17
+     },
+     {
+      "minute": 57,
+      "inNumber": 19,
+      "outNumber": 10
+     },
+     {
+      "minute": 57,
+      "inNumber": 22,
+      "outNumber": 24
+     },
+     {
+      "minute": 57,
+      "inNumber": 2,
+      "outNumber": 20
+     }
+    ],
+    "ownGoals": []
+   }
+  },
+  {
+   "matchId": "10061530",
+   "teamId": "cadete-b",
+   "players": [
+    {
+     "playerId": "294906",
+     "name": "Alex Parada Villalvilla",
+     "short": "Alex Parada",
+     "number": 13,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "24040393",
+     "name": "Eder Rodríguez Urzelai",
+     "short": "Eder Rodríguez",
+     "number": 4,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294453",
+     "name": "Iker Marquiz Rincon",
+     "short": "Iker Marquiz",
+     "number": 6,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 53,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "out": 60
+    },
+    {
+     "playerId": "289350",
+     "name": "Jon Bideguren Ibarra",
+     "short": "Jon Bideguren",
+     "number": 8,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 46
+    },
+    {
+     "playerId": "289351",
+     "name": "Xabier Lage Epalza",
+     "short": "Xabier Lage",
+     "number": 9,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 25,
+       "type": "normal"
+      },
+      {
+       "minute": 29,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "out": 46
+    },
+    {
+     "playerId": "293246",
+     "name": "Alain Alvarez Santillan",
+     "short": "Alain Alvarez",
+     "number": 10,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 22,
+       "type": "normal"
+      },
+      {
+       "minute": 50,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "out": 50
+    },
+    {
+     "playerId": "305870",
+     "name": "Neco Casares Mons",
+     "short": "Neco Casares",
+     "number": 11,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 15,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "294585",
+     "name": "Leo Cortes Barreiro",
+     "short": "Leo Cortes",
+     "number": 14,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 33,
+       "type": "normal"
+      },
+      {
+       "minute": 65,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "370977",
+     "name": "Ander Zarraga Fernandez",
+     "short": "Ander Zarraga",
+     "number": 16,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 50,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "out": 60
+    },
+    {
+     "playerId": "372126",
+     "name": "Xabier Ferreiro Rodriguez",
+     "short": "Xabier Ferreiro",
+     "number": 17,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "22013705",
+     "name": "Andoni Vivanco Blazquez",
+     "short": "Andoni Vivanco",
+     "number": 20,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "316678",
+     "name": "Aitor Carril Rodriguez",
+     "short": "Aitor Carril",
+     "number": 1,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294611",
+     "name": "Alex Alvarez Romero",
+     "short": "Alex Alvarez",
+     "number": 3,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 60
+    },
+    {
+     "playerId": "289349",
+     "name": "Iker Bideguren Ibarra",
+     "short": "Iker Bideguren",
+     "number": 7,
+     "starter": false,
+     "goals": [
+      {
+       "minute": 79,
+       "type": "normal"
+      },
+      {
+       "minute": 79,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "in": 50
+    },
+    {
+     "playerId": "315719",
+     "name": "Danel Olmos Gonzalo",
+     "short": "Danel Olmos",
+     "number": 12,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 46
+    },
+    {
+     "playerId": "314444",
+     "name": "Iker Fernandez Martin",
+     "short": "Iker Fernandez",
+     "number": 15,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "373637",
+     "name": "Julen Lombilla Puente",
+     "short": "Julen Lombilla",
+     "number": 18,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 46
+    },
+    {
+     "playerId": "316013",
+     "name": "Xabier García Gali",
+     "short": "Xabier García",
+     "number": 19,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 60
+    }
+   ],
+   "subs": [
+    {
+     "minute": 46,
+     "inId": "315719",
+     "outId": "289351"
+    },
+    {
+     "minute": 46,
+     "inId": "373637",
+     "outId": "289350"
+    },
+    {
+     "minute": 50,
+     "inId": "289349",
+     "outId": "293246"
+    },
+    {
+     "minute": 60,
+     "inId": "294611",
+     "outId": "294453"
+    },
+    {
+     "minute": 60,
+     "inId": "316013",
+     "outId": "370977"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 3,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 32,
+        "type": "normal"
+       }
+      ],
+      "cards": []
+     },
+     {
+      "number": 4,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 5,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 6,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 7,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 8,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 9,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 60
+     },
+     {
+      "number": 12,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 47
+     },
+     {
+      "number": 19,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 48,
+        "type": "normal"
+       },
+       {
+        "minute": 57,
+        "type": "normal"
+       }
+      ],
+      "cards": []
+     },
+     {
+      "number": 21,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 21
+     },
+     {
+      "number": 1,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 2,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 47
+     },
+     {
+      "number": 11,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 60
+     },
+     {
+      "number": 15,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 21
+     }
+    ],
+    "subs": [
+     {
+      "minute": 21,
+      "inNumber": 15,
+      "outNumber": 21
+     },
+     {
+      "minute": 47,
+      "inNumber": 2,
+      "outNumber": 12
+     },
+     {
+      "minute": 60,
+      "inNumber": 11,
+      "outNumber": 9
+     }
+    ],
+    "ownGoals": []
+   }
+  },
+  {
+   "matchId": "10061538",
+   "teamId": "cadete-b",
+   "players": [
+    {
+     "playerId": "316678",
+     "name": "Aitor Carril Rodriguez",
+     "short": "Aitor Carril",
+     "number": 1,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289349",
+     "name": "Iker Bideguren Ibarra",
+     "short": "Iker Bideguren",
+     "number": 7,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289350",
+     "name": "Jon Bideguren Ibarra",
+     "short": "Jon Bideguren",
+     "number": 8,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289351",
+     "name": "Xabier Lage Epalza",
+     "short": "Xabier Lage",
+     "number": 9,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 23,
+       "type": "normal"
+      },
+      {
+       "minute": 33,
+       "type": "normal"
+      }
+     ],
+     "cards": [],
+     "out": 40
+    },
+    {
+     "playerId": "293246",
+     "name": "Alain Alvarez Santillan",
+     "short": "Alain Alvarez",
+     "number": 10,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "314444",
+     "name": "Iker Fernandez Martin",
+     "short": "Iker Fernandez",
+     "number": 15,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "370977",
+     "name": "Ander Zarraga Fernandez",
+     "short": "Ander Zarraga",
+     "number": 16,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 52
+    },
+    {
+     "playerId": "372126",
+     "name": "Xabier Ferreiro Rodriguez",
+     "short": "Xabier Ferreiro",
+     "number": 17,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 68
+    },
+    {
+     "playerId": "373637",
+     "name": "Julen Lombilla Puente",
+     "short": "Julen Lombilla",
+     "number": 18,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 40
+    },
+    {
+     "playerId": "316013",
+     "name": "Xabier García Gali",
+     "short": "Xabier García",
+     "number": 19,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 52
+    },
+    {
+     "playerId": "22013705",
+     "name": "Andoni Vivanco Blazquez",
+     "short": "Andoni Vivanco",
+     "number": 20,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "24040393",
+     "name": "Eder Rodríguez Urzelai",
+     "short": "Eder Rodríguez",
+     "number": 4,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 68
+    },
+    {
+     "playerId": "314325",
+     "name": "Liher Insa Lopez",
+     "short": "Liher Insa",
+     "number": 5,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 40
+    },
+    {
+     "playerId": "294453",
+     "name": "Iker Marquiz Rincon",
+     "short": "Iker Marquiz",
+     "number": 6,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 52
+    },
+    {
+     "playerId": "305870",
+     "name": "Neco Casares Mons",
+     "short": "Neco Casares",
+     "number": 11,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 52
+    },
+    {
+     "playerId": "315719",
+     "name": "Danel Olmos Gonzalo",
+     "short": "Danel Olmos",
+     "number": 12,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "370963",
+     "name": "Unax Rodriguez Barrenetxea",
+     "short": "Unax Rodriguez",
+     "number": 13,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294585",
+     "name": "Leo Cortes Barreiro",
+     "short": "Leo Cortes",
+     "number": 14,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 40
+    }
+   ],
+   "subs": [
+    {
+     "minute": 40,
+     "inId": "294585",
+     "outId": "373637"
+    },
+    {
+     "minute": 40,
+     "inId": "314325",
+     "outId": "289351"
+    },
+    {
+     "minute": 52,
+     "inId": "294453",
+     "outId": "316013"
+    },
+    {
+     "minute": 52,
+     "inId": "305870",
+     "outId": "370977"
+    },
+    {
+     "minute": 68,
+     "inId": "24040393",
+     "outId": "372126"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 3,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 4,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 7,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 59,
+        "type": "normal"
+       }
+      ],
+      "cards": [
+       {
+        "minute": 70,
+        "color": "yellow"
+       }
+      ]
+     },
+     {
+      "number": 11,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 73,
+        "color": "yellow"
+       }
+      ]
+     },
+     {
+      "number": 16,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 65
+     },
+     {
+      "number": 17,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 52
+     },
+     {
+      "number": 18,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 80,
+        "color": "yellow"
+       }
+      ]
+     },
+     {
+      "number": 19,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 33
+     },
+     {
+      "number": 20,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 40
+     },
+     {
+      "number": 23,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 15,
+        "color": "yellow"
+       }
+      ],
+      "out": 40
+     },
+     {
+      "number": 2,
+      "starter": false,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 24,
+        "color": "yellow"
+       }
+      ],
+      "in": 33
+     },
+     {
+      "number": 8,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 40
+     },
+     {
+      "number": 9,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 65
+     },
+     {
+      "number": 10,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 40
+     },
+     {
+      "number": 12,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 52
+     },
+     {
+      "number": 13,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 15,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     }
+    ],
+    "subs": [
+     {
+      "minute": 33,
+      "inNumber": 2,
+      "outNumber": 19
+     },
+     {
+      "minute": 40,
+      "inNumber": 10,
+      "outNumber": 23
+     },
+     {
+      "minute": 40,
+      "inNumber": 8,
+      "outNumber": 20
+     },
+     {
+      "minute": 52,
+      "inNumber": 12,
+      "outNumber": 17
+     },
+     {
+      "minute": 65,
+      "inNumber": 9,
+      "outNumber": 16
+     }
+    ],
+    "ownGoals": []
+   }
+  },
+  {
+   "matchId": "10061547",
+   "teamId": "cadete-b",
+   "players": [
+    {
+     "playerId": "294906",
+     "name": "Alex Parada Villalvilla",
+     "short": "Alex Parada",
+     "number": 13,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "24040393",
+     "name": "Eder Rodríguez Urzelai",
+     "short": "Eder Rodríguez",
+     "number": 4,
+     "starter": true,
+     "goals": [],
+     "cards": [
+      {
+       "minute": 4,
+       "color": "yellow"
+      }
+     ],
+     "out": 50
+    },
+    {
+     "playerId": "294453",
+     "name": "Iker Marquiz Rincon",
+     "short": "Iker Marquiz",
+     "number": 6,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 50
+    },
+    {
+     "playerId": "289349",
+     "name": "Iker Bideguren Ibarra",
+     "short": "Iker Bideguren",
+     "number": 7,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 26,
+       "type": "penalty"
+      }
+     ],
+     "cards": [],
+     "out": 61
+    },
+    {
+     "playerId": "289350",
+     "name": "Jon Bideguren Ibarra",
+     "short": "Jon Bideguren",
+     "number": 8,
+     "starter": true,
+     "goals": [],
+     "cards": [
+      {
+       "minute": 23,
+       "color": "yellow"
+      }
+     ],
+     "out": 70
+    },
+    {
+     "playerId": "289351",
+     "name": "Xabier Lage Epalza",
+     "short": "Xabier Lage",
+     "number": 9,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "293246",
+     "name": "Alain Alvarez Santillan",
+     "short": "Alain Alvarez",
+     "number": 10,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 7,
+       "type": "normal"
+      },
+      {
+       "minute": 35,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "294585",
+     "name": "Leo Cortes Barreiro",
+     "short": "Leo Cortes",
+     "number": 14,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "314444",
+     "name": "Iker Fernandez Martin",
+     "short": "Iker Fernandez",
+     "number": 15,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 57,
+       "type": "normal"
+      },
+      {
+       "minute": 59,
+       "type": "normal"
+      },
+      {
+       "minute": 79,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "372126",
+     "name": "Xabier Ferreiro Rodriguez",
+     "short": "Xabier Ferreiro",
+     "number": 17,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "22013705",
+     "name": "Andoni Vivanco Blazquez",
+     "short": "Andoni Vivanco",
+     "number": 20,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 40
+    },
+    {
+     "playerId": "316678",
+     "name": "Aitor Carril Rodriguez",
+     "short": "Aitor Carril",
+     "number": 1,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "293307",
+     "name": "Asier Yesa Iglesias",
+     "short": "Asier Yesa",
+     "number": 2,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 50
+    },
+    {
+     "playerId": "294611",
+     "name": "Alex Alvarez Romero",
+     "short": "Alex Alvarez",
+     "number": 3,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 40
+    },
+    {
+     "playerId": "314325",
+     "name": "Liher Insa Lopez",
+     "short": "Liher Insa",
+     "number": 5,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 70
+    },
+    {
+     "playerId": "370977",
+     "name": "Ander Zarraga Fernandez",
+     "short": "Ander Zarraga",
+     "number": 16,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 50
+    },
+    {
+     "playerId": "373637",
+     "name": "Julen Lombilla Puente",
+     "short": "Julen Lombilla",
+     "number": 18,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "316013",
+     "name": "Xabier García Gali",
+     "short": "Xabier García",
+     "number": 19,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 61
+    }
+   ],
+   "subs": [
+    {
+     "minute": 40,
+     "inId": "294611",
+     "outId": "22013705"
+    },
+    {
+     "minute": 50,
+     "inId": "293307",
+     "outId": "294453"
+    },
+    {
+     "minute": 50,
+     "inId": "370977",
+     "outId": "24040393"
+    },
+    {
+     "minute": 61,
+     "inId": "316013",
+     "outId": "289349"
+    },
+    {
+     "minute": 70,
+     "inId": "314325",
+     "outId": "289350"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 2,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 24,
+        "color": "yellow"
+       }
+      ]
+     },
+     {
+      "number": 4,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 5,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 40
+     },
+     {
+      "number": 6,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 40
+     },
+     {
+      "number": 7,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 60
+     },
+     {
+      "number": 8,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 10,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 39,
+        "type": "normal"
+       }
+      ],
+      "cards": []
+     },
+     {
+      "number": 11,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 14,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 63
+     },
+     {
+      "number": 19,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 47,
+        "type": "normal"
+       }
+      ],
+      "cards": [],
+      "out": 69
+     },
+     {
+      "number": 13,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 9,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 40
+     },
+     {
+      "number": 3,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 16,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 69
+     },
+     {
+      "number": 17,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 63
+     },
+     {
+      "number": 18,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 40
+     },
+     {
+      "number": 21,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 60
+     }
+    ],
+    "subs": [
+     {
+      "minute": 40,
+      "inNumber": 18,
+      "outNumber": 6
+     },
+     {
+      "minute": 40,
+      "inNumber": 9,
+      "outNumber": 5
+     },
+     {
+      "minute": 60,
+      "inNumber": 21,
+      "outNumber": 7
+     },
+     {
+      "minute": 63,
+      "inNumber": 17,
+      "outNumber": 14
+     },
+     {
+      "minute": 69,
+      "inNumber": 16,
+      "outNumber": 19
+     }
+    ],
+    "ownGoals": []
+   }
+  },
+  {
+   "matchId": "10061555",
+   "teamId": "cadete-b",
+   "players": [
+    {
+     "playerId": "316678",
+     "name": "Aitor Carril Rodriguez",
+     "short": "Aitor Carril",
+     "number": 1,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294611",
+     "name": "Alex Alvarez Romero",
+     "short": "Alex Alvarez",
+     "number": 3,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 54
+    },
+    {
+     "playerId": "24040393",
+     "name": "Eder Rodríguez Urzelai",
+     "short": "Eder Rodríguez",
+     "number": 4,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 72
+    },
+    {
+     "playerId": "289349",
+     "name": "Iker Bideguren Ibarra",
+     "short": "Iker Bideguren",
+     "number": 7,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289350",
+     "name": "Jon Bideguren Ibarra",
+     "short": "Jon Bideguren",
+     "number": 8,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289351",
+     "name": "Xabier Lage Epalza",
+     "short": "Xabier Lage",
+     "number": 9,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 30,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "293246",
+     "name": "Alain Alvarez Santillan",
+     "short": "Alain Alvarez",
+     "number": 10,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "305870",
+     "name": "Neco Casares Mons",
+     "short": "Neco Casares",
+     "number": 11,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 62
+    },
+    {
+     "playerId": "314444",
+     "name": "Iker Fernandez Martin",
+     "short": "Iker Fernandez",
+     "number": 15,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "370977",
+     "name": "Ander Zarraga Fernandez",
+     "short": "Ander Zarraga",
+     "number": 16,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 54
+    },
+    {
+     "playerId": "372126",
+     "name": "Xabier Ferreiro Rodriguez",
+     "short": "Xabier Ferreiro",
+     "number": 17,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294906",
+     "name": "Alex Parada Villalvilla",
+     "short": "Alex Parada",
+     "number": 13,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "293307",
+     "name": "Asier Yesa Iglesias",
+     "short": "Asier Yesa",
+     "number": 2,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 54
+    },
+    {
+     "playerId": "314325",
+     "name": "Liher Insa Lopez",
+     "short": "Liher Insa",
+     "number": 5,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294453",
+     "name": "Iker Marquiz Rincon",
+     "short": "Iker Marquiz",
+     "number": 6,
+     "starter": false,
+     "goals": [],
+     "cards": [
+      {
+       "minute": 74,
+       "color": "yellow"
+      }
+     ],
+     "in": 54
+    },
+    {
+     "playerId": "373637",
+     "name": "Julen Lombilla Puente",
+     "short": "Julen Lombilla",
+     "number": 18,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 72
+    },
+    {
+     "playerId": "316013",
+     "name": "Xabier García Gali",
+     "short": "Xabier García",
+     "number": 19,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 62
+    },
+    {
+     "playerId": "22013705",
+     "name": "Andoni Vivanco Blazquez",
+     "short": "Andoni Vivanco",
+     "number": 20,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    }
+   ],
+   "subs": [
+    {
+     "minute": 54,
+     "inId": "293307",
+     "outId": "370977"
+    },
+    {
+     "minute": 54,
+     "inId": "294453",
+     "outId": "294611"
+    },
+    {
+     "minute": 62,
+     "inId": "316013",
+     "outId": "305870"
+    },
+    {
+     "minute": 72,
+     "inId": "373637",
+     "outId": "24040393"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 2,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 56,
+        "color": "yellow"
+       }
+      ],
+      "out": 64
+     },
+     {
+      "number": 3,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 4,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 5,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 6,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 21,
+        "color": "yellow"
+       }
+      ],
+      "out": 49
+     },
+     {
+      "number": 7,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 64
+     },
+     {
+      "number": 8,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 53
+     },
+     {
+      "number": 9,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 10,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 22,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 49
+     },
+     {
+      "number": 13,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 14,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 49
+     },
+     {
+      "number": 15,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 64
+     },
+     {
+      "number": 16,
+      "starter": false,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 66,
+        "color": "yellow"
+       }
+      ],
+      "in": 49
+     },
+     {
+      "number": 17,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 64
+     },
+     {
+      "number": 20,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 23,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 53
+     }
+    ],
+    "subs": [
+     {
+      "minute": 49,
+      "inNumber": 14,
+      "outNumber": 22
+     },
+     {
+      "minute": 49,
+      "inNumber": 16,
+      "outNumber": 6
+     },
+     {
+      "minute": 53,
+      "inNumber": 23,
+      "outNumber": 8
+     },
+     {
+      "minute": 64,
+      "inNumber": 15,
+      "outNumber": 7
+     },
+     {
+      "minute": 64,
+      "inNumber": 17,
+      "outNumber": 2
+     }
+    ],
+    "ownGoals": []
+   }
+  },
+  {
+   "matchId": "10061564",
+   "teamId": "cadete-b",
+   "players": [
+    {
+     "playerId": "316678",
+     "name": "Aitor Carril Rodriguez",
+     "short": "Aitor Carril",
+     "number": 1,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "293307",
+     "name": "Asier Yesa Iglesias",
+     "short": "Asier Yesa",
+     "number": 2,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294453",
+     "name": "Iker Marquiz Rincon",
+     "short": "Iker Marquiz",
+     "number": 6,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289349",
+     "name": "Iker Bideguren Ibarra",
+     "short": "Iker Bideguren",
+     "number": 7,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289350",
+     "name": "Jon Bideguren Ibarra",
+     "short": "Jon Bideguren",
+     "number": 8,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 61
+    },
+    {
+     "playerId": "289351",
+     "name": "Xabier Lage Epalza",
+     "short": "Xabier Lage",
+     "number": 9,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 51,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "305870",
+     "name": "Neco Casares Mons",
+     "short": "Neco Casares",
+     "number": 11,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 67
+    },
+    {
+     "playerId": "314444",
+     "name": "Iker Fernandez Martin",
+     "short": "Iker Fernandez",
+     "number": 15,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "373637",
+     "name": "Julen Lombilla Puente",
+     "short": "Julen Lombilla",
+     "number": 18,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 45
+    },
+    {
+     "playerId": "316013",
+     "name": "Xabier García Gali",
+     "short": "Xabier García",
+     "number": 19,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 45
+    },
+    {
+     "playerId": "22013705",
+     "name": "Andoni Vivanco Blazquez",
+     "short": "Andoni Vivanco",
+     "number": 20,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 45
+    },
+    {
+     "playerId": "294906",
+     "name": "Alex Parada Villalvilla",
+     "short": "Alex Parada",
+     "number": 13,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294611",
+     "name": "Alex Alvarez Romero",
+     "short": "Alex Alvarez",
+     "number": 3,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "24040393",
+     "name": "Eder Rodríguez Urzelai",
+     "short": "Eder Rodríguez",
+     "number": 4,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 45
+    },
+    {
+     "playerId": "293246",
+     "name": "Alain Alvarez Santillan",
+     "short": "Alain Alvarez",
+     "number": 10,
+     "starter": false,
+     "goals": [],
+     "cards": [
+      {
+       "minute": 79,
+       "color": "yellow"
+      }
+     ],
+     "in": 45
+    },
+    {
+     "playerId": "315719",
+     "name": "Danel Olmos Gonzalo",
+     "short": "Danel Olmos",
+     "number": 12,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 67
+    },
+    {
+     "playerId": "370977",
+     "name": "Ander Zarraga Fernandez",
+     "short": "Ander Zarraga",
+     "number": 16,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 61
+    },
+    {
+     "playerId": "372126",
+     "name": "Xabier Ferreiro Rodriguez",
+     "short": "Xabier Ferreiro",
+     "number": 17,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 45
+    }
+   ],
+   "subs": [
+    {
+     "minute": 45,
+     "inId": "293246",
+     "outId": "373637"
+    },
+    {
+     "minute": 45,
+     "inId": "372126",
+     "outId": "22013705"
+    },
+    {
+     "minute": 45,
+     "inId": "24040393",
+     "outId": "316013"
+    },
+    {
+     "minute": 61,
+     "inId": "370977",
+     "outId": "289350"
+    },
+    {
+     "minute": 67,
+     "inId": "315719",
+     "outId": "305870"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 2,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 63
+     },
+     {
+      "number": 4,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 5,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 6,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 52
+     },
+     {
+      "number": 7,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 9,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 8,
+        "type": "normal"
+       }
+      ],
+      "cards": [],
+      "out": 52
+     },
+     {
+      "number": 11,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 70
+     },
+     {
+      "number": 18,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 70
+     },
+     {
+      "number": 20,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 76,
+        "color": "yellow"
+       }
+      ]
+     },
+     {
+      "number": 23,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 3,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 70
+     },
+     {
+      "number": 8,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 70
+     },
+     {
+      "number": 17,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 52
+     },
+     {
+      "number": 21,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 63
+     },
+     {
+      "number": 22,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 52
+     },
+     {
+      "number": 25,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     }
+    ],
+    "subs": [
+     {
+      "minute": 52,
+      "inNumber": 17,
+      "outNumber": 9
+     },
+     {
+      "minute": 52,
+      "inNumber": 22,
+      "outNumber": 6
+     },
+     {
+      "minute": 63,
+      "inNumber": 21,
+      "outNumber": 2
+     },
+     {
+      "minute": 70,
+      "inNumber": 8,
+      "outNumber": 11
+     },
+     {
+      "minute": 70,
+      "inNumber": 3,
+      "outNumber": 18
+     }
+    ],
+    "ownGoals": []
+   }
+  },
+  {
+   "matchId": "10061573",
+   "teamId": "cadete-b",
+   "players": [
+    {
+     "playerId": "294906",
+     "name": "Alex Parada Villalvilla",
+     "short": "Alex Parada",
+     "number": 13,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "293307",
+     "name": "Asier Yesa Iglesias",
+     "short": "Asier Yesa",
+     "number": 2,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 68
+    },
+    {
+     "playerId": "294611",
+     "name": "Alex Alvarez Romero",
+     "short": "Alex Alvarez",
+     "number": 3,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 50
+    },
+    {
+     "playerId": "24040393",
+     "name": "Eder Rodríguez Urzelai",
+     "short": "Eder Rodríguez",
+     "number": 4,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289350",
+     "name": "Jon Bideguren Ibarra",
+     "short": "Jon Bideguren",
+     "number": 8,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "289351",
+     "name": "Xabier Lage Epalza",
+     "short": "Xabier Lage",
+     "number": 9,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "293246",
+     "name": "Alain Alvarez Santillan",
+     "short": "Alain Alvarez",
+     "number": 10,
+     "starter": true,
+     "goals": [
+      {
+       "minute": 33,
+       "type": "normal"
+      }
+     ],
+     "cards": []
+    },
+    {
+     "playerId": "370970",
+     "name": "Izei Zarzuelo Herrero",
+     "short": "Izei Zarzuelo",
+     "number": 11,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 50
+    },
+    {
+     "playerId": "315719",
+     "name": "Danel Olmos Gonzalo",
+     "short": "Danel Olmos",
+     "number": 12,
+     "starter": true,
+     "goals": [],
+     "cards": [],
+     "out": 57
+    },
+    {
+     "playerId": "294585",
+     "name": "Leo Cortes Barreiro",
+     "short": "Leo Cortes",
+     "number": 14,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "372126",
+     "name": "Xabier Ferreiro Rodriguez",
+     "short": "Xabier Ferreiro",
+     "number": 17,
+     "starter": true,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "316678",
+     "name": "Aitor Carril Rodriguez",
+     "short": "Aitor Carril",
+     "number": 1,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "314325",
+     "name": "Liher Insa Lopez",
+     "short": "Liher Insa",
+     "number": 5,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "294453",
+     "name": "Iker Marquiz Rincon",
+     "short": "Iker Marquiz",
+     "number": 6,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 50
+    },
+    {
+     "playerId": "22471295",
+     "name": "Youssef Bijou",
+     "short": "Youssef Bijou",
+     "number": 7,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 57
+    },
+    {
+     "playerId": "370977",
+     "name": "Ander Zarraga Fernandez",
+     "short": "Ander Zarraga",
+     "number": 16,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 50
+    },
+    {
+     "playerId": "373637",
+     "name": "Julen Lombilla Puente",
+     "short": "Julen Lombilla",
+     "number": 18,
+     "starter": false,
+     "goals": [],
+     "cards": []
+    },
+    {
+     "playerId": "22013705",
+     "name": "Andoni Vivanco Blazquez",
+     "short": "Andoni Vivanco",
+     "number": 20,
+     "starter": false,
+     "goals": [],
+     "cards": [],
+     "in": 68
+    }
+   ],
+   "subs": [
+    {
+     "minute": 50,
+     "inId": "294453",
+     "outId": "370970"
+    },
+    {
+     "minute": 50,
+     "inId": "370977",
+     "outId": "294611"
+    },
+    {
+     "minute": 57,
+     "inId": "22471295",
+     "outId": "315719"
+    },
+    {
+     "minute": 68,
+     "inId": "22013705",
+     "outId": "293307"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 2,
+      "starter": true,
+      "goals": [],
+      "cards": [
+       {
+        "minute": 53,
+        "color": "yellow"
+       }
+      ],
+      "out": 79
+     },
+     {
+      "number": 3,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 4,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 6,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 8,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 9,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 65
+     },
+     {
+      "number": 10,
+      "starter": true,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 14,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 56
+     },
+     {
+      "number": 15,
+      "starter": true,
+      "goals": [],
+      "cards": [],
+      "out": 65
+     },
+     {
+      "number": 23,
+      "starter": true,
+      "goals": [
+       {
+        "minute": 8,
+        "type": "normal"
+       }
+      ],
+      "cards": [],
+      "out": 56
+     },
+     {
+      "number": 1,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 5,
+      "starter": false,
+      "goals": [],
+      "cards": []
+     },
+     {
+      "number": 11,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 56
+     },
+     {
+      "number": 16,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 56
+     },
+     {
+      "number": 17,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 65
+     },
+     {
+      "number": 19,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 65
+     },
+     {
+      "number": 21,
+      "starter": false,
+      "goals": [],
+      "cards": [],
+      "in": 79
+     }
+    ],
+    "subs": [
+     {
+      "minute": 56,
+      "inNumber": 16,
+      "outNumber": 23
+     },
+     {
+      "minute": 56,
+      "inNumber": 11,
+      "outNumber": 14
+     },
+     {
+      "minute": 65,
+      "inNumber": 17,
+      "outNumber": 9
+     },
+     {
+      "minute": 65,
+      "inNumber": 19,
+      "outNumber": 15
+     },
+     {
+      "minute": 79,
+      "inNumber": 21,
+      "outNumber": 2
+     }
+    ],
+    "ownGoals": []
+   }
+  },
   {
    "matchId": "10061583",
    "teamId": "cadete-b",
