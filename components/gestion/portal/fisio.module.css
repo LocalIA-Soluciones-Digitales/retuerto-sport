@@ -4,7 +4,6 @@
 .iconoCabecera { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 15px; background: var(--tint); color: var(--red); }
 .encabezado h1 { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(30px, 5vw, 43px); font-weight: 800; line-height: 1; text-transform: uppercase; }
 .encabezado p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
-.columnas { display: grid; gap: 16px; align-items: start; grid-template-columns: minmax(0, 1fr); }
 .reserva, .misCitas { display: grid; align-content: start; min-width: 0; gap: 16px; }
 .reserva { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
 .reservaHeader, .citasHeader { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
@@ -118,13 +117,10 @@
 .agenda button:focus-visible { outline: 2px solid var(--brand-action); outline-offset: 3px; }
 .citaDestacada button:focus-visible { outline-color: white; }
 @media (min-width: 980px) {
-  .columnas { grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr); gap: 22px; }
-  .reserva { grid-column: 1; grid-row: 1; padding: 23px; }
-  .misCitas { grid-column: 2; grid-row: 1; }
+  .reserva { padding: 23px; }
 }
 @media (max-width: 540px) {
   .agenda { gap: 14px; }
-  .columnas { gap: 16px; }
   .reserva { padding: 12px; gap: 13px; }
   .calendario { padding: 8px; gap: 9px; }
   .semana { gap: 3px; }
@@ -142,3 +138,41 @@
   .citaDestacada { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .agenda * { scroll-behavior: auto; } }
+
+/* Reserva guiada: una decisión por pantalla, con las citas en su propia vista. */
+.agenda { max-width: 760px; width: 100%; margin-inline: auto; }
+.pestanas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; background: var(--surface); padding: 5px; border: 1px solid var(--line); border-radius: 12px; }
+.pestanas button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 47px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 750; cursor: pointer; }
+.pestanas button[aria-pressed='true'] { background: var(--brand-action); color: #fff; }
+.pestanas svg { flex: none; }
+.contador { display: grid; place-items: center; min-width: 22px; height: 22px; padding-inline: 5px; border-radius: 50%; background: var(--tint); color: var(--red); font-size: 12px; }
+.pestanas button[aria-pressed='true'] .contador { background: #fff; }
+.pestaPanel { min-width: 0; }
+.pestaPanel[hidden] { display: none; }
+.pasoContenido { display: grid; gap: 16px; animation: paso-entrada .18s ease-out both; }
+@keyframes paso-entrada { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.pasoContenido .grupo { padding-bottom: 0; border: 0; }
+.pasoContenido h3 { font-size: 20px; }
+.selecciones { display: flex; flex-wrap: wrap; gap: 7px 13px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.selecciones span { display: flex; gap: 6px; align-items: center; color: var(--text); font-weight: 650; font-size: 13px; }
+.selecciones svg { color: var(--red); flex: none; }
+.accionesPaso { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.accionesPaso:empty { display: none; }
+.volver, .continuar { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.volver { background: var(--surface); color: var(--text); }
+.continuar { background: var(--brand-action); border-color: var(--brand-action); color: white; flex: 1; }
+.accionesPaso button:disabled { opacity: .45; cursor: not-allowed; }
+.exito { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 22px 12px; }
+.exito > svg { color: #17653a; }
+.exito h3, .exito p { margin: 0; }
+.exito p { color: var(--muted); line-height: 1.5; }
+.exito button { margin-top: 8px; width: 100%; max-width: 320px; }
+@media (max-width: 540px) {
+  .pasoContenido .opciones { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pasoContenido :is(.jugador,.tratamiento) { grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 11px; padding: 12px; min-height: 72px; }
+  .pasoContenido :is(.avatar,.tipoIcono) { grid-column: 1; width: 42px; height: 42px; }
+  .pasoContenido .opcionTexto { grid-column: 2; grid-row: 1; }
+  .pasoContenido .radio { grid-column: 3; grid-row: 1; margin: 0; }
+  .pestanas button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .pasoContenido { animation: none; } }

@@ -25,15 +25,22 @@ interface ReservaProps {
 
 /** Una misma agenda para el portal privado y su demostración. */
 export function FisioPanel({ citas, horasCancelacion, ...reserva }: ReservaProps & { citas: Cita[]; horasCancelacion: number }) {
+  const [tab, setTab] = useState<'reservar' | 'citas'>('reservar');
+  const [canceladasDemo, setCanceladasDemo] = useState<string[]>([]);
+  // eslint-disable-next-line react-hooks/purity -- las próximas citas se cuentan según la hora actual
+  const ahora = Date.now();
+  const pendientes = citas.filter(c => Date.parse(c.inicio) >= ahora && c.estado !== 'cancelada' && !canceladasDemo.includes(c.id)).length;
   return <div className={styles.agenda}>
     <div className={styles.encabezado}>
       <div className={styles.iconoCabecera}><HeartPulse size={29} aria-hidden /></div>
       <div><h1>Fisioterapia</h1><p>Reserva, consulta y gestiona las citas de tus jugadores.</p></div>
     </div>
-    <div className={styles.columnas}>
-      <MisCitas citas={citas} horasCancelacion={horasCancelacion} demo={reserva.demo} />
-      <ReservaFisio {...reserva} />
+    <div className={styles.pestanas} role="group" aria-label="Agenda de fisioterapia">
+      <button type="button" aria-pressed={tab === 'reservar'} aria-controls="fisio-reservar" onClick={() => setTab('reservar')}><CalendarCheck size={19} aria-hidden />Reservar cita</button>
+      <button type="button" aria-pressed={tab === 'citas'} aria-controls="fisio-citas" onClick={() => setTab('citas')}><CalendarDays size={19} aria-hidden />Mis citas{pendientes > 0 && <span className={styles.contador}>{pendientes}</span>}</button>
     </div>
+    <div id="fisio-reservar" className={styles.pestaPanel} hidden={tab !== 'reservar'}><ReservaFisio {...reserva} /></div>
+    <div id="fisio-citas" className={styles.pestaPanel} hidden={tab !== 'citas'}><MisCitas citas={citas} horasCancelacion={horasCancelacion} demo={reserva.demo} onDemoCancel={id => setCanceladasDemo(prev => [...prev, id])} /></div>
   </div>;
 }
 
@@ -49,6 +56,8 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
   const router = useRouter();
   const hoy = diaMadrid();
   const dias = useMemo(() => Array.from({ length: diasMax + 1 }, (_, i) => sumarDias(hoy, i)), [hoy, diasMax]);
+  const inicioPaso = jugadores.length === 1 && !bloqueoFisio(estados.find(e => e.id === jugadores[0]?.id), maxActivas, faltasMax) ? 1 : 0;
+  const [paso, setPaso] = useState(inicioPaso);
   const [jugador, setJugador] = useState(jugadores.length === 1 ? jugadores[0]!.id : '');
   const [tipo, setTipo] = useState(tipos.length === 1 ? tipos[0]!.id : '');
   const [dia, setDia] = useState('');
@@ -110,35 +119,49 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
   if (!tipos.length) return <p className={ui.empty}>Ahora mismo no se pueden pedir citas online. Llama al club.</p>;
   if (!jugadores.length) return <p className={ui.empty}>No hay jugadores en tu ficha.</p>;
 
-  const pasos = [
-    { label: 'Jugador', completo: !!jugador && !bloqueo },
-    { label: 'Tratamiento', completo: !!tipo },
-    { label: 'Día y hora', completo: !!elegido && !bloqueo },
-  ];
-  const activo = !jugador || bloqueo ? 0 : !tipo ? 1 : 2;
-  const cambiarDia = (d: string) => { setDia(d); setElegido(null); setHecho(''); setError(''); };
+  const pasos = ['Jugador', 'Tratamiento', 'Día y hora'];
+  const nombreJugador = jugadores.find(j => j.id === jugador)?.nombre;
+  const reiniciar = () => {
+    setHecho(''); setError(''); setDia(''); setElegido(null); setSemana(0);
+    setJugador(jugadores.length === 1 ? jugadores[0]!.id : '');
+    setTipo(tipos.length === 1 ? tipos[0]!.id : '');
+    setPaso(inicioPaso);
+  };
+  const avanzar = () => {
+    if (bloqueo || (paso === 0 && !jugador) || (paso === 1 && !tipo)) return;
+    setPaso(p => Math.min(2, p + 1));
+  };
+  const cambiarDia = (d: string) => { if (d === dia) return; setDia(d); setElegido(null); setHecho(''); setError(''); };
   const cambiarSemana = (n: number) => { setSemana(n); setDia(''); setElegido(null); setError(''); };
   const mesInicio = diasSemana[0] ? mes.format(diaCalendario(diasSemana[0])) : '';
   const mesFin = diasSemana.length ? mes.format(diaCalendario(diasSemana[diasSemana.length - 1])) : '';
   return <section className={styles.reserva} aria-labelledby="nueva-cita">
     <div className={styles.reservaHeader}>
-      <div><h2 id="nueva-cita">Pedir cita</h2><p>Selecciona los datos de la reserva.</p></div>
+      <div><h2 id="nueva-cita">Pedir cita</h2><p>{hecho ? 'Solicitud finalizada' : `Paso ${paso + 1} de 3`}</p></div>
       <CalendarCheck size={25} aria-hidden />
     </div>
     <ol className={styles.progreso} aria-label="Progreso de la reserva">
-      {pasos.map((p, i) => <li key={p.label} data-completo={p.completo || undefined} aria-current={i === activo && !elegido ? 'step' : undefined}>
-        <span>{p.completo ? <Check size={15} aria-hidden /> : i + 1}</span><strong>{p.label}</strong>
+      {pasos.map((p, i) => <li key={p} data-completo={i < paso || !!hecho || undefined} aria-current={i === paso && !hecho ? 'step' : undefined}>
+        <span>{i < paso || hecho ? <Check size={15} aria-hidden /> : i + 1}</span><strong>{p}</strong>
       </li>)}
     </ol>
-    {hecho && <p className={ui.success} role="status"><CircleCheck size={19} aria-hidden />{hecho}</p>}
-    <div className={styles.grupo}>
+    {hecho ? <div className={styles.exito}>
+      <CircleCheck size={42} aria-hidden />
+      <h3>{demo ? 'Reserva simulada' : 'Solicitud registrada'}</h3>
+      <p role="status">{hecho}</p>
+      <button type="button" className={styles.confirmar} onClick={reiniciar}>Reservar otra cita</button>
+    </div> : <>
+    {paso > 0 && <div className={styles.selecciones}><span><UserRound size={16} aria-hidden />{nombreJugador}</span>{paso > 1 && <span><Activity size={16} aria-hidden />{tipoElegido?.nombre} · {tipoElegido?.minutos} min</span>}</div>}
+    {paso > 0 && bloqueo && <p className={styles.bloqueo} role="status"><Info size={19} aria-hidden />{bloqueo}</p>}
+    <div key={paso} className={styles.pasoContenido}>
+    {paso === 0 && <div className={styles.grupo}>
       <h3>¿Para quién?</h3>
       <div className={styles.opciones} role="group" aria-label="Selecciona jugador">
         {jugadores.map(j => {
           const info = estados.find(e => e.id === j.id);
           const motivoBloqueo = bloqueoFisio(info, maxActivas, faltasMax);
           return <button key={j.id} type="button" className={styles.jugador} aria-pressed={jugador === j.id}
-            onClick={() => { setJugador(j.id); setHecho(''); setDia(''); setElegido(null); setError(''); setSemana(0); }}>
+            onClick={() => { if (jugador === j.id) return; setJugador(j.id); setHecho(''); setDia(''); setMotivo(''); setElegido(null); setError(''); setSemana(0); }}>
             <span className={styles.avatar}><UserRound size={23} aria-hidden /></span>
             <span className={styles.opcionTexto}><strong>{j.nombre}</strong><small>{motivoBloqueo ? (info?.activas ? 'Ya tiene cita' : 'Por su entrenador') : 'Puede pedir cita'}</small></span>
             <span className={styles.radio}>{jugador === j.id && <Check size={14} aria-hidden />}</span>
@@ -146,19 +169,19 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
         })}
       </div>
       {bloqueo && <p className={styles.bloqueo} role="status"><Info size={19} aria-hidden />{bloqueo}</p>}
-    </div>
-    <div className={styles.grupo}>
+    </div>}
+    {paso === 1 && <div className={styles.grupo}>
       <h3>¿Qué necesitas?</h3>
       <div className={styles.opciones} role="group" aria-label="Tipo de tratamiento">
         {tipos.map(t => <button key={t.id} type="button" className={styles.tratamiento} aria-pressed={tipo === t.id}
-          onClick={() => { setTipo(t.id); setHecho(''); setElegido(null); setError(''); }}>
+          onClick={() => { if (tipo === t.id) return; setTipo(t.id); setHecho(''); setElegido(null); setError(''); }}>
           <span className={styles.tipoIcono}><Activity size={21} aria-hidden /></span>
           <span className={styles.opcionTexto}><strong>{t.nombre}</strong><small><Clock size={13} aria-hidden />{t.minutos} min{t.precio_centimos != null ? ' · ' + (t.precio_centimos === 0 ? 'Gratis' : euros(t.precio_centimos)) : ''}</small></span>
           <span className={styles.radio}>{tipo === t.id && <Check size={14} aria-hidden />}</span>
         </button>)}
       </div>
-    </div>
-    <div className={styles.grupo}>
+    </div>}
+    {paso === 2 && <div className={styles.grupo}>
       <h3>Elige fecha y hora</h3>
       <div className={styles.calendario}>
         <div className={styles.mes}>
@@ -192,9 +215,9 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
             </>}
         </div>}
       </div>
-    </div>
-    {error && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{error}</p>}
-    {elegido && !bloqueo && <div className={styles.confirmacion}>
+    </div>}
+    {paso === 2 && error && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{error}</p>}
+    {paso === 2 && elegido && !bloqueo && <div className={styles.confirmacion}>
       <label className={ui.field}>
         <span className={ui.label}>Motivo de la consulta (opcional)</span>
         <textarea className={ui.textarea} maxLength={500} value={motivo} onChange={e => setMotivo(e.target.value)} placeholder={demo ? 'Escribe solo un ejemplo ficticio' : 'Por ejemplo: molestias en el tobillo desde el partido del sábado'} />
@@ -207,10 +230,16 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
         {tipoElegido?.precio_centimos ? <p className={styles.resumenNota}>Verás el importe en Pagos.</p> : null}
       </div>
     </div>}
+    </div>
+    <div className={styles.accionesPaso}>
+      {paso > inicioPaso && <button type="button" className={styles.volver} disabled={reservando} onClick={() => setPaso(p => Math.max(inicioPaso, p - 1))}><ChevronLeft size={19} aria-hidden />Atrás</button>}
+      {paso < 2 && <button type="button" className={styles.continuar} onClick={avanzar} disabled={!!bloqueo || (paso === 0 ? !jugador : !tipo)}>Continuar<ChevronRight size={19} aria-hidden /></button>}
+    </div>
+    </>}
   </section>;
 }
 
-export function MisCitas({ citas, horasCancelacion, demo = false }: { citas: Cita[]; horasCancelacion: number; demo?: boolean }) {
+export function MisCitas({ citas, horasCancelacion, demo = false, onDemoCancel }: { citas: Cita[]; horasCancelacion: number; demo?: boolean; onDemoCancel?: (id: string) => void }) {
   const router = useRouter();
   const [error, setError] = useState('');
   const [confirmar, setConfirmar] = useState<string | null>(null);
@@ -226,7 +255,7 @@ export function MisCitas({ citas, horasCancelacion, demo = false }: { citas: Cit
     cancelada: ['Cancelada', ui.neutro!], no_presentado: ['No se presentó', ui.error!],
   };
   const cancelar = (id: string) => empezar(async () => {
-    if (demo) { setCanceladasDemo(prev => [...prev, id]); setConfirmar(null); return; }
+    if (demo) { setCanceladasDemo(prev => [...prev, id]); onDemoCancel?.(id); setConfirmar(null); return; }
     const r = await accion('retuerto_portal_cancelar_cita', { p_cita_id: id });
     setConfirmar(null);
     if (!r.ok) return setError(r.error ?? 'No se ha podido cancelar.');
