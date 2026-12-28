@@ -2,11 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { Activity, CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, CircleCheck, Clock, HeartPulse, History, Info, ShieldCheck, Stethoscope, TriangleAlert, UserRound } from 'lucide-react';
+import { Activity, CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, HeartPulse, History, Info, ShieldCheck, Stethoscope, TriangleAlert, UserRound } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { diaMadrid, euros, fechaCorta, hora, sumarDias, madridAIso } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
 import styles from './fisio.module.css';
+import { Progreso, ResultadoGestion } from './flujo';
 
 interface Tipo { id: string; nombre: string; minutos: number; precio_centimos: number | null }
 interface Hueco { staff_id: string; fisio: string; inicio: string; fin: string }
@@ -140,24 +141,16 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
       <div><h2 id="nueva-cita">Pedir cita</h2><p>{hecho ? 'Solicitud finalizada' : `Paso ${paso + 1} de 3`}</p></div>
       <CalendarCheck size={25} aria-hidden />
     </div>
-    <ol className={styles.progreso} aria-label="Progreso de la reserva">
-      {pasos.map((p, i) => <li key={p} data-completo={i < paso || !!hecho || undefined} aria-current={i === paso && !hecho ? 'step' : undefined}>
-        <span>{i < paso || hecho ? <Check size={15} aria-hidden /> : i + 1}</span><strong>{p}</strong>
-      </li>)}
-    </ol>
-    {hecho ? <div className={styles.exito}>
-      <CircleCheck size={42} aria-hidden />
-      <h3 role="status">{hecho.titulo}</h3>
-      <p>{hecho.detalle}</p>
-      <dl className={styles.exitoDetalles}>
-        <div><UserRound size={20} aria-hidden /><dt>Jugador</dt><dd>{hecho.jugador}</dd></div>
-        <div><Activity size={20} aria-hidden /><dt>Tratamiento</dt><dd>{hecho.tipo}</dd></div>
-        <div><CalendarDays size={20} aria-hidden /><dt>Fecha</dt><dd>{fechaCorta(hecho.hueco.inicio)}</dd></div>
-        <div><Clock size={20} aria-hidden /><dt>Hora</dt><dd>{hora(hecho.hueco.inicio)} – {hora(hecho.hueco.fin)}</dd></div>
-        <div><Stethoscope size={20} aria-hidden /><dt>Profesional</dt><dd>{hecho.hueco.fisio}</dd></div>
-      </dl>
+    <Progreso pasos={pasos} actual={paso} terminado={!!hecho} />
+    {hecho ? <ResultadoGestion titulo={hecho.titulo} detalle={hecho.detalle} pendiente={hecho.titulo === 'Solicitud registrada'} datos={[
+      { etiqueta: 'Jugador', valor: hecho.jugador },
+      { etiqueta: 'Tratamiento', valor: hecho.tipo },
+      { etiqueta: 'Fecha', valor: fechaCorta(hecho.hueco.inicio) },
+      { etiqueta: 'Hora', valor: hora(hecho.hueco.inicio) + ' – ' + hora(hecho.hueco.fin) },
+      { etiqueta: 'Profesional', valor: hecho.hueco.fisio },
+    ]}>
       <button type="button" className={styles.confirmar} onClick={reiniciar}>Reservar otra cita</button>
-    </div> : <>
+    </ResultadoGestion> : <>
     {paso > 0 && <div className={styles.selecciones}><span><UserRound size={16} aria-hidden />{nombreJugador}</span>{paso > 1 && <span><Activity size={16} aria-hidden />{tipoElegido?.nombre} · {tipoElegido?.minutos} min</span>}</div>}
     {paso > 0 && bloqueo && <p className={styles.bloqueo} role="status"><Info size={19} aria-hidden />{bloqueo}</p>}
     <div key={paso} className={styles.pasoContenido}>

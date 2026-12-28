@@ -5,6 +5,7 @@ import { CreditCard, Info, TriangleAlert, Wallet, CircleCheck, History, Calendar
 import { diaMadrid, euros, fecha } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
 import styles from './portal.module.css';
+import { Progreso, ResumenGestion, ResultadoGestion } from './flujo';
 
 import type { CargoPortal } from './datos';
 
@@ -37,6 +38,7 @@ export function PagosPanel({ cargos, instrucciones, demo = false }: { cargos: Ca
   const [error, setError] = useState('');
   const [inactivo, setInactivo] = useState(false);
   const [simulado, setSimulado] = useState<number | null>(null);
+  const [revisar, setRevisar] = useState(false);
   const hoy = diaMadrid();
   const vencidos = pendientes.filter(c => c.vence && c.vence < hoy);
   const personas = [...new Set(cargos.map(c => c.jugador).filter((x): x is string => !!x))].sort();
@@ -45,7 +47,7 @@ export function PagosPanel({ cargos, instrucciones, demo = false }: { cargos: Ca
   const seleccionados = vista === 'pendientes' ? visibles.filter(c => elegidos.has(c.id)) : [];
   const todos = visibles.length > 0 && visibles.every(c => elegidos.has(c.id));
   const total = totalCargos(seleccionados);
-  const limpiarAviso = () => { setSimulado(null); setError(''); };
+  const limpiarAviso = () => { setSimulado(null); setError(''); setRevisar(false); };
   const alternar = (id: string) => {
     limpiarAviso();
     setElegidos(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
@@ -89,8 +91,14 @@ export function PagosPanel({ cargos, instrucciones, demo = false }: { cargos: Ca
       {(persona || tipo) && <button className={styles.enlaceBoton} disabled={enviando} onClick={() => { setPersona(''); setTipo(''); limpiarAviso(); }}>Quitar filtros</button>}
     </div>
     {vista === 'pendientes' ? <section className={styles.carteraLista} aria-labelledby="pendientes-lista">
-      <div className={styles.listaCabecera}><h2 id="pendientes-lista">Pagos pendientes</h2>{visibles.length > 0 && <button type="button" className={styles.enlaceBoton} disabled={enviando} onClick={alternarTodos}>{todos ? 'Quitar selección' : 'Seleccionar todos'}</button>}</div>
-      {visibles.length ? <>
+      <div className={styles.listaCabecera}><h2 id="pendientes-lista">Pagos pendientes</h2>{visibles.length > 0 && !revisar && simulado == null && <button type="button" className={styles.enlaceBoton} disabled={enviando} onClick={alternarTodos}>{todos ? 'Quitar selección' : 'Seleccionar todos'}</button>}</div>
+      {pendientes.length > 0 && <Progreso pasos={['Elegir pagos', 'Revisar', demo ? 'Simulación' : 'Pasarela de pago']} actual={revisar ? 1 : 0} terminado={simulado != null} />}
+      {simulado != null ? <ResultadoGestion titulo="¡Simulación finalizada!" detalle="No se ha realizado ningún cargo. Los pagos de ejemplo no cambian de estado." datos={[{ etiqueta: 'Importe', valor: euros(simulado) }]}>
+        <button className={ui.btn} onClick={limpiarAviso}>Volver a mis pagos</button>
+      </ResultadoGestion> : revisar && seleccionados.length ? <ResumenGestion titulo="Revisa los pagos seleccionados" datos={[...seleccionados.map((c,i) => ({ etiqueta: (i+1) + '. ' + c.concepto, valor: euros(c.importe_centimos) })), { etiqueta: 'Total a pagar', valor: euros(total) }]}>
+        <p className={ui.help}>{demo ? 'Solo es una simulación.' : 'Continuarás a la pasarela de pago segura. El pago todavía no se ha realizado.'}</p>
+        <div className={ui.actions}><button className={ui.btnSec} disabled={enviando} onClick={limpiarAviso}>Atrás</button><button className={ui.btn} onClick={pagar} disabled={enviando}><CreditCard size={19} aria-hidden />{enviando ? 'Abriendo el pago…' : demo ? 'Simular pago' : 'Ir al pago'}</button></div>
+      </ResumenGestion> : visibles.length ? <>
       <div className={styles.carteraCargos}>{[...visibles].sort((a,b) => (a.vence ?? '9999').localeCompare(b.vence ?? '9999')).map(c => <label key={c.id} className={styles.carteraCargo} data-seleccionado={elegidos.has(c.id) || undefined} data-vencido={Boolean(c.vence && c.vence < hoy) || undefined}>
         <input type="checkbox" checked={elegidos.has(c.id)} disabled={enviando} onChange={() => alternar(c.id)} />
         <span className={styles.carteraConcepto}><small>{origen(c)} · {c.jugador ?? 'Familia'}</small><strong>{c.concepto}</strong><span>{c.vence ? `${c.vence < hoy ? 'Venció' : 'Vence'} el ${fecha(c.vence)}` : 'Sin fecha límite'}</span></span>
@@ -98,10 +106,9 @@ export function PagosPanel({ cargos, instrucciones, demo = false }: { cargos: Ca
       </label>)}</div>
       <div className={styles.carteraCheckout}>
         <div><small>{seleccionados.length} {seleccionados.length === 1 ? 'pago seleccionado' : 'pagos seleccionados'}{(persona || tipo) && ' de esta vista'}</small><strong>{euros(total)}</strong></div>
-        <button className={ui.btn} onClick={pagar} disabled={!seleccionados.length || enviando}><CreditCard size={19} aria-hidden />{enviando ? 'Abriendo el pago…' : demo ? 'Simular pago' : 'Pagar online'}</button>
+        <button className={ui.btn} onClick={() => { setError(''); setRevisar(true); }} disabled={!seleccionados.length || enviando}><CreditCard size={19} aria-hidden />Revisar pago</button>
       </div>
       </> : <div className={styles.vacioNotificaciones}><CircleCheck size={30} aria-hidden /><strong>{pendientes.length ? 'No hay cargos que coincidan con los filtros' : '¡Estáis al día!'}</strong><p>{pendientes.length ? 'Prueba a quitar los filtros.' : 'No tienes pagos pendientes con el club.'}</p></div>}
-      {simulado != null && <div className={styles.carteraSimulado} role="status"><CircleCheck size={30} aria-hidden /><div><strong>Pago simulado · {euros(simulado)}</strong><p>No se ha realizado ningún cargo. Los pagos de ejemplo no cambian de estado.</p></div></div>}
       {error && <p className={inactivo ? ui.notice : ui.alert} role="alert">{inactivo ? <Info size={18} aria-hidden /> : <TriangleAlert size={18} aria-hidden />}{inactivo ? 'El pago online todavía no está activo. Consulta las otras formas de pago.' : error}</p>}
       {instrucciones && <p className={ui.notice}><Info size={18} aria-hidden /><span><strong>Otras formas de pago.</strong> {instrucciones}</span></p>}
     </section> : <section className={styles.carteraLista} aria-labelledby="historial">

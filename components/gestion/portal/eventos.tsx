@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
-import { Calendar, MapPin, TriangleAlert, Users, UserRound, ChevronRight, CircleCheck } from 'lucide-react';
+import { Calendar, MapPin, TriangleAlert, Users, UserRound, ChevronRight } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { euros, fechaHora, diaMadrid } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
 import styles from './portal.module.css';
+import { Progreso, ResumenGestion, ResultadoGestion } from './flujo';
 
 export interface Evento {
   id: string; titulo: string; descripcion: string | null; tipo: string; inicio: string; fin: string | null; lugar: string | null;
@@ -27,6 +28,7 @@ function FilaJugador({ evento, jugador, inscripcion: inicial, demo = false }: { 
   const [inscripcionDemo, setInscripcionDemo] = useState(inicial);
   const inscripcion = demo ? inscripcionDemo : inicial;
   const [abierto, setAbierto] = useState(false);
+  const [revisar, setRevisar] = useState(false);
   const [obs, setObs] = useState('');
   const [mensaje, setMensaje] = useState('');
   const [error, setError] = useState('');
@@ -61,20 +63,25 @@ function FilaJugador({ evento, jugador, inscripcion: inicial, demo = false }: { 
               <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setSeguro(false)}>No</button></>
           : <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setSeguro(true)}>Cancelar</button>}
       </span> : evento.abierta
-        ? !abierto && <button className={`${ui.btnSec} ${ui.small}`} onClick={() => { setAbierto(true); setMensaje(''); }}>Inscribir <ChevronRight size={16} aria-hidden /></button>
+        ? !abierto && <button className={`${ui.btnSec} ${ui.small}`} onClick={() => { setAbierto(true); setMensaje(''); setRevisar(false); setError(''); }}>Inscribir <ChevronRight size={16} aria-hidden /></button>
         : <span className={ui.muted} style={{ fontSize: 14 }}>Inscripción cerrada</span>}
     </div>
     {abierto && !inscripcion && <>
-      <div className={ui.field}>
-        <label className={ui.label} htmlFor={`obs-${id}`}>Observaciones (opcional)</label>
-        <textarea id={`obs-${id}`} className={ui.textarea} rows={2} maxLength={500} value={obs} onChange={e => setObs(e.target.value)} placeholder={demo ? "Solo datos ficticios" : "Alergias, talla de camiseta, quién le recoge…"} />
-      </div>
-      <div className={ui.actions}>
-        <button className={ui.btn} onClick={inscribir} disabled={pendiente}>{pendiente ? 'Inscribiendo…' : `Inscribir a ${jugador.nombre}`}</button>
-        <button className={ui.btnGhost} onClick={() => setAbierto(false)}>Cancelar</button>
-      </div>
+      <Progreso pasos={['Datos', 'Revisar', 'Inscripción']} actual={revisar ? 1 : 0} />
+      {revisar ? <ResumenGestion titulo="Revisa la inscripción" datos={[{ etiqueta: 'Jugador', valor: jugador.nombre }, { etiqueta: 'Actividad', valor: evento.titulo }, { etiqueta: 'Fecha', valor: fechaHora(evento.inicio) }, { etiqueta: 'Precio', valor: evento.precio_centimos ? euros(evento.precio_centimos) : 'Gratis' }, ...(obs.trim() ? [{ etiqueta: 'Observaciones', valor: obs }] : [])]}>
+        <div className={ui.actions}><button className={ui.btnSec} disabled={pendiente} onClick={() => setRevisar(false)}>Atrás</button><button className={ui.btn} onClick={inscribir} disabled={pendiente}>{pendiente ? 'Inscribiendo…' : demo ? 'Simular inscripción' : 'Confirmar inscripción'}</button></div>
+      </ResumenGestion> : <>
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor={`obs-${id}`}>Observaciones (opcional)</label>
+          <textarea id={`obs-${id}`} className={ui.textarea} rows={2} maxLength={500} value={obs} onChange={e => setObs(e.target.value)} placeholder={demo ? "Solo datos ficticios" : "Alergias, talla de camiseta, quién le recoge…"} />
+        </div>
+        <div className={ui.actions}>
+          <button className={ui.btn} onClick={() => setRevisar(true)}>Revisar inscripción</button>
+          <button className={ui.btnGhost} onClick={() => setAbierto(false)}>Cancelar</button>
+        </div>
+      </>}
     </>}
-    {mensaje && <p className={inscripcion ? ui.success : ui.help} role="status">{inscripcion && <CircleCheck size={18} aria-hidden />}{mensaje}</p>}
+    {mensaje && inscripcion ? <ResultadoGestion titulo={demo ? 'Inscripción de prueba' : ESTADO[inscripcion.estado][0]} detalle={mensaje} pendiente={inscripcion.estado !== 'confirmada'} datos={[{ etiqueta: 'Jugador', valor: jugador.nombre }, { etiqueta: 'Actividad', valor: evento.titulo }]} /> : mensaje && <p className={ui.help} role="status">{mensaje}</p>}
     {error && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{error}</p>}
   </div>;
 }
