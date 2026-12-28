@@ -36,17 +36,33 @@ export function InicioBand({ season, stories, crest, children }: { season: strin
       </div>
       {children}
     </div>
-    <ul className={styles.stories} aria-label="Destacados">
-      {stories.map(story => <li key={story.href} className={story.featured ? styles.featured : undefined}>
-        <Link href={story.href} className={styles.story}>
-          <span className={styles.storyImg} style={{ backgroundImage: `url(${story.photo})` }} aria-hidden />
-          <small>{story.tag}</small>
-          <b>{story.title}</b>
-          {story.excerpt && <span className={styles.excerpt}>{story.excerpt}</span>}
-          <span className={styles.more}>{story.featured ? 'Leer noticia' : 'Ver más'} <ArrowRight size={15} aria-hidden /></span>
-        </Link>
-      </li>)}
-    </ul>
+    <StoryList stories={stories} className={styles.storiesBand} />
+  </section>;
+}
+
+/** Tarjetas destacadas. En el ordenador van dentro del hero; en el móvil, más abajo (`MobileStories`). */
+function StoryList({ stories, className }: { stories: Story[]; className?: string }) {
+  return <ul className={`${styles.stories} ${className ?? ''}`} aria-label="Destacados">
+    {stories.map(story => <li key={story.href} className={story.featured ? styles.featured : undefined}>
+      <Link href={story.href} className={styles.story}>
+        <span className={styles.storyImg} style={{ backgroundImage: `url(${story.photo})` }} aria-hidden />
+        <small>{story.tag}</small>
+        <b>{story.title}</b>
+        {story.excerpt && <span className={styles.excerpt}>{story.excerpt}</span>}
+        <span className={styles.more}>{story.featured ? 'Leer noticia' : 'Ver más'} <ArrowRight size={15} aria-hidden /></span>
+      </Link>
+    </li>)}
+  </ul>;
+}
+
+/** En el móvil y la tableta, los destacados van después del resumen del equipo, no en el hero. */
+export function MobileStories({ stories }: { stories: Story[] }) {
+  // La noticia destacada ya sale justo debajo, en «Noticias».
+  const items = stories.filter(story => !story.featured);
+  if (!items.length) return null;
+  return <section className={styles.storiesMobile} aria-labelledby="destacados-movil">
+    <header className={styles.head}><h2 id="destacados-movil">Del club</h2></header>
+    <StoryList stories={items} />
   </section>;
 }
 

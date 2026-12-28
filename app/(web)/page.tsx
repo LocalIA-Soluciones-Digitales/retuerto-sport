@@ -1,7 +1,7 @@
 import { InstagramBand } from '../../components/club-bar';
 import { ClubStructuredData } from '../../components/structured-data';
 import { HomeNext, HomeSummary, type HomeTeam } from '../../components/home-team';
-import { InicioBand, InicioBody, InicioGrid, NewsList, QuickLinks, ResultsTicker, type Story } from '../../components/inicio';
+import { InicioBand, InicioBody, InicioGrid, MobileStories, NewsList, QuickLinks, ResultsTicker, type Story } from '../../components/inicio';
 import { isExpired } from '../../lib/announcements';
 import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
@@ -58,6 +58,7 @@ export default async function Home() {
         <HomeSummary teams={homeTeams} defaultId={defaultId} />
         <QuickLinks />
       </InicioGrid>
+      <MobileStories stories={stories} />
       <NewsList items={news} />
     </InicioBody>
     <InstagramBand />
