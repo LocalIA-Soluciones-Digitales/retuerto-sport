@@ -19,7 +19,7 @@ export async function irAPagar(ids: string[]): Promise<{ error?: string; inactiv
   return { error: cuerpo.error ?? 'No se ha podido iniciar el pago.', inactivo: res.status === 503 };
 }
 
-export function PagarPendientes({ cargos, instrucciones }: { cargos: Cargo[]; instrucciones: string }) {
+export function PagarPendientes({ cargos, instrucciones, demo = false }: { cargos: Cargo[]; instrucciones: string; demo?: boolean }) {
   const [elegidos, setElegidos] = useState(() => new Set(cargos.map(c => c.id)));
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
@@ -32,7 +32,9 @@ export function PagarPendientes({ cargos, instrucciones }: { cargos: Cargo[]; in
     if (n.has(id)) n.delete(id); else n.add(id);
     return n;
   });
+  const [simulado, setSimulado] = useState(false);
   const pagar = async () => {
+    if (demo) { setSimulado(true); return; }
     setEnviando(true); setError('');
     const r = await irAPagar([...elegidos]);
     if (r.error) { setError(r.error); setInactivo(Boolean(r.inactivo)); setEnviando(false); }
@@ -50,8 +52,9 @@ export function PagarPendientes({ cargos, instrucciones }: { cargos: Cargo[]; in
     </label>)}</div>
     <div className={styles.resumen}>
       <span>Total elegido<br /><strong className={styles.precio}>{euros(total)}</strong></span>
-      <button className={ui.btn} onClick={pagar} disabled={!elegidos.size || enviando}><CreditCard size={17} aria-hidden />{enviando ? 'Abriendo el pago…' : 'Pagar online'}</button>
+      <button className={ui.btn} onClick={pagar} disabled={!elegidos.size || enviando}><CreditCard size={17} aria-hidden />{enviando ? 'Abriendo el pago…' : demo ? 'Simular pago' : 'Pagar online'}</button>
     </div>
+    {simulado && <p className={ui.success} role="status">Pago de demostración: no se ha realizado ningún cargo.</p>}
     {error && <p className={inactivo ? ui.notice : ui.alert} role="alert">{inactivo ? <Info size={18} aria-hidden /> : <TriangleAlert size={18} aria-hidden />}
       {inactivo ? 'El pago online todavía no está activo. Puedes pagar en el club, como se explica abajo.' : error}</p>}
     {instrucciones && <p className={ui.notice}><Info size={18} aria-hidden /><span><strong>Otras formas de pago.</strong> {instrucciones}</span></p>}

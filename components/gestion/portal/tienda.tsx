@@ -58,7 +58,7 @@ function TarjetaProducto({ p, alAnadir }: { p: Producto; alAnadir: (l: Omit<Line
   </article>;
 }
 
-export function Tienda({ productos, jugadores }: { productos: Producto[]; jugadores: { id: string; nombre: string }[] }) {
+export function Tienda({ productos, jugadores, demo = false }: { productos: Producto[]; jugadores: { id: string; nombre: string }[]; demo?: boolean }) {
   const router = useRouter();
   const [carrito, setCarrito] = useState<Linea[]>([]);
   const [jugador, setJugador] = useState(jugadores.length === 1 ? jugadores[0].id : '');
@@ -77,6 +77,7 @@ export function Tienda({ productos, jugadores }: { productos: Producto[]; jugado
     });
   };
   const pedir = () => empezar(async () => {
+    if (demo) { setHecho({ cargo_id: 'demo', total_centimos: total }); setCarrito([]); setError(''); return; }
     const r = await accion<{ cargo_id: string; total_centimos: number }>('retuerto_portal_pedir_tienda', {
       p_jugador_id: jugador || null,
       p_lineas: carrito.map(l => ({ producto_id: l.producto.id, talla: l.talla || null, cantidad: l.cantidad, personalizacion: l.personalizacion || null })),
@@ -92,10 +93,10 @@ export function Tienda({ productos, jugadores }: { productos: Producto[]; jugado
       : <p className={ui.empty}>La tienda no tiene productos ahora mismo.</p>}
 
     {hecho && <div className={ui.section}>
-      <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Pedido hecho por {euros(hecho.total_centimos)}. Te avisaremos cuando esté listo para recoger.</p>
+      <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Pedido hecho por {euros(hecho.total_centimos)}. {demo ? 'Pedido simulado, no se ha enviado al club.' : 'Te avisaremos cuando esté listo para recoger.'}</p>
       <div className={ui.actions}>
-        <PagarAhora cargoId={hecho.cargo_id} />
-        <Link className={ui.btnSec} href="/mi-club/pagos">Pagar en el club</Link>
+        {!demo && <PagarAhora cargoId={hecho.cargo_id} />}
+        <Link className={ui.btnSec} href={demo ? "/mi-club-demo/pagos" : "/mi-club/pagos"}>{demo ? 'Ver pagos de ejemplo' : 'Pagar en el club'}</Link>
       </div>
     </div>}
 

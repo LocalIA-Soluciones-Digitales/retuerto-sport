@@ -17,7 +17,7 @@ const ENLACES = [
   { href: '/mi-club/socio', label: 'Socio', Icon: IdCard },
 ];
 
-export function Subnav({ pendientes }: { pendientes: number }) {
+export function Subnav({ pendientes, demo = false }: { pendientes: number; demo?: boolean }) {
   const pathname = usePathname();
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -29,11 +29,12 @@ export function Subnav({ pendientes }: { pendientes: number }) {
     }
   }, [pathname]);
   return <nav ref={nav} className={styles.subnav} aria-label="Secciones de Mi club">
-    {ENLACES.map(({ href, label, Icon }) => {
-      const activo = href === '/mi-club' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+    {ENLACES.map(({ href: realHref, label, Icon }) => {
+      const href = demo ? realHref.replace('/mi-club', '/mi-club-demo') : realHref;
+      const activo = realHref === '/mi-club' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
       return <Link key={href} href={href} aria-current={activo ? 'page' : undefined}>
         <Icon size={17} aria-hidden />{label}
-        {href === '/mi-club/pagos' && pendientes > 0 && <span className={styles.contador} aria-label={`${pendientes} pendientes`}>{pendientes}</span>}
+        {realHref === '/mi-club/pagos' && pendientes > 0 && <span className={styles.contador} aria-label={`${pendientes} pendientes`}>{pendientes}</span>}
       </Link>;
     })}
   </nav>;

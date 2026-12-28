@@ -16,7 +16,7 @@ export interface Sorteo {
 
 const OTRA = '__otra__';
 
-export function CompraLoteria({ sorteo: s, personas }: { sorteo: Sorteo; personas: string[] }) {
+export function CompraLoteria({ sorteo: s, personas, demo = false }: { sorteo: Sorteo; personas: string[]; demo?: boolean }) {
   const router = useRouter();
   const maximo = Math.min(s.max_por_compra, s.disponibles);
   const [cantidad, setCantidad] = useState(Math.min(1, maximo));
@@ -30,6 +30,7 @@ export function CompraLoteria({ sorteo: s, personas }: { sorteo: Sorteo; persona
 
   const reservar = () => empezar(async () => {
     if (!para) return setError('Indica para quién es la reserva.');
+    if (demo) { setError(''); setCompra({ cargo_id: 'demo', importe_centimos: cantidad * s.precio_centimos, para }); return; }
     const r = await accion<{ cargo_id: string; importe_centimos: number; para: string }>('retuerto_portal_comprar_loteria', { p_sorteo_id: s.id, p_unidades: cantidad, p_para: para });
     if (!r.ok) return setError(r.error ?? 'No se ha podido hacer la reserva.');
     setError('');
@@ -49,10 +50,10 @@ export function CompraLoteria({ sorteo: s, personas }: { sorteo: Sorteo; persona
       <div><dt>Quedan</dt><dd>{s.disponibles}</dd></div>
     </dl>
     {compra ? <div className={ui.section}>
-      <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Reservadas {cantidad} {cantidad === 1 ? unidad[0] : unidad[1]} para {compra.para} ({euros(compra.importe_centimos)}). Recógelas y págalas en el club.</p>
+      <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Reservadas {cantidad} {cantidad === 1 ? unidad[0] : unidad[1]} para {compra.para} ({euros(compra.importe_centimos)}). {demo ? 'Reserva ficticia, no se ha enviado al club.' : 'Recógelas y págalas en el club.'}</p>
       <div className={ui.actions}>
         <button className={ui.btnSec} onClick={() => setCompra(null)}>Reservar para otra persona</button>
-        <Link className={ui.btnGhost} href="/mi-club/pagos">Ver lo pendiente</Link>
+        <Link className={ui.btnGhost} href={demo ? "/mi-club-demo/pagos" : "/mi-club/pagos"}>Ver lo pendiente</Link>
       </div>
     </div> : maximo < 1 ? <p className={ui.notice}>Agotado. Pregunta en el club por si quedan devoluciones.</p> : <>
       <div className={ui.field}>
@@ -64,7 +65,7 @@ export function CompraLoteria({ sorteo: s, personas }: { sorteo: Sorteo; persona
       </div>
       {elegida === OTRA && <div className={ui.field}>
         <label className={ui.label} htmlFor={`otra-${s.id}`}>Nombre de la persona</label>
-        <input id={`otra-${s.id}`} className={ui.input} value={otra} onChange={e => setOtra(e.target.value)} maxLength={80} autoComplete="off" placeholder="P. ej. la abuela, un vecino…" />
+        <input id={`otra-${s.id}`} className={ui.input} value={otra} onChange={e => setOtra(e.target.value)} maxLength={80} autoComplete="off" placeholder={demo ? "Usa un nombre ficticio" : "P. ej. la abuela, un vecino…"} />
       </div>}
       <div className={styles.filaEntre}>
         <div className={styles.stepper} role="group" aria-label={`Cantidad de ${unidad[1]}`}>

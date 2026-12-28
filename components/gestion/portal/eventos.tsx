@@ -22,8 +22,10 @@ const RESULTADO = {
   lista_espera: 'No quedan plazas: queda en lista de espera y os avisaremos si se libera una.',
 } as const;
 
-function FilaJugador({ evento, jugador, inscripcion }: { evento: Evento; jugador: { id: string; nombre: string }; inscripcion?: Inscripcion }) {
+function FilaJugador({ evento, jugador, inscripcion: inicial, demo = false }: { evento: Evento; jugador: { id: string; nombre: string }; inscripcion?: Inscripcion; demo?: boolean }) {
   const router = useRouter();
+  const [inscripcionDemo, setInscripcionDemo] = useState(inicial);
+  const inscripcion = demo ? inscripcionDemo : inicial;
   const [abierto, setAbierto] = useState(false);
   const [obs, setObs] = useState('');
   const [mensaje, setMensaje] = useState('');
@@ -33,6 +35,7 @@ function FilaJugador({ evento, jugador, inscripcion }: { evento: Evento; jugador
   const id = `${evento.id.slice(0, 8)}-${jugador.id.slice(0, 8)}`;
 
   const inscribir = () => empezar(async () => {
+    if (demo) { setInscripcionDemo({ id: 'demo', evento_id: evento.id, jugador_id: jugador.id, jugador: jugador.nombre, estado: evento.precio_centimos ? 'pendiente_pago' : 'confirmada' }); setAbierto(false); setObs(''); setMensaje('Inscripción simulada.'); return; }
     const r = await accion<{ estado: Inscripcion['estado'] }>('retuerto_portal_inscribir', { p_evento_id: evento.id, p_jugador_id: jugador.id, p_observaciones: obs || null });
     if (!r.ok) return setError(r.error ?? 'No se ha podido inscribir.');
     setError(''); setAbierto(false); setObs('');
@@ -40,6 +43,7 @@ function FilaJugador({ evento, jugador, inscripcion }: { evento: Evento; jugador
     router.refresh();
   });
   const cancelar = () => empezar(async () => {
+    if (demo) { setInscripcionDemo(undefined); setSeguro(false); setMensaje('Inscripción de prueba cancelada.'); return; }
     const r = await accion('retuerto_portal_cancelar_inscripcion', { p_inscripcion_id: inscripcion!.id });
     if (!r.ok) return setError(r.error ?? 'No se ha podido cancelar.');
     setError(''); setSeguro(false); setMensaje('Inscripción cancelada.');
@@ -51,7 +55,7 @@ function FilaJugador({ evento, jugador, inscripcion }: { evento: Evento; jugador
       <strong>{jugador.nombre}</strong>
       {inscripcion ? <span className={ui.actions}>
         <span className={`${ui.badge} ${ESTADO[inscripcion.estado][1]}`}>{ESTADO[inscripcion.estado][0]}</span>
-        {inscripcion.estado === 'pendiente_pago' && <Link className={`${ui.btn} ${ui.small}`} href="/mi-club/pagos">Pagar</Link>}
+        {inscripcion.estado === 'pendiente_pago' && <Link className={`${ui.btn} ${ui.small}`} href={demo ? "/mi-club-demo/pagos" : "/mi-club/pagos"}>Pagar</Link>}
         {seguro
           ? <><button className={`${ui.btnDanger} ${ui.small}`} onClick={cancelar} disabled={pendiente}>Sí, cancelar</button>
               <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => setSeguro(false)}>No</button></>
@@ -63,7 +67,7 @@ function FilaJugador({ evento, jugador, inscripcion }: { evento: Evento; jugador
     {abierto && !inscripcion && <>
       <div className={ui.field}>
         <label className={ui.label} htmlFor={`obs-${id}`}>Observaciones (opcional)</label>
-        <textarea id={`obs-${id}`} className={ui.textarea} rows={2} maxLength={500} value={obs} onChange={e => setObs(e.target.value)} placeholder="Alergias, talla de camiseta, quién le recoge…" />
+        <textarea id={`obs-${id}`} className={ui.textarea} rows={2} maxLength={500} value={obs} onChange={e => setObs(e.target.value)} placeholder={demo ? "Solo datos ficticios" : "Alergias, talla de camiseta, quién le recoge…"} />
       </div>
       <div className={ui.actions}>
         <button className={ui.btn} onClick={inscribir} disabled={pendiente}>{pendiente ? 'Inscribiendo…' : `Inscribir a ${jugador.nombre}`}</button>
@@ -75,7 +79,7 @@ function FilaJugador({ evento, jugador, inscripcion }: { evento: Evento; jugador
   </div>;
 }
 
-export function TarjetaEvento({ evento: e, jugadores, inscripciones }: { evento: Evento; jugadores: { id: string; nombre: string }[]; inscripciones: Inscripcion[] }) {
+export function TarjetaEvento({ evento: e, jugadores, inscripciones, demo = false }: { evento: Evento; jugadores: { id: string; nombre: string }[]; inscripciones: Inscripcion[]; demo?: boolean }) {
   const libres = e.plazas == null ? null : Math.max(0, e.plazas - e.ocupadas);
   return <article className={styles.tarjeta}>
     <div className={styles.filaEntre}>
@@ -89,6 +93,6 @@ export function TarjetaEvento({ evento: e, jugadores, inscripciones }: { evento:
     </p>
     {e.descripcion && <p style={{ fontSize: 15 }}>{e.descripcion}</p>}
     <p><strong className={styles.precio}>{e.precio_centimos ? euros(e.precio_centimos) : 'Gratis'}</strong>{e.precio_centimos > 0 && <span className={ui.muted}> por jugador</span>}</p>
-    {jugadores.map(j => <FilaJugador key={j.id} evento={e} jugador={j} inscripcion={inscripciones.find(i => i.evento_id === e.id && i.jugador_id === j.id)} />)}
+    {jugadores.map(j => <FilaJugador key={j.id} evento={e} jugador={j} demo={demo} inscripcion={inscripciones.find(i => i.evento_id === e.id && i.jugador_id === j.id)} />)}
   </article>;
 }
