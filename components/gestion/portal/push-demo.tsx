@@ -10,7 +10,8 @@ function keyBytes(key: string) {
   return Uint8Array.from(atob(b64.padEnd(Math.ceil(b64.length / 4) * 4, '=')), c => c.charCodeAt(0));
 }
 
-export function PushDemo() {
+export function PushDemo({publicMode = false, favorite = ""}: {publicMode?:boolean; favorite?:string} = {}) {
+  const [kind, setKind] = useState("news");
   const [capable, setCapable] = useState<boolean | null>(null);
   const [iosInstall, setIosInstall] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission>('default');
@@ -76,7 +77,7 @@ export function PushDemo() {
     if (!sub || !code.trim()) return;
     setPending(true); setError(''); setSent(false);
     try {
-      const response = await fetch('/api/push/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code.trim(), subscription: sub.toJSON() }) });
+      const response = await fetch('/api/push/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code.trim(), subscription: sub.toJSON(), kind: publicMode ? kind : undefined, teamId: favorite }) });
       const data = await response.json();
       if (!response.ok) { setError(data.error ?? 'No se ha podido enviar la prueba.'); return; }
       setSent(true); setCode('');
@@ -88,6 +89,7 @@ export function PushDemo() {
     <div className={styles.head}><span className={styles.icon}><Bell size={23} aria-hidden /></span><div><h2 id="push-demo-title">Notificaciones en tu móvil</h2><p>Recibe avisos del club incluso cuando no tengas la app abierta.</p></div></div>
     {capable === null ? <p className={ui.help}>Comprobando tu dispositivo…</p> : iosInstall ? <div className={styles.info}><Smartphone size={22} aria-hidden /><div><strong>Instala la app en tu iPhone o iPad</strong><p>En Safari, pulsa Compartir y después «Añadir a pantalla de inicio». Abre la app desde su icono y vuelve a este apartado.</p></div></div> : !capable ? <p className={ui.notice}>Este navegador no admite notificaciones push. Prueba con un dispositivo compatible.</p> : !publicKey ? <p className={ui.notice}>El envío de prueba todavía no está configurado.</p> : permission === 'denied' ? <p className={ui.notice}>Has bloqueado las notificaciones. Puedes permitirlas en los ajustes de tu dispositivo o navegador.</p> : sub && permission === 'granted' ? <>
       <div className={styles.active}><CheckCircle size={19} aria-hidden /><strong>Activadas en este dispositivo</strong></div>
+      {publicMode && <label className={ui.field}><span className={ui.label}>Tipo de aviso de prueba</span><select className={ui.input} value={kind} onChange={e => setKind(e.target.value)}><option value="news">Noticia general</option><option value="result">Resultado del favorito</option><option value="schedule">Horario del favorito</option></select></label>}
       <label className={ui.field}><span className={ui.label}>Código privado de prueba</span><input className={ui.input} type="password" autoComplete="off" value={code} onChange={e => setCode(e.target.value)} placeholder="Introduce el código" maxLength={100} disabled={pending} /></label>
       <button className={ui.btn} onClick={send} disabled={pending || !code.trim()}><Send size={17} aria-hidden />{pending ? 'Enviando…' : 'Enviar notificación de prueba'}</button>
       <button className={ui.btnSec} onClick={disable} disabled={pending}><BellOff size={17} aria-hidden />Desactivar en este dispositivo</button>

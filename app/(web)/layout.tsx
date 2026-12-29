@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CloudOff, FlaskConical } from 'lucide-react';
 import { AccessKey, Brand, Nav, type TeamGroup } from '../../components/nav';
 import { Sponsors } from '../../components/club-bar';
+import { PushSync } from '../../components/push-public';
 import { InstallBanner } from '../../components/install';
 import { Intro } from '../../components/intro';
 import { crest, iconPath } from '../../lib/branding';
@@ -47,6 +48,7 @@ export default async function WebLayout({ children }: Readonly<{ children: React
   const { sync } = data;
   const stale = staleHours(sync);
   return <>
+    <PushSync />
     <Intro crest={crest?.src} />
     <a className="skip" href="#contenido">Saltar al contenido</a>
     <header className="header"><div className="shell header-inner"><Brand crest={crest?.src ?? null} /><Nav teams={teamGroups(data)} crest={crest?.src ?? null} /><AccessKey /></div></header>

@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión con lo último que se vio.
-const VERSION = 'v6';
+const VERSION = 'v7';
 const PAGES = `retuerto-pages-${VERSION}`;
 const ASSETS = `retuerto-assets-${VERSION}`;
 const OFFLINE = '/offline.html';
@@ -51,13 +51,18 @@ self.addEventListener('fetch', event => {
 });
 
 
+function safePushPath(path) {
+  return typeof path === 'string' && /^\/(?:anuncios|equipos|partidos)(?:\/[a-z0-9-]+)?$/.test(path) ? path
+    : ['/mi-club-demo/notificaciones','/mi-club/notificaciones','/mi-club/fisio','/ajustes'].includes(path) ? path : '/';
+}
+
 // Web Push: el navegador ejecuta este código incluso cuando la aplicación no está abierta.
 self.addEventListener('push', event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; } catch { /* mensaje de respaldo */ }
   const title = typeof payload.title === 'string' ? payload.title.slice(0, 100) : 'Retuerto Sport';
   const body = typeof payload.body === 'string' ? payload.body.slice(0, 180) : 'Tienes una nueva notificación del club.';
-  const path = payload.url === '/mi-club-demo/notificaciones' ? payload.url : '/mi-club/notificaciones';
+  const path = safePushPath(payload.url);
   event.waitUntil(self.registration.showNotification(title, {
     body, icon: '/icon-192.png', badge: '/icon-192.png',
     tag: typeof payload.tag === 'string' ? payload.tag.slice(0, 100) : 'retuerto-aviso',
@@ -67,7 +72,7 @@ self.addEventListener('push', event => {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const path = event.notification.data?.path === '/mi-club-demo/notificaciones' ? '/mi-club-demo/notificaciones' : '/mi-club/notificaciones';
+  const path = safePushPath(event.notification.data?.path);
   const target = new URL(path, self.location.origin).href;
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });

@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import webpush from 'web-push';
+import { parseSubscription } from '@/lib/push/subscription';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -9,22 +10,6 @@ const urlDemo = 'https://retuerto-sport-lab.vercel.app';
 const configured = () => process.env.RETUERTO_PORTAL_DEMO === '1' && !!process.env.RETUERTO_PUSH_DEMO_CODE && !!process.env.RETUERTO_PUSH_PUBLIC_KEY && !!process.env.RETUERTO_PUSH_PRIVATE_KEY;
 const json = (body: object, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const sha = (s: string) => createHash('sha256').update(s).digest();
-const base64 = /^[A-Za-z0-9_-]+={0,2}$/;
-const validKey = (s: unknown, length: number): s is string => typeof s === 'string' && s.length <= 100 && base64.test(s) && Buffer.from(s, 'base64url').length === length;
-
-function parseSubscription(value: unknown): webpush.PushSubscription | null {
-  if (!value || typeof value !== 'object') return null;
-  const sub = value as { endpoint?: unknown; keys?: { auth?: unknown; p256dh?: unknown } };
-  if (typeof sub.endpoint !== 'string' || sub.endpoint.length > 2048 || !validKey(sub.keys?.auth, 16) || !validKey(sub.keys?.p256dh, 65)) return null;
-  try {
-    const endpoint = new URL(sub.endpoint);
-    // Solo servicios de push conocidos, sin credenciales, puertos especiales ni redirecciones.
-    const host = endpoint.hostname;
-    const allowed = host === 'fcm.googleapis.com' || host === 'updates.push.services.mozilla.com' || host === 'web.push.apple.com' || host.endsWith('.push.apple.com');
-    if (!allowed || endpoint.protocol !== 'https:' || endpoint.port || endpoint.username || endpoint.password || endpoint.hash || endpoint.pathname === '/') return null;
-    return { endpoint: endpoint.href, keys: { auth: sub.keys.auth, p256dh: sub.keys.p256dh } };
-  } catch { return null; }
-}
 
 export function GET() {
   if (!configured()) return json({ error: 'La prueba de notificaciones no está disponible.' }, 503);
@@ -37,13 +22,20 @@ export async function POST(request: Request) {
   if (request.headers.get('origin') !== new URL(request.url).origin) return json({ error: 'Origen no permitido.' }, 403);
   const raw = await request.text();
   if (raw.length > 6000) return json({ error: 'Petición demasiado grande.' }, 413);
-  let body: { code?: unknown; subscription?: unknown };
+  let body: { code?: unknown; subscription?: unknown; kind?: unknown; teamId?: unknown };
   try { body = JSON.parse(raw); } catch { return json({ error: 'Petición no válida.' }, 400); }
   if (!body || typeof body !== 'object' || typeof body.code !== 'string' || body.code.length > 100 || !timingSafeEqual(sha(body.code), sha(process.env.RETUERTO_PUSH_DEMO_CODE!))) return json({ error: 'Código de prueba incorrecto.' }, 403);
   const subscription = parseSubscription(body.subscription);
   if (!subscription) return json({ error: 'La suscripción no es válida o este navegador no está soportado.' }, 400);
+  const teamId = typeof body.teamId === 'string' && /^[a-z0-9-]{1,60}$/.test(body.teamId) ? body.teamId : '';
+  const previews: Record<string, {title:string; body:string; url:string; tag:string}> = {
+    news: { title: 'Noticia del club · Prueba', body: 'Este es un ejemplo de comunicado para todos los aficionados.', url: '/anuncios', tag: 'retuerto-prueba-noticia' },
+    result: { title: 'Resultado · Prueba', body: 'Ejemplo de resultado de tu equipo favorito, no es un marcador real.', url: teamId ? '/equipos/' + teamId : '/equipos', tag: 'retuerto-prueba-resultado' },
+    schedule: { title: 'Horario · Prueba', body: 'Ejemplo de actualización de horario, consulta la agenda de tu equipo.', url: teamId ? '/equipos/' + teamId : '/partidos', tag: 'retuerto-prueba-horario' },
+  };
+  const preview = typeof body.kind === 'string' && Object.hasOwn(previews, body.kind) ? previews[body.kind] : null;
   try {
-    await webpush.sendNotification(subscription, JSON.stringify({
+    await webpush.sendNotification(subscription, JSON.stringify(preview ?? {
       title: 'Retuerto Sport',
       body: '¡Las notificaciones funcionan! Este es un aviso de prueba.',
       url: '/mi-club-demo/notificaciones',

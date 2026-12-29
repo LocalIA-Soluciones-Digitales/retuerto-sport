@@ -1,3 +1,4 @@
+import { PublicPush } from '../../components/push-public';
 import { InstagramBand } from '../../components/club-bar';
 import { ClubStructuredData } from '../../components/structured-data';
 import { HomeNext, HomeSummary, type HomeTeam } from '../../components/home-team';
@@ -59,6 +60,7 @@ export default async function Home() {
         <QuickLinks />
       </InicioGrid>
       <NewsList items={news} />
+      <PublicPush compact />
     </InicioBody>
     <InstagramBand />
     <ClubStructuredData />
