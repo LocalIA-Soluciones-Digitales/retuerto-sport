@@ -147,7 +147,7 @@ export function NewsList({ items }: { items: Announcement[] }) {
 const QUICK = [
   { href: '/partidos', label: 'Partidos', icon: CalendarDays },
   { href: '/equipos', label: 'Equipos', icon: Shirt },
-  { href: '/servicios/socios', label: 'Hazte socio', icon: UserRound },
+  { href: '/servicios#socios', label: 'Hazte socio', icon: UserRound },
   { href: '/servicios', label: 'Servicios', icon: Ticket },
 ];
 

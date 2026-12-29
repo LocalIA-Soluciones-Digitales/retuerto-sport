@@ -46,6 +46,13 @@ const config: NextConfig = {
       { source: '/directiva', destination: '/club#directiva', permanent: true },
       { source: '/organigrama', destination: '/club#organigrama', permanent: true },
       { source: '/clasificaciones', destination: '/equipos', permanent: true },
+      // Páginas agrupadas (2026-12-29): Jugadores y Comparar son pestañas de Estadísticas; Familias, un apartado de El club;
+      // cada servicio, un desplegable de /servicios; «La app del club» es /ajustes.
+      { source: '/jugadores', destination: '/estadisticas?vista=jugadores', permanent: true },
+      { source: '/comparar', destination: '/estadisticas?vista=comparar', permanent: true },
+      { source: '/familias', destination: '/club#familias', permanent: true },
+      { source: '/servicios/app', destination: '/ajustes', permanent: true },
+      { source: '/servicios/:slug', destination: '/servicios#:slug', permanent: true },
     ];
   },
   async headers() {

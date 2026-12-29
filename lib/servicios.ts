@@ -93,18 +93,6 @@ export const SERVICIOS: Servicio[] = [
     otra: { href: 'tel:+34688617190', label: 'Llamar · fútbol escolar' },
     nota: 'Atención de lunes a viernes, de 18:00 a 20:00. También en retuertosport@hotmail.com.',
   },
-  {
-    slug: 'app', titulo: 'La app del club', icono: 'app', conAcceso: false,
-    resumen: 'Partidos en tu calendario y la web como app en el móvil',
-    intro: 'Instala la web en el móvil como si fuera una app, marca tu equipo favorito y añade sus partidos al calendario para tenerlos siempre al día.',
-    pasos: [
-      ['Instala la app', 'Desde el navegador del móvil, en un par de toques.'],
-      ['Marca tu equipo', 'Sus partidos aparecen primero en la portada.'],
-      ['Añade sus partidos al calendario', 'Desde la ficha de cada equipo.'],
-    ],
-    cta: { href: '/ajustes', label: 'Instalar la app' },
-    otra: { href: '/familias', label: 'Guía para familias' },
-  },
 ];
 
 export const servicio = (slug: string) => SERVICIOS.find(s => s.slug === slug);

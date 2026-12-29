@@ -30,8 +30,8 @@ export function TopBar({ next }: { next?: TopBarMatch }) {
         </Link>
         : <span className={styles.place}><MapPin size={13} aria-hidden /> Campo de Ibarreta · Barakaldo</span>}
       <nav className={styles.quick} aria-label="Accesos rápidos">
-        <Link href="/servicios/socios">Hazte socio</Link>
-        <Link href="/familias">Familias</Link>
+        <Link href="/servicios#socios">Hazte socio</Link>
+        <Link href="/club#familias">Familias</Link>
         <Link href="/club#contacto">Contacto</Link>
         <a href="tel:+34665710582" className={styles.phone}><Phone size={13} aria-hidden /> 665 71 05 82</a>
       </nav>

@@ -42,10 +42,10 @@ export default async function Home() {
 
   const stories: Story[] = [
     ...news.slice(0, 1).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, excerpt: item.excerpt, photo: '/fotos/regate.webp', featured: true })),
-    { href: '/servicios/socios', tag: 'Club', title: 'Hazte socio', photo: '/fotos/dorsal-17.webp' },
+    { href: '/servicios#socios', tag: 'Club', title: 'Hazte socio', photo: '/fotos/dorsal-17.webp' },
     { href: '/equipos', tag: 'Cantera', title: `${teams.length} equipos`, photo: '/fotos/capitan.webp' },
-    { href: '/servicios/loteria', tag: 'Club', title: 'Lotería', photo: '/fotos/carrera.webp' },
-    { href: '/servicios/eventos', tag: 'Club', title: 'Campus y eventos', photo: '/fotos/celebracion.webp' },
+    { href: '/servicios#loteria', tag: 'Club', title: 'Lotería', photo: '/fotos/carrera.webp' },
+    { href: '/servicios#eventos', tag: 'Club', title: 'Campus y eventos', photo: '/fotos/celebracion.webp' },
   ];
 
   return <>

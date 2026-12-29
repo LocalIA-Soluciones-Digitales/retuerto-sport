@@ -2,12 +2,11 @@ import overrides from '../data/posiciones.json';
 
 export type Position = 'portero' | 'defensa' | 'medio' | 'delantero';
 
-export const positionGroups: { id: Position | 'otros'; label: string }[] = [
+export const positionGroups: { id: Position; label: string }[] = [
   { id: 'portero', label: 'Porteros' },
   { id: 'defensa', label: 'Defensas' },
   { id: 'medio', label: 'Centrocampistas' },
   { id: 'delantero', label: 'Delanteros' },
-  { id: 'otros', label: 'Resto de la plantilla' },
 ];
 
 const valid = new Set<string>(['portero', 'defensa', 'medio', 'delantero']);
@@ -32,8 +31,36 @@ export function positionOf(playerId: string, number?: number): Position | undefi
 
 export const isManualPosition = (playerId: string) => manual.has(playerId);
 
-export function groupByPosition<T extends { playerId: string; number?: number }>(players: T[]) {
+type Rosterable = { playerId: string; number?: number; goals: number; minutes: number };
+
+/**
+ * Reparte la plantilla por puestos. Los dorsales que no indican puesto (12, 14…) se
+ * colocan a ojo para que el equipo quede equilibrado (≈40 % defensas y ≈25 % delanteros
+ * entre los de campo): los que más marcan por minuto, delante; los que menos, atrás.
+ */
+export function assignPositions<T extends Rosterable>(players: T[]): Map<T, Position> {
+  const result = new Map<T, Position>();
+  const unknown: T[] = [];
+  for (const player of players) {
+    const position = positionOf(player.playerId, player.number);
+    if (position) result.set(player, position); else unknown.push(player);
+  }
+  const count = (position: Position) => [...result.values()].filter(value => value === position).length;
+  const field = players.length - count('portero');
+  const needDefenders = Math.max(0, Math.round(field * 0.4) - count('defensa'));
+  const needForwards = Math.max(0, Math.round(field * 0.25) - count('delantero'));
+  const rate = (player: T) => player.goals / Math.max(player.minutes, 90);
+  const ranked = [...unknown].sort((a, b) => rate(b) - rate(a) || b.goals - a.goals || (a.number ?? 99) - (b.number ?? 99));
+  ranked.forEach((player, index) => {
+    const fromEnd = ranked.length - 1 - index;
+    result.set(player, index < needForwards ? 'delantero' : fromEnd < needDefenders && index >= needForwards ? 'defensa' : 'medio');
+  });
+  return result;
+}
+
+export function groupByPosition<T extends Rosterable>(players: T[]) {
+  const positions = assignPositions(players);
   return positionGroups
-    .map(group => ({ ...group, players: players.filter(player => (positionOf(player.playerId, player.number) ?? 'otros') === group.id) }))
+    .map(group => ({ ...group, players: players.filter(player => positions.get(player) === group.id) }))
     .filter(group => group.players.length);
 }

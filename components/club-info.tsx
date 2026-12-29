@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ClubMark } from './club-mark';
 import { ClubPeople } from './club-people';
@@ -37,7 +36,7 @@ export const clubContact = {
   form: 'https://www.sdretuertosport.es/contacto',
 } as const;
 
-export function ClubInfo({ crest, photo, teamCount, categories }: { crest: string | null; photo: string; teamCount: number; categories: string[] }) {
+export function ClubInfo({ crest, photo, teamCount, categories, familias }: { crest: string | null; photo: string; teamCount: number; categories: string[]; familias?: React.ReactNode }) {
   const years = new Date().getFullYear() - 1923;
   return <div className={styles.page}>
     <header className={styles.hero} style={{ '--club-photo': `url("${photo}")` } as React.CSSProperties}>
@@ -107,11 +106,19 @@ export function ClubInfo({ crest, photo, teamCount, categories }: { crest: strin
 
     <ClubPeople kicker="04 · El club por dentro" />
 
+    {familias && <section className={styles.section} aria-labelledby="familias">
+      <div className={styles.sectionHead}>
+        <p className={styles.kicker}>05 · Familias</p>
+        <h2 id="familias">Guía <em>para familias</em></h2>
+      </div>
+      {familias}
+    </section>}
+
     <section className={styles.section} aria-labelledby="contacto">
       <div className={styles.sectionHead}>
-        <p className={styles.kicker}>05 · Contacto</p>
+        <p className={styles.kicker}>{familias ? '06' : '05'} · Contacto</p>
         <h2 id="contacto">Habla <em>con el club</em></h2>
-        <p className={styles.sectionLead}>Atención {clubContact.hours.toLowerCase()}. ¿Tienes un hijo o hija en el club? Mira la <Link href="/familias">guía para familias</Link>.</p>
+        <p className={styles.sectionLead}>Atención {clubContact.hours.toLowerCase()}.{familias && <> ¿Tienes un hijo o hija en el club? Mira la <a href="#familias">guía para familias</a>.</>}</p>
       </div>
       <div className={styles.contact}>
         <dl className={styles.specs}>

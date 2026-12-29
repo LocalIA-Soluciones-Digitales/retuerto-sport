@@ -21,23 +21,17 @@ const CLUB: Item[] = [
   { href: '/club#cantera', label: 'Cantera', sub: 'Formamos futbolistas' },
   { href: '/club#ibarreta', label: 'Instalaciones', sub: 'Campo de Ibarreta' },
   { href: '/club#directiva', label: 'Directiva y organigrama', sub: 'Quién es quién en el club' },
-  { href: '/familias', label: 'Familias', sub: 'Guía de la temporada' },
-  { href: '/anuncios', label: 'Anuncios', sub: 'Comunicados del club' },
+  { href: '/club#familias', label: 'Familias', sub: 'Guía de la temporada' },
   { href: '/club#contacto', label: 'Contacto', sub: 'Teléfonos, correo y horario' },
 ];
 
-const SERVICES: Item[] = SERVICIOS.map(s => ({ href: `/servicios/${s.slug}`, label: s.titulo, sub: s.resumen }));
+const SERVICES: Item[] = SERVICIOS.map(s => ({ href: `/servicios#${s.slug}`, label: s.titulo, sub: s.resumen }));
 
+/* Mi club y Gestión no van aquí: se entra por la llave de la cabecera. Noticias, desde la portada. */
 const MORE: (Item & { mobileOnly?: boolean })[] = [
-  { href: '/jugadores', label: 'Jugadores' },
-  { href: '/estadisticas', label: 'Estadísticas' },
-  { href: '/comparar', label: 'Comparar jugadores' },
-  { href: '/club', label: 'El club', mobileOnly: true },
-  { href: '/familias', label: 'Familias', mobileOnly: true },
-  { href: '/anuncios', label: 'Anuncios', mobileOnly: true },
-  { href: '/mi-club', label: 'Mi club · acceso', mobileOnly: true },
-  { href: '/ajustes', label: 'Ajustes e instalar la app' },
-  { href: '/gestion', label: 'Gestión del club' },
+  { href: '/estadisticas', label: 'Estadísticas', sub: 'Equipos, jugadores y comparador' },
+  { href: '/club', label: 'El club', sub: 'Historia, familias y contacto', mobileOnly: true },
+  { href: '/ajustes', label: 'La app del club', sub: 'Instálala y elige tu equipo' },
 ];
 
 export function Brand({ crest }: { crest: string | null }) {
@@ -189,9 +183,9 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
     return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
   }, []);
 
-  const clubActive = ['/club', '/familias', '/anuncios'].some(isActive);
+  const clubActive = isActive('/club');
   const moreActive = MORE.some(item => !item.mobileOnly && isActive(item.href));
-  const mobileIndex = isActive('/') ? 0 : isActive('/partidos') ? 1 : isActive('/equipos') ? 2 : isActive('/servicios') ? 3 : MORE.some(item => isActive(item.href)) || isActive('/acceso') ? 4 : -1;
+  const mobileIndex = isActive('/') ? 0 : isActive('/partidos') ? 1 : isActive('/equipos') ? 2 : isActive('/servicios') ? 3 : MORE.some(item => isActive(item.href)) ? 4 : -1;
 
   return <nav className={styles.nav} aria-label="Navegación principal">
     <ul className={styles.list} data-mobile-active={mobileIndex} style={{ "--nav-index": Math.max(0, mobileIndex) } as React.CSSProperties}>
@@ -234,9 +228,11 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
           </summary>
           <div className={`${styles.panel} ${styles.panelMore}`}>
             <p className={styles.panelTitle}>Más secciones</p>
-            <ul className={styles.moreList}>{MORE.map(({ href, label, mobileOnly }) =>
+            <ul className={styles.moreList}>{MORE.map(({ href, label, sub, mobileOnly }) =>
               <li key={href} className={mobileOnly ? styles.mobileOnly : undefined}>
-                <Link href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</Link>
+                <Link href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                  <span className={styles.moreLabel}>{label}</span><span className={styles.moreSub}>{sub}</span>
+                </Link>
               </li>)}</ul>
           </div>
         </details>
