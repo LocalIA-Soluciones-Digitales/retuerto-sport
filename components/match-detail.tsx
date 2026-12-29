@@ -72,10 +72,10 @@ function Marks({ man }: { man: Man }) {
   const own = man.goals.filter(goal => goal.type === 'own');
   const sentOff = man.cards.some(card => card.color !== 'yellow');
   return <>
-    {goals.length > 0 && <span className={`${styles.mark} ${styles.markGoal}`} title={goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')}>
-      <Ball size={18} />{goals.length > 1 && <small>{goals.length}</small>}
+    {man.goals.length > 0 && <span className={`${styles.mark} ${styles.markGoal}`} title={man.goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')} aria-label={man.goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')}>
+      <Ball size={18} />{(goals.length > 1 || goals.length > 0 && own.length > 0) && <small>{goals.length}</small>}
+      {own.length > 0 && <small className={styles.ownLabel}>{own.length > 1 ? own.length + ' ' : ''}PP</small>}
     </span>}
-    {own.length > 0 && <span className={`${styles.mark} ${styles.markOwn}`} title={`Gol en propia puerta ${own.map(goal => minuteText(goal.minute)).join(', ')}`}><Ball size={18} /><small>pp</small></span>}
     {man.cards.length > 0 && <span className={`${styles.mark} ${styles.markCard}`} title={man.cards.map(card => `${cardLabel[card.color]} ${minuteText(card.minute)}`).join(', ')}>
       <CardIcon color={man.cards.some(card => card.color === 'second-yellow') ? 'second-yellow' : sentOff ? 'red' : 'yellow'} />
     </span>}
@@ -210,6 +210,7 @@ export function Compare({ rows }: { rows: { label: string; home: number; away: n
 export function Legend() {
   return <ul className={styles.legend} aria-label="Leyenda">
     <li><Ball size={13} /> Gol</li>
+    <li><span className={styles.ownLabel}>PP</span> Propia puerta</li>
     <li><i className={styles.cardYellow} aria-hidden /> Amarilla</li>
     <li><i className={styles.cardRed} aria-hidden /> Roja</li>
     <li><ArrowUp size={12} strokeWidth={3} className={styles.inIcon} aria-hidden /> Entra</li>

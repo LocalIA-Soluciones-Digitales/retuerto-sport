@@ -20074,7 +20074,7 @@
     {
      "name": "BLANCO GARIN, EKAITZ",
      "minute": 41,
-     "type": "normal"
+     "type": "own"
     }
    ],
    "rival": {
@@ -23126,7 +23126,7 @@
      {
       "number": 3,
       "minute": 60,
-      "type": "normal"
+      "type": "own"
      }
     ]
    }
@@ -27976,7 +27976,7 @@
     {
      "name": "ISTURIZ MARTINEZ, UNAX",
      "minute": 52,
-     "type": "normal"
+     "type": "own"
     },
     {
      "name": "GARCIA GARAY, AGER",

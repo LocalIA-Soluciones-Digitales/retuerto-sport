@@ -17989,9 +17989,9 @@
    "starts": 12,
    "subIn": 1,
    "minutes": 959,
-   "goals": 3,
+   "goals": 2,
    "penaltyGoals": 0,
-   "ownGoals": 0,
+   "ownGoals": 1,
    "yellow": 2,
    "red": 0,
    "appearances": [
@@ -17999,10 +17999,9 @@
      "matchId": "10061179",
      "started": true,
      "minutes": 80,
-     "goals": 3,
+     "goals": 2,
      "goalMinutes": [
       50,
-      52,
       60
      ],
      "yellow": 0,
@@ -32789,9 +32788,9 @@
    "starts": 4,
    "subIn": 5,
    "minutes": 289,
-   "goals": 2,
+   "goals": 1,
    "penaltyGoals": 0,
-   "ownGoals": 0,
+   "ownGoals": 1,
    "yellow": 3,
    "red": 0,
    "appearances": [
@@ -32900,10 +32899,8 @@
      "matchId": "10056754",
      "started": true,
      "minutes": 55,
-     "goals": 1,
-     "goalMinutes": [
-      41
-     ],
+     "goals": 0,
+     "goalMinutes": [],
      "yellow": 0,
      "red": 0
     }
@@ -70918,7 +70915,7 @@
      "goals": [
       {
        "minute": 41,
-       "type": "normal"
+       "type": "own"
       }
      ],
      "cards": [],
@@ -75320,12 +75317,7 @@
      {
       "number": 3,
       "starter": true,
-      "goals": [
-       {
-        "minute": 60,
-        "type": "normal"
-       }
-      ],
+      "goals": [],
       "cards": []
      },
      {
@@ -75472,7 +75464,12 @@
       "outNumber": 5
      }
     ],
-    "ownGoals": []
+    "ownGoals": [
+     {
+      "minute": 60,
+      "number": 3
+     }
+    ]
    }
   },
   {
@@ -81858,7 +81855,7 @@
       },
       {
        "minute": 52,
-       "type": "normal"
+       "type": "own"
       },
       {
        "minute": 60,

@@ -124,6 +124,7 @@
 .page .shirt .markGoal small, .page .shirt .markOwn small { font-size: 10px; }
 .shirt .markGoal small, .shirt .markOwn small { padding: 0 3px 0 1px; }
 .shirt .markOwn { color: #d9262c; }
+.ownLabel { color: #b51235; font-weight: 800; }
 .shirt .markCard { top: -5px; left: -7px; }
 .page .shirt .markOut { bottom: -8px; right: -16px; padding: 2px 4px 2px 2px; border-radius: 999px !important; background: #fff; color: #d9262c; box-shadow: 0 1px 3px rgb(0 0 0 / .3); }
 

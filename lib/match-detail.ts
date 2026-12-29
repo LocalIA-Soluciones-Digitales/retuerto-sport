@@ -59,7 +59,11 @@ export function sidesOf(match: Match, lineup: MatchLineup): { home: Side; away: 
     name: match.clubSide === 'home' ? match.away : match.home, club: false,
     men: (lineup.rival?.players ?? []).map((player, index) => ({
       key: `r${player.number ?? `i${index}`}`, number: player.number, starter: player.starter,
-      in: player.in, out: player.out, goals: player.goals, cards: player.cards,
+      in: player.in, out: player.out, goals: [
+        ...player.goals,
+        ...(player.number !== undefined && lineup.rival?.players.filter(p => p.number === player.number).length === 1
+          ? lineup.rival.ownGoals.filter(goal => goal.number === player.number).map(goal => ({ minute: goal.minute, type: 'own' as const })) : []),
+      ], cards: player.cards,
     })),
   };
   return match.clubSide === 'home' ? { home: club, away: rival } : { home: rival, away: club };
@@ -90,7 +94,7 @@ export function timelineOf(match: Match, lineup: MatchLineup): TimelineEvent[] {
   for (const [sideName, side] of [['home', home], ['away', away]] as const) {
     for (const man of side.men) {
       // Un gol en propia puerta sube al marcador del otro equipo.
-      for (const goal of man.goals) events.push({ side: goal.type === 'own' ? other(sideName) : sideName, minute: goal.minute, kind: 'goal', goal: goal.type, who: label(man), href: man.href });
+      for (const goal of man.goals) events.push({ side: goal.type === 'own' ? other(sideName) : sideName, minute: goal.minute, kind: 'goal', goal: goal.type, who: goal.type === 'own' && !side.club ? `${label(man)} (${side.name})` : label(man), href: man.href });
       for (const card of man.cards) events.push({ side: sideName, minute: card.minute, kind: 'card', card: card.color, who: label(man), href: man.href });
     }
     if (side.club) {
@@ -102,7 +106,7 @@ export function timelineOf(match: Match, lineup: MatchLineup): TimelineEvent[] {
     } else if (lineup.rival) {
       for (const sub of lineup.rival.subs) events.push({ side: sideName, minute: sub.minute, kind: 'sub', who: label(undefined, sub.inNumber), outWho: label(undefined, sub.outNumber) });
       // Goles del rival en su propia puerta: para el Retuerto.
-      for (const own of lineup.rival.ownGoals) events.push({ side: other(sideName), minute: own.minute, kind: 'goal', goal: 'own', who: `${label(undefined, own.number)} (${side.name})` });
+      for (const own of lineup.rival.ownGoals.filter(goal => goal.number === undefined || side.men.filter(man => man.number === goal.number).length !== 1)) events.push({ side: other(sideName), minute: own.minute, kind: 'goal', goal: 'own', who: `${label(undefined, own.number)} (${side.name})` });
     }
   }
   const order = { goal: 0, card: 1, sub: 2 };
@@ -132,7 +136,7 @@ export function sideNumbers(side: Side, scored: number | undefined, subs: number
 
 /** true si el acta trae cambios, goles o tarjetas (en fútbol base muchas solo traen la convocatoria). */
 export const isDetailed = (lineup: MatchLineup) => lineup.subs.length > 0 || lineup.players.some(player => player.goals.length || player.cards.length)
-  || Boolean(lineup.rival && (lineup.rival.subs.length || lineup.rival.players.some(player => player.goals.length || player.cards.length)));
+  || Boolean(lineup.rival && (lineup.rival.subs.length || lineup.rival.ownGoals.length || lineup.rival.players.some(player => player.goals.length || player.cards.length)));
 
 /** El partido con su acta, buscando por id del partido o por código de acta. */
 export function lineupFor(match: Match, lineups: MatchLineup[] = []) {
