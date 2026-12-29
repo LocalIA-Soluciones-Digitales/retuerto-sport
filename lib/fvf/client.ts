@@ -33,9 +33,17 @@ export class FvfClient {
   private cookies = new Map<string, string>();
   private last = 0;
   private consecutiveEmpty = 0;
+  private reserve = 0;
   requests = 0;
 
   constructor(private options: FvfClientOptions) {}
+
+  /**
+   * Reserva peticiones del cupo para una fase posterior: mientras esté puesta, las
+   * fases en curso se detienen antes (en maxRequests − reserva), de modo que la fase
+   * reservada (los resultados de liga) siempre dispone de cupo. Ponla a 0 al llegar a ella.
+   */
+  setReserve(n: number) { this.reserve = Math.max(0, Math.min(this.options.maxRequests, Math.floor(n))); }
 
   private storeCookies(response: Response) {
     const headers = response.headers as Headers & { getSetCookie?: () => string[] };
@@ -47,7 +55,7 @@ export class FvfClient {
   }
 
   private async raw(path: string): Promise<string> {
-    if (this.requests >= this.options.maxRequests) throw new FvfBudgetError(this.options.maxRequests);
+    if (this.requests >= this.options.maxRequests - this.reserve) throw new FvfBudgetError(this.options.maxRequests);
     const wait = this.last + this.options.delayMs + Math.random() * 1000 - Date.now();
     if (wait > 0) await sleep(wait);
     this.requests += 1;

@@ -8,7 +8,7 @@ import { absoluteUrl } from '../lib/site';
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/jugadores/', '/comparar', '/ajustes', '/gestion', '/mi-club'] },
+    rules: { userAgent: '*', allow: '/', disallow: ['/jugadores/', '/estadisticas', '/ajustes', '/gestion', '/mi-club'] },
     sitemap: absoluteUrl('/sitemap.xml'),
   };
 }

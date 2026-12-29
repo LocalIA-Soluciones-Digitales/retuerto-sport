@@ -13,6 +13,7 @@ import { CompareFromUrl, FixturesFromUrl } from '../../../components/url-state';
 import { InstallGuide } from '../../../components/install';
 import { Leaderboards, PlayerDirectory } from '../../../components/leaders';
 import { SettingsPanel } from '../../../components/preferences';
+import { StatsTabs } from '../../../components/stats-tabs';
 import { clubPlayers, playerRows } from '../../../lib/players';
 import { crest, heroPhoto } from '../../../lib/branding';
 import { getClubData } from '../../../lib/club';
@@ -29,12 +30,9 @@ const pages = {
   anuncios: ['Noticias', 'Actualidad, comunicados y avisos del SD Retuerto Sport.'],
   partidos: ['Partidos', 'Agenda y resultados de todos los equipos del club.'],
   equipos: ['Equipos', 'Elige un equipo y lo tienes todo: próximo partido, cómo va, clasificación, resultados y plantilla.'],
-  estadisticas: ['Estadísticas', 'Rendimiento de los equipos y de los jugadores del club esta temporada.'],
-  jugadores: ['Jugadores', 'Todos los jugadores del club con su ficha y sus números de la temporada.'],
-  comparar: ['Comparar jugadores', 'Elige hasta tres jugadores y compara sus estadísticas cara a cara.'],
-  familias: ['Familias', 'Cuándo y dónde juega cada equipo, cómo tener sus partidos en el móvil y con quién hablar en el club.'],
+  estadisticas: ['Estadísticas', 'Equipos y jugadores del club esta temporada: cifras, rankings, fichas y comparador.'],
   club: ['El club', 'Sociedad Deportiva Retuerto Sport · Barakaldo, Bizkaia'],
-  ajustes: ['Ajustes', 'Personaliza la web en este dispositivo.'],
+  ajustes: ['La app del club', 'Instala la web en el móvil, marca tu equipo y elige cómo verla en este dispositivo.'],
 } as const;
 
 type Props = { params: Promise<{ section: string }> };
@@ -48,8 +46,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { section } = await params;
   const [title, description] = getPage(section);
-  // Listado de jugadores y comparador: fuera de los buscadores; Ajustes depende del dispositivo.
-  const robots = section === 'jugadores' || section === 'comparar' ? { index: false, follow: false }
+  // Estadísticas lleva ahora el listado de jugadores (menores): fuera de los buscadores, como antes /jugadores.
+  // La app (antes Ajustes) depende del dispositivo.
+  const robots = section === 'estadisticas' ? { index: false, follow: false }
     : section === 'ajustes' ? { index: false, follow: true } : undefined;
   return { ...pageMetadata({ title, description, path: `/${section}` }), ...(robots ? { robots } : {}) };
 }
@@ -93,7 +92,7 @@ function Statistics({ data }: { data: ClubData }) {
       </table></div>
     </section>
     <section className="block">
-      <Heading title="Rankings de jugadores" href="/comparar" action="Comparar jugadores" />
+      <Heading title="Rankings de jugadores" />
       {statsTeams.length
         ? <Leaderboards players={playerRows(clubPlayers(data))} categories={data.categories} />
         : <p className="empty">Las estadísticas individuales no están activadas para ningún equipo.</p>}
@@ -106,20 +105,22 @@ export default async function Section({ params }: Props) {
   const { section } = await params;
   const [title, description] = getPage(section);
   const data = await getClubData();
-  const rows = section === 'jugadores' || section === 'comparar' ? playerRows(clubPlayers(data)) : [];
+  const rows = section === 'estadisticas' ? playerRows(clubPlayers(data)) : [];
   return <>
     {section === 'equipos' && <header className={hub.intro}><div className={hub.introText}><h1>{title}</h1><p>{description}</p></div></header>}
     {section !== 'club' && section !== 'equipos' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && <TeamSwitcher groups={switcherGroups(data)} />}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
     {section === 'partidos' && <FixturesFromUrl matches={data.matches} teams={data.teams} categories={data.categories} />}
-    {section === 'estadisticas' && <Statistics data={data} />}
-    {section === 'familias' && <Families rows={teamRows(data)} categories={data.categories} />}
+    {section === 'estadisticas' && <StatsTabs panels={{
+      equipos: <Statistics data={data} />,
+      jugadores: <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />,
+      comparar: <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />,
+    }} />}
     {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><NewsIndex items={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><InstallGuide /><div className="block"><PublicPush /><SettingsPanel teams={data.teams} /></div></>}
-    {section === 'jugadores' && <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} />}
-    {section === 'comparar' && <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />}
     {section === 'club' && <ClubInfo crest={crest?.src ?? null} photo={heroPhoto?.src ?? '/campo.webp'} teamCount={data.teams.length}
-      categories={data.categories.filter(category => data.teams.some(team => team.categoryId === category.id)).map(category => category.name)} />}
+      categories={data.categories.filter(category => data.teams.some(team => team.categoryId === category.id)).map(category => category.name)}
+      familias={<Families rows={teamRows(data)} categories={data.categories} />} />}
   </>;
 }

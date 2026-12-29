@@ -11,14 +11,13 @@ on:
     # para no llegar nunca al límite de la federación. Solo se pide lo que ha cambiado.
   workflow_dispatch:
     inputs:
-      reset:
-        description: 'Empezar de cero (volver a descubrir grupos y semanas)'
-        type: boolean
-        default: false
       chain:
         description: 'Uso interno: número de ejecución dentro de una carga encadenada'
         type: number
         default: 0
+    # Nota: no hay opción de "empezar de cero" (reset) a propósito. Borraría las jornadas y
+    # actas cargadas a mano. El cambio de temporada ya reinicia solo (config/fvf.json → fvfCode).
+    # Si de verdad hiciera falta un reinicio, se hace en local: npm run sync -- --reset
 
 # Nada por defecto: cada job pide solo lo que necesita.
 permissions: {}
@@ -56,10 +55,7 @@ jobs:
 
       - name: Sincronizar
         id: sync
-        env:
-          RESET: ${{ github.event_name == 'workflow_dispatch' && inputs.reset == true }}
-        run: |
-          if [ "$RESET" = "true" ]; then npm run sync -- --reset; else npm run sync; fi
+        run: npm run sync
 
       # Se guarda también cuando la sincronización falla, para conservar el contador de fallos.
       - name: Guardar cambios
@@ -105,7 +101,7 @@ jobs:
             exit 0
           fi
           echo "Quedan ${PENDING} tareas: se lanza la ejecución $((CHAIN + 1))."
-          gh workflow run sync-fvf.yml --ref "$REF" -f chain=$((CHAIN + 1)) -f reset=false
+          gh workflow run sync-fvf.yml --ref "$REF" -f chain=$((CHAIN + 1))
 
       # Si lleva más de 12 horas sin funcionar: la ejecución sale en rojo (GitHub envía un correo)
       # y se abre una incidencia en el repositorio. Cuando vuelve a funcionar, se cierra sola.

@@ -2,7 +2,7 @@ import { PublicPush } from '../../components/push-public';
 import { InstagramBand } from '../../components/club-bar';
 import { ClubStructuredData } from '../../components/structured-data';
 import { HomeNext, HomeSummary, type HomeTeam } from '../../components/home-team';
-import { InicioBand, InicioBody, InicioGrid, NewsList, QuickLinks, ResultsTicker, type Story } from '../../components/inicio';
+import { InicioBand, InicioBody, InicioGrid, MobileStories, NewsList, QuickLinks, ResultsTicker, type Story } from '../../components/inicio';
 import { isExpired } from '../../lib/announcements';
 import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
@@ -43,10 +43,10 @@ export default async function Home() {
 
   const stories: Story[] = [
     ...news.slice(0, 1).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, excerpt: item.excerpt, photo: '/fotos/regate.webp', featured: true })),
-    { href: '/servicios/socios', tag: 'Club', title: 'Hazte socio', photo: '/fotos/dorsal-17.webp' },
+    { href: '/servicios#socios', tag: 'Club', title: 'Hazte socio', photo: '/fotos/dorsal-17.webp' },
     { href: '/equipos', tag: 'Cantera', title: `${teams.length} equipos`, photo: '/fotos/capitan.webp' },
-    { href: '/servicios/loteria', tag: 'Club', title: 'Lotería', photo: '/fotos/carrera.webp' },
-    { href: '/servicios/eventos', tag: 'Club', title: 'Campus y eventos', photo: '/fotos/celebracion.webp' },
+    { href: '/servicios#loteria', tag: 'Club', title: 'Lotería', photo: '/fotos/carrera.webp' },
+    { href: '/servicios#eventos', tag: 'Club', title: 'Campus y eventos', photo: '/fotos/celebracion.webp' },
   ];
 
   return <>
@@ -59,6 +59,7 @@ export default async function Home() {
         <HomeSummary teams={homeTeams} defaultId={defaultId} />
         <QuickLinks />
       </InicioGrid>
+      <MobileStories stories={stories} />
       <NewsList items={news} />
       <PublicPush compact />
     </InicioBody>

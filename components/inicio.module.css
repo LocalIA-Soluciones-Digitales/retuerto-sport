@@ -322,3 +322,56 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
   letter-spacing: .06em; text-transform: uppercase; color: var(--club); text-decoration: none;
 }
 .nextLink:hover { text-decoration: underline; }
+
+/* ---------- Móvil y tableta: hero limpio y orden de lectura ----------
+   Hero: foto con nombre y temporada, sin carrusel de tarjetas.
+   Debajo, el próximo partido como tarjeta que monta sobre el borde del hero;
+   después resultados, último resultado y clasificación, y al final los destacados del club. */
+.storiesMobile { display: none; }
+@media (max-width: 999px) {
+  .storiesBand { display: none; }
+  .storiesMobile { display: grid; gap: 0; }
+  .storiesMobile .stories { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); gap: 10px; scroll-padding-inline: var(--gutter); }
+  .storiesMobile .stories li { animation: none; }
+  .storiesMobile .story { width: 62vw; max-width: 260px; height: 220px; padding: 16px; }
+  .storiesMobile .featured .story { width: 80vw; max-width: 380px; }
+  .storiesMobile .story b { font-size: 22px; }
+  .storiesMobile .featured .story b { font-size: 24px; }
+  .storiesMobile .excerpt { -webkit-line-clamp: 2; }
+
+  /* El fondo oscuro acaba a media tarjeta: la tarjeta queda entre el hero y la página */
+  .band { background: linear-gradient(var(--ink) calc(100% - 96px), var(--bg) 0); }
+  .bandFx { bottom: 96px; }
+  .shade { background: linear-gradient(180deg, rgb(17 14 16 / .25) 0%, rgb(17 14 16 / .15) 30%, rgb(17 14 16 / .75) 72%, var(--ink) 100%); }
+  .slash { width: 42%; height: 60%; opacity: .2; }
+  .watermark, .dots { display: none; }
+  .bandInner { gap: 0; padding: 0 var(--gutter); }
+  .bandCopy { min-height: min(52vh, 340px); align-content: end; gap: 10px; padding: 32px 0 26px; }
+  .title { font-size: clamp(48px, 14vw, 92px); }
+  .lead { max-width: 34ch; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / .8); }
+
+  /* Próximo partido compacto: rivales primero, cuenta atrás pequeña y lugar + previa en una línea */
+  .next { margin-inline: 0; }
+  .card.next { box-shadow: 0 24px 44px -24px rgb(0 0 0 / .55); }
+  .nextHead { padding: 11px 16px; }
+  .nextHead h2 { font-size: 16px; }
+  .nextHead span { font-size: 10px; letter-spacing: .1em; }
+  .nextBody { grid-template-columns: 1fr auto; gap: 12px 10px; padding: 16px 16px 14px; }
+  .versus { order: 1; grid-column: 1 / -1; padding-top: 0; border-top: 0; }
+  .versus b { font-size: 15px; }
+  .when strong { padding: 6px 12px; font-size: 21px; }
+  .countdown { order: 2; grid-column: 1 / -1; max-width: none; padding-top: 12px; border-top: 1px solid var(--line); }
+  .countdown :global(.countdown b) { font-size: 30px; }
+  .countdown :global(.countdown small) { font-size: 9px; letter-spacing: .12em; }
+  .countdown :global(.countdown span + span)::before { font-size: 24px; top: 1px; left: -5px; }
+  .venue { order: 3; justify-self: start; min-width: 0; font-size: 12.5px; text-align: left; }
+  .nextLink { order: 4; justify-self: end; font-size: 12px; white-space: nowrap; }
+  .favNote { margin-top: 8px; }
+
+  .body { padding-top: 18px; }
+}
+@media (min-width: 760px) and (max-width: 999px) {
+  .bandInner { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+  .storiesMobile .story { width: 240px; }
+  .storiesMobile .featured .story { width: 360px; }
+}

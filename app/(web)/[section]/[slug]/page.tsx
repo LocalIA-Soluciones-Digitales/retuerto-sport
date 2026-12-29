@@ -11,7 +11,9 @@ import { currentRun, evolution, records, sideSummary } from '../../../../lib/tea
 import hub from '../../../../components/team-hub.module.css';
 import profile from '../../../../components/player-profile.module.css';
 import { switcherGroups } from '../../../../lib/team-rows';
-import { Bars, Crest, LeaderCards, Roster, teamLeaders } from '../../../../components/players';
+import { Bars, Crest, LeaderCards, teamLeaders } from '../../../../components/players';
+import { Squad } from '../../../../components/squad';
+import { playerPhotos } from '../../../../lib/player-photos';
 import { LeagueRounds } from '../../../../components/league-rounds';
 import { Favorite } from '../../../../components/preferences';
 import { BadgeList } from '../../../../components/visual';
@@ -101,7 +103,7 @@ function PlayerDetail({ data, player }: { data: ClubData; player: ClubPlayer }) 
             <h1>{player.name}</h1>
             <p>{player.teams.map((team, index) => <span key={team.id}>{index > 0 && ' · '}<Link href={`/equipos/${team.id}`}>{team.name}</Link></span>)} · Temporada {data.seasons[0]?.name}</p>
           </div>
-          <Link className={profile.compare} href={`/comparar?j=${encodeURIComponent(player.id)}`}><GitCompareArrows size={16} aria-hidden /> Comparar</Link>
+          <Link className={profile.compare} href={`/estadisticas?vista=comparar&j=${encodeURIComponent(player.id)}`}><GitCompareArrows size={16} aria-hidden /> Comparar</Link>
         </header>
         <dl className={profile.primary}>
           <div><dt>Partidos</dt><dd>{total.played}<small>{total.starts} titular · {total.subIn} suplente</small></dd></div>
@@ -298,11 +300,11 @@ export default async function Detail({ params }: Props) {
   const plantilla = team.playerStats ? <div className={hub.statsStack}>
     <section className={hub.card} id="plantilla">
       <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Plantilla</h2><p className={hub.cardSub}>{players.length} jugadores con minutos esta temporada</p></div>
-        {players.length > 1 && <Link className={hub.panelButton} href={`/comparar?j=${players.slice(0, 2).map(player => player.playerId).join(',')}`}>Comparar</Link>}</div>
+        {players.length > 1 && <Link className={hub.panelButton} href={`/estadisticas?vista=comparar&j=${players.slice(0, 2).map(player => player.playerId).join(',')}`}>Comparar</Link>}</div>
       <LeaderCards items={teamLeaders(players)} />
-      <Roster players={players} />
+      <Squad players={players} photos={playerPhotos(players.map(player => player.playerId))} />
       {hasGoalMinutes && <div className="block-sm"><p className={hub.miniTitle}>¿Cuándo marca el equipo?</p><Bars items={teamGoals.map(bucket => ({ label: bucket.label, value: bucket.goals }))} /></div>}
-      <p className="note">Datos de las actas de la federación. Los minutos son aproximados.</p>
+      <p className="note">Datos de las actas de la federación. Los minutos son aproximados. El acta no indica el puesto: es orientativo, según el dorsal y los goles, salvo que el club lo haya fijado.</p>
     </section>
   </div> : null;
 

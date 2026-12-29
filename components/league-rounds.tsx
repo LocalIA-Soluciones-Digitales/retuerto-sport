@@ -11,7 +11,12 @@ import styles from './league-rounds.module.css';
 /** Jornadas completas del grupo: todos los partidos de cada jornada, también los que no juega el Retuerto. */
 export function LeagueRounds({ results, caption }: { results: LeagueResult[]; caption: string }) {
   const rounds = [...new Set(results.map(result => result.round))].sort((a, b) => a - b);
-  const lastPlayed = [...rounds].reverse().find(round => results.some(result => result.round === round && result.score)) ?? rounds.at(-1) ?? 0;
+  // Jornada que se muestra al entrar: la última con una tanda sustancial de resultados, no una
+  // jornada posterior con un único partido adelantado (que se vería casi vacía).
+  const played = new Map(rounds.map(round => [round, results.filter(result => result.round === round && result.score).length]));
+  const threshold = Math.max(1, Math.ceil(Math.max(0, ...played.values()) / 2));
+  const lastPlayed = [...rounds].reverse().find(round => (played.get(round) ?? 0) >= threshold)
+    ?? [...rounds].reverse().find(round => (played.get(round) ?? 0) > 0) ?? rounds.at(-1) ?? 0;
   const [round, setRound] = useState(lastPlayed);
   if (!rounds.length) return <p className="empty">Todavía no se han sincronizado las jornadas de este grupo.</p>;
   const index = rounds.indexOf(round);

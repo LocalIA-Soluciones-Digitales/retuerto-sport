@@ -43,11 +43,6 @@ export function PlayerCard({ stat }: { stat: PlayerStat }) {
   </Link>;
 }
 
-export function Roster({ players }: { players: PlayerStat[] }) {
-  if (!players.length) return <p className="empty">Las estadísticas de los jugadores aparecerán cuando se sincronicen las actas de los partidos.</p>;
-  return <div className="roster">{players.map(stat => <PlayerCard key={stat.playerId} stat={stat} />)}</div>;
-}
-
 export function LeaderCards({ items }: { items: { label: string; player?: { id: string; name: string; number?: number }; value: string; unit: string }[] }) {
   const visible = items.filter(item => item.player);
   if (!visible.length) return null;

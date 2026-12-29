@@ -26,14 +26,11 @@
 .toggle[aria-expanded=true] { border-color: var(--club-deep); background: var(--club-deep); color: #fff; }
 
 /* Equipo y Campo en la misma fila */
-.selects { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; margin: 10px 0 14px !important; }
+.selects { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; margin: 0 0 14px !important; }
 .selects label { display: grid; gap: 2px; min-width: 0; }
 .selects select { min-height: 40px; width: 100%; font-size: 14px; }
 .panel { display: none; gap: 10px; }
 .open { display: grid; }
-.range { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 8px !important; background: var(--tint); }
-.range button { min-height: 36px; border-radius: var(--radius) !important; font-weight: 700; font-size: 14px; color: var(--muted); }
-.range button[aria-pressed=true] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
 .quick { display: flex; gap: 8px; }
 .quick button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: var(--radius) !important; font-weight: 700; font-size: 14px; }
 .quick button:hover { border-color: var(--red); color: var(--red); }
@@ -65,13 +62,3 @@
 .more button:hover { border-color: var(--red); color: var(--red); }
 .moreCount { font-weight: 500; letter-spacing: 0; text-transform: none; }
 
-/* Categorías en pastillas, como accesos rápidos */
-.pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0; padding-bottom: 2px; }
-.pills::-webkit-scrollbar { display: none; }
-.pills button {
-  flex: none; min-height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px !important;
-  background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.pills button:hover { border-color: var(--club-deep); }
-.pills button[aria-pressed=true] { background: var(--club-deep); border-color: var(--club-deep); color: #fff; }

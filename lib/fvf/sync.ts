@@ -82,6 +82,9 @@ export const emptyState = (seasonCode: string): SyncState => ({
 
 /** Días tras los que se vuelve a descargar la ficha de un equipo aunque no haya jugado. */
 const REFRESH_DAYS = 7;
+// Peticiones que runSync guarda para la fase de resultados de liga en cada ejecución,
+// para que las tablas completas de cada grupo se rellenen solas (una consulta por grupo/semana).
+const LEAGUE_REQUEST_RESERVE = 6;
 
 const P_JORNADA = 'cod_primaria=1000120';
 const P_HORARIOS = 'cod_primaria=1000121';
@@ -435,7 +438,9 @@ export function pendingWork(config: FvfConfig, state: SyncState, now: Date) {
 
 export async function runSync(ctx: SyncContext): Promise<void> {
   const statsTeamsFor = () => statsTeamsOf(ctx.config, ctx.state);
-  const steps: [string, () => Promise<void>][] = [
+  // Fases previas (descubrir equipos, calendarios, actas…). Pueden consumir cupo de sobra
+  // durante una carga inicial, así que se les reserva un hueco para los resultados de liga.
+  const preSteps: [string, () => Promise<void>][] = [
     ['equipos', () => fetchTeams(ctx)],
     ['semanas recientes', () => syncWindows(ctx, 'recent')],
     ['grupos', () => discoverTeams(ctx)],
@@ -443,21 +448,47 @@ export async function runSync(ctx: SyncContext): Promise<void> {
     // Las semanas anteriores aportan los códigos de acta de los partidos ya jugados.
     ['semanas anteriores', () => syncWindows(ctx, 'backfill')],
     ['actas', () => syncSheets(ctx, statsTeamsFor())],
-    // Lo último: los resultados del resto de equipos de cada grupo.
-    ['resultados de las ligas', () => syncLeagues(ctx)],
   ];
-  for (const [name, step] of steps) {
+  let throttled = false;
+  // Guarda cupo para la fase de ligas: así las tablas de cada grupo se refrescan solas,
+  // sin depender de capturas en PDF, aunque las fases previas tengan mucho pendiente.
+  ctx.client.setReserve(LEAGUE_REQUEST_RESERVE);
+  for (const [name, step] of preSteps) {
     try {
       ctx.log(`— ${name}`);
       await step();
     } catch (error) {
-      if (error instanceof FvfBudgetError || error instanceof FvfThrottledError) {
+      if (error instanceof FvfThrottledError) {
+        // La federación bloquea: no tiene sentido seguir pidiendo, también se salta la liga.
         ctx.warnings.push(`Sincronización parcial (${name}): ${error.message}`);
         ctx.log(`! ${error.message}`);
         if (!ctx.reachable) ctx.failure = error.message;
+        throttled = true;
+        break;
+      }
+      if (error instanceof FvfBudgetError) {
+        // Agotado el cupo de las fases previas: se detienen, pero la liga usa su reserva.
+        ctx.warnings.push(`Sincronización parcial (${name}): ${error.message}`);
+        ctx.log(`! ${error.message}`);
         break;
       }
       throw error;
+    }
+  }
+  // Fase de ligas con el cupo reservado (salvo que la federación esté bloqueando).
+  ctx.client.setReserve(0);
+  if (!throttled) {
+    try {
+      ctx.log('— resultados de las ligas');
+      await syncLeagues(ctx);
+    } catch (error) {
+      if (error instanceof FvfBudgetError || error instanceof FvfThrottledError) {
+        ctx.warnings.push(`Sincronización parcial (resultados de las ligas): ${error.message}`);
+        ctx.log(`! ${error.message}`);
+        if (!ctx.reachable) ctx.failure = error.message;
+      } else {
+        throw error;
+      }
     }
   }
   updateHealth(ctx.state, Boolean(ctx.reachable), ctx.failure, ctx.now);
@@ -604,9 +635,19 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
   }
 
   // Jornadas completas de cada grupo: todos los partidos, también los que no juega el Retuerto.
-  const results: LeagueResult[] = [];
+  // Un mismo partido puede venir del raspado y de una captura manual (id "L…"); si coinciden,
+  // gana el raspado (id real y con marcador), para no duplicar filas en la vista de resultados.
+  const rank = (row: WeekMatch & { groupCode: string }) =>
+    (String(row.actaId).startsWith('L') ? 0 : 2) + (row.score ? 1 : 0);
+  const byFixture = new Map<string, WeekMatch & { groupCode: string }>();
   for (const row of Object.values(state.leagueMatches ?? {})) {
     if (!competitions.has(row.groupCode)) continue;
+    const fk = `${row.groupCode}|${row.round}|${key(row.home)}|${key(row.away)}`;
+    const prev = byFixture.get(fk);
+    if (!prev || rank(row) > rank(prev)) byFixture.set(fk, row);
+  }
+  const results: LeagueResult[] = [];
+  for (const row of byFixture.values()) {
     const when = madridIso(row.date, row.time);
     const clubTeam = teams.find(team => team.competitionId === row.groupCode && (key(row.home) === key(team.fvfName) || key(row.away) === key(team.fvfName)));
     results.push({

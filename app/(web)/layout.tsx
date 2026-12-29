@@ -1,8 +1,8 @@
+import { PushSync } from '../../components/push-public';
 import Link from 'next/link';
 import { CloudOff, FlaskConical } from 'lucide-react';
 import { AccessKey, Brand, Nav, type TeamGroup } from '../../components/nav';
 import { Sponsors } from '../../components/club-bar';
-import { PushSync } from '../../components/push-public';
 import { InstallBanner } from '../../components/install';
 import { Intro } from '../../components/intro';
 import { crest, iconPath } from '../../lib/branding';
@@ -66,13 +66,13 @@ export default async function WebLayout({ children }: Readonly<{ children: React
         </div>
         <nav className="footer-links" aria-label="Secciones">
           <p className="footer-label">Secciones</p>
-          <Link href="/partidos">Partidos</Link><Link href="/equipos">Equipos</Link><Link href="/jugadores">Jugadores</Link>
+          <Link href="/partidos">Partidos</Link><Link href="/equipos">Equipos</Link>
           <Link href="/estadisticas">Estadísticas</Link><Link href="/anuncios">Anuncios</Link>
         </nav>
         <div className="footer-links">
           <p className="footer-label">El club</p>
-          <Link href="/club">Información y contacto</Link><Link href="/familias">Familias</Link><Link href="/servicios">Servicios</Link><Link href="/servicios/socios">Hazte socio</Link><Link href="/acceso">Acceso · Mi club</Link>
-          <Link href="/gestion">Gestión del club</Link><Link href="/ajustes">Instalar la app</Link>
+          <Link href="/club">Información y contacto</Link><Link href="/club#familias">Familias</Link><Link href="/servicios">Servicios</Link><Link href="/servicios#socios">Hazte socio</Link><Link href="/acceso">Acceso · Mi club</Link>
+          <Link href="/gestion">Gestión del club</Link><Link href="/ajustes">La app del club</Link>
         </div>
       </div>
       <div className="shell footer-bottom">
