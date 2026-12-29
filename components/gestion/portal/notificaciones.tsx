@@ -8,7 +8,7 @@ import { accion } from '@/lib/gestion/acciones';
 import { diaMadrid, fecha, hora, sumarDias } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
 import styles from './portal.module.css';
-import { PushDemo } from './push-demo';
+import { PublicPush } from '@/components/push-public';
 
 export interface Notificacion { id: string; titulo: string; cuerpo: string; enlace: string | null; leida: boolean; created_at: string }
 
@@ -77,7 +77,7 @@ export function Notificaciones({ lista, demo = false, completa = false }: { list
       {completa ? nuevas > 0 && <button className={styles.marcarLeidas} disabled={pendiente} onClick={marcar}><Check size={17} aria-hidden />{pendiente ? 'Marcando…' : 'Marcar todas como leídas'}</button>
         : <Link className={styles.verNotificaciones} href={ruta(demo)}>Ver todas{nuevas > 0 && <span className={styles.contador}>{nuevas}</span>}<ChevronRight size={16} aria-hidden /></Link>}
     </div>
-    {completa && demo && <PushDemo />}
+    {completa && demo && <PublicPush />}
     {completa && <div className={styles.pestanas} role="group" aria-label="Filtrar notificaciones">
       <button type="button" aria-pressed={filtro === 'todas'} onClick={() => setFiltro('todas')}>Todas <span>{novedades.length}</span></button>
       <button type="button" aria-pressed={filtro === 'nuevas'} onClick={() => setFiltro('nuevas')}>Sin leer <span>{nuevas}</span></button>

@@ -26,11 +26,11 @@ async function config(): Promise<Config> {
   if (!res.ok) throw new Error('config');
   return res.json();
 }
-async function save(subscription: PushSubscription | null, remove = false) {
+async function save(subscription: PushSubscription | null, remove = false, welcome = false) {
   const value = localStorage.getItem(TOKEN);
   if (!value) return;
   const favorite = (localStorage.getItem('retuerto-favorites') ?? '').split(',')[0];
-  const res = await fetch('/api/push/subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:value,subscription:subscription?.toJSON(),favorite,remove})});
+  const res = await fetch('/api/push/subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:value,subscription:subscription?.toJSON(),favorite,remove,welcome})});
   if (!res.ok) throw new Error('sync');
 }
 function supported() {return window.isSecureContext && 'Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator;}
@@ -66,7 +66,12 @@ export function PublicPush({compact = false}: {compact?:boolean}) {
       const current = await config();
       setSettings(current);
       const sub = supported() ? await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription() : null;
-      setActive(!!(sub && Notification.permission === 'granted' && localStorage.getItem(TOKEN)));
+      const value = localStorage.getItem(TOKEN);
+      if (current.enabled && sub && Notification.permission === 'granted' && value) {
+        const res = await fetch('/api/push/subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:value})});
+        if (!res.ok) throw new Error('status');
+        setActive((await res.json()).active === true);
+      } else setActive(false);
     }
     void refresh().catch(()=>setError('No se pudo consultar el servicio.'));
     const onChange = () => {void refresh().catch(()=>setError('No se pudo consultar el servicio.'));};
@@ -86,7 +91,10 @@ export function PublicPush({compact = false}: {compact?:boolean}) {
       let sub = await registration.pushManager.getSubscription();
       if (sub?.options.applicationServerKey && (sub.options.applicationServerKey.byteLength !== key.length || new Uint8Array(sub.options.applicationServerKey).some((b,i)=>b!==key[i]))) {await sub.unsubscribe();sub=null;}
       sub ??= await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-      token();await save(sub);setActive(true);window.dispatchEvent(new Event(CHANGE));
+      const hadToken = !!localStorage.getItem(TOKEN);
+      token();
+      try { await save(sub,false,true); } catch (e) { if (!hadToken) localStorage.removeItem(TOKEN); throw e; }
+      setActive(true);window.dispatchEvent(new Event(CHANGE));
     } catch (e) {setError(e instanceof Error && e.message !== 'sync' ? e.message : 'No se pudo registrar el dispositivo. Inténtalo otra vez.');}
     finally {setBusy(false);}
   };
@@ -111,6 +119,7 @@ export function PublicPush({compact = false}: {compact?:boolean}) {
   return <section id="avisos" className={styles.card}>
     <div className={styles.head}><span className={styles.icon}><Bell size={23}/></span><div><h2>Avisos del club</h2><p>Sin registro ni acceso a Mi Club.</p></div></div>
     <p>Noticias generales del club y cambios de horario y resultados de tu equipo favorito.</p>
+    <p className={styles.note}>Al activar los avisos, guardamos tu suscripción y equipo favorito solo para enviártelos. Puedes desactivarlos cuando quieras. <Link href="/privacidad">Privacidad</Link></p>
     <div className={styles.info}><Star size={20}/><div><strong>{favoriteName || 'Sin equipo favorito'}</strong><p>{favorite ? 'Los avisos deportivos seguirán tu favorito automáticamente.' : 'Marca la estrella de un equipo para recibir sus avisos.'} <Link href="/equipos">Ver equipos</Link></p></div></div>
     {settings?.enabled ? <>
       {active ? <div className={styles.active}><CheckCircle size={19}/> Avisos activados</div> : null}

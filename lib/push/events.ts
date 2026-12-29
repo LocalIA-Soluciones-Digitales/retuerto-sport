@@ -4,7 +4,7 @@ export type PushEvent = { key: string; version: string; team_id: string | null; 
 const day = 86400000;
 export function publicEvents(data: ClubData, now = Date.now()): PushEvent[] {
   const events: PushEvent[] = data.announcements.filter(n => !n.expires || n.expires >= new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Madrid'}).format(now)).map(n => ({
-    key: 'news:' + n.slug, version: 'published', team_id: null, title: 'Nueva noticia del club', body: n.title.slice(0, 170), url: '/anuncios/' + n.slug,
+    key: 'news:' + n.slug, version: 'published', team_id: null, title: n.title.slice(0, 100), body: n.excerpt.slice(0, 170) || 'Lee la noticia en la aplicación.', url: '/anuncios/' + n.slug,
   }));
   // Nunca se envían resultados de demostración ni se deducen marcadores del reloj.
   if (data.sync.source !== 'fvf') return events;

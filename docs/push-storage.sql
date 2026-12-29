@@ -1,9 +1,31 @@
 -- Install only in a dedicated LAB database. No access for anon or authenticated.
 begin;
+create table public.retuerto_push_config(id boolean primary key check(id), secret_hash text not null);
+alter table public.retuerto_push_config enable row level security;
+revoke all on public.retuerto_push_config from public,anon,authenticated;
+grant select on public.retuerto_push_config to service_role;
 create table public.retuerto_push_installations (
  id text primary key, endpoint text not null unique, subscription jsonb not null,
  favorite text, updated_at timestamptz not null default now()
 );
+create table public.retuerto_push_limits (
+ bucket text primary key, window_start timestamptz not null, requests integer not null
+);
+alter table public.retuerto_push_limits enable row level security;
+revoke all on public.retuerto_push_limits from public,anon,authenticated;
+grant select,insert,update,delete on public.retuerto_push_limits to service_role;
+create function public.retuerto_push_rate(bucket_id text, max_requests integer) returns boolean language plpgsql security invoker set search_path = '' as $$
+declare used integer;
+begin
+ insert into public.retuerto_push_limits(bucket,window_start,requests) values(bucket_id,now(),1)
+ on conflict(bucket) do update set
+ requests=case when retuerto_push_limits.window_start <= now()-interval '1 minute' then 1 else retuerto_push_limits.requests+1 end,
+ window_start=case when retuerto_push_limits.window_start <= now()-interval '1 minute' then now() else retuerto_push_limits.window_start end
+ returning requests into used;
+ return used <= max_requests;
+end $$;
+revoke all on function public.retuerto_push_rate(text,integer) from public,anon,authenticated;
+grant execute on function public.retuerto_push_rate(text,integer) to service_role;
 create table public.retuerto_push_seen (
  key text primary key, version text not null
 );
@@ -41,6 +63,8 @@ begin
  end loop;
  insert into public.retuerto_push_state values(true,true) on conflict do nothing;
  delete from public.retuerto_push_deliveries where created_at < now() - interval '7 days';
+ delete from public.retuerto_push_limits where window_start < now()-interval '1 day';
+ delete from public.retuerto_push_installations where updated_at < now()-interval '180 days';
 end $$;
 create function public.retuerto_push_claim() returns table(delivery_id uuid,installation_id text,subscription jsonb,title text,body text,url text,event_key text,attempts integer)
 language sql security invoker set search_path = '' as $$
