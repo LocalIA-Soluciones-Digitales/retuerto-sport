@@ -302,7 +302,7 @@ export default async function Detail({ params }: Props) {
       <LeaderCards items={teamLeaders(players)} />
       <Roster players={players} />
       {hasGoalMinutes && <div className="block-sm"><p className={hub.miniTitle}>¿Cuándo marca el equipo?</p><Bars items={teamGoals.map(bucket => ({ label: bucket.label, value: bucket.goals }))} /></div>}
-      <p className="note">Datos de las actas de la federación. Los minutos son aproximados.</p>
+      <p className="note">Datos de las actas de la federación. Los minutos son aproximados. El acta no indica el puesto: se deduce del dorsal salvo que el club lo haya fijado.</p>
     </section>
   </div> : null;
 
