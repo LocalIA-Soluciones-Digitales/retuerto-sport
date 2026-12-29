@@ -52253,7 +52253,8 @@
  "updatedAt": "2026-12-29T01:55:34.554Z",
  "health": {
   "lastOk": "2026-12-29T01:55:34.554Z",
-  "failures": 0
+  "failures": 1,
+  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
  },
  "leagueMatches": {
   "10056026": {
