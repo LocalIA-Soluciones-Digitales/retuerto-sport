@@ -1,0 +1,10 @@
+.card { display: grid; gap: 12px; min-width: 0; padding: 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; }
+.head, .info { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.head h2 { margin: 0; font-size: 19px; line-height: 1.25; text-transform: none; }
+.head p, .info p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.icon { flex: none; display: grid; place-items: center; width: 43px; height: 43px; border-radius: 10px; color: var(--red); background: var(--tint); }
+.info { padding: 12px; border-radius: 9px; background: var(--bg); }
+.info > svg { flex: none; color: var(--red); }
+.active { color: #17653a; background: #e5f4e9; padding: 10px; display: flex; align-items: center; gap: 8px; border-radius: 8px; font-size: 14px; }
+.card button { min-height: 46px; white-space: normal; }
+.note { color: var(--muted); margin: 0; font-size: 13px; line-height: 1.5; }
