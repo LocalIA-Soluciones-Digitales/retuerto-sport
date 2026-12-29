@@ -3,6 +3,7 @@ import webpush from 'web-push';
 import { getClubData } from '@/lib/club';
 import { publicEvents } from '@/lib/push/events';
 import { pushStore, validSecret } from '@/lib/push/store';
+import { validDeploymentToken } from '@/lib/push/deployment-auth';
 import { parseSubscription } from '@/lib/push/subscription';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,7 +11,16 @@ export const maxDuration = 60;
 export async function POST(request: Request) {
   const secret = process.env.RETUERTO_PUSH_DISPATCH_SECRET;
   const auth = request.headers.get('authorization') ?? '';
-  if (!secret || !validSecret(auth,'Bearer '+secret)) return NextResponse.json({error:'No autorizado'},{status:403});
+  const fromCron = !!secret && validSecret(auth,'Bearer '+secret);
+  if (!fromCron) {
+    if (!auth.startsWith('Bearer ') || !await validDeploymentToken(auth.slice(7))) return NextResponse.json({error:'No autorizado'},{status:403});
+    const expected = request.headers.get('x-retuerto-deployed-sha');
+    const current = process.env.VERCEL_GIT_COMMIT_SHA;
+    // No leer una versión anterior mientras Vercel cambia el dominio de producción.
+    if (process.env.VERCEL_ENV !== 'production' || !expected || !/^[a-f0-9]{40}$/.test(expected) || current !== expected) {
+      return NextResponse.json({error:'El despliegue aún no está publicado en el dominio del laboratorio.'},{status:409});
+    }
+  }
   const db = pushStore();
   if (!db) return NextResponse.json({error:'No configurado'},{status:503});
   const data = await getClubData();
