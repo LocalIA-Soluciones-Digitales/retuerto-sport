@@ -360,9 +360,6 @@ body { overscroll-behavior-y: none; }
 .dorsal-lg { width: 76px; height: 76px; font-size: 36px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, var(--brand-accent), var(--brand-action) 60%, var(--brand-red)); box-shadow: 0 14px 30px -14px var(--brand-action); }
 
 /* Plantilla */
-.roster-groups { display: grid; gap: 22px; margin-top: 6px; }
-.roster-group-title { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.roster-group-title span { color: var(--muted); font-weight: 600; letter-spacing: 0; }
 .roster { display: grid; gap: 10px; }
 @media (min-width: 640px) { .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

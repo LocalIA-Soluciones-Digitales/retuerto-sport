@@ -3,7 +3,6 @@ import { ArrowRight } from 'lucide-react';
 import type { PlayerStat, Team } from '../lib/models';
 import { playerUrl, type ClubPlayer } from '../lib/players';
 import { crestFor } from '../lib/crests';
-import { groupByPosition } from '../lib/positions';
 
 /** Escudo propio, recortado igual que los de los rivales (código de club FVF 1061). */
 const clubCrest = crestFor('Retuerto Sport');
@@ -42,15 +41,6 @@ export function PlayerCard({ stat }: { stat: PlayerStat }) {
     </span>
     <ArrowRight size={16} className="chevron" aria-hidden />
   </Link>;
-}
-
-export function Roster({ players }: { players: PlayerStat[] }) {
-  if (!players.length) return <p className="empty">Las estadísticas de los jugadores aparecerán cuando se sincronicen las actas de los partidos.</p>;
-  const byNumber = [...players].sort((a, b) => (a.number ?? 99) - (b.number ?? 99) || a.name.localeCompare(b.name, 'es'));
-  return <div className="roster-groups">{groupByPosition(byNumber).map(group => <section key={group.id} className="roster-group" aria-labelledby={`puesto-${group.id}`}>
-    <h3 id={`puesto-${group.id}`} className="roster-group-title">{group.label} <span>{group.players.length}</span></h3>
-    <div className="roster">{group.players.map(stat => <PlayerCard key={stat.playerId} stat={stat} />)}</div>
-  </section>)}</div>;
 }
 
 export function LeaderCards({ items }: { items: { label: string; player?: { id: string; name: string; number?: number }; value: string; unit: string }[] }) {
