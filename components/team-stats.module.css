@@ -120,3 +120,80 @@
   @keyframes growGoalBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes chartFade { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Revista deportiva: una gráfica protagonista y dos comparativas de lectura rápida. */
+.dashboard { gap: 16px; }
+.dashboard > section { min-width: 0; }
+.featureCard { border-top: 4px solid var(--club) !important; }
+.evolutionBody { display: grid; gap: 13px; }
+.chartHeader { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.chartStat { display: grid; gap: 2px; min-width: 0; }
+.chartStat b { font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: clamp(42px, 7vw, 58px); color: var(--club); line-height: .96; font-weight: 800; font-variant-numeric: tabular-nums; }
+.chartStat span { color: var(--muted); font-size: 13px; font-weight: 650; }
+.chartStat small { font-size: 12px; font-weight: 750; }
+.trend, .blockTrend { display: flex; align-items: center; gap: 8px; padding: 9px 11px; background: var(--bg); border-radius: 6px; color: var(--muted); font-size: 13px; }
+.trend div { display: grid; gap: 1px; }
+.trend small { font-size: 11px; }
+.trend[data-tone="up"], .blockTrend[data-tone="up"] { color: #157a43; background: color-mix(in srgb, #157a43 10%, var(--surface)); }
+.trend[data-tone="down"], .blockTrend[data-tone="down"] { color: var(--club); background: color-mix(in srgb, var(--club) 9%, var(--surface)); }
+.trend svg, .blockTrend svg { flex: none; }
+.evolution { overflow: visible; margin: 0; padding: 0; display: grid; gap: 8px; }
+.evolution svg { min-width: 0; max-width: 720px; margin-inline: auto; overflow: visible; }
+.evolution svg .axis { font-size: 12px; font-weight: 600; }
+.evolution svg .line { stroke-width: 2.7px; }
+.evolution svg .dot { stroke-width: 1.8px; }
+.endLabel { fill: white; font-size: 11px; font-weight: 850; }
+.chartLegend { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 7px 14px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.chartLegend span { display: inline-flex; align-items: center; gap: 5px; }
+.chartLegend i { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 2px; }
+.chartNote { font-size: 12px; line-height: 1.45; color: var(--muted); margin: 0; text-align: center; }
+.sideCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.sideCard { background: var(--bg); padding: 13px 10px; display: grid; gap: 4px; min-width: 0; border-top: 3px solid var(--muted); border-radius: 5px; }
+.sideCard[data-home] { border-color: var(--club); background: color-mix(in srgb, var(--club) 6%, var(--surface)); }
+.sideCard > span { display: flex; align-items: center; gap: 6px; font-weight: 750; font-size: 13px; }
+.sideCard[data-home] > span, .sideCard[data-home] > b { color: var(--club); }
+.sideCard > b { font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sideCard > b small { font-family: var(--font-sans), sans-serif; font-size: 13px; }
+.sideCard > small { font-size: 12px; color: var(--muted); }
+.sideMetrics { margin: 9px 0 12px; }
+.sideMetrics > div { display: grid; grid-template-columns: 1fr minmax(110px, 1.5fr) 1fr; align-items: center; text-align: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.sideMetrics dt { grid-column: 2; grid-row: 1; font-size: 13px; color: var(--muted); }
+.sideMetrics dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 800; }
+.sideMetrics dd:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+.sideMetrics dd:nth-of-type(2) { grid-column: 3; grid-row: 1; }
+.rateLabel { color: var(--muted); font-size: 12px; font-weight: 650; text-align: center; }
+.sideRates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 5px; }
+.sideRates > div { display: grid; gap: 5px; text-align: center; }
+.sideRates b { color: #157a43; font-size: 19px; font-variant-numeric: tabular-nums; }
+.rateTrack, .blockTrack { height: 7px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.rateTrack i { display: block; height: 100%; background: #157a43; }
+.pointsBlocks { display: grid; gap: 15px; }
+.block { display: grid; gap: 7px; }
+.block > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.block strong { font-size: 13px; font-weight: 650; }
+.block b { color: var(--club); font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.block small { color: var(--muted); font-size: 11.5px; font-weight: 500; }
+.blockTrack { height: 13px; }
+.blockTrack i { display: block; height: 100%; background: var(--club); border-radius: 3px; }
+.runBand { background: var(--bg); padding: 12px; border-left: 3px solid var(--club); border-radius: 4px; }
+.runBand .headline b { font-size: 39px; }
+.runBand .headline span { font-size: 23px; }
+.gauges { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px; }
+.gauge svg { width: 59px; height: 59px; }
+.goalSection { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 13px; }
+.goalSection h3 { font-size: 14px; margin: 0 0 10px; font-weight: 750; }
+.recordText span { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 1000px) {
+  .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .featureCard .evolutionBody { grid-template-columns: minmax(140px, .75fr) minmax(0, 2fr); align-items: center; gap: 20px; }
+  .featureCard .chartHeader { display: grid; justify-items: start; align-content: center; gap: 18px; }
+  .featureCard .chartStat b { font-size: 70px; }
+}
+@media (max-width: 420px) {
+  .chartStat b { font-size: 43px; }
+  .trend { padding: 7px 8px; }
+  .chartLegend { gap: 7px 10px; font-size: 11px; }
+  .gauges { grid-template-columns: 1fr; }
+  .gauge svg { width: 57px; height: 57px; }
+  .sideMetrics > div { grid-template-columns: 1fr minmax(112px, 1.5fr) 1fr; }
+}

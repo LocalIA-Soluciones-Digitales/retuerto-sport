@@ -1,36 +1,31 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { currentRun, evolution, sideSummary } from '../lib/team-stats';
+import { evolution, pointsBlocks, sideSummary } from '../lib/team-stats';
 import { timeline } from '../lib/insights';
-import type { LeagueResult, Match } from '../lib/models';
+import type { Match, LeagueResult, Standing } from '../lib/models';
 
-const result = (round: number, home: string, away: string, h: number, a: number): LeagueResult =>
-  ({ id: `${round}${home}`, competitionId: 'g', round, date: `2026-10-${10 + round}T10:00:00+02:00`, home, away, status: 'finished', score: { home: h, away: a } });
-const match = (round: number, home: string, away: string, h: number, a: number): Match =>
-  ({ id: `m${round}`, teamId: 't', competitionId: 'g', round, date: `2026-10-${10 + round}T10:00:00+02:00`, home, away, clubSide: home === 'Retuerto' ? 'home' : 'away', venue: '', status: 'finished', score: { home: h, away: a }, source: 'test', updatedAt: '2026-10-20T00:00:00Z', confirmation: 'confirmed' });
+function match(round: number, home: number, away: number, clubSide: 'home' | 'away' = 'home'): Match {
+  return { id: String(round), teamId: 'club', competitionId: 'test', round, date: `2026-09-${String(round).padStart(2, '0')}T12:00:00Z`, home: clubSide === 'home' ? 'Club' : 'Rival', away: clubSide === 'home' ? 'Rival' : 'Club', clubSide, venue: '', status: 'finished', score: { home, away }, source: 'test', updatedAt: '', confirmation: 'confirmed' };
+}
+const row = (club: string, position: number): Standing => ({ club, position, played: 2, won: 1, drawn: 0, lost: 1, for: 1, against: 1, points: 3 });
+const game = (r: number, home: string, away: string, h: number, a: number): LeagueResult => ({ id: `${r}-${home}`, competitionId: 'test', round: r, date: null, home, away, status: 'finished', score: { home: h, away: a } });
 
-test('puesto jornada a jornada recalculado con todos los resultados del grupo', () => {
-  const results = [
-    result(1, 'Retuerto', 'A', 0, 2), result(1, 'B', 'C', 1, 1),
-    result(2, 'A', 'B', 0, 1), result(2, 'C', 'Retuerto', 0, 3),
-  ];
-  const matches = [match(1, 'Retuerto', 'A', 0, 2), match(2, 'C', 'Retuerto', 0, 3)];
-  const evo = evolution(matches, results, []);
-  assert.equal(evo.kind, 'position');
-  assert.deepEqual(evo.points.map(point => point.value), [4, 2]);
-  assert.equal(evo.max, 4);
+test('bloques por jornada real: aplazados y resultados fuera de orden no se cuentan dos veces ni como derrotas', () => {
+  const games = [match(6, 1, 0), match(1, 2, 0), match(3, 1, 1), match(7, 1, 0, 'away')];
+  const blocks = pointsBlocks(timeline(games));
+  assert.deepEqual(blocks.map(({ start, played, points, possible, complete }) => ({ start, played, points, possible, complete })), [
+    { start: 1, played: 2, points: 4, possible: 6, complete: false },
+    { start: 6, played: 2, points: 3, possible: 6, complete: false },
+  ]);
+  assert.equal(sideSummary(timeline(games), 'away').lost, 1);
 });
 
-test('sin jornadas completas: curva de puntos y ritmo del líder', () => {
-  const matches = [match(1, 'Retuerto', 'A', 2, 0), match(2, 'B', 'Retuerto', 1, 1)];
-  const evo = evolution(matches, [], [{ position: 1, club: 'A', played: 2, won: 2, drawn: 0, lost: 0, for: 4, against: 0, points: 6 }]);
-  assert.equal(evo.kind, 'points');
-  assert.deepEqual(evo.points.map(point => point.value), [3, 4]);
-  assert.equal(evo.leaderPace, 3);
-});
-
-test('racha actual y resumen de casa y fuera', () => {
-  const line = timeline([match(1, 'Retuerto', 'A', 0, 1), match(2, 'B', 'Retuerto', 1, 1), match(3, 'Retuerto', 'C', 2, 0)]);
-  assert.deepEqual(currentRun(line), { value: 2, text: 'partidos sin perder', tone: 'good' });
-  assert.deepEqual(sideSummary(line, 'home'), { won: 1, drawn: 0, lost: 1, played: 2, goalsFor: 2, goalsAgainst: 1, points: 3 });
+test('histórico de puestos solo con jornadas completas; no confunde el último parcial con posición oficial', () => {
+  const table = ['Club', 'Rival', 'Otro', 'Cuarto'].map(row);
+  const games = [game(1, 'Club', 'Rival', 2, 0), game(1, 'Otro', 'Cuarto', 0, 0), game(2, 'Club', 'Otro', 1, 0), game(2, 'Rival', 'Cuarto', 0, 0), game(3, 'Club', 'Cuarto', 0, 1)];
+  const e = evolution([match(1, 2, 0), match(2, 1, 0), match(3, 0, 1)], games, table);
+  assert.equal(e.kind, 'position');
+  assert.deepEqual(e.points.map(p => p.round), [1, 2]);
+  assert.equal(e.points.at(-1)?.value, 1);
+  assert.equal(evolution([match(1, 2, 0), match(2, 1, 0)], games.slice(0, 1), table).kind, 'points');
 });

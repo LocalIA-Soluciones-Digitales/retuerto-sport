@@ -1,60 +1,59 @@
 import Link from 'next/link';
-import { Flame, Goal, Shield, Swords, TrendingDown, Trophy } from 'lucide-react';
+import { Flame, Goal, House, MapPin, Shield, Swords, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import type { TimelinePoint } from '../lib/insights';
 import type { Scorer } from '../lib/models';
 import { formLabel, formShort } from '../lib/stats';
-import type { Evolution, SideSummary } from '../lib/team-stats';
+import type { Evolution, PointsBlock, SideSummary } from '../lib/team-stats';
+import { zoneFor, zoneLabels, type StandingZones, type StandingZone } from '../lib/standing-zones';
 import { Crest } from './players';
 import { matchUrl } from '../lib/match-detail';
 import styles from './team-stats.module.css';
 
 const colors = { W: '#157a43', D: '#9a7a1c', L: '#b4102f' } as const;
 
-/** Evolución jornada a jornada: puesto en la tabla (si hay jornadas completas) o puntos acumulados frente al ritmo del líder. */
-export function EvolutionChart({ data }: { data: Evolution }) {
-  const { points, kind, max, leaderPace } = data;
-  if (points.length < 2) return <p className={styles.empty}>La gráfica aparece en cuanto haya al menos dos jornadas jugadas.</p>;
-  const W = 760, H = 250, left = 40, right = 18, top = 26, bottom = 32;
-  const n = points.length;
-  const x = (i: number) => left + (n === 1 ? 0 : (i * (W - left - right)) / (n - 1));
-  const lastRound = points.at(-1)!.round;
-  const yMax = kind === 'position' ? max : Math.max(max, leaderPace ? Math.ceil(leaderPace * lastRound) : 0);
-  const y = (value: number) => kind === 'position'
-    ? top + ((value - 1) * (H - top - bottom)) / Math.max(1, yMax - 1)
-    : H - bottom - (value * (H - top - bottom)) / Math.max(1, yMax);
-  const path = points.map((point, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(point.value).toFixed(1)}`).join(' ');
-  const area = `${path} L${x(n - 1).toFixed(1)},${H - bottom} L${x(0).toFixed(1)},${H - bottom} Z`;
-  const ticks = kind === 'position'
-    ? [1, Math.ceil(yMax / 2), yMax]
-    : [0, Math.round(yMax / 2), yMax];
-  const pace = kind === 'points' && leaderPace
-    ? `M${x(0).toFixed(1)},${y(leaderPace * points[0]!.round).toFixed(1)} L${x(n - 1).toFixed(1)},${y(leaderPace * lastRound).toFixed(1)}` : null;
-  const best = kind === 'position' ? Math.min(...points.map(point => point.value)) : null;
-  return <figure className={styles.evolution} data-animate-chart>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={kind === 'position'
-      ? `Puesto jornada a jornada: ${points.map(point => `jornada ${point.round}, ${point.label}`).join('; ')}`
-      : `Puntos acumulados: ${points.map(point => `jornada ${point.round}, ${point.value}`).join('; ')}`}>
-      <defs>
-        <linearGradient id="evo-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="var(--club)" stopOpacity=".22" />
-          <stop offset="100%" stopColor="var(--club)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {ticks.map(tick => <g key={tick}>
-        <line x1={left} x2={W - right} y1={y(tick)} y2={y(tick)} className={styles.grid} />
-        <text x={left - 8} y={y(tick) + 4} className={styles.axis} textAnchor="end">{kind === 'position' ? `${tick}º` : tick}</text>
-      </g>)}
-      {kind === 'points' && <path d={area} fill="url(#evo-fill)" className={styles.area} />}
-      {pace && <><path d={pace} className={styles.pace} /><text x={W - right} y={y(leaderPace! * lastRound) - 8} textAnchor="end" className={styles.paceLabel}>Ritmo del líder</text></>}
-      <path d={path} pathLength={1} className={styles.line} />
-      {points.map((point, i) => <g key={point.round}>
-        <circle cx={x(i)} cy={y(point.value)} r={i === n - 1 ? 6 : 4.5} className={styles.dot}
-          style={point.result ? { stroke: colors[point.result] } : undefined} data-best={point.value === best || undefined} />
-        {(n <= 20 || i % 2 === 0 || i === n - 1) && <text x={x(i)} y={y(point.value) - 11} textAnchor="middle" className={i === n - 1 ? styles.labelLast : styles.label}>{point.label}</text>}
-        <text x={x(i)} y={H - 10} textAnchor="middle" className={styles.axis}>J{point.round}</text>
-      </g>)}
-    </svg>
-  </figure>;
+const zoneColors: Record<StandingZone, string> = { promotion: '#157a43', playoff: '#967013', relegation: '#b4102f' };
+const shortZones: Record<StandingZone, string> = { promotion: 'Ascenso', playoff: 'Promoción', relegation: 'Descenso' };
+
+/** Histórico calculado; la posición actual oficial se muestra por separado. */
+export function EvolutionChart({ data, zones, position, pointsCurrent }: { data: Evolution; zones?: StandingZones; position?: number; pointsCurrent: number }) {
+  const { points, kind, max } = data;
+  const last = points.at(-1), first = last ? points.find(p => p.round >= last.round - 5) : undefined;
+  const delta = last && first && last.round !== first.round && kind === 'position' ? first.value - last.value : null;
+  const W = 440, H = 212, left = 32, right = 23, top = 23, bottom = 29;
+  const n = points.length, minRound = points[0]?.round ?? 1, maxRound = last?.round ?? 1;
+  const x = (round: number) => left + (round - minRound) * (W - left - right) / Math.max(1, maxRound - minRound);
+  const yMax = Math.max(2, max);
+  const y = (v: number) => kind === 'position' ? top + (v - .5) * (H - top - bottom) / yMax : H - bottom - v * (H - top - bottom) / yMax;
+  const path = points.map((point, i) => `${i ? 'L' : 'M'}${x(point.round).toFixed(1)},${y(point.value).toFixed(1)}`).join(' ');
+  const ticks = [...new Set(kind === 'position' ? [1, Math.ceil(yMax / 2), yMax] : [0, Math.round(yMax / 2), yMax])];
+  const stride = Math.max(1, Math.ceil((maxRound - minRound) / 5));
+  const activeZones = kind === 'position' && zones ? (['promotion', 'playoff', 'relegation'] as const).filter(z => zones[z].some(p => p <= max)) : [];
+  const officialZone = position ? zoneFor(position, zones) : undefined;
+  return <div className={styles.evolutionBody}>
+    <div className={styles.chartHeader}>
+      <div className={styles.chartStat}><b>{position ? `${position}º` : pointsCurrent}</b><span>{position ? 'Posición oficial actual' : 'Puntos obtenidos'}</span>
+        {officialZone && <small style={{ color: zoneColors[officialZone] }}>{zoneLabels[officialZone]}</small>}
+      </div>
+      {delta !== null && first && last && <div className={styles.trend} data-tone={delta > 0 ? 'up' : delta < 0 ? 'down' : 'neutral'}>
+        {delta > 0 ? <TrendingUp size={19} aria-hidden /> : delta < 0 ? <TrendingDown size={19} aria-hidden /> : null}
+        <div><strong>{delta === 0 ? 'Sin cambio' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'puesto' : 'puestos'}`}</strong><small>J{first.round} – J{last.round}</small></div>
+      </div>}
+    </div>
+    {n < 2 ? <p className={styles.empty}>La gráfica aparece cuando hay al menos dos jornadas con resultados.</p> : <figure className={styles.evolution} data-animate-chart>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${kind === 'position' ? 'Puestos orientativos' : 'Puntos acumulados'}: ${points.map(p => `Jornada ${p.round}, ${p.label}`).join('; ')}`}>
+        {activeZones.flatMap(zone => (zones?.[zone] ?? []).filter(p => p > 0 && p <= max).map(p =>
+          <rect key={`${zone}-${p}`} x={left} y={top + (p - 1) * (H - top - bottom) / yMax} width={W - left - right} height={(H - top - bottom) / yMax} fill={zoneColors[zone]} opacity=".13" />))}
+        {ticks.map(tick => <g key={tick}><line x1={left} x2={W - right} y1={y(tick)} y2={y(tick)} className={styles.grid} /><text x={left - 7} y={y(tick) + 4} className={styles.axis} textAnchor="end">{kind === 'position' ? `${tick}º` : tick}</text></g>)}
+        <path d={path} pathLength={1} className={styles.line} />
+        {points.map((point, i) => <g key={point.round}><circle cx={x(point.round)} cy={y(point.value)} r={i === n - 1 ? 4.7 : 2.8} className={styles.dot}><title>J{point.round}: {point.label}</title></circle>
+          {(i === 0 || (i !== n - 1 && (point.round - minRound) % stride === 0 && maxRound - point.round >= stride) || i === n - 1) && <text x={x(point.round)} y={H - 10} textAnchor="middle" className={styles.axis}>J{point.round}</text>}
+        </g>)}
+        {last && <g><rect x={x(last.round) - 16} y={y(last.value) - 23} width="32" height="17" rx="4" fill="var(--club)" /><text x={x(last.round)} y={y(last.value) - 11} textAnchor="middle" className={styles.endLabel}>{last.label}</text></g>}
+      </svg>
+      {activeZones.length > 0 && <div className={styles.chartLegend}>{activeZones.map(z => <span key={z}><i style={{ background: zoneColors[z] }} />{shortZones[z]}</span>)}</div>}
+      <figcaption className={styles.chartNote}>{kind === 'position' ? `Puestos orientativos hasta J${last?.round}, calculados con jornadas completas. Los desempates pueden diferir de la clasificación oficial.` : 'Puntos de los partidos con marcador publicado, agrupados por jornada.'}</figcaption>
+    </figure>}
+  </div>;
 }
 
 /** Contador circular (porcentaje) con la cifra en el centro. */
@@ -70,17 +69,36 @@ export function Gauge({ value, label, detail, tone = 'club' }: { value: number; 
   </div>;
 }
 
-/** Casa y fuera, cara a cara: V-E-D en cajas de color, goles y puntos. */
-export function HomeAway({ home, away }: { home: SideSummary; away: SideSummary }) {
-  const row = (label: string, side: SideSummary) => <div className={styles.side}>
-    <span className={styles.sideLabel}>{label}<small>{side.played} PJ</small></span>
-    <span className={styles.wdl} aria-label={`${side.won} victorias, ${side.drawn} empates, ${side.lost} derrotas`}>
-      <i className={styles.W}>{side.won}</i><i className={styles.D}>{side.drawn}</i><i className={styles.L}>{side.lost}</i>
-    </span>
-    <span className={styles.sideGoals}>{side.goalsFor}-{side.goalsAgainst}</span>
-    <span className={styles.sidePts}>{side.points}<small>pts</small></span>
+/** Comparativa simétrica, sin convertir un descanso en derrota. */
+export function HomeAway({ home, away, showPoints = true }: { home: SideSummary; away: SideSummary; showPoints?: boolean }) {
+  const sides = [home, away];
+  const rate = (side: SideSummary) => side.played ? Math.round(side.won / side.played * 100) : null;
+  const metrics = [['Victorias', 'won'], ['Empates', 'drawn'], ['Derrotas', 'lost'], ['Goles a favor', 'goalsFor'], ['Goles en contra', 'goalsAgainst']] as const;
+  return <div className={styles.homeAway}>
+    <div className={styles.sideCards}>{sides.map((side, i) => { const Icon = i === 0 ? House : MapPin; return <div className={styles.sideCard} key={i} data-home={i === 0 || undefined}>
+      <span><Icon size={16} aria-hidden />{i === 0 ? 'En casa' : 'Fuera'}</span>
+      <b>{showPoints ? side.points : side.played}<small>{showPoints ? ' pts' : ' PJ'}</small></b>
+      <small>{side.played} {side.played === 1 ? 'partido' : 'partidos'}</small>
+    </div>; })}</div>
+    <dl className={styles.sideMetrics}>{metrics.map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{home.played ? home[key] : '—'}</dd><dd>{away.played ? away[key] : '—'}</dd></div>)}</dl>
+    <div className={styles.rateLabel}>Porcentaje de victorias</div>
+    <div className={styles.sideRates}>{sides.map((side, i) => <div key={i}><b>{rate(side) === null ? '—' : `${rate(side)}%`}</b><div className={styles.rateTrack}><i style={{ width: `${rate(side) ?? 0}%` }} /></div></div>)}</div>
   </div>;
-  return <div className={styles.homeAway}>{row('En casa', home)}{row('Fuera', away)}</div>;
+}
+
+export function PointsBlocks({ blocks }: { blocks: PointsBlock[] }) {
+  if (!blocks.length) return <p className={styles.empty}>Todavía no hay jornadas con resultado.</p>;
+  const complete = blocks.filter(b => b.complete);
+  const recent = complete.at(-1), previous = complete.at(-2);
+  const change = recent && previous && recent.start - previous.start === 5 ? recent.points - previous.points : null;
+  return <div className={styles.pointsBlocks}>
+    {blocks.map(block => <div key={block.start} className={styles.block}>
+      <div><strong>Jornadas {block.start}–{block.end}</strong><b>{block.points}<small> / {block.possible} pts</small></b></div>
+      <div className={styles.blockTrack}><i style={{ width: `${block.possible ? block.points / block.possible * 100 : 0}%` }} /></div>
+      {!block.complete && <small>{block.played} {block.played === 1 ? 'partido jugado' : 'partidos jugados'} en este tramo</small>}
+    </div>)}
+    {change !== null && <div className={styles.blockTrend} data-tone={change > 0 ? 'up' : change < 0 ? 'down' : 'neutral'}>{change > 0 ? <TrendingUp size={18} aria-hidden /> : change < 0 ? <TrendingDown size={18} aria-hidden /> : null}<span>{change === 0 ? 'Mismos puntos' : `${Math.abs(change)} ${Math.abs(change) === 1 ? 'punto' : 'puntos'} ${change > 0 ? 'más' : 'menos'}`} en el último tramo completo.</span></div>}
+  </div>;
 }
 
 /** Goles del equipo por tramos de 15 minutos (según el minuto del acta). */

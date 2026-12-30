@@ -5,9 +5,9 @@ import { Heading } from '../../../../components/content';
 import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
 import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
 import { TeamTabs } from '../../../../components/team-tabs';
-import { EvolutionChart, Gauge, GoalBars, HomeAway, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
+import { EvolutionChart, Gauge, GoalBars, HomeAway, PointsBlocks, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
 import ts from '../../../../components/team-stats.module.css';
-import { currentRun, evolution, records, sideSummary } from '../../../../lib/team-stats';
+import { currentRun, evolution, pointsBlocks, records, sideSummary } from '../../../../lib/team-stats';
 import hub from '../../../../components/team-hub.module.css';
 import profile from '../../../../components/player-profile.module.css';
 import { switcherGroups } from '../../../../lib/team-rows';
@@ -257,40 +257,41 @@ export default async function Detail({ params }: Props) {
     { icon: 'goal' as const, label: 'Marcó en', value: `${rec.scoredIn}`, detail: `de ${stats.played} partidos` },
   ];
 
-  const estadisticas = stats.played === 0 ? <p className={hub.panelEmpty}>Las estadísticas aparecen en cuanto el equipo juegue su primer partido.</p> : <div className={hub.statsGrid}>
-    <div className={hub.statsCol}>
-      <section className={hub.card}>
-        <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>{evo.kind === 'position' ? 'Puesto jornada a jornada' : 'Puntos jornada a jornada'}</h2>
-          <p className={hub.cardSub}>{evo.kind === 'position' ? 'Clasificación recalculada tras cada jornada del grupo' : `${stats.points} de ${possible} posibles${evo.leaderPace ? ' · la línea discontinua es el ritmo del líder' : ''}`}</p></div></div>
-        <EvolutionChart data={evo} />
-      </section>
-      <section className={hub.card}>
-        <div className={hub.panelHead}><h2 className={hub.cardTitle}>El equipo en números</h2></div>
-        {run && <><p className={`${ts.headline} ${run.tone === 'bad' ? ts.bad : ''}`}><b>{run.value}</b><span>{run.text}</span></p><p className={ts.headlineSub}>Racha actual</p></>}
-        <div className={ts.gauges}>
-          <Gauge value={stats.won / stats.played} label="Victorias" detail={`${stats.won} de ${stats.played} partidos`} />
-          <Gauge value={stats.points / possible} label="Rendimiento" detail={`${stats.points} de ${possible} puntos`} tone="dark" />
-          <Gauge value={rec.scoredIn / stats.played} label="Marca gol" detail={`${average(stats.goalsFor, stats.played)} goles por partido`} tone="green" />
-        </div>
-        <p className={hub.eyebrowMuted}>Casa y fuera</p>
-        <HomeAway home={homeSide} away={awaySide} />
-        {hasGoalMinutes && <><p className={hub.eyebrowMuted}>Goles a favor por tramo del partido</p><div className={hub.spaced}><GoalBars buckets={teamGoals} /></div></>}
-      </section>
-      <section className={hub.card}>
-        <div className={hub.panelHead}><h2 className={hub.cardTitle}>Récords de la temporada</h2></div>
-        <Records items={recordItems} />
-      </section>
-    </div>
-    <div className={hub.statsCol}>
-      <section className={hub.card}>
-        <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>{onlyOurs ? 'Goleadores del equipo' : 'Goleadores del grupo'}</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
-        <ScorerList scorers={scorers} limit={onlyOurs ? 8 : 5} highlight={!onlyOurs} />
-      </section>
-      {medals.length > 0 && <section className={hub.card}>
-        <div className={hub.panelHead}><h2 className={hub.cardTitle}>Logros</h2></div>
-        <BadgeList items={medals} empty="" />
-      </section>}
-    </div>
+  const estadisticas = stats.played === 0 ? <p className={hub.panelEmpty}>Las estadísticas aparecen en cuanto el equipo juegue su primer partido.</p> : <div className={`${hub.statsGrid} ${ts.dashboard}`}>
+    {row && <section className={`${hub.card} ${hub.full} ${ts.featureCard}`}>
+      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Evolución en liga</h2><p className={hub.cardSub}>{evo.kind === 'position' ? 'Puesto jornada a jornada' : 'Puntos jornada a jornada'}</p></div></div>
+      <EvolutionChart data={evo} zones={zones} position={row.position} pointsCurrent={stats.points} />
+    </section>}
+    <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Casa y fuera</h2></div>
+      <HomeAway home={homeSide} away={awaySide} showPoints={Boolean(row)} />
+    </section>
+    {row && <section className={hub.card}>
+      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Evolución de puntos</h2><p className={hub.cardSub}>Rendimiento por bloques de cinco jornadas</p></div></div>
+      <PointsBlocks blocks={pointsBlocks(line)} />
+    </section>}
+    <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>El equipo en números</h2></div>
+      {run && <div className={ts.runBand}><p className={`${ts.headline} ${run.tone === 'bad' ? ts.bad : ''}`}><b>{run.value}</b><span>{run.text}</span></p><p className={ts.headlineSub}>Racha actual</p></div>}
+      <div className={ts.gauges}>
+        <Gauge value={stats.won / stats.played} label="Victorias" detail={`${stats.won} de ${stats.played} partidos`} />
+        {row && <Gauge value={stats.points / possible} label="Rendimiento" detail={`${stats.points} de ${possible} puntos`} tone="dark" />}
+        <Gauge value={rec.scoredIn / stats.played} label="Marca gol" detail={`${average(stats.goalsFor, stats.played)} goles por partido`} tone="green" />
+      </div>
+      {hasGoalMinutes && <div className={ts.goalSection}><h3>Goles a favor por tramo del partido</h3><GoalBars buckets={teamGoals} /></div>}
+    </section>
+    <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Récords de la temporada</h2></div>
+      <Records items={recordItems} />
+    </section>
+    <section className={hub.card}>
+      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>{onlyOurs ? 'Goleadores del equipo' : 'Goleadores del grupo'}</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
+      <ScorerList scorers={scorers} limit={onlyOurs ? 8 : 5} highlight={!onlyOurs} />
+    </section>
+    {medals.length > 0 && <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Logros</h2></div>
+      <BadgeList items={medals} empty="" />
+    </section>}
     <section className={`${hub.card} ${hub.full}`}>
       <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Todos los resultados</h2><p className={hub.cardSub}>Partido a partido, con el escudo del rival</p></div></div>
       <ResultStrip line={line} />
