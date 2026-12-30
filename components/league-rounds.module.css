@@ -51,3 +51,5 @@ a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .meta { display: inline-flex; align-items: center; gap: 3px; }
 .detailArrow { color: var(--red); flex: none; }
+.coverage { margin: 10px 0 0; padding: 9px 10px; background: var(--bg); color: var(--muted); font-size: 12px; line-height: 1.4; border-radius: 5px; }
+.meta { flex-wrap: wrap; justify-content: center; }

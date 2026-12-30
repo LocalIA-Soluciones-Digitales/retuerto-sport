@@ -16,6 +16,7 @@ import { switcherGroups } from '../../../../lib/team-rows';
 import { Bars, Crest, LeaderCards, teamLeaders } from '../../../../components/players';
 import { Squad } from '../../../../components/squad';
 import { playerPhotos } from '../../../../lib/player-photos';
+import { leagueSchedule } from '../../../../lib/league-schedule';
 import { LeagueRounds } from '../../../../components/league-rounds';
 import { Favorite } from '../../../../components/preferences';
 import { BadgeList } from '../../../../components/visual';
@@ -204,6 +205,7 @@ export default async function Detail({ params }: Props) {
   const scorerData = teamScorers(team, data.scorers, players);
   const scorers = scorerData.rows;
   const leagueResults = (data.results ?? []).filter(result => result.competitionId === team.competitionId);
+  const leagueFixtures = leagueSchedule(leagueResults, data.matches, team.competitionId);
   const caption = [competition?.name, competition?.groupName].filter(Boolean).join(' · ');
   const fvfLink = team.fvf && competition?.fvf
     ? `https://www.fvf-bff.eus/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=${team.fvf.teamCode}&codgrupo=${competition.fvf.groupCode}`
@@ -238,7 +240,7 @@ export default async function Detail({ params }: Props) {
       <TeamTabs queryKey="partidos" initial={upcomingAll.length ? 'proximos' : 'resultados'} tabs={[
         { id: 'proximos', label: 'Próximos', content: <MatchRows matches={upcomingAll} empty="No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana." /> },
         { id: 'resultados', label: 'Resultados', content: <MatchRows matches={finished} empty="Todavía no hay resultados." /> },
-        ...(leagueResults.length ? [{ id: 'jornadas', label: 'Jornadas', content: <div className={hub.rounds}><LeagueRounds results={leagueResults} matchLinks={leagueMatchLinks(leagueResults, data.matches)} caption={caption || 'Liga'} /></div> }] : []),
+        ...(leagueFixtures.length ? [{ id: 'jornadas', label: 'Jornadas', content: <div className={hub.rounds}><LeagueRounds results={leagueFixtures} matchLinks={leagueMatchLinks(leagueFixtures, data.matches)} expectedMatches={table?.rows.length ? Math.floor(table.rows.length / 2) : undefined} caption={caption || 'Liga'} /></div> }] : []),
         ...(noResult.length ? [{ id: 'sin-resultado', label: 'Sin resultado', content: <MatchRows matches={noResult} empty="" /> }] : []),
       ]} />
     </section>

@@ -38,7 +38,7 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
   const meetings = teamMatches.filter(row => row.id !== match.id && rivalOf(row) === rival);
   const profileIds = new Set(clubPlayers(data).map(player => player.id));
   const events = lineup ? timelineOf(match, lineup, profileIds).map(event => ({ ...event, href: playerFromMatch(event.href, match.id), outHref: playerFromMatch(event.outHref, match.id) })) : [];
-  const hasRound = (data.results ?? []).some(row => row.competitionId === match.competitionId && row.round === match.round);
+  const hasRound = match.round > 0;
 
   const headToHead = meetings.length > 0 && <section className={styles.block}>
     <div className={styles.blockHead}><h2>Contra {rival}</h2><span>Esta temporada</span></div>
