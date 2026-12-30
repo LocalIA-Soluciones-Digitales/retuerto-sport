@@ -126,7 +126,7 @@
 .shirt .markOwn { color: #d9262c; }
 .ownLabel { color: #b51235; font-weight: 800; }
 .shirt .markCard { top: -5px; left: -7px; }
-.page .shirt .markOut { bottom: -8px; right: -16px; padding: 2px 4px 2px 2px; border-radius: 999px !important; background: #fff; color: #d9262c; box-shadow: 0 1px 3px rgb(0 0 0 / .3); }
+.page .spotLink .markOut { flex: none; padding: 2px 4px 2px 2px; border-radius: 999px !important; background: #fff; color: #d9262c; box-shadow: 0 1px 3px rgb(0 0 0 / .3); }
 
 /* Móvil: campo vertical, local arriba y visitante abajo. */
 @media (max-width: 760px) {
@@ -372,3 +372,29 @@
 .heroScorers a:hover { color: #fff; }
 .benchMain small a, .evText .subOut a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: inherit; }
 .benchMain small a:hover, .evText .subOut a:hover { color: var(--club); }
+
+/* Dejar espacio entre dorsales, cambios y nombres, sin alterar la formación del acta. */
+.pitchHead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
+.pitchTeamText { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.pitchTeam:last-child .pitchTeamText { justify-items: end; }
+.pitchTeam strong { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; overflow: visible; line-height: 1.1; }
+.pitchTeamText > span { font-size: 11px; }
+.page .shirt { flex: none; }
+.spotName { white-space: normal; overflow: visible; overflow-wrap: anywhere; text-overflow: clip; }
+.page .spotLink { gap: 3px; }
+@media (max-width: 760px) {
+  .page .pitch { aspect-ratio: 68 / 104; min-height: 520px; grid-template-rows: repeat(2, minmax(min-content, 1fr)); }
+  .half { padding: 12px 4px; min-width: 0; }
+  .half > li { min-height: min-content; padding-block: 4px; }
+  .line { gap: 2px; }
+  .spot { flex: 0 1 24%; }
+  .spotName { max-width: 100%; font-size: 10px; line-height: 1.12; padding: 1px 2px; }
+  .page .shirt { width: 25px; height: 25px; font-size: 12px; }
+  .page .shirt .markGoal { right: -10px; top: -7px; }
+  .page .shirt .markGoal svg { width: 13px; height: 13px; }
+  .page .shirt .markGoal small { font-size: 8px; }
+  .shirt .markCard { left: -6px; top: -5px; }
+  .page .spotLink .markOut { font-size: 9px; line-height: 1; padding: 2px 3px; }
+  .page .spotLink { gap: 2px; }
+  .pitchTeam strong { font-size: 15px; }
+}

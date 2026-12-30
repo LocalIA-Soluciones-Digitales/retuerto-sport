@@ -8,12 +8,14 @@ import { zoneFor, zoneLabels, type StandingZones } from '../lib/standing-zones';
 import { Crest } from './players';
 import { CountUp } from './live';
 import styles from './team-hub.module.css';
+import { TeamSwitcherMobile } from './team-switcher-mobile';
 
 export interface SwitcherGroup { id: string; name: string; teams: { id: string; name: string }[] }
 
 /** Fila de equipos (como las pestañas de un club): «Todos» y cada equipo, agrupados por categoría. */
 export function TeamSwitcher({ groups, current }: { groups: SwitcherGroup[]; current?: string }) {
   return <nav className={styles.switcher} aria-label="Elegir equipo">
+    <TeamSwitcherMobile groups={groups} current={current} />
     <div className={styles.switcherTrack}>
       <Link href="/equipos" className={styles.chip} aria-current={current ? undefined : 'page'}>Todos</Link>
       {groups.map(group => <div key={group.id} className={styles.chipGroup} role="group" aria-label={group.name}>

@@ -81,18 +81,17 @@ function Marks({ man }: { man: Man }) {
     {man.cards.length > 0 && <span className={`${styles.mark} ${styles.markCard}`} title={man.cards.map(card => `${cardLabel[card.color]} ${minuteText(card.minute)}`).join(', ')}>
       <CardIcon color={man.cards.some(card => card.color === 'second-yellow') ? 'second-yellow' : sentOff ? 'red' : 'yellow'} />
     </span>}
-    {man.starter && man.out !== undefined && !sentOff && <span className={`${styles.mark} ${styles.markOut}`} title={`Sustituido ${minuteText(man.out)}`}>
-      <ArrowDown size={10} strokeWidth={3} aria-hidden />{minuteText(man.out)}
-    </span>}
   </>;
 }
 
 function Spot({ man, club, keeper }: { man: Man; club: boolean; keeper: boolean }) {
+  const substituted = man.starter && man.out !== undefined && !man.cards.some(card => card.color !== 'yellow');
   const body = <>
     <span className={`${styles.shirt} ${club ? styles.shirtClub : styles.shirtRival} ${keeper ? styles.keeper : ''}`}>{man.number ?? '–'}<Marks man={man} /></span>
-    {man.short && <span className={styles.spotName}>{man.short}</span>}
+    {substituted && <span className={`${styles.mark} ${styles.markOut}`} title={`Sustituido ${minuteText(man.out)}`}><ArrowDown size={10} strokeWidth={3} aria-hidden />{minuteText(man.out)}</span>}
+    {man.short && <span className={styles.spotName} title={man.name}>{man.short}</span>}
   </>;
-  return <li className={styles.spot}>{man.href ? <Link href={man.href} className={styles.spotLink}>{body}</Link> : <span className={styles.spotLink} aria-label={`Dorsal ${man.number ?? ''}`}>{body}</span>}</li>;
+  return <li className={styles.spot}>{man.href ? <Link href={man.href} className={styles.spotLink} title={man.name ? `Ver ficha de ${man.name}` : undefined}>{body}</Link> : <span className={styles.spotLink} aria-label={`Dorsal ${man.number ?? ''}`}>{body}</span>}</li>;
 }
 
 function Half({ side, where }: { side: Side; where: 'home' | 'away' }) {
@@ -109,8 +108,8 @@ export function Pitch({ home, away }: { home: Side; away: Side }) {
   const shape = (side: Side) => formation(side.men.filter(man => man.starter)).shape;
   const head = (side: Side) => <div className={styles.pitchTeam}>
     <Crest name={side.name} club={side.club} size={26} />
-    <strong>{side.name}</strong>
-    {shape(side) && <span>{shape(side)}</span>}
+    <div className={styles.pitchTeamText}><strong>{side.name}</strong>
+    {shape(side) && <span>{shape(side)}</span>}</div>
   </div>;
   return <figure className={styles.pitchWrap}>
     <div className={styles.pitchHead}>{head(home)}{head(away)}</div>
