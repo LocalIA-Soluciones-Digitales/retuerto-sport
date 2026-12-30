@@ -1,6 +1,7 @@
 import { timeline, type TimelinePoint } from './insights';
-import type { LeagueResult, Match, Standing } from './models';
+import type { LeagueResult, Match, PlayerStat, Scorer, Standing, Team } from './models';
 import type { TeamStats } from './stats';
+import { teamTitle } from './fvf/text';
 
 const norm = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/["'.]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -137,4 +138,21 @@ export function records(line: TimelinePoint[], stats: TeamStats) {
     longestWin: longestRun(line, point => point.result === 'W'),
     longestUnbeaten: longestRun(line, point => point.result !== 'L'),
   };
+}
+
+/** La tabla pública de goleadores no está disponible en todos los grupos.
+ * Como respaldo usamos exclusivamente los datos individuales del mismo equipo
+ * ya publicados y calculados desde las actas (goals excluye los goles en propia).
+ * No mezclamos ambas fuentes, para no duplicar ni atribuir goles sin identificar. */
+export function teamScorers(team: Team, scorers: Scorer[], players: PlayerStat[]) {
+  if (!team.playerStats) return { rows: [] as Scorer[], source: 'none' as const };
+  const official = scorers.filter(scorer => scorer.competitionId === team.competitionId &&
+    scorer.teamId === team.id && scorer.goals > 0);
+  const local = players.filter(player => player.teamId === team.id && player.goals > 0).map(player => ({
+    competitionId: team.competitionId, teamId: team.id, name: player.name,
+    club: teamTitle(team.fvfName), played: player.starts + player.subIn, goals: player.goals,
+    penalties: player.penaltyGoals,
+  }));
+  const rows = [...(official.length ? official : local)].sort((a, b) => b.goals - a.goals || (official.length ? 0 : a.name.localeCompare(b.name, 'es')));
+  return { rows, source: official.length ? 'federation' as const : local.length ? 'sheets' as const : 'none' as const };
 }

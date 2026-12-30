@@ -140,8 +140,8 @@ export function Records({ items }: { items: RecordItem[] }) {
 }
 
 /** Goleadores del grupo: podio marcado y los del club resaltados (aunque estén más abajo). */
-export function ScorerList({ scorers, limit = 5, highlight = true }: { scorers: Scorer[]; limit?: number; highlight?: boolean }) {
-  if (!scorers.length) return <p className={styles.empty}>La federación no publica goleadores para esta competición.</p>;
+export function ScorerList({ scorers, limit = 5, highlight = true, empty = 'Todavía no hay goleadores registrados.' }: { scorers: Scorer[]; limit?: number; highlight?: boolean; empty?: string }) {
+  if (!scorers.length) return <p className={styles.empty}>{empty}</p>;
   const ranked = scorers.map((scorer, index) => ({ scorer, rank: index + 1 }));
   const shown = ranked.filter(item => item.rank <= limit || (highlight && item.scorer.teamId));
   return <ol className={styles.scorers}>{shown.map((item, i) => {

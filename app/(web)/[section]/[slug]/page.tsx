@@ -7,7 +7,7 @@ import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from 
 import { TeamTabs } from '../../../../components/team-tabs';
 import { EvolutionChart, Gauge, GoalBars, HomeAway, PointsBlocks, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
 import ts from '../../../../components/team-stats.module.css';
-import { currentRun, evolution, pointsBlocks, records, sideSummary } from '../../../../lib/team-stats';
+import { currentRun, evolution, pointsBlocks, records, sideSummary, teamScorers } from '../../../../lib/team-stats';
 import hub from '../../../../components/team-hub.module.css';
 import profile from '../../../../components/player-profile.module.css';
 import { switcherGroups } from '../../../../lib/team-rows';
@@ -199,7 +199,8 @@ export default async function Detail({ params }: Props) {
   const row = table?.rows.find(entry => entry.teamId === team.id);
   const players = data.players.filter(player => player.teamId === team.id)
     .sort((a, b) => (b.starts + b.subIn) - (a.starts + a.subIn) || b.minutes - a.minutes);
-  const scorers = data.scorers.filter(scorer => scorer.competitionId === team.competitionId);
+  const scorerData = teamScorers(team, data.scorers, players);
+  const scorers = scorerData.rows;
   const leagueResults = (data.results ?? []).filter(result => result.competitionId === team.competitionId);
   const caption = [competition?.name, competition?.groupName].filter(Boolean).join(' · ');
   const fvfLink = team.fvf && competition?.fvf
@@ -246,8 +247,6 @@ export default async function Detail({ params }: Props) {
   const rec = records(line, stats);
   const homeSide = sideSummary(line, 'home'), awaySide = sideSummary(line, 'away');
   const possible = stats.played * 3;
-  // La web solo publica goleadores del club (ver auditoría de privacidad): entonces es la tabla del equipo.
-  const onlyOurs = scorers.length > 0 && scorers.every(scorer => scorer.teamId);
   const recordItems: RecordItem[] = [
     ...(stats.biggestWin && best ? [{ icon: 'trophy' as const, label: 'Mayor victoria', value: `${best.own}-${best.rival}`, detail: stats.biggestWin.clubSide === 'home' ? `vs ${stats.biggestWin.away}` : `en ${stats.biggestWin.home}` }] : []),
     ...(rec.worst ? [{ icon: 'down' as const, label: 'Peor derrota', value: `${rec.worst.own}-${rec.worst.rival}`, detail: `${rec.worst.match.clubSide === 'home' ? 'vs' : 'en'} ${rec.worst.rivalName}` }] : []),
@@ -285,8 +284,9 @@ export default async function Detail({ params }: Props) {
       <Records items={recordItems} />
     </section>
     <section className={hub.card}>
-      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>{onlyOurs ? 'Goleadores del equipo' : 'Goleadores del grupo'}</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
-      <ScorerList scorers={scorers} limit={onlyOurs ? 8 : 5} highlight={!onlyOurs} />
+      <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Goleadores del equipo</h2>{caption && <p className={hub.cardSub}>{caption}</p>}</div></div>
+      <ScorerList scorers={scorers} limit={8} highlight={false} empty={stats.goalsFor > 0 ? 'Tenemos los resultados, pero todavía no disponemos de los goleadores identificados en esta competición.' : 'Todavía no hay goleadores registrados.'} />
+      {scorerData.source === 'sheets' && <p className={ts.chartNote}>Según las actas disponibles.{scorers.reduce((sum, scorer) => sum + scorer.goals, 0) > stats.goalsFor ? ' Hay diferencias con los marcadores oficiales pendientes de revisión.' : ''}</p>}
     </section>
     {medals.length > 0 && <section className={hub.card}>
       <div className={hub.panelHead}><h2 className={hub.cardTitle}>Logros</h2></div>
