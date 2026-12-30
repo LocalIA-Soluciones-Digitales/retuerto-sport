@@ -98,12 +98,11 @@ export function FormCard({ position, points, goalsFor, goalsAgainst, last, gaps 
       const result = resultFor(match)!;
       const goals = goalsOf(match);
       const rival = rivalName(match);
-      return <li key={match.id} title={`${formLabel[result]} ${goals.own}-${goals.rival} ${match.clubSide === 'home' ? 'contra' : 'en'} ${rival}`}>
+      return <li key={match.id}><Link href={matchUrl(match)} className={styles.lastLink} aria-label={`${formLabel[result]} ${goals.own}-${goals.rival} ${match.clubSide === 'home' ? 'contra' : 'en'} ${rival}`}>
         <span className={`${styles.lastScore} ${styles[`r${result}`]}`}>{match.score!.home}-{match.score!.away}</span>
         <Crest name={rival} size={26} />
         <small>{match.clubSide === 'home' ? 'Casa' : 'Fuera'}</small>
-        <span className="sr-only">{formLabel[result]} contra {rival}</span>
-      </li>;
+        </Link></li>;
     })}</ol> : <p className={styles.muted}>Todavía no ha jugado ningún partido.</p>}
   </article>;
 }

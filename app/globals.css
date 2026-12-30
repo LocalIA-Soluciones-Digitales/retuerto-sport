@@ -1262,3 +1262,14 @@ body:has(#intro:not([data-skip])) { --intro: 1.55s; }
   .page-intro::after { width: 72px; height: 4px; }
   .main > .page-intro + * { margin-top: 16px; }
 }
+
+/* Regreso contextual desde fichas, sin esconder el acceso alternativo. */
+.detail-back-links { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 0; align-items: center; }
+.detail-back-links .back { min-height: 44px; margin-top: 8px; }
+#equipo-pestanas, #partidos { scroll-margin-top: 90px; }
+@media (max-width: 420px) {
+  .header-inner { gap: 8px; }
+  .header .brand { min-width: 0; flex-shrink: 1; gap: 8px; }
+  .header .brand strong { font-size: clamp(16px, 4.7vw, 22px); }
+  .header .brand small { font-size: 8px; }
+}

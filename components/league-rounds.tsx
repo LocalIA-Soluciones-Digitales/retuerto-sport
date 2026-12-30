@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { setNavigationQuery, useNavigationQuery } from './navigation-query';
+import { roundMatchUrl } from '../lib/navigation-links';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { LeagueResult } from '../lib/models';
 import { dateLabel } from '../lib/dates';
@@ -17,7 +18,9 @@ export function LeagueRounds({ results, caption, matchLinks }: { results: League
   const threshold = Math.max(1, Math.ceil(Math.max(0, ...played.values()) / 2));
   const lastPlayed = [...rounds].reverse().find(round => (played.get(round) ?? 0) >= threshold)
     ?? [...rounds].reverse().find(round => (played.get(round) ?? 0) > 0) ?? rounds.at(-1) ?? 0;
-  const [round, setRound] = useState(lastPlayed);
+  const requested = Number(useNavigationQuery('jornada'));
+  const round = rounds.includes(requested) ? requested : lastPlayed;
+  const setRound = (value: number) => setNavigationQuery('jornada', String(value));
   if (!rounds.length) return <p className="empty">Todavía no se han sincronizado las jornadas de este grupo.</p>;
   const index = rounds.indexOf(round);
   const matches = results.filter(result => result.round === round);
@@ -52,7 +55,7 @@ export function LeagueRounds({ results, caption, matchLinks }: { results: League
             <div className={styles.away}><span className="sr-only">Visitante: </span><Side name={match.away} teamId={match.teamId} linked={Boolean(href)} /></div>
           </>;
           return <li key={match.id} className={styles.fixtureItem} data-ours={Boolean(match.teamId) || undefined}>
-            {href ? <Link href={href} className={styles.fixture} aria-label={`Ver partido: ${match.home} – ${match.away}${match.score ? `, ${match.score.home} a ${match.score.away}` : ''}`}>{content}</Link>
+            {href ? <Link href={roundMatchUrl(href)} className={styles.fixture} aria-label={`Ver partido: ${match.home} – ${match.away}${match.score ? `, ${match.score.home} a ${match.score.away}` : ''}`}>{content}</Link>
               : <div className={styles.fixture}>{content}</div>}
           </li>;
         })}

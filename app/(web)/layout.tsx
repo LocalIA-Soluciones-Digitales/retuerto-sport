@@ -67,12 +67,12 @@ export default async function WebLayout({ children }: Readonly<{ children: React
         <nav className="footer-links" aria-label="Secciones">
           <p className="footer-label">Secciones</p>
           <Link href="/partidos">Partidos</Link><Link href="/equipos">Equipos</Link>
-          <Link href="/estadisticas">Estadísticas</Link><Link href="/anuncios">Anuncios</Link>
+          <Link href="/estadisticas">Estadísticas</Link><Link href="/anuncios">Noticias</Link>
         </nav>
         <div className="footer-links">
           <p className="footer-label">El club</p>
           <Link href="/club">Información y contacto</Link><Link href="/club#familias">Familias</Link><Link href="/servicios">Servicios</Link><Link href="/servicios#socios">Hazte socio</Link><Link href="/acceso">Acceso · Mi club</Link>
-          <Link href="/gestion">Gestión del club</Link><Link href="/ajustes">La app del club</Link>
+          <Link href="/gestion">Gestión del club</Link><Link href="/ajustes">Ajustes y notificaciones</Link>
         </div>
       </div>
       <div className="shell footer-bottom">

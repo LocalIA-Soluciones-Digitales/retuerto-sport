@@ -126,7 +126,9 @@
 .gaps { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
 .gaps li { padding: 3px 9px; border-radius: 999px !important; background: color-mix(in srgb, var(--club) 8%, transparent); color: var(--club); font-size: 11.5px; font-weight: 700; }
 .lastList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
-.lastList li { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.lastList li { min-width: 0; }
+.lastLink { display: grid; justify-items: center; gap: 4px; min-width: 0; height: 100%; padding: 5px 2px; border-radius: 4px; }
+.lastLink:hover, .lastLink:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 .lastList small { font-size: 11px; color: var(--muted); }
 .form .lastScore {
   width: 100%; padding: 4px 2px; border-radius: 4px !important; text-align: center; color: #fff;
@@ -319,7 +321,7 @@
 .dash .next .side strong { color: #fff; }
 .dash .next .side small { font-size: 10px; font-weight: 750; text-transform: uppercase; color: #e8cfd8; }
 .dash .next .vs { color: #f0c2ce; }
-.dash .form .lastList li { padding: 5px 2px; background: var(--bg); border-radius: 4px !important; }
+.dash .form .lastList li { background: var(--bg); border-radius: 4px !important; }
 .dash .rD, .table .rD { background: #6b6570 !important; }
 @media (max-width: 380px) { .dash .form .figures dt { letter-spacing: 0; } .dash .form .figures dd { font-size: 27px; } }
 

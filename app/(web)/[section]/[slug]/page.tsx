@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
+import { ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
 import { Heading } from '../../../../components/content';
 import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
 import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
+import { PlayerBack } from '../../../../components/detail-back';
+import { matchUrl } from '../../../../lib/match-detail';
 import { TeamTabs } from '../../../../components/team-tabs';
 import { EvolutionChart, Gauge, GoalBars, HomeAway, PointsBlocks, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
 import ts from '../../../../components/team-stats.module.css';
@@ -94,7 +96,7 @@ function PlayerDetail({ data, player }: { data: ClubData; player: ClubPlayer }) 
   const recent = rows.filter(row => row.match?.date).slice(0, 12).reverse();
   const maxMinutes = Math.max(1, ...recent.map(row => Math.max(row.appearance.minutes, matchMinutes(row.team ?? player.team))));
   return <>
-    <Link className="back" href={`/equipos/${player.team.id}#plantilla`}><ArrowLeft size={17} /> {player.team.name}</Link>
+    <PlayerBack teams={[player.team, ...player.teams.filter(team => team.id !== player.team.id)].map(({ id, name }) => ({ id, name }))} matchIds={rows.flatMap(row => row.match ? [row.match.id] : [])} />
     <div className={profile.profile}>
       <section className={profile.hero} aria-label="Resumen de la temporada">
         <header className={profile.identity}>
@@ -156,7 +158,7 @@ function PlayerDetail({ data, player }: { data: ClubData; player: ClubPlayer }) 
           const rival = match ? (match.clubSide === 'home' ? match.away : match.home) : '–';
           return <tr key={`${team?.id}-${appearance.matchId}`}>
             <td>{match?.date ? dateLabel(match.date, { day: 'numeric', month: 'short' }) : '–'}</td>
-            <th scope="row"><span className="log-rival"><Crest name={rival} size={24} />{match ? (match.clubSide === 'home' ? 'vs ' : 'en ') : ''}{rival}</span></th>
+            <th scope="row">{match ? <Link className="log-rival" href={matchUrl(match)}><Crest name={rival} size={24} />{match.clubSide === 'home' ? 'vs ' : 'en '}{rival}</Link> : <span className="log-rival">{rival}</span>}</th>
             <td>{result && goals ? <span className={`status result-${result}`}>{goals.own}-{goals.rival}</span> : '–'}</td>
             <td>{appearance.started ? 'Titular' : appearance.minutes > 0 ? 'Suplente' : 'Sin jugar'}</td>
             <td>{appearance.minutes}</td>
@@ -233,7 +235,7 @@ export default async function Detail({ params }: Props) {
     </section>
     <section className={hub.card} id="partidos" aria-labelledby="t-partidos">
       <div className={hub.panelHead}><div><h2 id="t-partidos" className={hub.cardTitle}>Partidos</h2></div><a className={hub.panelButton} href={`/calendario/${team.id}.ics`} download={`${team.id}.ics`}><CalendarPlus size={15} aria-hidden /> Al calendario</a></div>
-      <TeamTabs initial={upcomingAll.length ? 'proximos' : 'resultados'} tabs={[
+      <TeamTabs queryKey="partidos" initial={upcomingAll.length ? 'proximos' : 'resultados'} tabs={[
         { id: 'proximos', label: 'Próximos', content: <MatchRows matches={upcomingAll} empty="No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana." /> },
         { id: 'resultados', label: 'Resultados', content: <MatchRows matches={finished} empty="Todavía no hay resultados." /> },
         ...(leagueResults.length ? [{ id: 'jornadas', label: 'Jornadas', content: <div className={hub.rounds}><LeagueRounds results={leagueResults} matchLinks={leagueMatchLinks(leagueResults, data.matches)} caption={caption || 'Liga'} /></div> }] : []),
@@ -329,7 +331,7 @@ export default async function Detail({ params }: Props) {
         ]} />
     </section>
 
-    <TeamTabs variant="pill" tabs={[
+    <TeamTabs variant="pill" queryKey="vista" anchor="equipo-pestanas" tabs={[
       { id: 'temporada', label: 'Temporada', content: temporada },
       ...(plantilla ? [{ id: 'plantilla', label: 'Plantilla', content: plantilla }] : []),
       { id: 'estadisticas', label: 'Estadísticas', content: estadisticas },

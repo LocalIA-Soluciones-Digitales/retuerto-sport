@@ -11,6 +11,8 @@ import { byDate, isUpcoming } from '../../../../lib/schedule';
 import { MatchStrip } from '../../../../components/match-strip';
 import { formShort, resultFor } from '../../../../lib/stats';
 import { playerUrl, clubPlayers } from '../../../../lib/players';
+import { MatchBack } from '../../../../components/detail-back';
+import { playerFromMatch } from '../../../../lib/navigation-links';
 import { Crest } from '../../../../components/players';
 
 const rivalOf = (match: Match) => match.clubSide === 'home' ? match.away : match.home;
@@ -35,7 +37,8 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
   const rival = rivalOf(match);
   const meetings = teamMatches.filter(row => row.id !== match.id && rivalOf(row) === rival);
   const profileIds = new Set(clubPlayers(data).map(player => player.id));
-  const events = lineup ? timelineOf(match, lineup, profileIds) : [];
+  const events = lineup ? timelineOf(match, lineup, profileIds).map(event => ({ ...event, href: playerFromMatch(event.href, match.id), outHref: playerFromMatch(event.outHref, match.id) })) : [];
+  const hasRound = (data.results ?? []).some(row => row.competitionId === match.competitionId && row.round === match.round);
 
   const headToHead = meetings.length > 0 && <section className={styles.block}>
     <div className={styles.blockHead}><h2>Contra {rival}</h2><span>Esta temporada</span></div>
@@ -76,7 +79,9 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
   let body: React.ReactNode;
   if (lineup) {
     const { home, away } = sidesOf(match, lineup, profileIds);
+    for (const side of [home, away]) for (const man of side.men) man.href = playerFromMatch(man.href, match.id);
     const subs = benchSubs(lineup, profileIds);
+    for (const sub of subs.club) sub.outHref = playerFromMatch(sub.outHref, match.id);
     const homeSubs = home.club ? subs.club : subs.rival;
     const awaySubs = away.club ? subs.club : subs.rival;
     const h = sideNumbers(home, match.score?.home, homeSubs.length);
@@ -145,7 +150,7 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
   }
 
   return <>
-    <Link className="back" href={`/equipos/${team.id}`}><ArrowLeft size={17} /> {team.name}</Link>
+    <MatchBack teamId={team.id} teamName={team.name} round={match.round} hasRound={hasRound} />
     <MatchStrip matches={teamMatches} currentId={match.id} upcomingId={teamMatches.find(row => isUpcoming(row))?.id} />
     <MatchHero match={match} teamName={team.name} teamId={team.id} competition={competition?.name} events={events} />
     <div className={styles.page}>{body}</div>
