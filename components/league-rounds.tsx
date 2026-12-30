@@ -33,21 +33,25 @@ export function LeagueRounds({ results, caption }: { results: LeagueResult[]; ca
       </label>
       <button type="button" className={styles.step} onClick={() => go(1)} disabled={index >= rounds.length - 1} aria-label="Jornada siguiente"><ChevronRight size={18} /></button>
     </div>
-    <div className="table-wrap" tabIndex={0} role="region" aria-label={`${caption} · Jornada ${round}`} aria-live="polite">
-      <table className={`compact ${styles.table}`}><caption>{caption} · Jornada {round}</caption>
-        <thead><tr><th scope="col" className={styles.date}>Fecha</th><th scope="col" className={styles.home}>Local</th><th scope="col" className={styles.score}>Resultado</th><th scope="col">Visitante</th></tr></thead>
-        <tbody>{matches.map(match => <tr key={match.id} className={match.teamId ? 'highlight' : undefined}>
-          <td className={styles.date}>{match.date ? dateLabel(match.date, { day: 'numeric', month: 'short' }) : '–'}</td>
-          <td className={styles.home}><Side name={match.home} teamId={match.teamId} /></td>
-          <td className={styles.score}>{match.score ? <strong>{match.score.home} – {match.score.away}</strong> : <span className={styles.pending}>{match.status === 'postponed' ? 'Aplazado' : 'Pendiente'}</span>}</td>
-          <td><Side name={match.away} teamId={match.teamId} /></td>
-        </tr>)}</tbody>
-      </table>
+    <div className={styles.fixtures} role="region" aria-label={`${caption} · Jornada ${round}`} aria-live="polite">
+      <p className={styles.caption}>{caption}</p>
+      <div className={styles.columnHeads} aria-hidden="true"><span>Local</span><span>Marcador</span><span>Visitante</span></div>
+      <ul className={styles.list} role="list">
+        {matches.map(match => <li key={match.id} className={styles.fixture} data-ours={Boolean(match.teamId) || undefined}>
+          <div className={styles.home}><span className="sr-only">Local: </span><Side name={match.home} teamId={match.teamId} /></div>
+          <div className={styles.middle}>
+            {match.score ? <strong className={styles.score}>{match.score.home}<span aria-hidden>–</span><span className="sr-only"> a </span>{match.score.away}</strong>
+              : <span className={styles.pending}>{match.status === 'postponed' ? 'Aplazado' : match.status === 'scheduled' ? 'Por jugar' : 'Pendiente'}</span>}
+            {match.date && <time dateTime={match.date} className={styles.date}>{dateLabel(match.date, { day: 'numeric', month: 'short' })}</time>}
+          </div>
+          <div className={styles.away}><span className="sr-only">Visitante: </span><Side name={match.away} teamId={match.teamId} /></div>
+        </li>)}
+      </ul>
     </div>
   </div>;
 }
 
 function Side({ name, teamId }: { name: string; teamId?: string }) {
   const club = Boolean(teamId) && /retuerto/i.test(name);
-  return <span className={styles.side}><Crest name={name} club={club} size={22} />{club ? <Link href={`/equipos/${teamId}`}>{name}</Link> : <span>{name}</span>}</span>;
+  return <span className={styles.side} data-club={club || undefined}><Crest name={name} club={club} size={30} />{club ? <Link className={styles.name} href={`/equipos/${teamId}`}>{name}</Link> : <span className={styles.name}>{name}</span>}</span>;
 }
