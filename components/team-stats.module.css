@@ -201,3 +201,23 @@ a.scorerRow:focus-visible { outline: 2px solid var(--club); outline-offset: -3px
   .gauge svg { width: 57px; height: 57px; }
   .sideMetrics > div { grid-template-columns: 1fr minmax(112px, 1.5fr) 1fr; }
 }
+.scrubChart { touch-action: pan-y; cursor: crosshair; }
+.selectedLine { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: .7; }
+.roundControls { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 8px; }
+.roundControls button { min-height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
+.roundControls button:disabled { opacity: .35; }
+.roundControls input { display: block; width: 100%; min-height: 44px; accent-color: var(--club); }
+.chartSelection { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); padding: 8px 12px; font-size: 13px; border-radius: 5px; }
+.chartSelection span { color: var(--muted); }
+.chartLink { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-size: 13px; font-weight: 750; color: var(--club); }
+.sideCard { text-align: left; border: 1px solid var(--line); border-top: 3px solid var(--muted); color: var(--text); }
+.sideCard[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--club); border-color: var(--club); }
+.resultChoices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.resultButton { width: 100%; display: grid; gap: 4px; padding: 9px 3px; border: 1px solid var(--line); border-radius: 6px; color: var(--res); background: color-mix(in srgb,var(--res) 8%,var(--surface)); }
+.resultButton:hover, .resultButton:focus-visible { background: var(--res); color: white; border-color: var(--res); }
+.resultButton b { font-size: 23px; line-height: 1; }
+.resultButton span { font-size: 11px; font-weight: 700; }
+.goalTotals { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.goalTotals > div { background: var(--bg); padding: 10px 12px; display: grid; gap: 3px; }
+.goalTotals small { font-size: 13px; color: var(--muted); }
+.goalTotals b { font: 800 38px/1 var(--font-display),sans-serif; }

@@ -4,10 +4,11 @@ import { ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
 import { Heading } from '../../../../components/content';
 import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
 import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
+import { PlayerStatDetail } from '../../../../components/player-stat-detail';
 import { PlayerBack } from '../../../../components/detail-back';
 import { matchUrl } from '../../../../lib/match-detail';
 import { TeamTabs } from '../../../../components/team-tabs';
-import { EvolutionChart, Gauge, GoalBars, HomeAway, PointsBlocks, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
+import { EvolutionChart, GoalEvolutionChart, Gauge, GoalBars, HomeAway, PointsBlocks, Records, ResultStrip, ScorerList, type RecordItem } from '../../../../components/team-stats';
 import ts from '../../../../components/team-stats.module.css';
 import { currentRun, evolution, pointsBlocks, records, sideSummary, teamScorers } from '../../../../lib/team-stats';
 import hub from '../../../../components/team-hub.module.css';
@@ -109,9 +110,9 @@ function PlayerDetail({ data, player }: { data: ClubData; player: ClubPlayer }) 
           <Link className={profile.compare} href={`/estadisticas?vista=comparar&j=${encodeURIComponent(player.id)}`}><GitCompareArrows size={16} aria-hidden /> Comparar</Link>
         </header>
         <dl className={profile.primary}>
-          <div><dt>Partidos</dt><dd>{total.played}<small>{total.starts} titular · {total.subIn} suplente</small></dd></div>
-          <div><dt>Minutos</dt><dd>{total.minutes.toLocaleString('es-ES')}<small>{extra.minutesPerMatch} por partido</small></dd></div>
-          <div><dt>Goles</dt><dd>{total.goals}<small>{total.penaltyGoals ? `${total.penaltyGoals} de penalti` : goalMatches ? `en ${goalMatches} partidos` : 'Sin goles registrados'}</small></dd></div>
+          <div><dt>Partidos</dt><dd><PlayerStatDetail rows={rows} metric="played" total={total.played}>{total.played}<small>{total.starts} titular · {total.subIn} suplente</small></PlayerStatDetail></dd></div>
+          <div><dt>Minutos</dt><dd><PlayerStatDetail rows={rows} metric="minutes" total={total.minutes}>{total.minutes.toLocaleString('es-ES')}<small>{extra.minutesPerMatch} por partido</small></PlayerStatDetail></dd></div>
+          <div><dt>Goles</dt><dd><PlayerStatDetail rows={rows} metric="goals" total={total.goals}>{total.goals}<small>{total.penaltyGoals ? `${total.penaltyGoals} de penalti` : goalMatches ? `en ${goalMatches} partidos` : 'Sin goles registrados'}</small></PlayerStatDetail></dd></div>
         </dl>
       </section>
       <div className={profile.panels}>
@@ -120,8 +121,8 @@ function PlayerDetail({ data, player }: { data: ClubData; player: ClubPlayer }) 
           <div className={profile.participationTop}><strong>{total.called ? `${rate} %` : '–'}</strong><span>De titular en las convocatorias</span></div>
           <div className={profile.track} aria-hidden="true"><i style={{ width: `${rate}%` }} /></div>
           <dl className={profile.roles}>
-            <div><dt>Convocatorias</dt><dd>{total.called}</dd></div>
-            <div><dt>Titularidades</dt><dd>{total.starts}</dd></div>
+            <div><dt>Convocatorias</dt><dd><PlayerStatDetail rows={rows} metric="called" total={total.called}>{total.called}</PlayerStatDetail></dd></div>
+            <div><dt>Titularidades</dt><dd><PlayerStatDetail rows={rows} metric="starts" total={total.starts}>{total.starts}</PlayerStatDetail></dd></div>
             <div><dt>Desde el banquillo</dt><dd>{total.subIn}</dd></div>
           </dl>
         </section>
@@ -130,15 +131,15 @@ function PlayerDetail({ data, player }: { data: ClubData; player: ClubPlayer }) 
           <dl className={profile.details}>
             <div><dt>Cada cuánto marca</dt><dd>{extra.minutesPerGoal !== null ? `${extra.minutesPerGoal}′` : '–'}<small>{extra.minutesPerGoal !== null ? 'Minutos por gol' : 'Sin goles'}</small></dd></div>
             <div><dt>Goles cada 90′</dt><dd>{extra.goalsPer90.toLocaleString('es-ES', { maximumFractionDigits: 2 })}</dd></div>
-            <div><dt>Amarillas</dt><dd><i className={profile.yellow} aria-hidden />{total.yellow}</dd></div>
-            <div><dt>Rojas</dt><dd><i className={profile.red} aria-hidden />{total.red}</dd></div>
+            <div><dt>Amarillas</dt><dd><PlayerStatDetail rows={rows} metric="yellow" total={total.yellow}><i className={profile.yellow} aria-hidden />{total.yellow}</PlayerStatDetail></dd></div>
+            <div><dt>Rojas</dt><dd><PlayerStatDetail rows={rows} metric="red" total={total.red}><i className={profile.red} aria-hidden />{total.red}</PlayerStatDetail></dd></div>
           </dl>
         </section>
         {recent.length > 0 && <figure className={`${profile.panel} ${profile.history}`}>
           <figcaption><h2>Minutos por partido</h2><p>Últimas {recent.length} actas con fecha · minutos aproximados · escala de 0 a {maxMinutes} min</p></figcaption>
           <div className={profile.barScroll} tabIndex={0} role="region" aria-label="Minutos aproximados en partidos registrados">
             <ol className={profile.bars}>{recent.map(({ appearance, match, team }) => <li key={`${team?.id}-${appearance.matchId}`}>
-              <strong>{appearance.minutes}<span className="sr-only"> minutos</span></strong>
+              <strong>{match ? <Link href={matchUrl(match)} aria-label={`Ver partido de la jornada ${match.round}: ${appearance.minutes} minutos`}>{appearance.minutes}</Link> : appearance.minutes}<span className="sr-only"> minutos</span></strong>
               <span className={profile.barTrack} aria-hidden="true"><i className={profile.barFill} data-zero={appearance.minutes === 0 || undefined} style={{ height: `${appearance.minutes / maxMinutes * 100}%` }} /></span>
               <small>{match?.date ? dateLabel(match.date, { day: 'numeric', month: 'short' }) : '–'}</small>
             </li>)}</ol>
@@ -263,16 +264,20 @@ export default async function Detail({ params }: Props) {
   const estadisticas = stats.played === 0 ? <p className={hub.panelEmpty}>Las estadísticas aparecen en cuanto el equipo juegue su primer partido.</p> : <div className={`${hub.statsGrid} ${ts.dashboard}`}>
     {row && <section className={`${hub.card} ${hub.full} ${ts.featureCard}`}>
       <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Evolución en liga</h2><p className={hub.cardSub}>{evo.kind === 'position' ? 'Puesto jornada a jornada' : 'Puntos jornada a jornada'}</p></div></div>
-      <EvolutionChart data={evo} zones={zones} position={row.position} pointsCurrent={stats.points} />
+      <EvolutionChart teamId={team.id} data={evo} zones={zones} position={row.position} pointsCurrent={stats.points} />
     </section>}
     <section className={hub.card}>
       <div className={hub.panelHead}><h2 className={hub.cardTitle}>Casa y fuera</h2></div>
-      <HomeAway home={homeSide} away={awaySide} showPoints={Boolean(row)} />
+      <HomeAway line={line} home={homeSide} away={awaySide} showPoints={Boolean(row)} />
     </section>
     {row && <section className={hub.card}>
       <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Evolución de puntos</h2><p className={hub.cardSub}>Rendimiento por bloques de cinco jornadas</p></div></div>
       <PointsBlocks blocks={pointsBlocks(line)} />
     </section>}
+    <section className={hub.card}>
+      <div className={hub.panelHead}><h2 className={hub.cardTitle}>Evolución goleadora</h2></div>
+      <GoalEvolutionChart line={line} />
+    </section>
     <section className={hub.card}>
       <div className={hub.panelHead}><h2 className={hub.cardTitle}>El equipo en números</h2></div>
       {run && <div className={ts.runBand}><p className={`${ts.headline} ${run.tone === 'bad' ? ts.bad : ''}`}><b>{run.value}</b><span>{run.text}</span></p><p className={ts.headlineSub}>Racha actual</p></div>}
