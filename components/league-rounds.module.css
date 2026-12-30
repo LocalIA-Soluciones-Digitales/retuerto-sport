@@ -11,9 +11,13 @@
 .columnHeads, .fixture { display: grid; grid-template-columns: minmax(0, 1fr) 78px minmax(0, 1fr); align-items: center; gap: 8px; padding-inline: 8px; }
 .columnHeads { padding-block: 8px; background: var(--bg); color: var(--muted); border-radius: 5px 5px 0 0; text-align: center; font-size: 11px; font-weight: 700; }
 .list { list-style: none; margin: 0; padding: 0; min-width: 0; }
-.fixture { min-height: 65px; padding-block: 11px; border-bottom: 1px solid var(--line); }
-.fixture:last-child { border-bottom: 0; }
-.fixture[data-ours] { background: color-mix(in srgb, var(--red) 8%, var(--surface)); box-shadow: inset 3px 0 0 var(--red); }
+.fixture { min-height: 65px; padding-block: 11px; }
+.fixtureItem { border-bottom: 1px solid var(--line); }
+.fixtureItem:last-child { border-bottom: 0; }
+a.fixture { text-decoration: none; color: inherit; }
+.fixtureItem a.fixture:hover { background: color-mix(in srgb, var(--red) 13%, var(--surface)); }
+a.fixture:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.fixtureItem[data-ours] .fixture { background: color-mix(in srgb, var(--red) 8%, var(--surface)); box-shadow: inset 3px 0 0 var(--red); }
 .home, .away, .middle { min-width: 0; }
 .side { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.25; }
 .home .side { flex-direction: row-reverse; text-align: right; }
@@ -26,8 +30,8 @@ a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .score, .pending { display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; max-width: 100%; min-width: 58px; min-height: 30px; border-radius: 5px; background: var(--bg); padding: 5px 6px; color: var(--text); }
 .score { font-size: 16px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .score span { color: var(--muted); }
-.fixture[data-ours] .score { background: var(--club); color: #fff; }
-.fixture[data-ours] .score span { color: inherit; opacity: .75; }
+.fixtureItem[data-ours] .fixture .score { background: var(--club); color: #fff; }
+.fixtureItem[data-ours] .fixture .score span { color: inherit; opacity: .75; }
 .pending { font-size: 10px; font-weight: 700; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
 .date { font-size: 10px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
 
@@ -44,3 +48,6 @@ a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
   .score { font-size: 15px; gap: 3px; min-width: 52px; }
   .pending { min-width: 52px; padding-inline: 3px; }
 }
+
+.meta { display: inline-flex; align-items: center; gap: 3px; }
+.detailArrow { color: var(--red); flex: none; }

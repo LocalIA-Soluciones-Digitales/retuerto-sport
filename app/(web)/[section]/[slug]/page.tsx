@@ -19,7 +19,7 @@ import { Favorite } from '../../../../components/preferences';
 import { BadgeList } from '../../../../components/visual';
 import { badges, timeline } from '../../../../lib/insights';
 import { getClubData } from '../../../../lib/club';
-import { lineupFor } from '../../../../lib/match-detail';
+import { leagueMatchLinks, lineupFor } from '../../../../lib/match-detail';
 import { MatchDetail } from './match';
 import { NewsArticle } from '../../../../components/news';
 import { dateLabel } from '../../../../lib/dates';
@@ -236,7 +236,7 @@ export default async function Detail({ params }: Props) {
       <TeamTabs initial={upcomingAll.length ? 'proximos' : 'resultados'} tabs={[
         { id: 'proximos', label: 'Próximos', content: <MatchRows matches={upcomingAll} empty="No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana." /> },
         { id: 'resultados', label: 'Resultados', content: <MatchRows matches={finished} empty="Todavía no hay resultados." /> },
-        ...(leagueResults.length ? [{ id: 'jornadas', label: 'Jornadas', content: <div className={hub.rounds}><LeagueRounds results={leagueResults} caption={caption || 'Liga'} /></div> }] : []),
+        ...(leagueResults.length ? [{ id: 'jornadas', label: 'Jornadas', content: <div className={hub.rounds}><LeagueRounds results={leagueResults} matchLinks={leagueMatchLinks(leagueResults, data.matches)} caption={caption || 'Liga'} /></div> }] : []),
         ...(noResult.length ? [{ id: 'sin-resultado', label: 'Sin resultado', content: <MatchRows matches={noResult} empty="" /> }] : []),
       ]} />
     </section>

@@ -9,7 +9,7 @@ import { Crest } from './players';
 import styles from './league-rounds.module.css';
 
 /** Jornadas completas del grupo: todos los partidos de cada jornada, también los que no juega el Retuerto. */
-export function LeagueRounds({ results, caption }: { results: LeagueResult[]; caption: string }) {
+export function LeagueRounds({ results, caption, matchLinks }: { results: LeagueResult[]; caption: string; matchLinks: Record<string, string> }) {
   const rounds = [...new Set(results.map(result => result.round))].sort((a, b) => a - b);
   // Jornada que se muestra al entrar: la última con una tanda sustancial de resultados, no una
   // jornada posterior con un único partido adelantado (que se vería casi vacía).
@@ -37,21 +37,31 @@ export function LeagueRounds({ results, caption }: { results: LeagueResult[]; ca
       <p className={styles.caption}>{caption}</p>
       <div className={styles.columnHeads} aria-hidden="true"><span>Local</span><span>Marcador</span><span>Visitante</span></div>
       <ul className={styles.list} role="list">
-        {matches.map(match => <li key={match.id} className={styles.fixture} data-ours={Boolean(match.teamId) || undefined}>
-          <div className={styles.home}><span className="sr-only">Local: </span><Side name={match.home} teamId={match.teamId} /></div>
-          <div className={styles.middle}>
-            {match.score ? <strong className={styles.score}>{match.score.home}<span aria-hidden>–</span><span className="sr-only"> a </span>{match.score.away}</strong>
-              : <span className={styles.pending}>{match.status === 'postponed' ? 'Aplazado' : match.status === 'scheduled' ? 'Por jugar' : 'Pendiente'}</span>}
-            {match.date && <time dateTime={match.date} className={styles.date}>{dateLabel(match.date, { day: 'numeric', month: 'short' })}</time>}
-          </div>
-          <div className={styles.away}><span className="sr-only">Visitante: </span><Side name={match.away} teamId={match.teamId} /></div>
-        </li>)}
+        {matches.map(match => {
+          const href = matchLinks[match.id];
+          const content = <>
+            <div className={styles.home}><span className="sr-only">Local: </span><Side name={match.home} teamId={match.teamId} linked={Boolean(href)} /></div>
+            <div className={styles.middle}>
+              {match.score ? <strong className={styles.score}>{match.score.home}<span aria-hidden>–</span><span className="sr-only"> a </span>{match.score.away}</strong>
+                : <span className={styles.pending}>{match.status === 'postponed' ? 'Aplazado' : match.status === 'scheduled' ? 'Por jugar' : 'Pendiente'}</span>}
+              {(match.date || href) && <span className={styles.meta}>
+                {match.date && <time dateTime={match.date} className={styles.date}>{dateLabel(match.date, { day: 'numeric', month: 'short' })}</time>}
+                {href && <ChevronRight className={styles.detailArrow} size={13} aria-hidden="true" />}
+              </span>}
+            </div>
+            <div className={styles.away}><span className="sr-only">Visitante: </span><Side name={match.away} teamId={match.teamId} linked={Boolean(href)} /></div>
+          </>;
+          return <li key={match.id} className={styles.fixtureItem} data-ours={Boolean(match.teamId) || undefined}>
+            {href ? <Link href={href} className={styles.fixture} aria-label={`Ver partido: ${match.home} – ${match.away}${match.score ? `, ${match.score.home} a ${match.score.away}` : ''}`}>{content}</Link>
+              : <div className={styles.fixture}>{content}</div>}
+          </li>;
+        })}
       </ul>
     </div>
   </div>;
 }
 
-function Side({ name, teamId }: { name: string; teamId?: string }) {
+function Side({ name, teamId, linked }: { name: string; teamId?: string; linked: boolean }) {
   const club = Boolean(teamId) && /retuerto/i.test(name);
-  return <span className={styles.side} data-club={club || undefined}><Crest name={name} club={club} size={30} />{club ? <Link className={styles.name} href={`/equipos/${teamId}`}>{name}</Link> : <span className={styles.name}>{name}</span>}</span>;
+  return <span className={styles.side} data-club={club || undefined}><Crest name={name} club={club} size={30} />{club && !linked ? <Link className={styles.name} href={`/equipos/${teamId}`}>{name}</Link> : <span className={styles.name}>{name}</span>}</span>;
 }

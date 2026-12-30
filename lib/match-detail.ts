@@ -1,5 +1,6 @@
 import { playerUrl } from './players';
-import type { Match, MatchLineup } from './models';
+import { key } from './fvf/text';
+import type { LeagueResult, Match, MatchLineup } from './models';
 
 type Goal = { minute: number | null; type: 'normal' | 'penalty' | 'own' };
 type Card = { minute: number | null; color: 'yellow' | 'second-yellow' | 'red' };
@@ -145,3 +146,17 @@ export function lineupFor(match: Match, lineups: MatchLineup[] = []) {
 }
 
 export const matchUrl = (match: Pick<Match, 'id'>) => `/partidos/${encodeURIComponent(match.id)}`;
+
+/** Enlaces solo a fichas reales del club; los ids sintéticos requieren una coincidencia inequívoca. */
+export function leagueMatchLinks(results: LeagueResult[], matches: Match[]): Record<string, string> {
+  const links: Record<string, string> = {};
+  for (const result of results) {
+    if (!result.teamId) continue;
+    const candidates = matches.filter(match => match.teamId === result.teamId && match.competitionId === result.competitionId && match.round === result.round
+      && key(match.home) === key(result.home) && key(match.away) === key(result.away));
+    const exact = candidates.filter(match => match.id === result.id || match.externalId === result.id);
+    const match = exact.length === 1 ? exact[0] : candidates.length === 1 ? candidates[0] : undefined;
+    if (match) links[result.id] = matchUrl(match);
+  }
+  return links;
+}
