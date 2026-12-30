@@ -51,7 +51,7 @@ export function EvolutionChart({ data, zones, position, pointsCurrent }: { data:
         {last && <g><rect x={x(last.round) - 16} y={y(last.value) - 23} width="32" height="17" rx="4" fill="var(--club)" /><text x={x(last.round)} y={y(last.value) - 11} textAnchor="middle" className={styles.endLabel}>{last.label}</text></g>}
       </svg>
       {activeZones.length > 0 && <div className={styles.chartLegend}>{activeZones.map(z => <span key={z}><i style={{ background: zoneColors[z] }} />{shortZones[z]}</span>)}</div>}
-      <figcaption className={styles.chartNote}>{kind === 'position' ? `Puestos orientativos hasta J${last?.round}, calculados con jornadas completas. Los desempates pueden diferir de la clasificación oficial.` : 'Puntos de los partidos con marcador publicado, agrupados por jornada.'}</figcaption>
+      <figcaption className={styles.chartNote}>{kind === 'position' ? `Puestos orientativos hasta J${last?.round}, ${data.reconciled ? 'reconstruidos con los resultados que cuentan en la clasificación oficial actual' : 'calculados con jornadas completas'}. Los desempates pueden diferir de la clasificación oficial.` : 'No hay datos suficientes para reconstruir los puestos por jornada. Se muestran los puntos acumulados de los partidos con marcador publicado.'}</figcaption>
     </figure>}
   </div>;
 }

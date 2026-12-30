@@ -29,3 +29,19 @@ test('histórico de puestos solo con jornadas completas; no confunde el último 
   assert.equal(e.points.at(-1)?.value, 1);
   assert.equal(evolution([match(1, 2, 0), match(2, 1, 0)], games.slice(0, 1), table).kind, 'points');
 });
+
+test('reconstruye el histórico pese a un equipo con resultados anulados, si todos los totales oficiales cuadran', () => {
+  const table: Standing[] = [
+    { ...row('Club', 1), played: 2, won: 2, lost: 0, for: 3, against: 0, points: 6 },
+    { ...row('Rival', 2), played: 1, won: 0, lost: 1, for: 0, against: 2, points: 0 },
+    { ...row('Otro', 3), played: 1, won: 0, lost: 1, for: 0, against: 1, points: 0 },
+    { ...row('Retirado', 4), played: 0, won: 0, lost: 0, for: 0, against: 0, points: 0 },
+  ];
+  const games = [game(1, 'Club', 'Rival', 2, 0), game(1, 'Otro', 'Retirado', 10, 0), game(2, 'Club', 'Otro', 1, 0)];
+  const e = evolution([match(1, 2, 0), match(2, 1, 0)], games, table);
+  assert.equal(e.kind, 'position');
+  assert.equal(e.reconciled, true);
+  assert.deepEqual(e.points.map(p => p.value), [1, 1]);
+  // Si faltan resultados válidos no asumimos que los partidos antiguos se anularon.
+  assert.equal(evolution([match(1, 2, 0), match(2, 1, 0)], games.slice(0, 2), table).kind, 'points');
+});
