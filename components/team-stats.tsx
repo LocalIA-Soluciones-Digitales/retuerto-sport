@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Flame, Goal, House, MapPin, Shield, Swords, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
+import { ChevronRight, Flame, Goal, House, MapPin, Shield, Swords, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import type { TimelinePoint } from '../lib/insights';
-import type { Scorer } from '../lib/models';
+import { playerUrl, type LinkedScorer } from '../lib/players';
 import { formLabel, formShort } from '../lib/stats';
 import type { Evolution, PointsBlock, SideSummary } from '../lib/team-stats';
 import { zoneFor, zoneLabels, type StandingZones, type StandingZone } from '../lib/standing-zones';
@@ -140,18 +140,21 @@ export function Records({ items }: { items: RecordItem[] }) {
 }
 
 /** Goleadores del grupo: podio marcado y los del club resaltados (aunque estén más abajo). */
-export function ScorerList({ scorers, limit = 5, highlight = true, empty = 'Todavía no hay goleadores registrados.' }: { scorers: Scorer[]; limit?: number; highlight?: boolean; empty?: string }) {
+export function ScorerList({ scorers, limit = 5, highlight = true, empty = 'Todavía no hay goleadores registrados.' }: { scorers: LinkedScorer[]; limit?: number; highlight?: boolean; empty?: string }) {
   if (!scorers.length) return <p className={styles.empty}>{empty}</p>;
   const ranked = scorers.map((scorer, index) => ({ scorer, rank: index + 1 }));
   const shown = ranked.filter(item => item.rank <= limit || (highlight && item.scorer.teamId));
   return <ol className={styles.scorers}>{shown.map((item, i) => {
     const gap = i > 0 && item.rank - shown[i - 1]!.rank > 1;
-    return <li key={`${item.rank}-${item.scorer.name}`} className={highlight && item.scorer.teamId ? styles.ours : undefined} data-podium={item.rank <= 3 ? item.rank : undefined}>
-      {gap && <span className={styles.gap} aria-hidden>···</span>}
+    const row = <>
       <span className={styles.rank}>{item.rank}</span>
       <Crest name={item.scorer.club} club={Boolean(item.scorer.teamId)} size={26} />
       <span className={styles.scorerName}><strong>{item.scorer.name}</strong><small>{item.scorer.club} · {item.scorer.played} partidos{item.scorer.penalties ? ` · ${item.scorer.penalties} de penalti` : ''}</small></span>
       <b>{item.scorer.goals}</b>
+    </>;
+    return <li key={`${item.rank}-${item.scorer.name}`} className={highlight && item.scorer.teamId ? styles.ours : undefined} data-podium={item.rank <= 3 ? item.rank : undefined}>
+      {gap && <span className={styles.gap} aria-hidden>···</span>}
+      {item.scorer.playerId ? <Link className={styles.scorerRow} href={playerUrl(item.scorer.playerId)} aria-label={`Ver ficha de ${item.scorer.name}, ${item.scorer.goals} goles`}>{row}<ChevronRight className={styles.scorerChevron} size={16} aria-hidden /></Link> : <div className={styles.scorerRow}>{row}</div>}
     </li>;
   })}</ol>;
 }

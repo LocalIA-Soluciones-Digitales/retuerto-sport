@@ -366,3 +366,9 @@
   @keyframes versusDetails { from { opacity: .3; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes previewGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
+
+/* Acceso directo a fichas también desde los goleadores y el jugador sustituido. */
+.heroScorers a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.heroScorers a:hover { color: #fff; }
+.benchMain small a, .evText .subOut a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: inherit; }
+.benchMain small a:hover, .evText .subOut a:hover { color: var(--club); }

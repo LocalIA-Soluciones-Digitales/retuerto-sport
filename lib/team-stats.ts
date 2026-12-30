@@ -1,6 +1,7 @@
 import { timeline, type TimelinePoint } from './insights';
 import type { LeagueResult, Match, PlayerStat, Scorer, Standing, Team } from './models';
 import type { TeamStats } from './stats';
+import { scorerProfileId, type LinkedScorer } from './players';
 import { teamTitle } from './fvf/text';
 
 const norm = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/["'.]/g, '').replace(/\s+/g, ' ').trim();
@@ -186,11 +187,11 @@ export function records(line: TimelinePoint[], stats: TeamStats) {
  * ya publicados y calculados desde las actas (goals excluye los goles en propia).
  * No mezclamos ambas fuentes, para no duplicar ni atribuir goles sin identificar. */
 export function teamScorers(team: Team, scorers: Scorer[], players: PlayerStat[]) {
-  if (!team.playerStats) return { rows: [] as Scorer[], source: 'none' as const };
+  if (!team.playerStats) return { rows: [] as LinkedScorer[], source: 'none' as const };
   const official = scorers.filter(scorer => scorer.competitionId === team.competitionId &&
-    scorer.teamId === team.id && scorer.goals > 0);
+    scorer.teamId === team.id && scorer.goals > 0).map(scorer => ({ ...scorer, playerId: scorerProfileId(scorer, players) }));
   const local = players.filter(player => player.teamId === team.id && player.goals > 0).map(player => ({
-    competitionId: team.competitionId, teamId: team.id, name: player.name,
+    competitionId: team.competitionId, teamId: team.id, name: player.name, playerId: player.playerId,
     club: teamTitle(team.fvfName), played: player.starts + player.subIn, goals: player.goals,
     penalties: player.penaltyGoals,
   }));

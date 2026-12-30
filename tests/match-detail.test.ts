@@ -53,3 +53,16 @@ test('formación orientativa por dorsales', () => {
   assert.equal(keeper?.number, 1);
   assert.equal(shape, '4-4-2');
 });
+
+test('los cambios enlazan al jugador que entra y al que sale, solo cuando tienen ficha', () => {
+  const lineup = lineupFrom('t', sheet);
+  const event = timelineOf(match, lineup, new Set(['20', '9'])).find(e => e.side === 'home' && e.kind === 'sub')!;
+  assert.equal(event.href, '/jugadores/20');
+  assert.equal(event.outHref, '/jugadores/9');
+  const limited = timelineOf(match, lineup, new Set(['20'])).find(e => e.side === 'home' && e.kind === 'sub')!;
+  assert.equal(limited.href, '/jugadores/20');
+  assert.equal(limited.outHref, undefined);
+  const rival = timelineOf(match, lineup, new Set(['20', '9'])).find(e => e.side === 'away' && e.kind === 'sub')!;
+  assert.equal(rival.href, undefined);
+  assert.equal(rival.outHref, undefined);
+});

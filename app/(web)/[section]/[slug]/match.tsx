@@ -10,14 +10,15 @@ import type { ClubData, Match, MatchLineup, Team } from '../../../../lib/models'
 import { byDate, isUpcoming } from '../../../../lib/schedule';
 import { MatchStrip } from '../../../../components/match-strip';
 import { formShort, resultFor } from '../../../../lib/stats';
+import { playerUrl, clubPlayers } from '../../../../lib/players';
 import { Crest } from '../../../../components/players';
 
 const rivalOf = (match: Match) => match.clubSide === 'home' ? match.away : match.home;
 
 /** Cambios de cada equipo, para el banquillo. */
-function benchSubs(lineup: MatchLineup) {
+function benchSubs(lineup: MatchLineup, profileIds: ReadonlySet<string>) {
   const byId = new Map(lineup.players.map(player => [player.playerId, player]));
-  const club: BenchSub[] = lineup.subs.map(sub => ({ minute: sub.minute, inKey: sub.inId, outLabel: byId.get(sub.outId)?.short }));
+  const club: BenchSub[] = lineup.subs.map(sub => ({ minute: sub.minute, inKey: sub.inId, outLabel: byId.get(sub.outId)?.short, outHref: profileIds.has(sub.outId) ? playerUrl(sub.outId) : undefined }));
   const rival: BenchSub[] = (lineup.rival?.subs ?? []).map(sub => ({ minute: sub.minute, inKey: `r${sub.inNumber}`, outLabel: sub.outNumber !== undefined ? `el ${sub.outNumber}` : undefined }));
   return { club, rival };
 }
@@ -33,7 +34,8 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
   const next = index >= 0 && index < teamMatches.length - 1 ? teamMatches[index + 1] : undefined;
   const rival = rivalOf(match);
   const meetings = teamMatches.filter(row => row.id !== match.id && rivalOf(row) === rival);
-  const events = lineup ? timelineOf(match, lineup) : [];
+  const profileIds = new Set(clubPlayers(data).map(player => player.id));
+  const events = lineup ? timelineOf(match, lineup, profileIds) : [];
 
   const headToHead = meetings.length > 0 && <section className={styles.block}>
     <div className={styles.blockHead}><h2>Contra {rival}</h2><span>Esta temporada</span></div>
@@ -73,8 +75,8 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
 
   let body: React.ReactNode;
   if (lineup) {
-    const { home, away } = sidesOf(match, lineup);
-    const subs = benchSubs(lineup);
+    const { home, away } = sidesOf(match, lineup, profileIds);
+    const subs = benchSubs(lineup, profileIds);
     const homeSubs = home.club ? subs.club : subs.rival;
     const awaySubs = away.club ? subs.club : subs.rival;
     const h = sideNumbers(home, match.score?.home, homeSubs.length);

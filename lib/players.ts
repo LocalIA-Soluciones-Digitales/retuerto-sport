@@ -1,4 +1,4 @@
-import type { ClubData, Match, PlayerAppearance, PlayerStat, Team } from './models';
+import type { ClubData, Match, PlayerAppearance, PlayerStat, Scorer, Team } from './models';
 
 /** Un jugador del club con sus estadísticas en cada equipo en el que ha jugado. */
 export interface ClubPlayer {
@@ -46,6 +46,18 @@ export function clubPlayers(data: Pick<ClubData, 'players' | 'teams'>): ClubPlay
 }
 
 export const playerUrl = (id: string) => `/jugadores/${encodeURIComponent(id)}`;
+
+/** La tabla oficial de goleadores no incluye el identificador de jugador.
+ * Solo enlazamos si hay una coincidencia inequívoca dentro del mismo equipo. */
+export type LinkedScorer = Scorer & { playerId?: string };
+const nameKey = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+export function scorerProfileId(scorer: Scorer, players: PlayerStat[]): string | undefined {
+  if (!scorer.teamId) return undefined;
+  const ids = new Set(players.filter(player => player.teamId === scorer.teamId &&
+    nameKey(player.name) === nameKey(scorer.name) && player.playerId).map(player => player.playerId));
+  return ids.size === 1 ? [...ids][0] : undefined;
+}
 
 /** Métricas derivadas para comparar jugadores. */
 export function derived(total: PlayerTotals) {

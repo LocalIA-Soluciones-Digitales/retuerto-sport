@@ -24,3 +24,13 @@ test('sin goleadores identificados o sin permiso de publicación no inventa dato
   assert.deepEqual(teamScorers(team, [], [player('A', 0)]), { source: 'none', rows: [] });
   assert.deepEqual(teamScorers({ ...team, playerStats: false }, [scorer('b')], [player('A', 2)]), { source: 'none', rows: [] });
 });
+
+test('enlaza el goleador oficial solo si el nombre identifica un jugador del mismo equipo', () => {
+  const official = { ...scorer('b'), name: 'Álvaro Pérez' };
+  const ap = { ...player('Alvaro Perez', 4), playerId: 'p-42' };
+  const rival = { ...ap, teamId: 'otro', playerId: 'p-99' };
+  assert.equal(teamScorers(team, [official], [ap, rival]).rows[0].playerId, 'p-42');
+  assert.equal(teamScorers(team, [official], [rival]).rows[0].playerId, undefined);
+  assert.equal(teamScorers(team, [official], [ap, { ...ap, playerId: 'p-43' }]).rows[0].playerId, undefined);
+  assert.equal(teamScorers(team, [], [ap]).rows[0].playerId, 'p-42');
+});

@@ -47,11 +47,11 @@ export function formation<T extends { number?: number }>(starters: T[]) {
 }
 
 /** Los dos equipos del acta: el Retuerto con nombres y el rival solo con dorsales. */
-export function sidesOf(match: Match, lineup: MatchLineup): { home: Side; away: Side } {
+export function sidesOf(match: Match, lineup: MatchLineup, profileIds?: ReadonlySet<string>): { home: Side; away: Side } {
   const club: Side = {
     name: match.clubSide === 'home' ? match.home : match.away, club: true,
     men: lineup.players.map(player => ({
-      key: player.playerId, number: player.number, short: player.short, name: player.name, href: playerUrl(player.playerId),
+      key: player.playerId, number: player.number, short: player.short, name: player.name, href: !profileIds || profileIds.has(player.playerId) ? playerUrl(player.playerId) : undefined,
       starter: player.starter, in: player.in, out: player.out, goals: player.goals, cards: player.cards,
     })),
   };
@@ -80,6 +80,7 @@ export interface TimelineEvent {
   href?: string;
   /** En los cambios, quién sale. */
   outWho?: string;
+  outHref?: string;
   /** Marcador tras el gol, si el acta cuadra con el resultado. */
   score?: [number, number];
 }
@@ -87,8 +88,8 @@ export interface TimelineEvent {
 const label = (man?: Man, number?: number) => man?.name ?? ((man?.number ?? number) !== undefined ? `Dorsal ${man?.number ?? number}` : 'Jugador');
 
 /** Cronología de los dos equipos, ordenada por minuto, con el marcador tras cada gol. */
-export function timelineOf(match: Match, lineup: MatchLineup): TimelineEvent[] {
-  const { home, away } = sidesOf(match, lineup);
+export function timelineOf(match: Match, lineup: MatchLineup, profileIds?: ReadonlySet<string>): TimelineEvent[] {
+  const { home, away } = sidesOf(match, lineup, profileIds);
   const events: TimelineEvent[] = [];
   const other = (side: 'home' | 'away') => side === 'home' ? 'away' : 'home';
   for (const [sideName, side] of [['home', home], ['away', away]] as const) {
@@ -101,7 +102,7 @@ export function timelineOf(match: Match, lineup: MatchLineup): TimelineEvent[] {
       const byId = new Map(side.men.map(man => [man.key, man]));
       for (const sub of lineup.subs) {
         const inMan = byId.get(sub.inId);
-        events.push({ side: sideName, minute: sub.minute, kind: 'sub', who: label(inMan), href: inMan?.href, outWho: label(byId.get(sub.outId)) });
+        events.push({ side: sideName, minute: sub.minute, kind: 'sub', who: label(inMan), href: inMan?.href, outWho: label(byId.get(sub.outId)), outHref: byId.get(sub.outId)?.href });
       }
     } else if (lineup.rival) {
       for (const sub of lineup.rival.subs) events.push({ side: sideName, minute: sub.minute, kind: 'sub', who: label(undefined, sub.inNumber), outWho: label(undefined, sub.outNumber) });
