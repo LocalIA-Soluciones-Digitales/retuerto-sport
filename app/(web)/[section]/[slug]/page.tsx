@@ -264,7 +264,7 @@ export default async function Detail({ params }: Props) {
   const estadisticas = stats.played === 0 ? <p className={hub.panelEmpty}>Las estadísticas aparecen en cuanto el equipo juegue su primer partido.</p> : <div className={`${hub.statsGrid} ${ts.dashboard}`}>
     {row && <section className={`${hub.card} ${hub.full} ${ts.featureCard}`}>
       <div className={hub.panelHead}><div><h2 className={hub.cardTitle}>Evolución en liga</h2><p className={hub.cardSub}>{evo.kind === 'position' ? 'Puesto jornada a jornada' : 'Puntos jornada a jornada'}</p></div></div>
-      <EvolutionChart teamId={team.id} data={evo} zones={zones} position={row.position} pointsCurrent={stats.points} />
+      <EvolutionChart teamId={team.id} data={evo} zones={zones} position={row.position} pointsCurrent={stats.points} availableRounds={[...new Set(leagueFixtures.map(f => f.round))]} />
     </section>}
     <section className={hub.card}>
       <div className={hub.panelHead}><h2 className={hub.cardTitle}>Casa y fuera</h2></div>

@@ -31,3 +31,21 @@ export function setNavigationQuery(key: string, value: string) {
   window.history.replaceState(null, '', url);
   window.dispatchEvent(new Event(change));
 }
+
+/** Cambia de vista y jornada juntas sin depender de un cambio de pathname o hash. */
+export function navigateWithinPage(href: string): boolean {
+  const url = new URL(href, window.location.href);
+  if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return false;
+  window.history.pushState(null, '', url);
+  window.dispatchEvent(new Event(change));
+  if (url.hash) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (window.location.href !== url.href) return;
+      const target = document.getElementById(url.hash.slice(1));
+      if (!target) return;
+      target.scrollIntoView({ block: 'start' });
+      target.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true });
+    }));
+  }
+  return true;
+}

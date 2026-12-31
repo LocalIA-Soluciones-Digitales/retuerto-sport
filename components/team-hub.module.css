@@ -389,3 +389,7 @@
   .table .points { font-size: 13px; }
   .table .pos { min-width: 21px; }
 }
+
+/* Deja visible el comienzo de las jornadas al navegar desde las gráficas. */
+.card[id="partidos"] { scroll-margin-top: 16px; }
+@media (min-width: 900px) { .card[id="partidos"] { scroll-margin-top: 128px; } }

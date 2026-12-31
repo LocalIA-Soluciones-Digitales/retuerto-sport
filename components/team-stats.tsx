@@ -3,6 +3,7 @@
 import { useState, type PointerEvent } from 'react';
 import { StatDetail, StatRows, MatchStatRow } from './stat-detail';
 import { roundUrl } from '../lib/navigation-links';
+import { navigateWithinPage } from './navigation-query';
 import { goalEvolution } from '../lib/chart-details';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Flame, Goal, House, List, MapPin, Shield, Swords, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
@@ -21,7 +22,7 @@ const zoneColors: Record<StandingZone, string> = { promotion: '#157a43', playoff
 const shortZones: Record<StandingZone, string> = { promotion: 'Ascenso', playoff: 'Promoción', relegation: 'Descenso' };
 
 /** Histórico calculado; la posición actual oficial se muestra por separado. */
-export function EvolutionChart({ teamId, data, zones, position, pointsCurrent }: { teamId: string; data: Evolution; zones?: StandingZones; position?: number; pointsCurrent: number }) {
+export function EvolutionChart({ teamId, data, zones, position, pointsCurrent, availableRounds }: { teamId: string; data: Evolution; zones?: StandingZones; position?: number; pointsCurrent: number; availableRounds: number[] }) {
   const { points, kind, max } = data;
   const [picked, setPicked] = useState<number | null>(null);
   const selectedIndex = Math.max(0, Math.min(points.length - 1, picked ?? points.length - 1));
@@ -64,7 +65,10 @@ export function EvolutionChart({ teamId, data, zones, position, pointsCurrent }:
         </g>)}
         {selected && <g><line x1={x(selected.round)} x2={x(selected.round)} y1={top} y2={H-bottom} className={styles.selectedLine}/><rect x={x(selected.round) - 16} y={y(selected.value) - 23} width="32" height="17" rx="4" fill="var(--club)" /><text x={x(selected.round)} y={y(selected.value) - 11} textAnchor="middle" className={styles.endLabel}>{selected.label}</text></g>}
       </svg>
-      {selected && <><RoundPicker count={n} index={selectedIndex} round={selected.round} onChange={setPicked}/><div className={styles.chartSelection}><strong>J{selected.round} · {selected.label}{kind === 'points' ? ' pts' : ''}</strong><Link href={roundUrl(teamId,selected.round)} className={styles.chartLink}>Ver jornada <ChevronRight size={16}/></Link></div></>}
+      {selected && <><RoundPicker count={n} index={selectedIndex} round={selected.round} onChange={setPicked}/><div className={styles.chartSelection}><strong>J{selected.round} · {selected.label}{kind === 'points' ? ' pts' : ''}</strong>{availableRounds.includes(selected.round) ? <Link href={roundUrl(teamId,selected.round)} className={styles.chartLink} onClick={event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+        if (navigateWithinPage(event.currentTarget.href)) event.preventDefault();
+      }}>Ver jornada <ChevronRight size={16}/></Link> : <span>Jornada no disponible</span>}</div></>}
       {activeZones.length > 0 && <div className={styles.chartLegend}>{activeZones.map(z => <span key={z}><i style={{ background: zoneColors[z] }} />{shortZones[z]}</span>)}</div>}
       <figcaption className={styles.chartNote}>{kind === 'position' ? `Puestos orientativos hasta J${last?.round}, ${data.reconciled ? 'reconstruidos con los resultados que cuentan en la clasificación oficial actual' : 'calculados con jornadas completas'}. Los desempates pueden diferir de la clasificación oficial.` : 'No hay datos suficientes para reconstruir los puestos por jornada. Se muestran los puntos acumulados de los partidos con marcador publicado.'}</figcaption>
     </figure>}
