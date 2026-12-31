@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CloudOff, FlaskConical } from 'lucide-react';
 import { AccessKey, Brand, Nav, type TeamGroup } from '../../components/nav';
 import { Sponsors } from '../../components/club-bar';
+import { Asistente } from '../../components/asistente';
 import { InstallBanner } from '../../components/install';
 import { Intro } from '../../components/intro';
 import { crest, iconPath } from '../../lib/branding';
@@ -78,6 +79,7 @@ export default async function WebLayout({ children }: Readonly<{ children: React
         {sync.source === 'fvf' && <span className="footer-source">Datos deportivos: <a href="https://www.fvf-bff.eus/pnfg/NPcd/NFG_CmpJornada?cod_primaria=1000120">Federación Vizcaína de Fútbol</a> · actualizados el {dateLabel(sync.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}</span>}
       </div>
     </footer>
+    <Asistente />
     <InstallBanner icon={iconPath('icon-192.png')} />
   </>;
 }

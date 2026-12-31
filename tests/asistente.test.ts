@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { leerFecha, responder } from '../lib/asistente';
+import type { ClubData, Match, PlayerStat, Team } from '../lib/models';
+
+// Jueves 7 de enero de 2027.
+const ahora = Date.parse('2027-01-07T12:00:00+01:00');
+const equipo = (id: string, name: string, categoryId: Team['categoryId']): Team => ({ id, name, fvfName: name, categoryId, competitionId: `c-${id}`, playerStats: true });
+const teams = [equipo('primer-equipo', 'Primer equipo', 'senior'), equipo('cadete-a', 'Cadete A', 'cadete'), equipo('cadete-b', 'Cadete B', 'cadete'), equipo('alevin-2016-a', 'Alevín 2016 A', 'alevin'), equipo('benjamin-2018', 'Benjamín 2018', 'benjamin')];
+const partido = (id: string, teamId: string, date: string, away: string, score?: Match['score']): Match => ({
+  id, teamId, competitionId: `c-${teamId}`, round: 1, date, home: 'Retuerto', away, clubSide: 'home', venue: 'Ibarreta',
+  status: score ? 'finished' : 'scheduled', score, source: 'test', updatedAt: date, confirmation: 'confirmed',
+});
+const stat = (playerId: string, name: string, teamId: string, goals: number): PlayerStat => ({ teamId, playerId, name, goals, called: 5, starts: 4, subIn: 1, minutes: 300, penaltyGoals: 0, ownGoals: 0, yellow: 1, red: 0, appearances: [] });
+const datos: Pick<ClubData, 'teams' | 'matches' | 'players' | 'tables' | 'competitions' | 'categories'> = {
+  teams, competitions: [],
+  categories: [{ id: 'senior', name: 'Aficionados', order: 0 }, { id: 'cadete', name: 'Cadetes', order: 2 }, { id: 'alevin', name: 'Alevines', order: 4 }, { id: 'benjamin', name: 'Benjamines', order: 5 }],
+  matches: [
+    partido('m1', 'cadete-a', '2026-12-19T11:00:00+01:00', 'Lekeitio', { home: 3, away: 1 }),
+    partido('m2', 'cadete-a', '2027-01-09T10:45:00+01:00', 'Zuazo'),
+    partido('m3', 'cadete-b', '2027-01-10T12:00:00+01:00', 'Danok Bat'),
+    partido('m4', 'cadete-b', '2026-12-20T12:00:00+01:00', 'Loiu', { home: 0, away: 2 }),
+  ],
+  players: [stat('1', 'Julen Pérez Ruiz', 'cadete-a', 4), stat('2', 'Julen Soto Gil', 'cadete-b', 1), stat('3', 'Iñigo Lage Epalza', 'cadete-b', 7), stat('5', 'Jon Cuesta Vega', 'cadete-a', 2), stat('4', 'Hugo Sanz Mena', 'benjamin-2018', 0)],
+  tables: [{ competitionId: 'c-cadete-a', rows: [{ position: 2, club: 'Retuerto', teamId: 'cadete-a', played: 1, won: 1, drawn: 0, lost: 0, for: 3, against: 1, points: 3 }] }],
+};
+const di = (q: string, extra: Parameters<typeof responder>[2] = {}) => responder(q, datos, { ahora, ...extra });
+
+test('próximo partido de un equipo, también con erratas', () => {
+  for (const q of ['¿Cuándo juega el cadete A?', 'proximo partdio del cadete a']) {
+    assert.match(di(q).texto, /Cadete A juega el sábado 9 de enero a las 10:45, en casa contra Zuazo/);
+  }
+});
+test('«a qué hora» no se confunde con el equipo A', () => {
+  assert.equal(di('¿a qué hora juega el cadete?').lineas?.length, 2);
+  assert.equal(di('¿el cadete a qué hora juega?').lineas?.length, 2);
+});
+test('resultado y conversación encadenada', () => {
+  const r = di('¿cómo quedó el cadete A?');
+  assert.match(r.texto, /Retuerto 3 - 1 Lekeitio\. Victoria/);
+  const b = di('¿y el cadete B?', { contexto: r.contexto });
+  assert.match(b.texto, /0 - 2 Loiu\. Derrota/);
+  assert.match(di('¿y en la clasificación?', { contexto: r.contexto }).texto, /Cadete A va 2\.º/);
+});
+test('goles por nombre, sin tildes; con varios candidatos pregunta', () => {
+  assert.match(di('cuantos goles ha metido inigo lage').texto, /Iñigo Lage Epalza \(Cadete B\) lleva 7 goles en 5 partidos/);
+  const varios = di('goles de Julen');
+  assert.equal(varios.sugerencias?.length, 2);
+  assert.match(di(varios.sugerencias![1].pregunta, { jugador: varios.sugerencias![1].jugador }).texto, /Julen Soto Gil/);
+  assert.match(di('goles de Julen del cadete A').texto, /Julen Pérez/);
+});
+test('un apellido que también es una palabra corriente («Cuesta») sigue siendo un jugador', () => {
+  assert.match(di('¿Cuántos goles lleva Jon Cuesta Vega?').texto, /lleva 2 goles/);
+  assert.match(di('¿cuánto cuesta la cuota?').texto, /Pagos/);
+});
+test('no inventa: jugador desconocido, benjamines sin goleadores y preguntas ajenas', () => {
+  assert.match(di('goles de Messi').texto, /No encuentro a nadie/);
+  assert.match(di('cuántos goles lleva Hugo Sanz').texto, /no publica quién marca/);
+  assert.match(di('capital de Francia').texto, /No he entendido/);
+});
+test('el equipo favorito se usa cuando no se dice ninguno', () => {
+  assert.match(di('¿cuándo es el próximo partido?', { favorito: 'cadete-b' }).texto, /Cadete B juega/);
+});
+test('fisio: se entiende el día y no se contesta nada sin pasar por la sesión', () => {
+  const r = di('¿tiene libre el fisio el viernes?');
+  assert.equal(r.texto, '');
+  assert.deepEqual([r.fisio?.dia, r.fisio?.citas], ['2027-01-08', false]);
+  assert.equal(di('¿y el lunes?', { contexto: r.contexto }).fisio?.dia, '2027-01-11');
+  assert.equal(di('¿cuándo tengo cita con el fisio?').fisio?.citas, true);
+});
+test('preguntas frecuentes', () => {
+  assert.equal(di('¿cómo instalo la app?').instalar, true);
+  assert.match(di('horario de entrenamiento del cadete A').texto, /no están publicados/);
+  assert.equal(di('quiero hacerme socio').enlaces?.[0].href, '/mi-club/socio');
+  assert.ok(di('teléfono del club').enlaces?.some(e => e.href.startsWith('tel:')));
+});
+test('fechas', () => {
+  const dia = (q: string, pasado = false) => leerFecha(q, ahora, pasado);
+  assert.equal(dia('manana')?.desde, '2027-01-08');
+  assert.equal(dia('pasado manana')?.desde, '2027-01-09');
+  assert.equal(dia('por la manana'), null);
+  assert.deepEqual(dia('este finde'), { desde: '2027-01-09', hasta: '2027-01-10' });
+  assert.deepEqual(dia('el finde pasado', true), { desde: '2027-01-02', hasta: '2027-01-03' });
+  assert.equal(dia('el sabado', true)?.desde, '2027-01-02');
+  assert.equal(dia('el 15 de enero')?.desde, '2027-01-15');
+  assert.equal(dia('20/12', true)?.desde, '2026-12-20');
+  assert.equal(dia('el 31 de febrero'), null);
+});

@@ -96,6 +96,16 @@ export function InstallBanner({ icon }: { icon: string }) {
   </aside>;
 }
 
+/** Pasos para este dispositivo, dentro del asistente. */
+export function InstallHelp() {
+  const { platform, canPrompt, install } = usePlatform();
+  if (platform === 'installed') return <p>Ya la tienes instalada: ábrela desde el icono del Retuerto.</p>;
+  if (canPrompt) return <button type="button" className="button primary" onClick={() => install()}><Download size={16} aria-hidden /> Instalar ahora</button>;
+  if (platform === 'ios') return <IosSteps />;
+  if (platform === 'android') return <AndroidSteps />;
+  return <><p><strong>iPhone o iPad</strong></p><IosSteps /><p><strong>Android</strong></p><AndroidSteps /></>;
+}
+
 /** Guía completa en Ajustes. */
 export function InstallGuide() {
   const { platform, canPrompt, install } = usePlatform();
