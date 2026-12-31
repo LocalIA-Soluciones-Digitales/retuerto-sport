@@ -44,13 +44,13 @@ export interface Seccion {
 }
 
 export const SECCIONES: Seccion[] = [
-  { href: '/gestion', label: 'Inicio', icono: 'home', grupo: 'inicio', roles: LISTA_ROLES },
+  { href: '/gestion', label: 'Inicio', icono: 'home', grupo: 'inicio', roles: LISTA_ROLES.filter(r => r !== 'fisio') },
 
   { href: '/gestion/equipos', label: 'Equipos', icono: 'shirt', grupo: 'deportivo', roles: ['presidencia', 'secretaria', 'coordinacion', 'entrenador'] },
   { href: '/gestion/jugadores', label: 'Jugadores', icono: 'users', grupo: 'deportivo', roles: ['presidencia', 'secretaria', 'coordinacion', 'entrenador'] },
   { href: '/gestion/asistencia', label: 'Asistencia', icono: 'clipboard', grupo: 'deportivo', roles: ['coordinacion', 'entrenador'] },
   { href: '/gestion/instalaciones', label: 'Instalaciones', icono: 'building', grupo: 'deportivo', roles: ['presidencia', 'secretaria', 'coordinacion', 'entrenador', 'eventos'] },
-  { href: '/gestion/material', label: 'Material', icono: 'box', grupo: 'deportivo', roles: ['coordinacion', 'entrenador', 'fisio'] },
+  { href: '/gestion/material', label: 'Material', icono: 'box', grupo: 'deportivo', roles: ['coordinacion', 'entrenador'] },
 
   { href: '/gestion/fisio', label: 'Agenda', icono: 'calendar', grupo: 'fisio', roles: ['fisio', 'coordinacion'] },
   { href: '/gestion/fisio/lesiones', label: 'Lesiones y fichas', icono: 'stethoscope', grupo: 'fisio', roles: ['fisio'], estricta: true },
@@ -90,3 +90,6 @@ export function puedeVer(roles: readonly string[], href: string): boolean {
 }
 
 export const seccionesVisibles = (roles: readonly string[]) => SECCIONES.filter(s => tieneRol(roles, s.roles, s.estricta));
+
+/** Dónde empieza cada uno: el resumen del club o, si no lo ve (fisio), su primera sección. */
+export const paginaInicial = (roles: readonly string[]) => seccionesVisibles(roles)[0]?.href ?? '/gestion/cuenta';

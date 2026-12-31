@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Bell } from 'lucide-react';
+import { Bell, TriangleAlert } from 'lucide-react';
 import { AgendaFisio } from '@/components/gestion/fisio/agenda';
 import type { Agenda } from '@/components/gestion/fisio/tipos';
 import { Cabecera } from '@/components/gestion/pagina';
@@ -13,8 +13,9 @@ import { exigirSeccion } from '@/lib/gestion/sesion';
 
 export const metadata: Metadata = { title: 'Agenda de fisioterapia' };
 
-export default async function Pagina() {
+export default async function Pagina({ searchParams }: { searchParams: Promise<{ aviso?: string }> }) {
   const sesion = await exigirSeccion('/gestion/fisio');
+  const { aviso } = await searchParams;
   const lunes = lunesDe(diaMadrid());
   const fisio = tieneRol(sesion.roles, ['fisio'], true);
   const [agenda, jugadores] = await Promise.all([
@@ -31,6 +32,7 @@ export default async function Pagina() {
         <Link className={`${ui.btnSec} ${ui.small}`} href="/gestion/fisio/disponibilidad">Horario y tipos</Link>
       </>}
     </Cabecera>
+    {aviso === 'sin-permiso' && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />No tienes acceso a esa sección. Si lo necesitas, pide a administración que te añada el rol.</p>}
     {agenda.error || !agenda.data
       ? <p className={ui.alert} role="alert">{mensajeError(agenda.error) || 'No se ha podido cargar la agenda.'}</p>
       : <AgendaFisio inicial={agenda.data} desdeInicial={lunes} jugadores={jugadores.data ?? []}

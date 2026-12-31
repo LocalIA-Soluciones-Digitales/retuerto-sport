@@ -21,7 +21,7 @@ export default async function MiClubLayout({ children }: Readonly<{ children: Re
   const sesion = await exigirFamilia();
   const [pagos, inicio] = await Promise.all([portalPagos(), portalInicio()]);
   const pendientes = pagos?.cargos.filter(c => c.estado === 'pendiente').length ?? 0;
-  return <div className={styles.portal}>
+  return <div className={styles.portal} data-solo-familia={!sesion.roles.length || undefined}>
     <RecordarSesion familia={sesion.familia.nombre} />
     <VincularAvisos />
     <header className={styles.banda}>

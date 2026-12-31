@@ -95,7 +95,7 @@ export async function enviarEnlace(_: unknown, form: FormData): Promise<{ ok: bo
 export async function entrarConContrasena(_: unknown, form: FormData): Promise<{ ok: boolean; mensaje: string }> {
   const email = String(form.get('email') ?? '').trim().toLowerCase();
   const password = String(form.get('password') ?? '');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) return { ok: false, mensaje: 'Escribe tu email y tu contraseña.' };
+  if (!/^[^\s@]+@[^\s@]+$/.test(email) || !password) return { ok: false, mensaje: 'Escribe tu email y tu contraseña.' };
   const supabase = await supabaseUsuario();
   if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado. Habla con el club.' };
   const { error } = await supabase.auth.signInWithPassword({ email, password });
