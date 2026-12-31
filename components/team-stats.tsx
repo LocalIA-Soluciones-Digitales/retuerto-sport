@@ -5,7 +5,7 @@ import { StatDetail, StatRows, MatchStatRow } from './stat-detail';
 import { roundUrl } from '../lib/navigation-links';
 import { goalEvolution } from '../lib/chart-details';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Flame, Goal, House, MapPin, Shield, Swords, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flame, Goal, House, List, MapPin, Shield, Swords, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import type { TimelinePoint } from '../lib/insights';
 import { playerUrl, type LinkedScorer } from '../lib/players';
 import { formLabel, formShort } from '../lib/stats';
@@ -129,29 +129,57 @@ export function Gauge({ value, label, detail, tone = 'club' }: { value: number; 
   </div>;
 }
 
-/** Comparativa simétrica, sin convertir un descanso en derrota. */
+/** Resumen interactivo: todos los resultados, local o visitante. */
 export function HomeAway({ line, home, away, showPoints = true }: { line: TimelinePoint[]; home: SideSummary; away: SideSummary; showPoints?: boolean }) {
-  const sides = [home, away];
-  const [sideChoice, setSideChoice] = useState<'home'|'away'>('home');
-  const rate = (side: SideSummary) => side.played ? Math.round(side.won / side.played * 100) : null;
-  const metrics = [['Victorias', 'won'], ['Empates', 'drawn'], ['Derrotas', 'lost'], ['Goles a favor', 'goalsFor'], ['Goles en contra', 'goalsAgainst']] as const;
+  const [sideChoice, setSideChoice] = useState<'all' | 'home' | 'away'>('all');
+  const total: SideSummary = {
+    played: home.played + away.played,
+    points: home.points + away.points,
+    won: home.won + away.won,
+    drawn: home.drawn + away.drawn,
+    lost: home.lost + away.lost,
+    goalsFor: home.goalsFor + away.goalsFor,
+    goalsAgainst: home.goalsAgainst + away.goalsAgainst,
+  };
+  const choices = [
+    { key: 'all', label: 'Total', summary: total, Icon: List },
+    { key: 'home', label: 'Casa', summary: home, Icon: House },
+    { key: 'away', label: 'Fuera', summary: away, Icon: MapPin },
+  ] as const;
+  const selected = sideChoice === 'all' ? total : sideChoice === 'home' ? home : away;
+  const selectedLine = sideChoice === 'all' ? line : line.filter(p => p.match.clubSide === sideChoice);
+  const scope = sideChoice === 'all' ? 'Todos los partidos' : sideChoice === 'home' ? 'Partidos en casa' : 'Partidos fuera';
+  const suffix = sideChoice === 'all' ? ' totales' : sideChoice === 'home' ? ' en casa' : ' fuera';
+  const rate = selected.played ? Math.round(selected.won / selected.played * 100) : null;
+
   return <div className={styles.homeAway}>
-    <div className={styles.sideCards}>{sides.map((side, i) => { const Icon = i === 0 ? House : MapPin; return <button type="button" className={styles.sideCard} key={i} data-home={i === 0 || undefined} aria-pressed={sideChoice === (i===0?"home":"away")} onClick={()=>setSideChoice(i===0?"home":"away")}>
-      <span><Icon size={16} aria-hidden />{i === 0 ? 'En casa' : 'Fuera'}</span>
-      <b>{showPoints ? side.points : side.played}<small>{showPoints ? ' pts' : ' PJ'}</small></b>
-      <small>{side.played} {side.played === 1 ? 'partido' : 'partidos'}</small>
-    </button>; })}</div>
-    <dl className={styles.sideMetrics}>{metrics.map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{home.played ? home[key] : '—'}</dd><dd>{away.played ? away[key] : '—'}</dd></div>)}</dl>
-    <div className={styles.resultChoices} aria-label="Consultar partidos por resultado">{(['W','D','L'] as const).map(result => {
-      const matches=line.filter(p=>p.match.clubSide===sideChoice && p.result===result).reverse();
-      const label=result==='W'?'Victorias':result==='D'?'Empates':'Derrotas';
-      const title=`${label} ${sideChoice==='home'?'en casa':'fuera'}`;
-      return <div key={result} className={styles.resultChoice} style={{'--res':colors[result]} as React.CSSProperties}><StatDetail className={styles.resultButton} label={`Ver ${title.toLowerCase()}`} title={title} summary={`${matches.length} partidos`} trigger={<><b>{matches.length}</b><span>{label}</span></>}>
-        {matches.length ? <StatRows>{matches.map(p=><MatchStatRow key={p.match.id} match={p.match} detail={`${p.match.score!.home}–${p.match.score!.away}`}/>)}</StatRows> : <p className={styles.empty}>No hay partidos con este resultado.</p>}
-      </StatDetail></div>;
-    })}</div>
-    <div className={styles.rateLabel}>Porcentaje de victorias</div>
-    <div className={styles.sideRates}>{sides.map((side, i) => <div key={i}><b>{rate(side) === null ? '—' : `${rate(side)}%`}</b><div className={styles.rateTrack}><i style={{ width: `${rate(side) ?? 0}%` }} /></div></div>)}</div>
+    <div className={styles.sideCards} role="group" aria-label="Filtrar estadísticas por local o visitante">
+      {choices.map(({ key, label, summary, Icon }) => <button key={key} type="button" className={styles.sideCard} aria-pressed={sideChoice === key} onClick={() => setSideChoice(key)}>
+        <span><Icon size={16} aria-hidden />{label}</span>
+        <b>{showPoints ? summary.points : summary.played}{showPoints && <small> pts</small>}</b>
+        <small>{showPoints ? `${summary.played} ${summary.played === 1 ? 'partido' : 'partidos'}` : summary.played === 1 ? 'partido' : 'partidos'}</small>
+      </button>)}
+    </div>
+    <p className={styles.sideScope} aria-live="polite">{scope}</p>
+    <div className={styles.resultChoices} role="group" aria-label={`Consultar resultados · ${scope}`}>
+      {(['W','D','L'] as const).map(result => {
+        const matches = selectedLine.filter(p => p.result === result).reverse();
+        const label = result === 'W' ? 'Victorias' : result === 'D' ? 'Empates' : 'Derrotas';
+        const title = label + suffix;
+        return <div key={result} className={styles.resultChoice} style={{'--res': colors[result]} as React.CSSProperties}><StatDetail className={styles.resultButton} label={`Ver ${title.toLowerCase()}: ${matches.length}`} title={title} summary={`${matches.length} ${matches.length === 1 ? 'partido' : 'partidos'}`} trigger={<><b>{matches.length}</b><span>{label}</span></>}>
+          {matches.length ? <StatRows>{matches.map(p => <MatchStatRow key={p.match.id} match={p.match} detail={`${p.match.score!.home}–${p.match.score!.away}`}/>)}</StatRows> : <p className={styles.empty}>No hay partidos con este resultado.</p>}
+        </StatDetail></div>;
+      })}
+    </div>
+    <dl className={styles.sideMetrics}>
+      <div><dt>Goles a favor</dt><dd>{selected.goalsFor}</dd></div>
+      <div><dt>Goles en contra</dt><dd>{selected.goalsAgainst}</dd></div>
+    </dl>
+    <div className={styles.sideRates}>
+      <div className={styles.rateLabel}><span>Porcentaje de victorias</span><b>{rate === null ? '—' : `${rate}%`}</b></div>
+      <div className={styles.rateTrack} aria-hidden="true"><i style={{ width: `${rate ?? 0}%` }} /></div>
+      {rate === null && <small className={styles.empty}>Aún no hay partidos jugados.</small>}
+    </div>
   </div>;
 }
 

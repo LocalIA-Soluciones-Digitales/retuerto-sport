@@ -32,7 +32,7 @@
 .gauge span { font-size: 12px; color: var(--muted); }
 
 /* ---------- Casa / fuera ---------- */
-.homeAway { display: grid; margin-top: 4px; }
+.homeAway { display: grid; min-width: 0; gap: 12px; margin-top: 4px; }
 .side { display: grid; grid-template-columns: minmax(70px, 1fr) auto 64px 56px; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .side:last-child { border-bottom: 0; }
 .sideLabel { display: grid; font-size: 14px; font-weight: 800; }
@@ -151,24 +151,29 @@ a.scorerRow:focus-visible { outline: 2px solid var(--club); outline-offset: -3px
 .chartLegend span { display: inline-flex; align-items: center; gap: 5px; }
 .chartLegend i { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 2px; }
 .chartNote { font-size: 12px; line-height: 1.45; color: var(--muted); margin: 0; text-align: center; }
-.sideCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-.sideCard { background: var(--bg); padding: 13px 10px; display: grid; gap: 4px; min-width: 0; border-top: 3px solid var(--muted); border-radius: 5px; }
-.sideCard[data-home] { border-color: var(--club); background: color-mix(in srgb, var(--club) 6%, var(--surface)); }
-.sideCard > span { display: flex; align-items: center; gap: 6px; font-weight: 750; font-size: 13px; }
-.sideCard[data-home] > span, .sideCard[data-home] > b { color: var(--club); }
-.sideCard > b { font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
-.sideCard > b small { font-family: var(--font-sans), sans-serif; font-size: 13px; }
-.sideCard > small { font-size: 12px; color: var(--muted); }
-.sideMetrics { margin: 9px 0 12px; }
-.sideMetrics > div { display: grid; grid-template-columns: 1fr minmax(110px, 1.5fr) 1fr; align-items: center; text-align: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.sideMetrics dt { grid-column: 2; grid-row: 1; font-size: 13px; color: var(--muted); }
-.sideMetrics dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 800; }
-.sideMetrics dd:nth-of-type(1) { grid-column: 1; grid-row: 1; }
-.sideMetrics dd:nth-of-type(2) { grid-column: 3; grid-row: 1; }
-.rateLabel { color: var(--muted); font-size: 12px; font-weight: 650; text-align: center; }
-.sideRates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 5px; }
-.sideRates > div { display: grid; gap: 5px; text-align: center; }
-.sideRates b { color: #157a43; font-size: 19px; font-variant-numeric: tabular-nums; }
+.sideCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.sideCard { background: var(--bg); padding: 11px 8px; display: grid; align-content: start; gap: 5px; min-width: 0; border-top: 3px solid var(--muted); border-radius: 5px; cursor: pointer; }
+.sideCard > span { display: flex; align-items: center; gap: 4px; font-weight: 750; font-size: 13px; white-space: nowrap; }
+.sideCard > span svg { flex: 0 0 16px; width: 16px; height: 16px; }
+.sideCard > b { font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: clamp(29px, 8vw, 40px); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sideCard > b small { font-family: var(--font-sans), sans-serif; font-size: 12px; }
+.sideCard > small { font-size: 11px; color: var(--muted); }
+.sideCard:focus-visible { outline: 2px solid var(--club); outline-offset: 3px; }
+.sideScope { margin: 0; font-size: 13px; font-weight: 750; color: var(--text); }
+.sideMetrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.sideMetrics > div { display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 5px; text-align: center; }
+.sideMetrics dt { font-size: 12px; color: var(--muted); }
+.sideMetrics dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 23px; font-weight: 800; line-height: 1.15; }
+.sideRates { display: grid; gap: 6px; min-width: 0; padding-top: 3px; }
+.rateLabel { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 650; }
+.rateLabel b { color: #157a43; font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 360px) {
+  .sideCards { gap: 5px; }
+  .sideCard { padding: 9px 5px; }
+  .sideCard > span { font-size: 12px; gap: 3px; }
+  .sideCard > span svg { flex-basis: 14px; width: 14px; height: 14px; }
+  .sideCard > b small { font-size: 11px; }
+}
 .rateTrack, .blockTrack { height: 7px; background: var(--bg); border-radius: 4px; overflow: hidden; }
 .rateTrack i { display: block; height: 100%; background: #157a43; }
 .pointsBlocks { display: grid; gap: 15px; }
@@ -199,7 +204,6 @@ a.scorerRow:focus-visible { outline: 2px solid var(--club); outline-offset: -3px
   .chartLegend { gap: 7px 10px; font-size: 11px; }
   .gauges { grid-template-columns: 1fr; }
   .gauge svg { width: 57px; height: 57px; }
-  .sideMetrics > div { grid-template-columns: 1fr minmax(112px, 1.5fr) 1fr; }
 }
 .scrubChart { touch-action: pan-y; cursor: crosshair; }
 .selectedLine { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: .7; }
@@ -214,7 +218,8 @@ a.scorerRow:focus-visible { outline: 2px solid var(--club); outline-offset: -3px
 .chartLink { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-size: 13px; font-weight: 750; color: var(--club); }
 .chartLink > svg { width: 16px; height: 16px; flex: none; }
 .sideCard { text-align: left; border: 1px solid var(--line); border-top: 3px solid var(--muted); color: var(--text); }
-.sideCard[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--club); border-color: var(--club); }
+.sideCard[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--club); border-color: var(--club); background: color-mix(in srgb, var(--club) 6%, var(--surface)); }
+.sideCard[aria-pressed=true] > span, .sideCard[aria-pressed=true] > b { color: var(--club); }
 .resultChoices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
 .resultButton { width: 100%; display: grid; gap: 4px; padding: 9px 3px; border: 1px solid var(--line); border-radius: 6px; color: var(--res); background: color-mix(in srgb,var(--res) 8%,var(--surface)); }
 .resultButton:hover, .resultButton:focus-visible { background: var(--res); color: white; border-color: var(--res); }
