@@ -1,60 +1,123 @@
+'use client';
+
+import { useState, type PointerEvent } from 'react';
+import { StatDetail, StatRows, MatchStatRow } from './stat-detail';
+import { roundUrl } from '../lib/navigation-links';
+import { navigateWithinPage } from './navigation-query';
+import { goalEvolution } from '../lib/chart-details';
 import Link from 'next/link';
-import { Flame, Goal, Shield, Swords, TrendingDown, Trophy } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flame, Goal, House, List, MapPin, Shield, Swords, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import type { TimelinePoint } from '../lib/insights';
-import type { Scorer } from '../lib/models';
+import { playerUrl, type LinkedScorer } from '../lib/players';
 import { formLabel, formShort } from '../lib/stats';
-import type { Evolution, SideSummary } from '../lib/team-stats';
+import type { Evolution, PointsBlock, SideSummary } from '../lib/team-stats';
+import { zoneFor, zoneLabels, type StandingZones, type StandingZone } from '../lib/standing-zones';
 import { Crest } from './players';
 import { matchUrl } from '../lib/match-detail';
 import styles from './team-stats.module.css';
 
 const colors = { W: '#157a43', D: '#9a7a1c', L: '#b4102f' } as const;
 
-/** Evolución jornada a jornada: puesto en la tabla (si hay jornadas completas) o puntos acumulados frente al ritmo del líder. */
-export function EvolutionChart({ data }: { data: Evolution }) {
-  const { points, kind, max, leaderPace } = data;
-  if (points.length < 2) return <p className={styles.empty}>La gráfica aparece en cuanto haya al menos dos jornadas jugadas.</p>;
-  const W = 760, H = 250, left = 40, right = 18, top = 26, bottom = 32;
-  const n = points.length;
-  const x = (i: number) => left + (n === 1 ? 0 : (i * (W - left - right)) / (n - 1));
-  const lastRound = points.at(-1)!.round;
-  const yMax = kind === 'position' ? max : Math.max(max, leaderPace ? Math.ceil(leaderPace * lastRound) : 0);
-  const y = (value: number) => kind === 'position'
-    ? top + ((value - 1) * (H - top - bottom)) / Math.max(1, yMax - 1)
-    : H - bottom - (value * (H - top - bottom)) / Math.max(1, yMax);
-  const path = points.map((point, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(point.value).toFixed(1)}`).join(' ');
-  const area = `${path} L${x(n - 1).toFixed(1)},${H - bottom} L${x(0).toFixed(1)},${H - bottom} Z`;
-  const ticks = kind === 'position'
-    ? [1, Math.ceil(yMax / 2), yMax]
-    : [0, Math.round(yMax / 2), yMax];
-  const pace = kind === 'points' && leaderPace
-    ? `M${x(0).toFixed(1)},${y(leaderPace * points[0]!.round).toFixed(1)} L${x(n - 1).toFixed(1)},${y(leaderPace * lastRound).toFixed(1)}` : null;
-  const best = kind === 'position' ? Math.min(...points.map(point => point.value)) : null;
-  return <figure className={styles.evolution} data-animate-chart>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={kind === 'position'
-      ? `Puesto jornada a jornada: ${points.map(point => `jornada ${point.round}, ${point.label}`).join('; ')}`
-      : `Puntos acumulados: ${points.map(point => `jornada ${point.round}, ${point.value}`).join('; ')}`}>
-      <defs>
-        <linearGradient id="evo-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="var(--club)" stopOpacity=".22" />
-          <stop offset="100%" stopColor="var(--club)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {ticks.map(tick => <g key={tick}>
-        <line x1={left} x2={W - right} y1={y(tick)} y2={y(tick)} className={styles.grid} />
-        <text x={left - 8} y={y(tick) + 4} className={styles.axis} textAnchor="end">{kind === 'position' ? `${tick}º` : tick}</text>
-      </g>)}
-      {kind === 'points' && <path d={area} fill="url(#evo-fill)" className={styles.area} />}
-      {pace && <><path d={pace} className={styles.pace} /><text x={W - right} y={y(leaderPace! * lastRound) - 8} textAnchor="end" className={styles.paceLabel}>Ritmo del líder</text></>}
-      <path d={path} pathLength={1} className={styles.line} />
-      {points.map((point, i) => <g key={point.round}>
-        <circle cx={x(i)} cy={y(point.value)} r={i === n - 1 ? 6 : 4.5} className={styles.dot}
-          style={point.result ? { stroke: colors[point.result] } : undefined} data-best={point.value === best || undefined} />
-        {(n <= 20 || i % 2 === 0 || i === n - 1) && <text x={x(i)} y={y(point.value) - 11} textAnchor="middle" className={i === n - 1 ? styles.labelLast : styles.label}>{point.label}</text>}
-        <text x={x(i)} y={H - 10} textAnchor="middle" className={styles.axis}>J{point.round}</text>
-      </g>)}
-    </svg>
-  </figure>;
+const zoneColors: Record<StandingZone, string> = { promotion: '#157a43', playoff: '#967013', relegation: '#b4102f' };
+const shortZones: Record<StandingZone, string> = { promotion: 'Ascenso', playoff: 'Promoción', relegation: 'Descenso' };
+
+/** Histórico calculado; la posición actual oficial se muestra por separado. */
+export function EvolutionChart({ teamId, data, zones, position, pointsCurrent, availableRounds }: { teamId: string; data: Evolution; zones?: StandingZones; position?: number; pointsCurrent: number; availableRounds: number[] }) {
+  const { points, kind, max } = data;
+  const [picked, setPicked] = useState<number | null>(null);
+  const selectedIndex = Math.max(0, Math.min(points.length - 1, picked ?? points.length - 1));
+  const selected = points[selectedIndex];
+  const last = points.at(-1), first = last ? points.find(p => p.round >= last.round - 5) : undefined;
+  const delta = last && first && last.round !== first.round && kind === 'position' ? first.value - last.value : null;
+  const W = 440, H = 212, left = 32, right = 23, top = 23, bottom = 29;
+  const n = points.length, minRound = points[0]?.round ?? 1, maxRound = last?.round ?? 1;
+  const x = (round: number) => left + (round - minRound) * (W - left - right) / Math.max(1, maxRound - minRound);
+  const yMax = Math.max(2, max);
+  const y = (v: number) => kind === 'position' ? top + (v - .5) * (H - top - bottom) / yMax : H - bottom - v * (H - top - bottom) / yMax;
+  const path = points.map((point, i) => `${i ? 'L' : 'M'}${x(point.round).toFixed(1)},${y(point.value).toFixed(1)}`).join(' ');
+  const ticks = [...new Set(kind === 'position' ? [1, Math.ceil(yMax / 2), yMax] : [0, Math.round(yMax / 2), yMax])];
+  const stride = Math.max(1, Math.ceil((maxRound - minRound) / 5));
+  const activeZones = kind === 'position' && zones ? (['promotion', 'playoff', 'relegation'] as const).filter(z => zones[z].some(p => p <= max)) : [];
+  const officialZone = position ? zoneFor(position, zones) : undefined;
+  const choose = (e: PointerEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = (e.clientX - rect.left) / rect.width * W;
+    setPicked(nearestPoint(points.map(p => x(p.round)), cx));
+  };
+  return <div className={styles.evolutionBody}>
+    <div className={styles.chartHeader}>
+      <div className={styles.chartStat}><b>{position ? `${position}º` : pointsCurrent}</b><span>{position ? 'Posición oficial actual' : 'Puntos obtenidos'}</span>
+        {officialZone && <small style={{ color: zoneColors[officialZone] }}>{zoneLabels[officialZone]}</small>}
+      </div>
+      {delta !== null && first && last && <div className={styles.trend} data-tone={delta > 0 ? 'up' : delta < 0 ? 'down' : 'neutral'}>
+        {delta > 0 ? <TrendingUp size={19} aria-hidden /> : delta < 0 ? <TrendingDown size={19} aria-hidden /> : null}
+        <div><strong>{delta === 0 ? 'Sin cambio' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'puesto' : 'puestos'}`}</strong><small>J{first.round} – J{last.round}</small></div>
+      </div>}
+    </div>
+    {n < 2 ? <p className={styles.empty}>La gráfica aparece cuando hay al menos dos jornadas con resultados.</p> : <figure className={styles.evolution} data-animate-chart>
+      <svg viewBox={`0 0 ${W} ${H}`} className={styles.scrubChart} onPointerDown={e => { if(e.pointerType !== "mouse") e.currentTarget.setPointerCapture(e.pointerId); choose(e); }} onPointerMove={e => { if(e.pointerType === "mouse" || e.currentTarget.hasPointerCapture(e.pointerId)) choose(e); }} role="img" aria-label={`${kind === 'position' ? 'Puestos orientativos' : 'Puntos acumulados'}: ${points.map(p => `Jornada ${p.round}, ${p.label}`).join('; ')}`}>
+        {activeZones.flatMap(zone => (zones?.[zone] ?? []).filter(p => p > 0 && p <= max).map(p =>
+          <rect key={`${zone}-${p}`} x={left} y={top + (p - 1) * (H - top - bottom) / yMax} width={W - left - right} height={(H - top - bottom) / yMax} fill={zoneColors[zone]} opacity=".13" />))}
+        {ticks.map(tick => <g key={tick}><line x1={left} x2={W - right} y1={y(tick)} y2={y(tick)} className={styles.grid} /><text x={left - 7} y={y(tick) + 4} className={styles.axis} textAnchor="end">{kind === 'position' ? `${tick}º` : tick}</text></g>)}
+        <path d={path} pathLength={1} className={styles.line} />
+        {points.map((point, i) => <g key={point.round}><circle cx={x(point.round)} cy={y(point.value)} r={i === selectedIndex ? 5 : 2.8} className={styles.dot}><title>{`J${point.round}: ${point.label}`}</title></circle>
+          {(i === 0 || (i !== n - 1 && (point.round - minRound) % stride === 0 && maxRound - point.round >= stride) || i === n - 1) && <text x={x(point.round)} y={H - 10} textAnchor="middle" className={styles.axis}>J{point.round}</text>}
+        </g>)}
+        {selected && <g><line x1={x(selected.round)} x2={x(selected.round)} y1={top} y2={H-bottom} className={styles.selectedLine}/><rect x={x(selected.round) - 16} y={y(selected.value) - 23} width="32" height="17" rx="4" fill="var(--club)" /><text x={x(selected.round)} y={y(selected.value) - 11} textAnchor="middle" className={styles.endLabel}>{selected.label}</text></g>}
+      </svg>
+      {selected && <><RoundPicker count={n} index={selectedIndex} round={selected.round} onChange={setPicked}/><div className={styles.chartSelection}><strong>J{selected.round} · {selected.label}{kind === 'points' ? ' pts' : ''}</strong>{availableRounds.includes(selected.round) ? <Link href={roundUrl(teamId,selected.round)} className={styles.chartLink} onClick={event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+        if (navigateWithinPage(event.currentTarget.href)) event.preventDefault();
+      }}>Ver jornada <ChevronRight size={16}/></Link> : <span>Jornada no disponible</span>}</div></>}
+      {activeZones.length > 0 && <div className={styles.chartLegend}>{activeZones.map(z => <span key={z}><i style={{ background: zoneColors[z] }} />{shortZones[z]}</span>)}</div>}
+      <figcaption className={styles.chartNote}>{kind === 'position' ? `Puestos orientativos hasta J${last?.round}, ${data.reconciled ? 'reconstruidos con los resultados que cuentan en la clasificación oficial actual' : 'calculados con jornadas completas'}. Los desempates pueden diferir de la clasificación oficial.` : 'No hay datos suficientes para reconstruir los puestos por jornada. Se muestran los puntos acumulados de los partidos con marcador publicado.'}</figcaption>
+    </figure>}
+  </div>;
+}
+
+
+function nearestPoint(xs: number[], x: number) {
+  return xs.reduce((best,p,i) => Math.abs(p-x)<Math.abs(xs[best]-x)?i:best,0);
+}
+
+function RoundPicker({count,index,round,onChange}:{count:number;index:number;round:number;onChange:(i:number)=>void}) {
+  return <div className={styles.roundControls}>
+    <button type="button" disabled={index===0} aria-label="Jornada anterior" onClick={()=>onChange(index-1)}><ChevronLeft size={18}/></button>
+    <label><span className="sr-only">Seleccionar jornada</span><input type="range" min={0} max={count-1} value={index} aria-valuetext={`Jornada ${round}`} onChange={e=>onChange(Number(e.target.value))}/></label>
+    <button type="button" disabled={index===count-1} aria-label="Jornada siguiente" onClick={()=>onChange(index+1)}><ChevronRight size={18}/></button>
+  </div>;
+}
+
+export function GoalEvolutionChart({line}:{line:TimelinePoint[]}) {
+  const points=goalEvolution(line);
+  const [picked,setPicked]=useState<number|null>(null);
+  const index=Math.max(0,Math.min(points.length-1,picked??points.length-1));
+  const selected=points[index];
+  if(!selected) return <p className={styles.empty}>Todavía no hay resultados.</p>;
+  const W=440,H=200,left=32,right=23,top=20,bottom=29;
+  const maximum=Math.max(1,...points.map(p=>Math.max(p.own,p.rival)));
+  const max=Math.ceil(maximum/3)*3;
+  const x=(i:number)=>left+i*(W-left-right)/Math.max(1,points.length-1);
+  const y=(v:number)=>H-bottom-v*(H-top-bottom)/max;
+  const choose=(e:PointerEvent<SVGSVGElement>)=>{
+    const rect=e.currentTarget.getBoundingClientRect();
+    setPicked(nearestPoint(points.map((_,i)=>x(i)),(e.clientX-rect.left)/rect.width*W));
+  };
+  return <div className={styles.goalEvolution}>
+    <div className={styles.goalTotals}><div><small>A favor</small><b style={{color:'#157a43'}}>{selected.own}</b></div><div><small>En contra</small><b style={{color:'var(--club)'}}>{selected.rival}</b></div></div>
+    <figure className={styles.evolution}>
+      <svg viewBox={`0 0 ${W} ${H}`} className={styles.scrubChart} role="img" aria-label="Goles acumulados a favor y en contra por jornada" onPointerDown={e=>{if(e.pointerType!=='mouse')e.currentTarget.setPointerCapture(e.pointerId);choose(e)}} onPointerMove={e=>{if(e.pointerType==='mouse'||e.currentTarget.hasPointerCapture(e.pointerId))choose(e)}}>
+        {[0,max/3,2*max/3,max].map(t=><g key={t}><line x1={left} x2={W-right} y1={y(t)} y2={y(t)} className={styles.grid}/><text x={left-7} y={y(t)+4} textAnchor="end" className={styles.axis}>{t}</text></g>)}
+        {(['own','rival'] as const).map(metric=><g key={metric} style={{color:metric==='own'?'#157a43':'var(--club)'}}><polyline points={points.map((p,i)=>`${x(i)},${y(p[metric])}`).join(' ')} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinejoin="round"/>{points.map((p,i)=><circle key={p.round} cx={x(i)} cy={y(p[metric])} r={i===index?5:3} fill="currentColor"/>)}</g>)}
+        <line x1={x(index)} x2={x(index)} y1={top} y2={H-bottom} className={styles.selectedLine}/>
+        {points.map((p,i)=>(i===0||i===points.length-1||i%Math.max(1,Math.ceil(points.length/5))===0 && i<points.length-2)&&<text key={p.round} x={x(i)} y={H-10} textAnchor="middle" className={styles.axis}>J{p.round}</text>)}
+      </svg>
+      <RoundPicker count={points.length} index={index} round={selected.round} onChange={setPicked}/>
+      <div className={styles.chartSelection}><strong>Jornada {selected.round}</strong><span>Goles acumulados</span></div>
+      <StatRows>{selected.matches.map(p=><MatchStatRow key={p.match.id} match={p.match} detail={`${p.match.score!.home}–${p.match.score!.away}`}/>)}</StatRows>
+      <figcaption className={styles.chartNote}>Según los marcadores publicados, agrupados por jornada.</figcaption>
+    </figure>
+  </div>;
 }
 
 /** Contador circular (porcentaje) con la cifra en el centro. */
@@ -70,17 +133,73 @@ export function Gauge({ value, label, detail, tone = 'club' }: { value: number; 
   </div>;
 }
 
-/** Casa y fuera, cara a cara: V-E-D en cajas de color, goles y puntos. */
-export function HomeAway({ home, away }: { home: SideSummary; away: SideSummary }) {
-  const row = (label: string, side: SideSummary) => <div className={styles.side}>
-    <span className={styles.sideLabel}>{label}<small>{side.played} PJ</small></span>
-    <span className={styles.wdl} aria-label={`${side.won} victorias, ${side.drawn} empates, ${side.lost} derrotas`}>
-      <i className={styles.W}>{side.won}</i><i className={styles.D}>{side.drawn}</i><i className={styles.L}>{side.lost}</i>
-    </span>
-    <span className={styles.sideGoals}>{side.goalsFor}-{side.goalsAgainst}</span>
-    <span className={styles.sidePts}>{side.points}<small>pts</small></span>
+/** Resumen interactivo: todos los resultados, local o visitante. */
+export function HomeAway({ line, home, away, showPoints = true }: { line: TimelinePoint[]; home: SideSummary; away: SideSummary; showPoints?: boolean }) {
+  const [sideChoice, setSideChoice] = useState<'all' | 'home' | 'away'>('all');
+  const total: SideSummary = {
+    played: home.played + away.played,
+    points: home.points + away.points,
+    won: home.won + away.won,
+    drawn: home.drawn + away.drawn,
+    lost: home.lost + away.lost,
+    goalsFor: home.goalsFor + away.goalsFor,
+    goalsAgainst: home.goalsAgainst + away.goalsAgainst,
+  };
+  const choices = [
+    { key: 'all', label: 'Total', summary: total, Icon: List },
+    { key: 'home', label: 'Casa', summary: home, Icon: House },
+    { key: 'away', label: 'Fuera', summary: away, Icon: MapPin },
+  ] as const;
+  const selected = sideChoice === 'all' ? total : sideChoice === 'home' ? home : away;
+  const selectedLine = sideChoice === 'all' ? line : line.filter(p => p.match.clubSide === sideChoice);
+  const scope = sideChoice === 'all' ? 'Todos los partidos' : sideChoice === 'home' ? 'Partidos en casa' : 'Partidos fuera';
+  const suffix = sideChoice === 'all' ? ' totales' : sideChoice === 'home' ? ' en casa' : ' fuera';
+  const rate = selected.played ? Math.round(selected.won / selected.played * 100) : null;
+
+  return <div className={styles.homeAway}>
+    <div className={styles.sideCards} role="group" aria-label="Filtrar estadísticas por local o visitante">
+      {choices.map(({ key, label, summary, Icon }) => <button key={key} type="button" className={styles.sideCard} aria-pressed={sideChoice === key} onClick={() => setSideChoice(key)}>
+        <span><Icon size={16} aria-hidden />{label}</span>
+        <b>{showPoints ? summary.points : summary.played}{showPoints && <small> pts</small>}</b>
+        <small>{showPoints ? `${summary.played} ${summary.played === 1 ? 'partido' : 'partidos'}` : summary.played === 1 ? 'partido' : 'partidos'}</small>
+      </button>)}
+    </div>
+    <p className={styles.sideScope} aria-live="polite">{scope}</p>
+    <div className={styles.resultChoices} role="group" aria-label={`Consultar resultados · ${scope}`}>
+      {(['W','D','L'] as const).map(result => {
+        const matches = selectedLine.filter(p => p.result === result).reverse();
+        const label = result === 'W' ? 'Victorias' : result === 'D' ? 'Empates' : 'Derrotas';
+        const title = label + suffix;
+        return <div key={result} className={styles.resultChoice} style={{'--res': colors[result]} as React.CSSProperties}><StatDetail className={styles.resultButton} label={`Ver ${title.toLowerCase()}: ${matches.length}`} title={title} summary={`${matches.length} ${matches.length === 1 ? 'partido' : 'partidos'}`} trigger={<><b>{matches.length}</b><span>{label}</span></>}>
+          {matches.length ? <StatRows>{matches.map(p => <MatchStatRow key={p.match.id} match={p.match} detail={`${p.match.score!.home}–${p.match.score!.away}`}/>)}</StatRows> : <p className={styles.empty}>No hay partidos con este resultado.</p>}
+        </StatDetail></div>;
+      })}
+    </div>
+    <dl className={styles.sideMetrics}>
+      <div><dt>Goles a favor</dt><dd>{selected.goalsFor}</dd></div>
+      <div><dt>Goles en contra</dt><dd>{selected.goalsAgainst}</dd></div>
+    </dl>
+    <div className={styles.sideRates}>
+      <div className={styles.rateLabel}><span>Porcentaje de victorias</span><b>{rate === null ? '—' : `${rate}%`}</b></div>
+      <div className={styles.rateTrack} aria-hidden="true"><i style={{ width: `${rate ?? 0}%` }} /></div>
+      {rate === null && <small className={styles.empty}>Aún no hay partidos jugados.</small>}
+    </div>
   </div>;
-  return <div className={styles.homeAway}>{row('En casa', home)}{row('Fuera', away)}</div>;
+}
+
+export function PointsBlocks({ blocks }: { blocks: PointsBlock[] }) {
+  if (!blocks.length) return <p className={styles.empty}>Todavía no hay jornadas con resultado.</p>;
+  const complete = blocks.filter(b => b.complete);
+  const recent = complete.at(-1), previous = complete.at(-2);
+  const change = recent && previous && recent.start - previous.start === 5 ? recent.points - previous.points : null;
+  return <div className={styles.pointsBlocks}>
+    {blocks.map(block => <div key={block.start} className={styles.block}>
+      <div><strong>Jornadas {block.start}–{block.end}</strong><b>{block.points}<small> / {block.possible} pts</small></b></div>
+      <div className={styles.blockTrack}><i style={{ width: `${block.possible ? block.points / block.possible * 100 : 0}%` }} /></div>
+      {!block.complete && <small>{block.played} {block.played === 1 ? 'partido jugado' : 'partidos jugados'} en este tramo</small>}
+    </div>)}
+    {change !== null && <div className={styles.blockTrend} data-tone={change > 0 ? 'up' : change < 0 ? 'down' : 'neutral'}>{change > 0 ? <TrendingUp size={18} aria-hidden /> : change < 0 ? <TrendingDown size={18} aria-hidden /> : null}<span>{change === 0 ? 'Mismos puntos' : `${Math.abs(change)} ${Math.abs(change) === 1 ? 'punto' : 'puntos'} ${change > 0 ? 'más' : 'menos'}`} en el último tramo completo.</span></div>}
+  </div>;
 }
 
 /** Goles del equipo por tramos de 15 minutos (según el minuto del acta). */
@@ -122,18 +241,21 @@ export function Records({ items }: { items: RecordItem[] }) {
 }
 
 /** Goleadores del grupo: podio marcado y los del club resaltados (aunque estén más abajo). */
-export function ScorerList({ scorers, limit = 5, highlight = true }: { scorers: Scorer[]; limit?: number; highlight?: boolean }) {
-  if (!scorers.length) return <p className={styles.empty}>La federación no publica goleadores para esta competición.</p>;
+export function ScorerList({ scorers, limit = 5, highlight = true, empty = 'Todavía no hay goleadores registrados.' }: { scorers: LinkedScorer[]; limit?: number; highlight?: boolean; empty?: string }) {
+  if (!scorers.length) return <p className={styles.empty}>{empty}</p>;
   const ranked = scorers.map((scorer, index) => ({ scorer, rank: index + 1 }));
   const shown = ranked.filter(item => item.rank <= limit || (highlight && item.scorer.teamId));
   return <ol className={styles.scorers}>{shown.map((item, i) => {
     const gap = i > 0 && item.rank - shown[i - 1]!.rank > 1;
-    return <li key={`${item.rank}-${item.scorer.name}`} className={highlight && item.scorer.teamId ? styles.ours : undefined} data-podium={item.rank <= 3 ? item.rank : undefined}>
-      {gap && <span className={styles.gap} aria-hidden>···</span>}
+    const row = <>
       <span className={styles.rank}>{item.rank}</span>
       <Crest name={item.scorer.club} club={Boolean(item.scorer.teamId)} size={26} />
       <span className={styles.scorerName}><strong>{item.scorer.name}</strong><small>{item.scorer.club} · {item.scorer.played} partidos{item.scorer.penalties ? ` · ${item.scorer.penalties} de penalti` : ''}</small></span>
       <b>{item.scorer.goals}</b>
+    </>;
+    return <li key={`${item.rank}-${item.scorer.name}`} className={highlight && item.scorer.teamId ? styles.ours : undefined} data-podium={item.rank <= 3 ? item.rank : undefined}>
+      {gap && <span className={styles.gap} aria-hidden>···</span>}
+      {item.scorer.playerId ? <Link className={styles.scorerRow} href={playerUrl(item.scorer.playerId)} aria-label={`Ver ficha de ${item.scorer.name}, ${item.scorer.goals} goles`}>{row}<ChevronRight className={styles.scorerChevron} size={16} aria-hidden /></Link> : <div className={styles.scorerRow}>{row}</div>}
     </li>;
   })}</ol>;
 }

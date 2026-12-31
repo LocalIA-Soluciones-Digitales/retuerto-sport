@@ -64,6 +64,8 @@ export interface LeagueResult {
   competitionId: string;
   round: number;
   date: string | null;
+  /** Indica que solo se dispone de fecha. Ausencia en datos antiguos = hora no verificada. */
+  timeTbd?: boolean;
   home: string;
   away: string;
   status: MatchStatus;

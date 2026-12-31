@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lineupFrom, shortName } from '../lib/fvf/players';
-import { formation, isDetailed, sideNumbers, sidesOf, timelineOf } from '../lib/match-detail';
+import { leagueMatchLinks, formation, isDetailed, sideNumbers, sidesOf, timelineOf } from '../lib/match-detail';
 import type { Match } from '../lib/models';
 
 const sheet = {
@@ -52,4 +52,26 @@ test('formación orientativa por dorsales', () => {
   const { keeper, shape } = formation(lineup.players.filter(p => p.starter));
   assert.equal(keeper?.number, 1);
   assert.equal(shape, '4-4-2');
+});
+
+test('los cambios enlazan al jugador que entra y al que sale, solo cuando tienen ficha', () => {
+  const lineup = lineupFrom('t', sheet);
+  const event = timelineOf(match, lineup, new Set(['20', '9'])).find(e => e.side === 'home' && e.kind === 'sub')!;
+  assert.equal(event.href, '/jugadores/20');
+  assert.equal(event.outHref, '/jugadores/9');
+  const limited = timelineOf(match, lineup, new Set(['20'])).find(e => e.side === 'home' && e.kind === 'sub')!;
+  assert.equal(limited.href, '/jugadores/20');
+  assert.equal(limited.outHref, undefined);
+  const rival = timelineOf(match, lineup, new Set(['20', '9'])).find(e => e.side === 'away' && e.kind === 'sub')!;
+  assert.equal(rival.href, undefined);
+  assert.equal(rival.outHref, undefined);
+});
+
+test('jornadas: solo los partidos del club enlazan a fichas reales', () => {
+  const result = { ...match };
+  assert.deepEqual(leagueMatchLinks([result], [match]), { '900': '/partidos/900' });
+  assert.deepEqual(leagueMatchLinks([{ ...result, id: 'synthetic' }], [match]), { synthetic: '/partidos/900' });
+  assert.deepEqual(leagueMatchLinks([{ ...result, teamId: undefined }], [match]), {});
+  assert.deepEqual(leagueMatchLinks([{ ...result, away: 'Otro' }], [match]), {});
+  assert.deepEqual(leagueMatchLinks([{ ...result, id: 'synthetic' }], [match, { ...match, id: '901' }]), {});
 });

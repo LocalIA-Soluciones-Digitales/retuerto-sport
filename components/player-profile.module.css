@@ -46,7 +46,7 @@
   margin: 5px 0 0; font: 800 clamp(30px, 6vw, 62px)/1 var(--font-display), sans-serif;
   font-variant-numeric: tabular-nums; color: #fff; overflow-wrap: anywhere;
 }
-.primary small { display: block; margin-top: 7px; font: 400 12px/1.35 var(--font-sans), sans-serif; color: #f0d7df; }
+.primary .metricButton small { display: block; margin-top: 7px; font: 400 12px/1.35 var(--font-sans), sans-serif; color: #f0d7df; }
 .panels { display: grid; gap: 14px; min-width: 0; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px !important; padding: clamp(16px, 2.5vw, 24px); min-width: 0; }
 .panel h2 { font: 800 24px/1 var(--font-display), sans-serif; text-transform: uppercase; margin: 0 0 16px; }
@@ -83,7 +83,7 @@
 }
 @media (max-width: 399px) {
   .primary > div { padding: 14px 8px; }
-  .primary small { font-size: 11px; }
+  .primary .metricButton small { font-size: 11px; }
   .identity { padding: 18px 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -94,3 +94,11 @@
 }
 .details dd:has(small) { display: block; }
 .identity { position: relative; isolation: isolate; }
+.metricButton { position: relative; display: block; width: 100%; padding: 0 15px 0 0; text-align: left; font: inherit; color: inherit; border: 0; background: none; cursor: pointer; overflow-wrap: anywhere; }
+.metricArrow { position: absolute; top: 5px; right: 0; opacity: .8; }
+.metricButton:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.metricButton:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bars li { position: relative; }
+.bars a { color: inherit; }
+.bars a::after { content: ""; position: absolute; inset: 0; }
+.bars li:focus-within { outline: 2px solid var(--club); outline-offset: 2px; }

@@ -6,7 +6,7 @@ export const metadata = pageMetadata({ title: 'Servicios', description: 'Fisiote
 
 export default function Servicios() {
   return <>
-    <div className="page-intro"><div><h1>Servicios</h1><p>Lo que el club ofrece a sus familias y aficionados. Toca uno para ver cómo funciona; lo marcado con la llave se hace desde Mi club con tu email.</p></div></div>
+    <div className="page-intro"><div><h1>Servicios</h1><p>Reservas, equipación, inscripciones y mucho más. Accede a cada servicio directamente o consulta cómo funciona. Los servicios con llave se gestionan desde Mi club.</p></div></div>
     <ServiceList servicios={SERVICIOS} />
   </>;
 }

@@ -2,17 +2,23 @@
  * Importa actas capturadas en PDF (pdftotext -raw -enc UTF-8) al estado guardado.
  * Uso: npx tsx scripts/import-actas.ts <dir-con-txt> [--write]
  * Sin --write solo valida (incluye comparación con actas ya guardadas).
+ * --repair-own-goals [--write]: verifica el marcador acumulado y corrige únicamente
+ * goles en propia puerta demostrados en actas ya guardadas; recalcula sus estadísticas.
  */
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { clubSheetFrom } from '../lib/fvf/players';
-import type { MatchSheet, SheetCard, SheetGoal, SheetPlayer, SheetSub, TeamSheet } from '../lib/fvf/parsers';
+import { aggregatePlayers, clubSheetFrom, lineupsFrom, type ClubSheet } from '../lib/fvf/players';
+import { classifyCapturedGoals, repairCapturedOwnGoals, type CapturedGoal, type Score } from '../lib/fvf/captured-goals';
+import { categoryById } from '../lib/fvf/teams';
+import type { SportsData } from '../lib/models';
+import type { MatchSheet, SheetCard, SheetPlayer, SheetSub, TeamSheet } from '../lib/fvf/parsers';
 import { key } from '../lib/fvf/text';
 
 const root = process.cwd();
 const statePath = path.join(root, 'data', 'fvf', 'state.json');
 const txtDir = process.argv[2];
 const write = process.argv.includes('--write');
+const repairOwn = process.argv.includes('--repair-own-goals');
 if (!txtDir) { console.error('Falta el directorio con los .txt'); process.exit(1); }
 
 const state = JSON.parse(readFileSync(statePath, 'utf8'));
@@ -104,7 +110,7 @@ const isMarker = (l: string) => MARKERS.includes(l);
 /** Fin de un bloque de cambios/tarjetas: otro marcador, cuerpo técnico o pie de página. */
 const isStop = (l: string) => isMarker(l) || /Entrenatzail|Delegatu|Babesle|FEDERAK|INTERESGARRIA|Pribatutasun|HARREMAN|Cookie|Lege Oharra/i.test(l);
 
-function parseActa(lines: string[]): { round: number; comp: string; group: string; sheet: Omit<MatchSheet, 'actaId'> } | 'empty' | null {
+function parseActa(lines: string[]): { round: number; comp: string; group: string; sheet: Omit<MatchSheet, 'actaId'>; goalsVerified: boolean; goalScore: Score } | 'empty' | null {
   const idx = (name: string, from = 0) => { for (let i = from; i < lines.length; i++) if (lines[i] === name) return i; return -1; };
   // cabecera
   let round = NaN, group = '', comp = '';
@@ -137,16 +143,13 @@ function parseActa(lines: string[]): { round: number; comp: string; group: strin
   // Goles: tramo [Golak, homeName). Línea «H - A (MM') NOMBRE» con marcador acumulado.
   const g = idx('Golak');
   const goalLines = lines.slice(g + 1, t1);
-  const goals: (SheetGoal & { _side?: 'home' | 'away' })[] = [];
+  const goalRows: CapturedGoal[] = [];
   {
-    let ph = 0, pa = 0;
     let cur: { h: number; a: number; minute: number | null; parts: string[] } | null = null;
     const flush = () => {
       if (cur) {
         const name = cur.parts.join(' ').replace(/\s+/g, ' ').trim();
-        const side: 'home' | 'away' = cur.h > ph ? 'home' : 'away';
-        ph = cur.h; pa = cur.a;
-        if (name) goals.push({ name, minute: cur.minute, type: 'normal', _side: side });
+        goalRows.push({ name, minute: cur.minute, home: cur.h, away: cur.a });
       }
       cur = null;
     };
@@ -202,20 +205,22 @@ function parseActa(lines: string[]): { round: number; comp: string; group: strin
     }
   }
 
+  const classified = classifyCapturedGoals(goalRows, [...homeStarters, ...homeBench], [...awayStarters, ...awayBench]);
   const mk = (name: string, starters: SheetPlayer[], bench: SheetPlayer[], subs: SheetSub[], cards: SheetCard[]): TeamSheet => ({ name, starters, bench, subs, cards });
   return {
-    round, comp, group,
+    round, comp, group, goalsVerified: classified.consistent, goalScore: classified.score,
     sheet: {
       home: mk(homeName, homeStarters, homeBench, homeSubs, homeCards),
       away: mk(awayName, awayStarters, awayBench, awaySubs, awayCards),
-      goals: goals.map(({ _side, ...g }) => g),
+      goals: classified.goals,
     },
   };
 }
 
 // ---- recorrido ----
 const files = readdirSync(txtDir).filter(f => f.endsWith('.txt'));
-let added = 0, skipped = 0, failed = 0;
+let added = 0, skipped = 0, failed = 0, verified = 0, corrected = 0;
+const repairedIds = new Set<string>();
 const problems: string[] = [];
 const dupChecks: string[] = [];
 
@@ -224,11 +229,13 @@ for (const f of files.sort()) {
   const parsed = parseActa(lines);
   if (parsed === 'empty') { skipped++; problems.push(`${f}: acta vacía (equipo no presentado), sin estadísticas`); continue; }
   if (!parsed) { failed++; problems.push(`${f}: no se pudo segmentar`); continue; }
-  const { round, comp, group, sheet } = parsed;
-  const wm = weekMatches.find(m => m.competition === comp && m.group === group && m.round === round)
-    ?? weekMatches.find(m => m.round === round && m.home === sheet.home.name && m.away === sheet.away.name);
+  const { round, comp, group, sheet, goalsVerified, goalScore } = parsed;
+  // No basta con el grupo y la jornada: podrían coincidir dos equipos del club.
+  const candidates = weekMatches.filter(m => m.round === round && key(m.home) === key(sheet.home.name) && key(m.away) === key(sheet.away.name));
+  const strict = candidates.filter(m => key(m.competition) === key(comp) && key(m.group) === key(group));
+  const wm = strict.length === 1 ? strict[0] : candidates.length === 1 ? candidates[0] : undefined;
   if (!wm) { failed++; problems.push(`${f}: sin weekMatch (r${round} ${comp} ${group})`); continue; }
-  const team = teamFor(comp, group);
+  const team = teamFor(wm.competition, wm.group);
   if (!team) { failed++; problems.push(`${f}: sin teamCode`); continue; }
   const side: 'home' | 'away' = RETUERTO(sheet.home.name) ? 'home' : 'away';
 
@@ -239,7 +246,23 @@ for (const f of files.sort()) {
   const full: MatchSheet = { actaId: wm.actaId, ...sheet };
   const club = clubSheetFrom(full, side, team.teamCode);
 
-  const existing = state.sheets[wm.actaId];
+  const existing: ClubSheet | undefined = state.sheets[wm.actaId];
+  const scoreVerified = goalsVerified && wm.score && goalScore.home === wm.score.home && goalScore.away === wm.score.away;
+  if (repairOwn) {
+    if (!existing || !scoreVerified) { skipped++; problems.push(`${f} acta=${wm.actaId}: no reparada (sin acta previa o marcador acumulado no verificable)`); continue; }
+    const repaired = repairCapturedOwnGoals(existing, club);
+    if (!repaired) { skipped++; problems.push(`${f} acta=${wm.actaId}: no reparada (eventos no coinciden inequívocamente)`); continue; }
+    verified++;
+    if (JSON.stringify(existing) !== JSON.stringify(repaired)) {
+      const count = (s: ClubSheet) => [...s.goals, ...(s.rival?.goals ?? [])].filter(g => g.type === 'own').length;
+      const delta = count(repaired) - count(existing);
+      corrected += delta;
+      repairedIds.add(wm.actaId);
+      console.log(`Corregida acta=${wm.actaId}: +${delta} gol(es) en propia puerta`);
+      if (write) state.sheets[wm.actaId] = repaired;
+    }
+    continue;
+  }
   if (existing) {
     // validación contra verdad conocida
     const a = existing.players.map((p: any) => p.name).sort();
@@ -247,6 +270,12 @@ for (const f of files.sort()) {
     const same = JSON.stringify(a) === JSON.stringify(b);
     const gg = existing.goals.length === club.goals.length;
     dupChecks.push(`${f} acta=${wm.actaId}: jugadores ${same ? 'OK' : 'DIF(' + existing.players.length + ' vs ' + club.players.length + ')'} · goles ${existing.goals.length}/${club.goals.length}${gg ? '' : ' DIF'} · tarj ${existing.cards.length}/${club.cards.length} · cambios ${existing.subs.length}/${club.subs.length}`);
+    skipped++;
+    continue;
+  }
+  // Una captura ambigua no puede aportar goles atribuidos a un jugador.
+  if (!scoreVerified && (full.goals.length || !goalsVerified)) {
+    problems.push(`${f} acta=${wm.actaId}: cronología/autoría no verificable; no se importa automáticamente`);
     skipped++;
     continue;
   }
@@ -265,7 +294,32 @@ for (const d of dupChecks) console.log(' ', d);
 console.log('\n=== problemas ===');
 for (const p of problems) console.log(' ', p);
 console.log(`\nnuevas: ${added} · ya existían (saltadas): ${skipped} · fallidas: ${failed}`);
-if (write) {
+if (repairOwn) {
+  console.log(`\nVerificadas: ${verified} · actas corregidas: ${repairedIds.size} · goles corregidos: ${corrected}`);
+  if (write && corrected) {
+    // Solo se recalculan las estadísticas de jugadores y alineaciones; no se cambia
+    // el marcador oficial, horarios, clasificaciones ni fecha de sincronización.
+    const seasonPath = path.join(root, 'data', 'fvf', 'season.json');
+    const season: SportsData = JSON.parse(readFileSync(seasonPath, 'utf8'));
+    const sheets = Object.values(state.sheets) as ClubSheet[];
+    const changedTeams = new Set(sheets.filter(s => repairedIds.has(s.actaId)).map(s => s.teamCode));
+    const affected = season.teams.filter(t => t.playerStats && t.fvf && changedTeams.has(t.fvf.teamCode));
+    const updatedStats = new Map(affected.map(t => [t.id, aggregatePlayers(t.id, sheets.filter(s => s.teamCode === t.fvf!.teamCode), categoryById(t.categoryId).matchMinutes)]));
+    // Conservar el orden de bloques de los equipos y de las alineaciones del snapshot.
+    const emitted = new Set<string>();
+    season.players = (season.players ?? []).flatMap(p => {
+      const replacement = updatedStats.get(p.teamId);
+      if (!replacement) return [p];
+      if (emitted.has(p.teamId)) return [];
+      emitted.add(p.teamId);
+      return replacement;
+    });
+    const updatedLineups = new Map(lineupsFrom(season.teams, sheets.filter(s => repairedIds.has(s.actaId))).map(l => [l.matchId, l]));
+    season.lineups = (season.lineups ?? []).map(l => updatedLineups.get(l.matchId) ?? l);
+    writeFileSync(statePath, JSON.stringify(state, null, 1) + '\n');
+    writeFileSync(seasonPath, JSON.stringify(season, null, 1) + '\n');
+  }
+} else if (write) {
   state.updatedAt = new Date().toISOString();
   writeFileSync(statePath, JSON.stringify(state, null, 1) + '\n');
   console.log(`\nEscrito ${statePath} · total actas ahora: ${Object.keys(state.sheets).length}`);
