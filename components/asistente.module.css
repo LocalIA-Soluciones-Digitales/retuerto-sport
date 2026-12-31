@@ -37,6 +37,10 @@
 .club p { margin: 0; }
 .lineas { list-style: none; margin: 0; padding: 0; }
 .lineas li { display: grid; gap: 1px; padding: 8px 0; border-top: 1px solid var(--line); }
+.lineas li:has(> a) { padding: 0; }
+.lineas a { position: relative; display: grid; gap: 1px; padding: 8px 26px 8px 0; color: inherit; }
+.lineas a:hover strong { color: var(--red); text-decoration: underline; }
+.lineas a svg { position: absolute; right: 0; top: 50%; translate: 0 -50%; color: var(--red); }
 .lineas span { color: var(--muted); font-size: 14px; }
 .enlaces { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .enlaces a { display: inline-flex; align-items: center; min-height: 40px; color: var(--red); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

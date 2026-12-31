@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, BotMessageSquare, X } from 'lucide-react';
+import { ArrowUp, BotMessageSquare, ChevronRight, X } from 'lucide-react';
 import { PREGUNTAS_INICIALES, type Contexto, type Enlace, type Respuesta, type Sugerencia } from '../lib/asistente-tipos';
 import { InstallHelp } from './install';
 import { useFavorites } from './preferences';
@@ -101,7 +101,7 @@ export function Asistente() {
           : <div key={m.id} className={`rounded ${styles.club}`}>
             <p>{m.respuesta.texto}</p>
             {m.respuesta.instalar && <InstallHelp />}
-            {Boolean(m.respuesta.lineas?.length) && <ul className={styles.lineas}>{m.respuesta.lineas!.map((l, i) => <li key={i}><strong>{l.titulo}</strong><span>{l.detalle}</span></li>)}</ul>}
+            {Boolean(m.respuesta.lineas?.length) && <ul className={styles.lineas}>{m.respuesta.lineas!.map((l, i) => <li key={i}>{l.href ? <Link href={l.href} onClick={alNavegar}><strong>{l.titulo}</strong><span>{l.detalle}</span><ChevronRight size={18} aria-hidden /></Link> : <><strong>{l.titulo}</strong><span>{l.detalle}</span></>}</li>)}</ul>}
             {Boolean(m.respuesta.enlaces?.length) && <p className={styles.enlaces}>{m.respuesta.enlaces!.map(e => <Accion key={e.href} enlace={e} alPulsar={alNavegar} />)}</p>}
             {Boolean(m.respuesta.sugerencias?.length) && <div className={styles.sugerencias}>{m.respuesta.sugerencias!.map((s, i) => <button key={i} type="button" disabled={pensando} onClick={() => elegir(s)}>{s.label}</button>)}</div>}
           </div>)}

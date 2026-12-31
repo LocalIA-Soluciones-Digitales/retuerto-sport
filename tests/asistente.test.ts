@@ -86,3 +86,27 @@ test('fechas', () => {
   assert.equal(dia('20/12', true)?.desde, '2026-12-20');
   assert.equal(dia('el 31 de febrero'), null);
 });
+test('equipo que no existe: lo dice y ofrece los que hay con la misma pregunta', () => {
+  const r = di('quiero saber el alevin b como quedo el sabado 19 de diciembre');
+  assert.match(r.texto, /no hay ningún equipo «Alevin B»/);
+  assert.match(r.sugerencias![0].pregunta, /Alevín 2016 A como quedo el sabado 19 de diciembre/);
+});
+test('resultado de un día: enlaza al partido; si no jugó, enseña los más cercanos', () => {
+  const r = di('quiero saber el cadete a como quedo el sabado 19 de diciembre');
+  assert.match(r.texto, /Retuerto 3 - 1 Lekeitio/);
+  assert.equal(r.enlaces?.[0].href, '/partidos/m1');
+  const otro = di('como quedo el cadete a el 26 de diciembre');
+  assert.match(otro.texto, /no jugó/);
+  assert.equal(otro.lineas?.[0].href, '/partidos/m1');
+});
+test('quién marcó en el partido que se acaba de enseñar', () => {
+  const conActa = { ...datos, lineups: [{ matchId: 'm1', teamId: 'cadete-a', subs: [], players: [{ playerId: '1', name: 'Julen Pérez Ruiz', short: 'Julen', starter: true, goals: [{ minute: 12, type: 'normal' as const }], cards: [] }] }] };
+  const r = responder('como quedo el cadete a', conActa, { ahora });
+  const g = responder('¿Quién marcó en ese partido?', conActa, { ahora, contexto: r.contexto });
+  assert.deepEqual(g.lineas?.map(l => [l.titulo, l.detalle]), [['Julen Pérez Ruiz', 'minuto 12']]);
+});
+test('estadísticas de equipo y rankings', () => {
+  assert.match(di('estadisticas del cadete a').texto, /1 victoria/);
+  assert.match(di('cuantos partidos ha ganado el cadete a').texto, /1 victoria/);
+  assert.match(di('quien ha jugado mas minutos').texto, /Más minutos/);
+});
