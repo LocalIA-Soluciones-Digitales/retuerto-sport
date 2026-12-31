@@ -297,7 +297,9 @@
 .page .timeline .isGoal { background: color-mix(in srgb, #197443 8%, transparent); border-radius: 5px !important; padding-block: 4px; }
 .page .timeline .marker:first-child span, .page .timeline .marker:last-child span { background: #2b2026; color: #fff; border-color: #2b2026; }
 .page .pitch { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2), inset 0 0 40px rgb(0 0 0 / .12); }
-.page .shirtClub:not(.keeper) { background: repeating-linear-gradient(90deg, #b4102f 0 5px, #fff 5px 8px, #b4102f 8px 13px); color: #fff; text-shadow: 0 1px 3px #24161c, 1px 0 2px #24161c, -1px 0 2px #24161c; }
+/* Cinco franjas iguales en porcentaje: simétricas y del mismo ancho en cualquier tamaño de ficha. */
+.page .shirtClub:not(.keeper) { background: linear-gradient(90deg, #b4102f 20%, #fff 20% 40%, #b4102f 40% 60%, #fff 60% 80%, #b4102f 80%); color: #fff; text-shadow: 1px 0 #24161c, -1px 0 #24161c, 0 1px #24161c, 0 -1px #24161c, 1px 1px #24161c, -1px 1px #24161c, 1px -1px #24161c, -1px -1px #24161c, 0 0 3px #24161c; }
+.page .shirtClub .mark { text-shadow: none; }
 @media (max-width: 430px) { .heroScore { padding: 8px 5px; gap: 4px 6px; min-width: 86px; } .heroScore b { font-size: 40px; } .heroScore i { font-size: 25px; } .hero .heroStatus { font-size: 9px; letter-spacing: 0; padding: 4px 5px; } }
 .evSide { display: none; }
 @media (max-width: 560px) {
