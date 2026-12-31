@@ -72,15 +72,11 @@ export function Favorite({ team }: { team: Team }) {
 }
 
 export function SettingsPanel({ teams }: { teams: Team[] }) {
-  const theme = usePreference('retuerto-theme', 'light');
   const favorites = useFavorites().map(id => teams.find(team => team.id === id)).filter(team => team !== undefined);
   return <div className="settings-grid">
     <section className="panel"><h2>Equipo favorito</h2>
       {favorites.length ? favorites.map(team => <div className="team-row" key={team.id}><Link href={`/equipos/${team.id}`}>{team.name}</Link><Favorite team={team} /></div>)
         : <p>Todavía no tienes equipo favorito. Márcalo con la estrella en <Link href="/equipos">Equipos</Link>.</p>}</section>
-    <section className="panel"><h2>Apariencia</h2><label>Tema visual<select value={theme} onChange={event => update('retuerto-theme', event.target.value)}>
-      <option value="light">Claro</option><option value="dark">Oscuro</option><option value="system">Según el dispositivo</option>
-    </select></label></section>
     <section className="panel"><h2>Datos</h2><p>Los partidos, resultados y clasificaciones se actualizan automáticamente desde la Federación Vizcaína de Fútbol.</p></section>
   </div>;
 }
@@ -99,8 +95,6 @@ export function FavoriteMatches({ matches, teams }: { matches: Match[]; teams: T
 }
 
 export function ClientInit() {
-  const theme = usePreference('retuerto-theme', 'light');
-  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => {
     if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(error => console.error('Registro PWA:', error));

@@ -30,7 +30,7 @@ const pages = {
   equipos: ['Equipos', 'Elige un equipo y lo tienes todo: próximo partido, cómo va, clasificación, resultados y plantilla.'],
   estadisticas: ['Estadísticas', 'Equipos y jugadores del club esta temporada: cifras, rankings, fichas y comparador.'],
   club: ['El club', 'Sociedad Deportiva Retuerto Sport · Barakaldo, Bizkaia'],
-  ajustes: ['Avisos y app', 'Activa las notificaciones, instala la web en el móvil, marca tu equipo y elige cómo verla en este dispositivo.'],
+  ajustes: ['Avisos y app', 'Activa las notificaciones, instala la web en el móvil y marca tu equipo favorito.'],
 } as const;
 
 type Props = { params: Promise<{ section: string }> };

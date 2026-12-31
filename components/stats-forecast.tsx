@@ -140,7 +140,7 @@ export function ForecastExplorer({ teams, selected, onSelect }: { teams: StatTea
         <Link href={`/equipos/${selected.id}`} className={styles.more}>Ver equipo <ArrowRight size={15} aria-hidden /></Link></header>
       {facts.length > 0 && <dl className={styles.facts}>{facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd>{'detail' in fact && <dd>{fact.detail}</dd>}</div>)}</dl>}
       <PathChart key={selected.id} team={selected} />
-      {!forecast && <p className={styles.note}>En alevines y benjamines no hacemos pronósticos: juegan pocas jornadas y a esas edades lo importante no es la tabla.</p>}
+      {!forecast && <p className={styles.note}>Ahora mismo no hay pronóstico: faltan resultados para calcularlo o la liga ya ha terminado.</p>}
       {selected.next.length > 0 && <><h4>Próximos partidos</h4><ul className={styles.matches}>{selected.next.map(match => <MatchRow key={match.id} match={match} />)}</ul></>}
       {selected.next.some(match => match.chance) && <ChanceKey />}
     </div>
