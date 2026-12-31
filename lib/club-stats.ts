@@ -2,7 +2,11 @@ import { categories } from './fvf/teams';
 import { categoryColor } from './insights';
 import { matchUrl } from './match-detail';
 import type { CategoryId, ClubData, FormResult, MatchLineup } from './models';
+import { isUpcoming } from './schedule';
+import { standingZones, type StandingZone } from './standing-zones';
 import { goalsOf, resultFor } from './stats';
+import { evolution } from './team-stats';
+import { activeRows, attackOf, calendarOf, check, defenceOf, fit, outcome, playedIn, remaining, simulate, type Check, type Played, type Projection } from './forecast';
 
 /**
  * Datos del panel de /estadisticas. `clubStats` prepara en el servidor filas pequeñas y
@@ -34,10 +38,31 @@ export interface StatTeam {
   color: string;
   /** Duración del partido en su categoría. */
   minutes: number;
-  league?: { position: number; size: number; points: number; /** Puntos hasta el líder o, si es líder, ventaja sobre el segundo. */ gap: number };
+  league?: { name: string; position: number; size: number; points: number; /** Puntos hasta el líder o, si es líder, ventaja sobre el segundo. */ gap: number };
+  /** Fuerza respecto a la media de su grupo (1 = media). En defensa, menos es mejor. */
+  strength?: { attack: number; defence: number };
+  /** Puesto tras cada jornada. */
+  path: { round: number; position: number }[];
+  rounds: number;
+  zones: Partial<Record<StandingZone, number[]>>;
+  forecast?: Projection;
+  next: NextMatch[];
 }
 
-export interface ClubStats { season: string; teams: StatTeam[]; matches: StatMatch[]; categories: { id: string; name: string }[] }
+export interface NextMatch {
+  id: string; teamId: string; date: string; timeTbd: boolean; home: boolean; rival: string; href: string;
+  /** Probabilidades vistas desde el Retuerto. */
+  chance?: { W: number; D: number; L: number };
+}
+
+export interface ClubStats {
+  season: string; teams: StatTeam[]; matches: StatMatch[]; categories: { id: string; name: string }[];
+  /** Examen del pronóstico con los partidos ya jugados. */
+  check: Check;
+}
+
+/** En fútbol 8 (alevín y benjamín) no se pronostica: ligas cortas y niños de 8 a 11 años. */
+const FORECAST = new Set<CategoryId>(['senior', 'juvenil', 'cadete', 'infantil']);
 
 /** Goles del partido según el acta; undefined si falta algún minuto o no suma el marcador. */
 export function goalEvents(lineup: MatchLineup | undefined, own: number, against: number): GoalEvent[] | undefined {
@@ -53,16 +78,43 @@ export function goalEvents(lineup: MatchLineup | undefined, own: number, against
   return complete.sort((a, b) => a.minute - b.minute);
 }
 
-export function clubStats(data: Pick<ClubData, 'teams' | 'matches' | 'tables' | 'categories' | 'seasons' | 'lineups'>): ClubStats {
+export function clubStats(data: Pick<ClubData, 'teams' | 'matches' | 'tables' | 'categories' | 'seasons' | 'lineups' | 'competitions' | 'results'>): ClubStats {
   const lineups = new Map((data.lineups ?? []).map(lineup => [lineup.matchId, lineup]));
+  const examined: Played[][] = [];
   const teams = data.teams.map((team): StatTeam => {
     const rows = data.tables.find(table => table.competitionId === team.competitionId)?.rows ?? [];
     const row = rows.find(item => item.teamId === team.id);
     const reference = row && rows.find(item => item.position === (row.position === 1 ? 2 : 1));
+    const own = data.matches.filter(match => match.teamId === team.id);
+    const club = own.length ? own[0].clubSide === 'home' ? own[0].home : own[0].away : '';
+    const active = activeRows(rows), clubs = active.map(item => item.club);
+    const results = data.results?.filter(result => result.competitionId === team.competitionId) ?? [];
+    const played = playedIn(results, team.competitionId, clubs);
+    const model = played.length >= clubs.length && clubs.includes(club) ? fit(played) : undefined;
+    const predicts = Boolean(model) && FORECAST.has(team.categoryId);
+    const left = predicts ? remaining(clubs, played, calendarOf(own)) : [];
+    if (predicts) examined.push(played);
+    const evo = evolution(own, results, rows);
+    const zones = standingZones(team.competitionId, data.seasons[0]?.id);
+    const competition = data.competitions.find(item => item.id === team.competitionId);
+    const next = own.filter(match => isUpcoming(match) && match.date && clubs.includes(match.clubSide === 'home' ? match.away : match.home))
+      .sort((a, b) => a.date!.localeCompare(b.date!)).slice(0, 3).map((match): NextMatch => {
+        const p = predicts ? outcome(model!, match.home, match.away) : undefined, home = match.clubSide === 'home';
+        return {
+          id: match.id, teamId: team.id, date: match.date!, timeTbd: Boolean(match.timeTbd), home, rival: home ? match.away : match.home, href: matchUrl(match),
+          ...(p ? { chance: { W: home ? p.home : p.away, D: p.draw, L: home ? p.away : p.home } } : {}),
+        };
+      });
     return {
+      // El último punto es siempre el puesto oficial: los desempates de la federación no son solo por goles.
+      path: evo.kind === 'position' ? evo.points.map((point, index, all) => ({ round: point.round, position: row && index === all.length - 1 ? row.position : point.value })) : [],
+      rounds: Math.max(0, ...own.map(match => match.round)), next,
+      zones: zones ? { promotion: zones.promotion, playoff: zones.playoff, relegation: zones.relegation } : {},
+      ...(model ? { strength: { attack: attackOf(model, club), defence: defenceOf(model, club) } } : {}),
+      ...(predicts && left.length ? { forecast: simulate(model!, active, left, club) } : {}),
       id: team.id, name: team.name, categoryId: team.categoryId, color: categoryColor[team.categoryId],
       minutes: categories.find(item => item.id === team.categoryId)?.matchMinutes ?? 90,
-      ...(row ? { league: { position: row.position, size: rows.length, points: row.points, gap: Math.abs((reference?.points ?? row.points) - row.points) } } : {}),
+      ...(row ? { league: { name: [competition?.name, competition?.groupName].filter(Boolean).join(' · '), position: row.position, size: rows.length, points: row.points, gap: Math.abs((reference?.points ?? row.points) - row.points) } } : {}),
     };
   });
   const matches = data.matches.filter(match => match.status === 'finished' && match.score && match.date).map((match): StatMatch => {
@@ -75,7 +127,7 @@ export function clubStats(data: Pick<ClubData, 'teams' | 'matches' | 'tables' | 
     };
   }).sort((a, b) => a.date.localeCompare(b.date));
   return {
-    season: data.seasons[0]?.name ?? '', teams, matches,
+    season: data.seasons[0]?.name ?? '', teams, matches, check: check(examined),
     categories: data.categories.filter(category => teams.some(team => team.categoryId === category.id)).map(({ id, name }) => ({ id, name })),
   };
 }

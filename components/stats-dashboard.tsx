@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, CalendarCheck, Flame, Mountain, Shield, Target, Trophy, Undo2 } from 'lucide-react';
 import {
   bestRun, firstGoal, goalPhases, PHASES, tally, weekendOf, weekends,
@@ -9,24 +9,20 @@ import {
 } from '../lib/club-stats';
 import type { FormResult } from '../lib/models';
 import { formLabel, formShort } from '../lib/stats';
+import { useFavorites } from './preferences';
+import { ForecastExplorer, ModelCheck, Upcoming } from './stats-forecast';
+import { count, dayMonth, month, num, share, signed, vars } from './stats-format';
+import { StrengthMap } from './stats-strength';
 import styles from './stats-dashboard.module.css';
 
 const RESULTS: FormResult[] = ['W', 'D', 'L'];
 const plural: Record<FormResult, string> = { W: 'Victorias', D: 'Empates', L: 'Derrotas' };
-const num = (value: number, digits = 0) => value.toLocaleString('es-ES', { maximumFractionDigits: digits, minimumFractionDigits: digits });
-const signed = (value: number) => `${value > 0 ? '+' : ''}${num(value)}`;
-const share = (value: number, total: number) => total ? Math.round((value / total) * 100) : 0;
-const count = (value: number, one: string, many: string) => `${num(value)} ${value === 1 ? one : many}`;
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-/** Sin toLocaleDateString: las abreviaturas cambian entre Node y los navegadores y rompían la hidratación. */
-const dayMonth = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`;
 const matchTip = (match: StatMatch) => `${match.own}-${match.against} · ${formLabel[match.result]}\n${match.home ? 'En casa contra' : 'Fuera contra'} ${match.rival}\n${dayMonth(match.date)}`;
-const vars = (values: Record<string, string | number>) => values as CSSProperties;
 
 interface Row { team: StatTeam; matches: StatMatch[]; total: Tally }
 
-function Block({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
-  return <section className={styles.block}>
+function Block({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
+  return <section id={id} className={styles.block}>
     <header className={styles.blockHead}><h2>{title}</h2>{lead && <p>{lead}</p>}</header>
     {children}
   </section>;
@@ -51,64 +47,47 @@ function ResultLegend() {
   return <p className={styles.legend}>{RESULTS.map(key => <span key={key}><i data-r={key} />{plural[key]}</span>)}</p>;
 }
 
-function GoalLegend({ reversed = false }: { reversed?: boolean }) {
-  const scored = <span key="W"><i data-r="W" />Marcados</span>, conceded = <span key="L"><i data-r="L" />Encajados</span>;
-  return <p className={styles.legend}>{reversed ? [conceded, scored] : [scored, conceded]}</p>;
+function GoalLegend() {
+  return <p className={styles.legend}><span><i data-r="W" />Marcados</span><span><i data-r="L" />Encajados</span></p>;
 }
 
-function Summary({ total, rows }: { total: Tally; rows: Row[] }) {
+/** El pulso de la temporada: una barra por partido, en orden. Hacia arriba se gana y hacia abajo se pierde, tanto como la diferencia de goles. */
+function Pulse({ matches, teams }: { matches: StatMatch[]; teams: StatTeam[] }) {
+  const names = new Map(teams.map(team => [team.id, team.name]));
+  const max = Math.min(8, Math.max(1, ...matches.map(match => Math.abs(match.own - match.against))));
+  const months = [...new Set(matches.map(match => match.date.slice(0, 7)))].map(key => ({ key, size: matches.filter(match => match.date.startsWith(key)).length }));
+  return <figure className={styles.pulse}>
+    <figcaption>Cada barra es un partido. Hacia arriba, victorias; hacia abajo, derrotas; cuanto más larga, más goles de diferencia.</figcaption>
+    <div className={styles.pulseBars} role="img" aria-label={`${matches.length} partidos en orden. El detalle está en la tabla de la temporada.`}>{matches.map((match, index) => {
+      const diff = match.own - match.against;
+      return <Link key={match.id} href={match.href} prefetch={false} tabIndex={-1} data-tip={`${names.get(match.teamId)} ${match.own}-${match.against}\n${match.home ? 'En casa contra' : 'Fuera contra'} ${match.rival}\n${dayMonth(match.date)}`}>
+        <i data-r={match.result} style={vars({ '--v': Math.min(1, Math.abs(diff) / max), '--i': index / matches.length })} />
+      </Link>;
+    })}</div>
+    <p className={styles.months} aria-hidden>{months.map(item => <span key={item.key} style={{ flexGrow: item.size }}>{month(`${item.key}-01`)}</span>)}</p>
+  </figure>;
+}
+
+function Summary({ total, rows, matches }: { total: Tally; rows: Row[]; matches: StatMatch[] }) {
   const ranked = rows.filter(row => row.team.league);
   const top = ranked.filter(row => row.team.league!.position <= 3);
   const leaders = top.filter(row => row.team.league!.position === 1);
-  return <div className={styles.summary}>
-    <div className={styles.hero}>
+  return <div className={styles.hero}>
+    <div className={styles.heroMain}>
       <p className={styles.heroFigure}><strong>{share(total.W, total.played)}<small>%</small></strong>
         <span>de los partidos,<br />ganados</span></p>
       <ResultSplit total={total} large />
       <ResultLegend />
-      <p className={styles.heroNote}>{count(total.played, 'partido jugado', 'partidos jugados')} por {count(rows.filter(row => row.total.played).length, 'equipo', 'equipos')}.</p>
     </div>
     <dl className={styles.kpis}>
-      <div><dt>Goles marcados</dt><dd>{num(total.goalsFor)}</dd><dd>{num(total.goalsFor / total.played, 1)} por partido</dd></div>
-      <div><dt>Goles encajados</dt><dd>{num(total.goalsAgainst)}</dd><dd>{num(total.goalsAgainst / total.played, 1)} por partido</dd></div>
-      {ranked.length > 0 && <div><dt>Equipos entre los 3 primeros</dt><dd>{top.length}<small> de {ranked.length}</small></dd>
+      <div><dt>Partidos jugados</dt><dd>{num(total.played)}</dd><dd>{count(rows.filter(row => row.total.played).length, 'equipo', 'equipos')}</dd></div>
+      <div><dt>Goles marcados</dt><dd>{num(total.goalsFor)}</dd><dd>{num(total.goalsFor / total.played, 1)} por partido, y {num(total.goalsAgainst / total.played, 1)} encajados</dd></div>
+      {ranked.length > 0 && <div><dt>Entre los 3 primeros</dt><dd>{top.length}<small> de {ranked.length}</small></dd>
         <dd>{leaders.length ? `${count(leaders.length, 'va líder', 'van líderes')} de su grupo` : 'Ninguno va líder ahora mismo'}</dd></div>}
       <div><dt>Partidos sin encajar</dt><dd>{num(total.cleanSheets)}</dd><dd>{share(total.cleanSheets, total.played)} % de los jugados</dd></div>
     </dl>
+    <Pulse matches={matches} teams={rows.map(row => row.team)} />
   </div>;
-}
-
-/** Puesto de cada equipo en su grupo: cada casilla es un puesto, del primero (izquierda) al último. */
-function Positions({ rows }: { rows: Row[] }) {
-  const ranked = rows.filter(row => row.team.league)
-    .sort((a, b) => a.team.league!.position - b.team.league!.position || b.team.league!.size - a.team.league!.size);
-  if (!ranked.length) return <p className="empty">La federación todavía no ha publicado las clasificaciones.</p>;
-  return <ol className={styles.positions}>{ranked.map(({ team }) => {
-    const { position, size, gap, points } = team.league!;
-    const distance = position === 1
-      ? gap ? `+${gap} sobre el 2º` : 'empatado con el 2º'
-      : gap ? `a ${gap} del líder` : 'empatado con el líder';
-    return <li key={team.id} data-tip={`${team.name}: ${position}º de ${size}\n${count(points, 'punto', 'puntos')}, ${distance}`}>
-      <TeamLink team={team} />
-      <span className={styles.ladder} aria-hidden>{Array.from({ length: size }, (_, index) => <i key={index} data-own={index + 1 === position || undefined} />)}</span>
-      <span className={styles.place}><b>{position}º</b> de {size}</span>
-      <small>{distance}</small>
-    </li>;
-  })}</ol>;
-}
-
-/** Goles por partido de cada equipo: encajados hacia la izquierda, marcados hacia la derecha. */
-function GoalBalance({ rows }: { rows: Row[] }) {
-  const items = rows.filter(row => row.total.played).map(row => ({
-    ...row, scored: row.total.goalsFor / row.total.played, conceded: row.total.goalsAgainst / row.total.played,
-  })).sort((a, b) => (b.scored - b.conceded) - (a.scored - a.conceded));
-  const max = Math.max(1, ...items.flatMap(item => [item.scored, item.conceded]));
-  return <ol className={styles.balance}>{items.map(({ team, total, scored, conceded }) => <li key={team.id}
-    data-tip={`${team.name}\n${total.goalsFor} marcados y ${total.goalsAgainst} encajados\nDiferencia: ${signed(total.goalsFor - total.goalsAgainst)} en ${count(total.played, 'partido', 'partidos')}`}>
-    <TeamLink team={team} />
-    <span className={styles.conceded}><b>{num(conceded, 1)}</b><i style={{ width: `${(conceded / max) * 80}%` }} /></span>
-    <span className={styles.scored}><i style={{ width: `${(scored / max) * 80}%` }} /><b>{num(scored, 1)}</b></span>
-  </li>)}</ol>;
 }
 
 /** Temporada completa: un fin de semana por columna, con el resumen del club arriba. */
@@ -250,12 +229,25 @@ function TeamTable({ rows, season }: { rows: Row[]; season: string }) {
   </table></div>;
 }
 
+const SECTIONS = [['pronostico', 'Pronóstico'], ['fuerza', 'Fuerza'], ['temporada', 'Temporada'], ['claves', 'Claves'], ['records', 'Récords'], ['numeros', 'Números']] as const;
+
 interface Tip { text: string; x: number; y: number; below: boolean }
+
+/** Coloca el globo sobre la marca, o debajo si arriba no cabe; en marcas anchas sigue al puntero. */
+function placeTip(mark: Element, pointer?: number): Tip {
+  const box = mark.getBoundingClientRect();
+  const half = Math.min(130, window.innerWidth / 2 - 8);
+  const center = pointer !== undefined && box.width > 160 ? pointer : box.left + box.width / 2;
+  const below = box.top < 170;
+  return { text: mark.getAttribute('data-tip') ?? '', x: Math.min(window.innerWidth - half - 8, Math.max(half + 8, center)), y: below ? box.bottom + 8 : box.top - 8, below };
+}
 
 /** Panel de estadísticas de equipos: un filtro de categoría arriba y todo lo demás responde a él. */
 export function StatsDashboard({ data }: { data: ClubStats }) {
   const [category, setCategory] = useState('');
   const [tip, setTip] = useState<Tip | null>(null);
+  const [chosen, setChosen] = useState('');
+  const [favorite] = useFavorites();
   const rows = useMemo(() => data.teams.filter(team => !category || team.categoryId === category).map((team): Row => {
     const matches = data.matches.filter(match => match.teamId === team.id);
     return { team, matches, total: tally(matches) };
@@ -267,11 +259,18 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
   }, [data.matches, rows]);
   const columns = useMemo(() => weekends(matches), [matches]);
   const total = tally(matches);
+  // Equipo destacado: el que se elige; si no, el favorito del dispositivo; si no, el primero de la lista.
+  const selected = teams.find(team => team.id === chosen) ?? teams.find(team => team.id === favorite) ?? teams[0];
+  const predicts = teams.some(team => team.forecast);
   const withMinutes = matches.some(match => match.goals);
 
   useEffect(() => {
     if (!tip) return;
-    const hide = () => setTip(null);
+    const hide = () => {
+      // Al llegar con el teclado, el navegador mueve la página hasta la marca: el globo la sigue en vez de cerrarse.
+      const mark = document.activeElement;
+      setTip(mark instanceof Element && mark.matches('[data-tip]:focus-visible') ? placeTip(mark) : null);
+    };
     window.addEventListener('scroll', hide, { passive: true, capture: true });
     return () => window.removeEventListener('scroll', hide, { capture: true });
   }, [tip]);
@@ -280,11 +279,7 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
   function showTip(event: PointerEvent | FocusEvent) {
     const mark = (event.target as Element).closest<HTMLElement>('[data-tip]');
     if (!mark?.dataset.tip) { if (tip) setTip(null); return; }
-    const box = mark.getBoundingClientRect();
-    const half = Math.min(130, window.innerWidth / 2 - 8);
-    const center = 'clientX' in event && box.width > 160 ? event.clientX : box.left + box.width / 2;
-    const below = box.top < 170;
-    setTip({ text: mark.dataset.tip, x: Math.min(window.innerWidth - half - 8, Math.max(half + 8, center)), y: below ? box.bottom + 8 : box.top - 8, below });
+    setTip(placeTip(mark, 'clientX' in event ? event.clientX : undefined));
   }
 
   return <div className={styles.dashboard} onPointerOver={showTip} onPointerLeave={() => setTip(null)} onFocus={showTip} onBlur={() => setTip(null)}>
@@ -292,28 +287,33 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
       <div className="chips" role="group" aria-label="Categoría">
         {[{ id: '', name: 'Todo el club' }, ...data.categories].map(item => <button key={item.id || 'all'} type="button" aria-pressed={category === item.id} onClick={() => { setTip(null); setCategory(item.id); }}>{item.name}</button>)}
       </div>
+      <nav aria-label="Secciones de estadísticas">{SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{id === 'pronostico' && !predicts ? 'Equipos' : label}</a>)}</nav>
     </div>
 
     {total.played === 0 ? <p className="empty">Las estadísticas aparecerán en cuanto se juegue el primer partido.</p> : <>
-      <section aria-label="Resumen de la temporada"><Summary total={total} rows={rows} /></section>
+      <section aria-label="Resumen de la temporada"><Summary total={total} rows={rows} matches={matches} /></section>
 
-      <div className={styles.pair}>
-        <Block title="Puesto en la liga" lead="Cada casilla es un puesto. Cuanto más a la izquierda, más arriba."><div className={styles.panel}><Positions rows={rows} /></div></Block>
-        <Block title="Goles por partido" lead="Ordenados del equipo con mejor diferencia al que peor la tiene."><div className={styles.panel}><GoalLegend reversed /><GoalBalance rows={rows} /></div></Block>
-      </div>
+      {selected && <Block id="pronostico" title={predicts ? 'Dónde vamos a acabar' : 'Cómo va cada equipo'} lead={predicts ? 'Simulamos 4.000 veces lo que queda de liga. Elige un equipo para ver su camino y lo que tiene por delante.' : 'Elige un equipo para ver su camino en la tabla.'}>
+        <ForecastExplorer teams={teams} selected={selected} onSelect={setChosen} />
+        {predicts && <div className={styles.duo}><Upcoming teams={teams} /><ModelCheck check={data.check} /></div>}
+      </Block>}
 
-      <Block title="La temporada, fin de semana a fin de semana" lead="Pulsa un resultado para abrir el partido. El primer número es siempre el del Retuerto.">
+      <Block id="fuerza" title="Ataque y defensa" lead="Cada equipo, comparado con la media de su propio grupo y teniendo en cuenta contra quién ha jugado. Arriba a la derecha están los mejores.">
+        <StrengthMap teams={teams} selected={selected?.id ?? ''} onSelect={setChosen} />
+      </Block>
+
+      <Block id="temporada" title="La temporada, fin de semana a fin de semana" lead="Pulsa un resultado para abrir el partido. El primer número es siempre el del Retuerto.">
         <Season rows={rows} columns={columns} />
       </Block>
 
-      <Block title="Cómo se ganan los partidos">
+      <Block id="claves" title="Cómo se ganan los partidos">
         <div className={styles.trio}><HomeAway matches={matches} />{withMinutes && <><Phases matches={matches} teams={teams} /><FirstGoal matches={matches} /></>}</div>
         {!withMinutes && <p className={styles.note}>En esta categoría la federación no publica el minuto de los goles, así que no se puede saber cuándo llegan ni quién marca primero.</p>}
       </Block>
 
-      <Block title="Récords de la temporada"><Records rows={rows} matches={matches} columns={columns} /></Block>
+      <Block id="records" title="Récords de la temporada"><Records rows={rows} matches={matches} columns={columns} /></Block>
 
-      <Block title="Todos los números" lead="Pulsa una columna para ordenar."><TeamTable rows={rows} season={data.season} /></Block>
+      <Block id="numeros" title="Todos los números" lead="Pulsa una columna para ordenar."><TeamTable rows={rows} season={data.season} /></Block>
     </>}
 
     {tip && <div className={styles.tip} data-below={tip.below || undefined} style={{ left: tip.x, top: tip.y }} aria-hidden>
