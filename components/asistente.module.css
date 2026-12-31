@@ -1,24 +1,42 @@
 /* Asistente: botón flotante sobre la barra del móvil y panel (pantalla completa en móvil, esquina en ordenador). */
-.abrir {
+.lanzador {
   position: fixed; z-index: 18; right: calc(14px + env(safe-area-inset-right)); bottom: calc(72px + env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px 0 13px;
-  border-radius: 24px; background: var(--brand-action); color: #fff; font-size: 14px; font-weight: 700;
-  box-shadow: 0 6px 18px -6px rgb(18 17 17 / .55);
+  display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
+}
+.lanzador > * { pointer-events: auto; }
+.abrir {
+  flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--brand-action); color: #fff; border: 2px solid #fff; box-shadow: 0 8px 22px -6px rgb(18 17 17 / .6);
 }
 .abrir:hover { background: var(--brand-action-hover); }
 .abrir:focus-visible { outline-color: var(--text); }
-/* El aviso de instalación ocupa la misma esquina: mientras está, el botón no estorba. */
-:global(body:has(.install-banner)) .abrir { visibility: hidden; }
+.aviso {
+  position: relative; display: flex; align-items: flex-start; max-width: min(270px, calc(100vw - 110px)); margin-bottom: 8px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px 14px 2px 14px; box-shadow: 0 12px 30px -12px rgb(18 17 17 / .5);
+}
+.avisoTexto { display: grid; gap: 2px; padding: 12px 0 12px 14px; text-align: left; line-height: 1.35; }
+.avisoTexto strong { font-size: 14.5px; }
+.avisoTexto span { color: var(--muted); font-size: 13px; }
+.avisoCerrar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; color: var(--muted); }
+.avisoCerrar:hover { color: var(--text); }
+/* El aviso de instalación ocupa la misma esquina: mientras está, el chat espera. */
+:global(body:has(.install-banner)) .lanzador { visibility: hidden; }
 
 .panel {
-  position: fixed; z-index: 40; left: 0; right: 0; top: var(--arriba, 0); height: var(--alto, 100dvh);
+  position: fixed; z-index: 40; left: 10px; right: 10px;
+  /* Ventana sobre la página, pegada abajo; --alto y --arriba descuentan el teclado. */
+  --caja: min(640px, calc(var(--alto, 100dvh) - 20px - env(safe-area-inset-top)));
+  height: var(--caja); top: calc(var(--arriba, 0px) + var(--alto, 100dvh) - var(--caja) - 10px);
+  border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px -16px rgb(18 17 17 / .6);
   display: flex; flex-direction: column; background: var(--bg); color: var(--text);
 }
 .panel:focus { outline: none; }
 .cabecera {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: calc(12px + env(safe-area-inset-top)) 8px 12px 18px; background: var(--brand-ink); color: #fff;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 8px 12px 14px; background: var(--brand-ink); color: #fff;
 }
+.cabecera > div { flex: 1; min-width: 0; }
+.robot { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--brand-action); }
 .cabecera h2 { margin: 0; font-family: var(--font-display), sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; }
 .cabecera p { margin: 2px 0 0; font-size: 12.5px; color: #ded1d9; }
 .cabecera button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: #fff; }
@@ -27,8 +45,8 @@
 
 .mensajes { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 16px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
 .yo, .club { flex: none; margin: 0; padding: 11px 14px; }
-.yo { align-self: flex-end; max-width: 85%; background: var(--brand-action); color: #fff; }
-.club { align-self: flex-start; max-width: 94%; display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); }
+.yo { align-self: flex-end; max-width: 85%; background: var(--brand-action); color: #fff; border-radius: 14px 14px 3px 14px; }
+.club { align-self: flex-start; border-radius: 14px 14px 14px 3px; max-width: 94%; display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); }
 .club p { margin: 0; }
 .lineas { list-style: none; margin: 0; padding: 0; }
 .lineas li { display: grid; gap: 1px; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -39,7 +57,7 @@
 .sugerencias button { min-height: 40px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--text); font-size: 14px; font-weight: 600; text-align: left; }
 .sugerencias button:hover { border-color: var(--red); color: var(--red); }
 
-.formulario { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+.formulario { display: flex; gap: 8px; padding: 10px 12px 10px; background: var(--surface); border-top: 1px solid var(--line); }
 /* 16px: con menos, iOS amplía la página al escribir. */
 .formulario input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 16px; }
 .formulario input:focus-visible { outline-offset: 0; }
@@ -47,11 +65,10 @@
 .formulario button:disabled { opacity: .45; cursor: default; }
 
 @media (min-width: 900px) {
-  .abrir { right: 24px; bottom: 24px; }
-  .panel { left: auto; top: auto; right: 24px; bottom: 24px; width: 400px; height: min(620px, calc(100dvh - 120px)); border: 1px solid var(--line); box-shadow: 0 24px 60px -20px rgb(18 17 17 / .5); }
-  .cabecera { padding-top: 12px; }
+  .lanzador { right: 24px; bottom: 24px; }
+  .panel { left: auto; top: auto; right: 24px; bottom: 24px; width: 400px; height: min(620px, calc(100dvh - 120px)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .panel { animation: entrar .2s cubic-bezier(.2, .8, .2, 1); }
+  .aviso, .panel { animation: entrar .2s cubic-bezier(.2, .8, .2, 1); }
   @keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
 }
