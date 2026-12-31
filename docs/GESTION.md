@@ -89,6 +89,6 @@ npm test                 # incluye tests/gestion-db.test.ts: permisos por rol, d
 - **Lotería online**: comprobar con la administración de lotería y la normativa aplicable la venta de
   participaciones por internet antes de activar «Venta en Mi club».
 - **Remesas SEPA**: los mandatos se guardan (solo tesorería ve el IBAN); falta generar el fichero XML de la remesa.
-- **Emails y avisos al móvil**: las familias ven sus notificaciones en «Mi club»; el envío por email o push está por hacer.
+- **Emails**: el envío por email está por hacer. Los avisos al móvil están en [AVISOS.md](AVISOS.md).
 - **Subida de documentos** (DNI, reconocimientos): hoy se registra el estado; adjuntar ficheros necesitaría Supabase Storage.
 - **Facturas/recibos** en PDF y **TicketBAI** para ventas de la tienda, si el club lo necesita.

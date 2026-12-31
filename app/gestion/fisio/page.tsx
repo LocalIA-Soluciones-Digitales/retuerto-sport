@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Bell } from 'lucide-react';
 import { AgendaFisio } from '@/components/gestion/fisio/agenda';
 import type { Agenda } from '@/components/gestion/fisio/tipos';
 import { Cabecera } from '@/components/gestion/pagina';
@@ -25,6 +26,7 @@ export default async function Pagina() {
     <Cabecera titulo="Agenda de fisioterapia"
       sub={fisio ? 'Pulsa una cita para confirmarla, moverla o cancelarla. También puedes arrastrarla o pulsar un hueco libre para crear otra.' : 'Ocupación de la agenda de fisioterapia.'}>
       {fisio && <>
+        <Link className={`${ui.btnSec} ${ui.small}`} href="/gestion/cuenta#avisos"><Bell size={14} aria-hidden />Avisos</Link>
         <Link className={`${ui.btnSec} ${ui.small}`} href="/gestion/fisio/lesiones">Lesiones</Link>
         <Link className={`${ui.btnSec} ${ui.small}`} href="/gestion/fisio/disponibilidad">Horario y tipos</Link>
       </>}

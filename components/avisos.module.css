@@ -1,0 +1,51 @@
+.panel { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); scroll-margin-top: 90px; display: grid; gap: 14px; min-width: 0; }
+.cabecera { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cabecera > div { flex: 1 1 200px; min-width: 0; }
+.cabecera h2 { margin: 0; font-size: 20px; font-weight: 850; letter-spacing: -.02em; }
+.cabecera p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.icono { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--tint); color: var(--red); }
+.icono[data-activo] { background: var(--brand-action); color: #fff; }
+
+.grupo { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 12px 0 0; min-width: 0; }
+.grupo legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.grupo legend + * { clear: both; }
+
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 6px 0; cursor: pointer; }
+.fila strong { display: block; font-size: 15px; }
+.fila small { display: block; color: var(--muted); font-size: 13px; }
+.fila input { appearance: none; flex: none; position: relative; width: 46px; height: 28px; margin: 0; border-radius: 99px; background: color-mix(in srgb, var(--muted) 45%, var(--surface)); cursor: pointer; transition: background .15s; }
+.fila input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50% !important; background: #fff; box-shadow: 0 1px 3px #0005; transition: transform .15s; }
+.fila input:checked { background: var(--brand-action); }
+.fila input:checked::after { transform: translateX(18px); }
+.fila input:focus-visible, .ambito label:focus-within, .equipos label:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.ambito { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-top: 8px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.ambito label { display: grid; place-items: center; min-height: 40px; padding: 4px 6px; border-radius: 9px; font-size: 14px; font-weight: 700; text-align: center; color: var(--muted); cursor: pointer; }
+.ambito label[data-marcado] { background: var(--brand-action); color: #fff; }
+.ambito input, .equipos input { position: absolute; opacity: 0; pointer-events: none; }
+.detalle { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.detalle a { color: var(--red); font-weight: 700; }
+
+.equipos { display: grid; gap: 10px; margin-top: 12px; }
+.equipos > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.equipos > div > span { width: 100%; font-size: 12px; font-weight: 800; color: var(--muted); }
+.equipos label { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; font-weight: 650; cursor: pointer; }
+.equipos label[data-marcado] { background: var(--tint); border-color: var(--red); color: var(--red); }
+
+.principal, .secundario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 11px; font: inherit; font-weight: 750; cursor: pointer; }
+.principal { min-height: 48px; padding: 0 20px; border: 0; background: var(--brand-action); color: #fff; }
+.principal:hover { background: var(--brand-action-hover); }
+.secundario { min-height: 40px; padding: 0 13px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 14px; }
+.principal:disabled, .secundario:disabled { opacity: .6; cursor: progress; }
+
+.nota { margin: 0; font-size: 14px; color: var(--muted); }
+.nota p { margin: 0 0 8px; }
+.nota ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; list-style: decimal; }
+.nota svg { vertical-align: -2px; }
+.error, .exito { margin: 0; font-size: 14px; font-weight: 650; }
+.error { display: flex; gap: 8px; color: var(--red); }
+.error svg { flex: none; margin-top: 2px; }
+.exito { color: var(--muted); }
+.error:empty, .exito:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .fila input, .fila input::after { transition: none; } }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, Inter } from 'next/font/google';
+import { VigiaAvisos } from '../components/avisos';
 import { Motion } from '../components/motion';
 import { ClientInit } from '../components/preferences';
 import { clubName, crest, description, iconPath, shortName, themeColor } from '../lib/branding';
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="es" className={`${display.variable} ${sans.variable}`}><body>
     {children}
     <ClientInit />
+    <VigiaAvisos />
     <Motion />
   </body></html>;
 }

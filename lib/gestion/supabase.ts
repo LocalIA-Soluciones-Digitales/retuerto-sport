@@ -26,8 +26,8 @@ export async function supabaseUsuario() {
 }
 
 /**
- * Cliente service_role (salta RLS). SOLO el webhook de Stripe lo usa. null si
- * falta la variable: los pagos online quedan desactivados.
+ * Cliente service_role (salta RLS). SOLO lo usan el webhook de Stripe y los
+ * avisos al móvil (lib/avisos). null si falta la variable: ambos quedan desactivados.
  */
 export function supabaseServicio(): SupabaseClient | null {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
