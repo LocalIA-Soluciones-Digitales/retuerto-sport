@@ -35,37 +35,7 @@
 .bloqueo, .politica { margin: 0; display: flex; align-items: flex-start; gap: 8px; padding: 11px; border-radius: 9px; font-size: 13px; line-height: 1.4; }
 .bloqueo { color: var(--text); background: var(--tint); border-left: 3px solid var(--brand-action); }
 .bloqueo svg, .politica svg { flex: none; color: var(--red); }
-.calendario { display: grid; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
-.mes { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.mes > div:first-child { display: flex; align-items: center; gap: 7px; color: var(--text); min-width: 0; }
-.mes > div:first-child svg { color: var(--red); flex: none; }
-.mes strong { text-transform: capitalize; font-size: 14px; overflow-wrap: anywhere; }
-.flechas { display: flex; gap: 4px; }
-.flechas button { width: 40px; height: 40px; display: grid; place-items: center; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
-.flechas button:disabled { opacity: .35; cursor: not-allowed; }
-.semana { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; }
-.dia { display: grid; align-content: center; justify-items: center; gap: 2px; min-width: 0; min-height: 77px; padding: 5px 0; border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: inherit; background: var(--surface); cursor: pointer; }
-.dia small { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: capitalize; }
-.dia strong { font-family: var(--font-display), system-ui, sans-serif; font-size: 26px; font-weight: 800; line-height: 1; }
-.dia > span { font-size: 10px; color: var(--muted); }
-.dia[data-hoy] { border-color: var(--brand-action); }
-.dia:disabled { opacity: .48; cursor: not-allowed; }
-.dia[aria-pressed='true'] { background: var(--brand-action); border-color: var(--brand-action); color: white; }
-.dia[aria-pressed='true'] :is(small,span) { color: #fff; }
 .ayuda { color: var(--muted); font-size: 12px; line-height: 1.4; margin: 0; }
-.disponibilidad { display: grid; gap: 11px; border-top: 1px solid var(--line); padding-top: 13px; min-width: 0; }
-.horasHeader { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 14px; }
-.horasHeader strong { text-transform: capitalize; }
-.horasHeader > span { color: #19653f; background: #e5f4e9; border-radius: 20px; padding: 4px 8px; font-size: 11px; font-weight: 750; }
-.leyenda { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 11px; }
-.leyenda > span { display: flex; gap: 5px; align-items: center; }
-.leyenda i { width: 11px; height: 11px; display: block; border-radius: 3px; border: 1px solid #337c54; background: #e5f4e9; }
-.leyenda span:nth-child(2) i { border-color: var(--brand-action); background: var(--brand-action); }
-.fisioHoras { display: grid; gap: 6px; }
-.fisioNombre { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 650; }
-.horas { display: grid; grid-template-columns: repeat(auto-fill,minmax(72px,1fr)); gap: 6px; }
-.hora { min-height: 45px; border: 1px solid #64a581; color: #17633a; background: #edf7f0; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
-.hora[aria-pressed='true'] { background: var(--brand-action); border-color: var(--brand-action); color: white; }
 .confirmacion { display: grid; gap: 12px; }
 .privacidad { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .privacidad svg { flex: none; }
@@ -122,13 +92,6 @@
 @media (max-width: 540px) {
   .agenda { gap: 14px; }
   .reserva { padding: 12px; gap: 13px; }
-  .calendario { padding: 8px; gap: 9px; }
-  .semana { gap: 3px; }
-  .dia { min-height: 65px; border-radius: 7px; }
-  .dia strong { font-size: 23px; }
-  .dia small,.dia > span { font-size: 10px; }
-  .mes strong { font-size: 12px; }
-  .flechas button { width: 36px; height: 38px; }
   .grupo { gap: 8px; padding-bottom: 13px; }
   .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .jugador,.tratamiento { grid-template-columns: minmax(0,1fr) auto; gap: 6px; padding: 9px; align-items: start; }

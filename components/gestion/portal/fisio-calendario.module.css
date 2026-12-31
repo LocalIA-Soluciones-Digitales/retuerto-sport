@@ -1,0 +1,80 @@
+/* Calendario para pedir cita: mes con los huecos de cada día y semana en forma de agenda. */
+.calendario { display: grid; gap: 14px; min-width: 0; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.titulo { display: flex; align-items: center; gap: 4px; }
+.titulo strong { min-width: 142px; text-align: center; font-size: 16px; font-weight: 800; }
+.titulo button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); cursor: pointer; }
+.titulo button:disabled { opacity: .35; cursor: not-allowed; }
+.vistas { display: flex; border: 1px solid var(--line); background: var(--bg); padding: 3px; gap: 3px; }
+.vistas button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
+.vistas button[aria-pressed='true'] { background: var(--surface); color: var(--red); box-shadow: 0 1px 3px rgb(0 0 0 / .16); }
+.filtro { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.filtro select { min-height: 40px; min-width: 0; flex: 0 1 280px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; }
+.reintentar { border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.ayuda { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.nota { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font-size: 12px; }
+.nota svg { flex: none; }
+
+/* Mes */
+.mes { display: grid; grid-template-columns: minmax(0, 1fr) 272px; border: 1px solid var(--line); min-width: 0; }
+.mesDias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 32px; grid-auto-rows: minmax(58px, 1fr); gap: 1px; background: var(--line); align-self: stretch; }
+.cabecera { display: grid; place-items: center; background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; }
+.dia { display: grid; align-content: center; justify-items: center; gap: 3px; min-width: 0; padding: 4px 0; border: 0; border-radius: 0; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.dia strong { font-size: 16px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dia small { min-height: 13px; color: #19653f; font-size: 10.5px; font-weight: 700; line-height: 13px; white-space: nowrap; }
+.dia small i { font-style: normal; }
+.dia:hover:not(:disabled) { background: var(--tint); }
+.dia[data-otro] strong { opacity: .6; }
+.dia[data-hoy] strong { color: var(--red); text-decoration: underline; text-underline-offset: 3px; opacity: 1; }
+.dia:disabled { cursor: not-allowed; }
+.dia:disabled strong { color: var(--muted); font-weight: 600; }
+.dia:disabled small { color: var(--muted); }
+.dia[data-fuera] { background: var(--bg); }
+.dia[data-fuera] strong { opacity: .5; }
+.dia[aria-pressed='true'] { background: var(--brand-action); }
+.dia[aria-pressed='true'] :is(strong, small) { color: #fff; opacity: 1; }
+.panelDia { display: grid; align-content: start; gap: 12px; min-width: 0; padding: 14px; border-left: 1px solid var(--line); background: var(--surface); }
+.panelTitulo { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.panelTitulo svg { flex: none; color: var(--red); }
+
+/* Horas de un día: una línea por hora, cada cuarto en su columna */
+.franjas { display: grid; }
+.franja { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line); padding: 5px 0; }
+.franjaHora { color: var(--muted); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.franjaHuecos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.hora { min-width: 0; min-height: 36px; padding: 0; border: 0; border-radius: 5px; background: #e6f3ea; color: #17633a; font: inherit; font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; cursor: pointer; }
+.hora:hover { background: #cfe8d7; }
+.hora[aria-pressed='true'] { background: var(--brand-action); color: #fff; }
+
+/* Semana */
+.semana { max-height: 520px; overflow-y: auto; border: 1px solid var(--line); background: var(--surface); }
+.semanaCabecera, .semanaHoras { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.semanaCabecera { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
+.semanaCabecera > div { display: grid; justify-items: center; gap: 1px; padding: 7px 0; }
+.semanaCabecera > div + div, .semanaHoras > div + div { border-left: 1px solid var(--line); }
+.semanaCabecera small { color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; }
+.semanaCabecera strong { font-size: 18px; font-weight: 800; line-height: 1.1; }
+.semanaCabecera [data-hoy] :is(small, strong) { color: var(--red); }
+.semanaCabecera [data-fuera] { opacity: .5; }
+.semanaHoras > div { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 5px; }
+.semanaHoras > [data-fuera] { background: var(--bg); }
+.semanaHoras span { padding: 8px 0; color: var(--muted); font-size: 13px; text-align: center; }
+.semana .hora { min-height: 32px; }
+.semanaVacia { margin: 0; padding: 34px 14px; color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 760px) {
+  .mes { grid-template-columns: minmax(0, 1fr); }
+  .mesDias { grid-auto-rows: 52px; }
+  .panelDia { border-left: 0; border-top: 1px solid var(--line); }
+  .hora { min-height: 42px; font-size: 14px; }
+}
+@media (max-width: 540px) {
+  .barra { gap: 8px; }
+  .titulo { flex: 1 1 auto; justify-content: space-between; }
+  .titulo strong { min-width: 0; font-size: 15px; }
+  .vistas button { padding: 0 11px; }
+  .dia small i { display: none; }
+  .panelDia { padding: 12px; }
+  .semanaHoras > div { padding: 3px 2px; }
+  .semana .hora { min-height: 38px; font-size: 11.5px; letter-spacing: -.02em; }
+}

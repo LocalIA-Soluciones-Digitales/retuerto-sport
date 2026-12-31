@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ajustar, aIso, enMadrid, etiquetaDia, hhmm } from '@/lib/gestion/calendario';
 import { diaMadrid } from '@/lib/gestion/formato';
+import { useAltoDisponible } from './alto-disponible';
 import styles from './semana.module.css';
 
 export interface BloqueCal {
@@ -52,6 +53,8 @@ interface Props {
   px?: number;
   /** Encoge las horas sin franjas ni bloques en ningún día (p. ej. el mediodía). */
   comprimir?: boolean;
+  /** Píxeles que hay que dejar libres debajo: la jornada se ajusta al alto de la pantalla (en escritorio). */
+  reserva?: number;
 }
 
 interface Arrastre {
@@ -67,10 +70,15 @@ interface Arrastre {
   movido: boolean;
 }
 
+/** Cabecera de los días (35 px) y bordes. */
+const ALTO_CABECERA = 40;
+
 /** Rejilla de calendario por días y horas, con arrastrar, estirar y crear. Siempre en hora de Madrid. */
-export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15, onMover, onCrear, onAbrir, etiquetaVacio, enfoque, anchoDia, px: PX = 1.2, comprimir }: Props) {
+export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15, onMover, onCrear, onAbrir, etiquetaVacio, enfoque, anchoDia, px = 1.2, comprimir, reserva }: Props) {
   const cuerpo = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
+  const marco = useRef<HTMLDivElement>(null);
+  const disponible = useAltoDisponible(marco, reserva ?? 0);
   const [arr, setArr] = useState<Arrastre | null>(null);
   const [ahora, setAhora] = useState(() => enMadrid(new Date().toISOString()));
   const hoy = diaMadrid();
@@ -85,7 +93,11 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
   // Alto de cada hora: las horas vacías (sin franja ni bloque en ningún día visible) se encogen.
   const usada = (h: number) => (fondos ?? []).some(f => dias.includes(f.dia) && f.desde < (h + 1) * 60 && f.hasta > h * 60)
     || bloques.some(b => { const i = enMadrid(b.inicio); if (!dias.includes(i.dia)) return false; const f = enMadrid(b.fin); const fm = f.dia === i.dia ? f.min : 1440; return i.min < (h + 1) * 60 && fm > h * 60; });
-  const altoHora = horas.map(h => 60 * PX * (comprimir && !usada(h) ? 0.3 : 1));
+  const factor = horas.map(h => comprimir && !usada(h) ? 0.3 : 1);
+  // Densidad para que quepa todo en pantalla; por debajo de 0,6 px/min no se leería y se deja el scroll interno.
+  const altoMax = reserva != null && disponible != null ? Math.max(320, disponible) : null;
+  const PX = altoMax == null ? px : Math.min(1.8, Math.max(0.6, (altoMax - ALTO_CABECERA) / (60 * factor.reduce((a, b) => a + b, 0))));
+  const altoHora = factor.map(f => 60 * PX * f);
   const inicioHora = altoHora.reduce<number[]>((a, x) => [...a, a[a.length - 1]! + x], [0]);
   /** Minuto del día → píxel; y su inverso. */
   const y = (m: number) => {
@@ -174,8 +186,8 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
     onCrear(dia, Math.min(Math.max(m, min0), min1 - paso));
   };
 
-  return <div className={styles.cal} style={{ ['--dias' as string]: dias.length, ...(anchoDia ? { ['--col-min' as string]: `${anchoDia}px` } : {}) }}>
-    <div ref={scroll} className={styles.scroll}><div className={styles.lienzo}>
+  return <div ref={marco} className={styles.cal} style={{ ['--dias' as string]: dias.length, ...(anchoDia ? { ['--col-min' as string]: `${anchoDia}px` } : {}) }}>
+    <div ref={scroll} className={styles.scroll} style={altoMax == null ? undefined : { maxHeight: altoMax }}><div className={styles.lienzo}>
       <div className={styles.cabecera}>
         <span className={styles.esquina} />
         {dias.map(d => <span key={d} className={styles.diaCab} data-hoy={d === hoy || undefined}>{etiquetaDia(d)}</span>)}
@@ -197,7 +209,7 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
               const top = y(ini);
               const h = Math.max(y(fin) - y(ini), 14);
               const arrastrando = arr?.id === b.id;
-              const corto = h < 36;
+              const corto = h < 42;
               return <div key={b.id} className={styles.bloque} data-rayado={b.rayado || undefined} data-destacado={b.destacado || undefined}
                 data-atenuado={b.atenuado || undefined} data-corto={corto || undefined} data-arrastrando={arrastrando || undefined} data-movible={(b.movible && !!onMover) || undefined}
                 style={{ top, height: h, left: `calc(${(b.x ?? 0) * 100}% + 2px)`, width: `calc(${(b.ancho ?? 1) * 100}% - 4px)`, ['--color' as string]: b.color ?? '#6b7280' }}

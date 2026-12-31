@@ -117,7 +117,7 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
       </button>)}
     </div>}
 
-    <Semana dias={diasVista} desde={desdeH} hasta={hastaH} bloques={bloques} px={0.85}
+    <Semana dias={diasVista} desde={desdeH} hasta={hastaH} bloques={bloques} px={0.85} reserva={editable ? 48 : 16}
       onMover={editable ? mover : undefined}
       onCrear={editable ? (dia, min) => setEdicion({ nueva: { dia, min, fraccion: 'completo' } }) : undefined}
       onAbrir={id => { const r = reservas.find(x => x.id === id); if (r) setEdicion(r); }} enfoque={enfoque}
