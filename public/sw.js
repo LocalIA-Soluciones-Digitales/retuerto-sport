@@ -36,6 +36,28 @@ async function cacheFirst(request) {
   return response;
 }
 
+// Avisos al móvil. Siempre hay que enseñar algo: si no, el navegador retira el permiso.
+self.addEventListener('push', event => {
+  let aviso = {};
+  try { aviso = event.data?.json() ?? {}; } catch { /* aviso sin contenido */ }
+  event.waitUntil(self.registration.showNotification(aviso.titulo || 'Retuerto Sport', {
+    body: aviso.cuerpo || '', tag: aviso.etiqueta, renotify: Boolean(aviso.etiqueta), lang: 'es',
+    icon: '/club-icons/icon-192.png', data: { url: aviso.url || '/' },
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url || '/', self.location.origin);
+  if (url.origin !== self.location.origin) return;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async ventanas => {
+    const abierta = ventanas.find(v => v.url === url.href) || ventanas[0];
+    if (!abierta) return self.clients.openWindow(url.href);
+    await abierta.focus();
+    if (abierta.url !== url.href) await abierta.navigate(url.href).catch(() => self.clients.openWindow(url.href));
+  }));
+});
+
 // Imágenes con nombre fijo (escudos, fotos): se enseña la guardada y se actualiza por detrás.
 async function staleWhileRevalidate(event) {
   const cache = await caches.open(ASSETS);

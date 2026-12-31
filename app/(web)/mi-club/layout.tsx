@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LayoutDashboard, LockKeyhole } from 'lucide-react';
+import { VincularAvisos } from '@/components/avisos';
 import { Crest } from '@/components/players';
 import { CampanaNotificaciones } from "@/components/gestion/portal/notificaciones";
 import { portalInicio, portalPagos } from '@/components/gestion/portal/datos';
@@ -22,6 +23,7 @@ export default async function MiClubLayout({ children }: Readonly<{ children: Re
   const pendientes = pagos?.cargos.filter(c => c.estado === 'pendiente').length ?? 0;
   return <div className={styles.portal}>
     <RecordarSesion familia={sesion.familia.nombre} />
+    <VincularAvisos />
     <header className={styles.banda}>
       <div className={styles.bandaIdentidad}><Crest name="Retuerto Sport" club size={45} /><div className={styles.bandaTexto}>
         <p className={styles.bandaKicker}><LockKeyhole size={13} aria-hidden />Mi club · zona privada</p>

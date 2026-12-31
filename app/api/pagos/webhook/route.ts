@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
+import { enviarDespues } from '@/lib/avisos/enviar';
 import { rpcServicio } from '@/lib/gestion/rpc';
 import { getStripe, idsDesdeMetadata } from '@/lib/gestion/stripe';
 
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
       console.error('[stripe webhook]', s.id, error.message);
       return NextResponse.json({ error: 'No se pudo registrar el pago' }, { status: 500 });
     }
+    enviarDespues();
   }
   return NextResponse.json({ received: true });
 }

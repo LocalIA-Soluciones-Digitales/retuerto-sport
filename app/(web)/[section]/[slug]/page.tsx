@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowUpRight, CalendarPlus, GitCompareArrows } from 'lucide-react';
+import { ArrowUpRight, Bell, CalendarPlus, GitCompareArrows } from 'lucide-react';
 import { Heading } from '../../../../components/content';
 import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
 import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
@@ -324,7 +324,7 @@ export default async function Detail({ params }: Props) {
         <h1>{team.name}</h1>
         <p>{categoryName && <span className={hub.introTag}>{categoryName}</span>}{caption || 'Competición por confirmar'}{season && <span className={hub.introSeason}>Temporada {season}</span>}</p>
       </div>
-      <div className={hub.introActions}><Favorite team={team} /></div>
+      <div className={hub.introActions}><Link className={hub.introAvisos} href={`/ajustes?equipo=${team.id}#avisos`}><Bell size={16} aria-hidden />Avisos</Link><Favorite team={team} /></div>
     </header>
     <TeamSwitcher groups={switcherGroups(data)} current={team.id} />
 
