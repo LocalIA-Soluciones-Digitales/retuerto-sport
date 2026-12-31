@@ -2,14 +2,17 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, BotMessageSquare, ChevronRight, X } from 'lucide-react';
+import { BotMessageSquare, CalendarDays, ChevronRight, Download, HeartPulse, Phone, RotateCcw, SendHorizontal, Trophy, Volleyball, X, type LucideIcon } from 'lucide-react';
 import { PREGUNTAS_INICIALES, type Contexto, type Enlace, type Respuesta, type Sugerencia } from '../lib/asistente-tipos';
 import { InstallHelp } from './install';
 import { useFavorites } from './preferences';
 import styles from './asistente.module.css';
 
 type Mensaje = { id: number; de: 'yo'; texto: string } | { id: number; de: 'club'; respuesta: Respuesta };
-const SALUDO: Mensaje = { id: 0, de: 'club', respuesta: { texto: '¡Aúpa! Pregúntame por partidos, resultados, goles, el fisio o cómo instalar la app.', sugerencias: PREGUNTAS_INICIALES } };
+const ICONOS: Record<string, LucideIcon> = {
+  'Instalar la app': Download, 'Próximo partido': CalendarDays, 'Últimos resultados': Trophy,
+  Goleadores: Volleyball, 'Cita con el fisio': HeartPulse, Contacto: Phone,
+};
 
 function Accion({ enlace, alPulsar }: { enlace: Enlace; alPulsar: () => void }) {
   // Rutas internas con Link; teléfono, correo, mapas y descargas .ics, enlace normal.
@@ -20,7 +23,7 @@ function Accion({ enlace, alPulsar }: { enlace: Enlace; alPulsar: () => void }) 
 /** Asistente de preguntas frecuentes. Las respuestas salen de reglas propias (lib/asistente.ts), sin IA. */
 export function Asistente() {
   const [abierto, setAbierto] = useState(false);
-  const [mensajes, setMensajes] = useState<Mensaje[]>([SALUDO]);
+  const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState('');
   const [pensando, setPensando] = useState(false);
   const [favorito] = useFavorites();
@@ -32,7 +35,7 @@ export function Asistente() {
 
   // Cada respuesta se enseña desde la pregunta que la provocó, no desde el final.
   useEffect(() => {
-    if (!abierto || mensajes.length < 2) return;
+    if (!abierto || !mensajes.length) return;
     const preguntas = lista.current?.querySelectorAll<HTMLElement>('[data-de=yo]');
     const ultima = preguntas?.[preguntas.length - 1];
     if (ultima && lista.current) lista.current.scrollTop = ultima.offsetTop - 12;
@@ -85,17 +88,28 @@ export function Asistente() {
     setMensajes(previos => [...previos, { id: previos.length, de: 'club', respuesta }]);
     setPensando(false);
   }
-  const elegir = (s: Sugerencia) => preguntar(s.pregunta, s.jugador);
+  function reiniciar() { contexto.current = {}; setMensajes([]); campo.current?.focus(); }
+  const opciones = (lista: Sugerencia[]) => <ul className={styles.opciones}>{lista.map((s, i) => {
+    const Icono = ICONOS[s.label];
+    return <li key={i}><button type="button" disabled={pensando} onClick={() => preguntar(s.pregunta, s.jugador)}>
+      {Icono && <Icono size={18} aria-hidden />}<span>{s.label}</span><ChevronRight size={16} aria-hidden />
+    </button></li>;
+  })}</ul>;
 
   return <>
     {!abierto && <button ref={boton} type="button" className={styles.abrir} onClick={() => setAbierto(true)} aria-haspopup="dialog" aria-label="Abrir el chat de consultas" title="Chat de consultas"><BotMessageSquare size={30} strokeWidth={1.8} aria-hidden /></button>}
     {abierto && <section ref={panel} className={`rounded ${styles.panel}`} role="dialog" aria-labelledby="asistente-titulo" tabIndex={-1} onKeyDown={e => { if (e.key === 'Escape') cerrar(); }}>
       <header className={styles.cabecera}>
         <span className={`rounded ${styles.robot}`}><BotMessageSquare size={24} aria-hidden /></span>
-        <div><h2 id="asistente-titulo">Asistente del club</h2><p>Consultas y dudas, respuesta automática</p></div>
+        <div><h2 id="asistente-titulo">Asistente del club</h2><p>Respuestas automáticas</p></div>
+        {mensajes.length > 0 && <button type="button" onClick={reiniciar} disabled={pensando} aria-label="Empezar de nuevo" title="Empezar de nuevo"><RotateCcw size={18} aria-hidden /></button>}
         <button type="button" onClick={cerrar} aria-label="Cerrar"><X size={22} aria-hidden /></button>
       </header>
       <div ref={lista} className={styles.mensajes} role="log" aria-live="polite" aria-busy={pensando}>
+        <div className={styles.inicio}>
+          <p><strong>¿En qué podemos ayudarte?</strong>Escribe tu pregunta o elige un tema.</p>
+          {opciones(PREGUNTAS_INICIALES)}
+        </div>
         {mensajes.map(m => m.de === 'yo'
           ? <p key={m.id} data-de="yo" className={`rounded ${styles.yo}`}><span className="sr-only">Tú: </span>{m.texto}</p>
           : <div key={m.id} className={`rounded ${styles.club}`}>
@@ -103,13 +117,13 @@ export function Asistente() {
             {m.respuesta.instalar && <InstallHelp />}
             {Boolean(m.respuesta.lineas?.length) && <ul className={styles.lineas}>{m.respuesta.lineas!.map((l, i) => <li key={i}>{l.href ? <Link href={l.href} onClick={alNavegar}><strong>{l.titulo}</strong><span>{l.detalle}</span><ChevronRight size={18} aria-hidden /></Link> : <><strong>{l.titulo}</strong><span>{l.detalle}</span></>}</li>)}</ul>}
             {Boolean(m.respuesta.enlaces?.length) && <p className={styles.enlaces}>{m.respuesta.enlaces!.map(e => <Accion key={e.href} enlace={e} alPulsar={alNavegar} />)}</p>}
-            {Boolean(m.respuesta.sugerencias?.length) && <div className={styles.sugerencias}>{m.respuesta.sugerencias!.map((s, i) => <button key={i} type="button" disabled={pensando} onClick={() => elegir(s)}>{s.label}</button>)}</div>}
+            {Boolean(m.respuesta.sugerencias?.length) && opciones(m.respuesta.sugerencias!)}
           </div>)}
-        {pensando && <p className={`rounded ${styles.club}`}>Buscando…</p>}
+        {pensando && <p className={`rounded ${styles.club} ${styles.pensando}`}>Buscando…</p>}
       </div>
-      <form className={styles.formulario} onSubmit={e => { e.preventDefault(); void preguntar(texto); }}>
-        <input ref={campo} value={texto} onChange={e => setTexto(e.target.value)} maxLength={200} aria-label="Tu pregunta" placeholder="¿Cuándo juega el cadete A?" enterKeyHint="send" autoComplete="off" />
-        <button type="submit" disabled={!texto.trim() || pensando} aria-label="Enviar"><ArrowUp size={20} aria-hidden /></button>
+      <form className={`rounded ${styles.formulario}`} onSubmit={e => { e.preventDefault(); void preguntar(texto); }}>
+        <input ref={campo} value={texto} onChange={e => setTexto(e.target.value)} maxLength={200} aria-label="Tu pregunta" placeholder="Escribe tu pregunta" enterKeyHint="send" autoComplete="off" />
+        <button type="submit" disabled={!texto.trim() || pensando} aria-label="Enviar"><SendHorizontal size={19} aria-hidden /></button>
       </form>
     </section>}
   </>;
