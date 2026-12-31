@@ -3,12 +3,12 @@
 export type Tema = 'instalar' | 'fisio' | 'goles' | 'jugador' | 'clasificacion' | 'resultado' | 'proximo';
 
 /** Lo último de lo que se habló, para entender «¿y el resultado?» o «¿y el cadete B?». */
-export interface Contexto { tema?: Tema; equipo?: string; jugador?: string }
+export interface Contexto { tema?: Tema; equipo?: string; jugador?: string; partido?: string }
 export interface Enlace { label: string; href: string }
 export interface Sugerencia { label: string; pregunta: string; jugador?: string }
 export interface Respuesta {
   texto: string;
-  lineas?: { titulo: string; detalle: string }[];
+  lineas?: { titulo: string; detalle: string; href?: string }[];
   enlaces?: Enlace[];
   sugerencias?: Sugerencia[];
   contexto?: Contexto;

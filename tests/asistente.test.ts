@@ -86,3 +86,47 @@ test('fechas', () => {
   assert.equal(dia('20/12', true)?.desde, '2026-12-20');
   assert.equal(dia('el 31 de febrero'), null);
 });
+test('equipo que no existe: lo dice y ofrece los que hay con la misma pregunta', () => {
+  const r = di('quiero saber el alevin b como quedo el sabado 19 de diciembre');
+  assert.match(r.texto, /no hay ningún equipo «Alevin B»/);
+  assert.match(r.sugerencias![0].pregunta, /Alevín 2016 A como quedo el sabado 19 de diciembre/);
+});
+test('resultado de un día: enlaza al partido; si no jugó, enseña los más cercanos', () => {
+  const r = di('quiero saber el cadete a como quedo el sabado 19 de diciembre');
+  assert.match(r.texto, /Retuerto 3 - 1 Lekeitio/);
+  assert.equal(r.enlaces?.[0].href, '/partidos/m1');
+  const otro = di('como quedo el cadete a el 26 de diciembre');
+  assert.match(otro.texto, /no jugó/);
+  assert.equal(otro.lineas?.[0].href, '/partidos/m1');
+});
+test('quién marcó en el partido que se acaba de enseñar', () => {
+  const conActa = { ...datos, lineups: [{ matchId: 'm1', teamId: 'cadete-a', subs: [], players: [{ playerId: '1', name: 'Julen Pérez Ruiz', short: 'Julen', starter: true, goals: [{ minute: 12, type: 'normal' as const }], cards: [] }] }] };
+  const r = responder('como quedo el cadete a', conActa, { ahora });
+  const g = responder('¿Quién marcó en ese partido?', conActa, { ahora, contexto: r.contexto });
+  assert.deepEqual(g.lineas?.map(l => [l.titulo, l.detalle]), [['Julen Pérez Ruiz', 'minuto 12']]);
+});
+test('estadísticas de equipo y rankings', () => {
+  assert.match(di('estadisticas del cadete a').texto, /1 victoria/);
+  assert.match(di('cuantos partidos ha ganado el cadete a').texto, /1 victoria/);
+  assert.match(di('quien ha jugado mas minutos').texto, /Más minutos/);
+});
+test('fechas con erratas, día equivocado y conversación que recuerda el equipo', () => {
+  const extra = { ...datos, matches: [...datos.matches, partido('m5', 'cadete-a', '2026-12-06T11:00:00+01:00', 'Astrabuduako', { home: 1, away: 1 })] };
+  const p = (q: string, contexto = {}) => responder(q, extra, { ahora, contexto });
+  const a = p('como quedo el cadete a el fin de semana del 5 e dcieimbre?');
+  assert.match(a.texto, /domingo 6 de diciembre: Retuerto 1 - 1 Astrabuduako/);
+  const b = p('del 5 de diciembre, no dle 26', a.contexto);
+  assert.match(b.texto, /Cadete A no jugó el sábado 5 de diciembre, sino el domingo 6 de diciembre/);
+  assert.match(p('y el 6 de dieimebre?', b.contexto).texto, /Cadete A, domingo 6 de diciembre/);
+  assert.match(p('resutlado del cadte a el 5 dic').texto, /sino el domingo 6/);
+});
+test('un partido futuro que no es el día preguntado', () => {
+  assert.match(di('juega el cadete a el 10 de enero?').texto, /no juega el domingo 10 de enero, sino el sábado 9 de enero a las 10:45/);
+});
+test('formas de preguntar', () => {
+  assert.match(di('contra quien juega el cadete a').texto, /contra Zuazo/);
+  assert.match(di('contra quien juega ahora?', { contexto: { tema: 'resultado', equipo: 'cadete-a' } }).texto, /Cadete A juega/);
+  assert.match(di('va primero el cadete a?').texto, /va 2\.º/);
+  assert.match(di('cuando juega mi equipo').texto, /Cuál es tu equipo/);
+  assert.match(di('q tal quedo el cadete b').texto, /Loiu/);
+});
