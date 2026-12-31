@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { VincularAvisos } from '@/components/avisos';
 import { Shell } from '@/components/gestion/shell';
 import { salir } from '@/lib/gestion/acciones';
 import { seccionesVisibles } from '@/lib/gestion/roles';
@@ -14,5 +15,5 @@ export default async function GestionLayout({ children }: Readonly<{ children: R
   if (!sesion) redirect('/acceso?next=/gestion');
   if (!sesion.roles.length) redirect(sesion.familia ? '/mi-club' : '/acceso?error=sin-acceso');
   return <Shell secciones={seccionesVisibles(sesion.roles)} nombre={sesion.staff?.nombre ?? sesion.email} roles={sesion.roles}
-    familia={Boolean(sesion.familia)} local={sesion.local} salir={salir}>{children}</Shell>;
+    familia={Boolean(sesion.familia)} local={sesion.local} salir={salir}><VincularAvisos />{children}</Shell>;
 }

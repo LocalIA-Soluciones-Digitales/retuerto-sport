@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CLUB_EMAIL, Pendiente } from '../../../components/legal';
 
 export const metadata: Metadata = { title: 'Privacidad', description: 'Cómo trata el club los datos personales y qué derechos tienes.' };
@@ -17,7 +18,10 @@ export default function Privacidad() {
 
       <h2>Visitantes de la web</h2>
       <p>Nuestro proveedor de alojamiento registra automáticamente la dirección IP, la fecha y hora, la página visitada y el navegador. Lo usamos para servir la web y mantenerla segura, por nuestro interés legítimo (art. 6.1.f RGPD). Esos registros se conservan <Pendiente>plazo de Vercel</Pendiente>.</p>
-      <p><strong>Esta web no utiliza cookies ni herramientas de analítica o publicidad.</strong> Guarda en tu navegador (almacenamiento local) tu equipo favorito, tus pronósticos, si has cerrado el aviso de instalación y, si entras en Mi club, el nombre de tu familia para enseñarlo en la cabecera, solo para ofrecerte esas funciones. Esa información no sale de tu dispositivo y puedes borrarla desde la configuración del navegador. Si instalas la aplicación, se guarda una copia de las páginas visitadas para que funcione sin conexión.</p>
+      <p><strong>Esta web no utiliza cookies ni herramientas de analítica o publicidad.</strong> Guarda en tu navegador (almacenamiento local) tu equipo favorito, tus pronósticos, si has cerrado el aviso de instalación y, si entras en Mi club, el nombre de tu familia para enseñarlo en la cabecera, solo para ofrecerte esas funciones. Esa información no sale de tu dispositivo, salvo tu equipo favorito si activas los avisos, y puedes borrarla desde la configuración del navegador. Si instalas la aplicación, se guarda una copia de las páginas visitadas para que funcione sin conexión.</p>
+
+      <h2>Avisos en el móvil</h2>
+      <p>Si activas los avisos, guardamos la dirección de envío que genera tu navegador, los avisos y equipos que eliges y, si has entrado con tu cuenta del club, a qué cuenta pertenece el dispositivo. Los usamos solo para enviarte lo que has pedido, con tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras en <Link href="/ajustes#avisos">La app del club</Link>: al desactivarlos borramos esos datos. Los avisos se entregan cifrados a través del servicio de tu navegador (Google, Apple, Mozilla o Microsoft) y no incluyen el nombre del jugador ni datos de salud.</p>
 
       <h2>Jugadores y jugadoras</h2>
       <p>La web muestra el calendario, los resultados y las clasificaciones de todos los equipos del club. Solo en los equipos de categoría absoluta (mayores de edad) publicamos además el nombre, el dorsal y las estadísticas deportivas de cada jugador (partidos, minutos y goles). Esos datos se obtienen de las actas públicas de la Federación Vizcaína de Fútbol (art. 14 RGPD).</p>

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { PanelAvisos } from '@/components/avisos';
+import { equiposParaAvisos } from '@/lib/avisos/equipos';
 import { CambiarContrasena } from '@/components/gestion/cuenta-form';
 import { Cabecera } from '@/components/gestion/pagina';
 import ui from '@/components/gestion/ui.module.css';
@@ -13,6 +15,7 @@ export default async function Pagina() {
   if (!sesion.roles.length) redirect(sesion.familia ? '/mi-club' : '/acceso?error=sin-acceso');
   return <div className={ui.page}>
     <Cabecera titulo="Mi cuenta" sub={sesion.email} />
+    <div style={{ maxWidth: 640 }}><PanelAvisos equipos={await equiposParaAvisos()} /></div>
     <section className={ui.card} style={{ maxWidth: 520 }}>
       <h2 className={ui.sectionTitle} style={{ marginBottom: 12 }}>Cambiar la contraseña</h2>
       {sesion.local
