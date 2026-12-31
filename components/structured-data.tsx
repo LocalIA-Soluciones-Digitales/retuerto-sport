@@ -3,7 +3,7 @@ import { absoluteUrl } from '../lib/site';
 
 /**
  * Datos estructurados del club (schema.org) para buscadores. Mismos datos que la
- * página «El club» (components/club-info.tsx): si cambian allí, cámbialos aquí.
+ * página «El club» (components/club-page.tsx): si cambian allí, cámbialos aquí.
  */
 export function ClubStructuredData() {
   const data = {

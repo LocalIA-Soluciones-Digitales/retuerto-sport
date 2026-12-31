@@ -32,29 +32,15 @@
 
 /* ---------- Selector de equipos ---------- */
 .switcher {
-  position: relative; z-index: 8;
+  position: relative; z-index: 8; display: flex;
   margin-inline: calc(-1 * var(--gutter)); margin-bottom: 18px; padding: 10px var(--gutter);
   background: var(--surface); border-bottom: 1px solid var(--line);
 }
 /* Fija bajo la cabecera solo en escritorio: en móvil la cabecera no acompaña y la barra se quedaba flotando. */
 @media (min-width: 900px) { .switcher { position: sticky; top: 62px; } }
 :global(.page-intro) + .switcher { margin-top: 0 !important; }
-.switcherTrack {
-  width: 100%; min-width: 0; box-sizing: border-box; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
-  -webkit-mask: linear-gradient(90deg, #000 94%, transparent); mask: linear-gradient(90deg, #000 94%, transparent); padding-right: 32px;
-}
-.switcherTrack::-webkit-scrollbar { display: none; }
-.chipGroup { display: flex; align-items: center; gap: 6px; flex: none; padding-left: 8px; margin-left: 2px; border-left: 1px solid var(--line); }
-.chipLabel { flex: none; font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.switcher .chip {
-  flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px;
-  border: 1px solid var(--line); border-radius: 999px !important; background: var(--surface); color: var(--text);
-  font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.switcher .chip:focus-visible { outline: 2px solid var(--club); outline-offset: -2px; }
-.switcher .chip:hover { border-color: var(--club); color: var(--club); }
-.switcher .chip[aria-current] { background: var(--club); border-color: var(--club); color: #fff; }
+.switcher > * { flex: 1; }
+@media (min-width: 700px) { .switcher > * { flex: 0 1 400px; } }
 
 /* ---------- Tarjetas ---------- */
 .dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -355,8 +341,8 @@
   .dash .form { animation: teamCardIn 460ms 160ms cubic-bezier(.2,.75,.2,1) backwards; }
   @keyframes teamTitle { from { opacity: .25; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
   @keyframes teamCardIn { from { opacity: .3; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
-  .chip, .previewLink, .share { transition: transform 200ms ease, background 200ms ease; }
-  .chip:active, .previewLink:active, .share:active { transform: scale(.96); }
+  .previewLink, .share { transition: transform 200ms ease, background 200ms ease; }
+  .previewLink:active, .share:active { transform: scale(.96); }
   .row:active { background: color-mix(in srgb, var(--club) 8%, var(--surface)); }
   .introActions :global(.star svg) { transition: transform 180ms ease; }
   .introActions :global(.star:active svg) { transform: scale(.82); }
@@ -367,11 +353,8 @@
   .lineTabs[data-indicator]::before, .pillTabs[data-indicator]::before { transition: none; }
 }
 
-/* Móvil: carril de equipos desplazable sin ensanchar la página. */
+/* Móvil: pestañas a todo el ancho. */
 @media (max-width: 899px) {
-  .switcher { min-width: 0; padding-block: 8px; }
-  .switcherTrack { width: 100%; min-width: 0; box-sizing: border-box; padding-block: 3px; scroll-padding-inline: 8px; }
-  .switcher .chip { min-height: 44px; padding-inline: 12px; font-size: 12px; }
   .pillTabs.pillTabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; max-width: 100%; box-sizing: border-box; overflow: visible; }
   .pillTabs button { min-width: 0; min-height: 44px; padding: 4px 3px; justify-content: center; font-size: clamp(11px, 3.3vw, 14px); letter-spacing: 0; text-transform: none; gap: 3px; }
   .lineTabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; overflow: visible; }

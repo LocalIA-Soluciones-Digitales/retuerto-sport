@@ -11,7 +11,7 @@ export const Short = ({ long, short }: { long: string; short: string }) =>
   <><span className={styles.long}>{long}</span><span className={styles.short}>{short}</span></>;
 
 /**
- * Botón con desplegable para los filtros de Partidos. Se cierra al elegir, al pulsar fuera, al salir
+ * Botón con desplegable para los filtros de Partidos y para elegir equipo. Se cierra al elegir, al pulsar fuera, al salir
  * con el tabulador o con Escape. `color` lo tiñe cuando hay algo elegido.
  */
 export function FilterMenu({ name, label, icon, color, className = '', children }: {
@@ -23,9 +23,9 @@ export function FilterMenu({ name, label, icon, color, className = '', children 
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  // Todos los botones de la lista eligen algo: al pulsar cualquiera, se cierra.
+  // Todos los botones y enlaces de la lista eligen algo: al pulsar cualquiera, se cierra.
   const closeOnChoice = (event: React.MouseEvent) => {
-    if (!(event.target as Element).closest('button')) return;
+    if (!(event.target as Element).closest('button, a')) return;
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
   };
@@ -34,7 +34,7 @@ export function FilterMenu({ name, label, icon, color, className = '', children 
     if (!open) return;
     // La lista se abre con lo elegido a la vista.
     const box = menu.current;
-    const selected = box?.querySelector<HTMLElement>('[aria-pressed=true]');
+    const selected = box?.querySelector<HTMLElement>('[aria-pressed=true], [aria-current]');
     if (box && selected) box.scrollTop += selected.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
     const outside = (event: Event) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); trigger.current?.focus(); } };
