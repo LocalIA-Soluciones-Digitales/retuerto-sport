@@ -38,7 +38,7 @@
 @media (min-width: 900px) { .switcher { position: sticky; top: 62px; } }
 :global(.page-intro) + .switcher { margin-top: 0 !important; }
 .switcherTrack {
-  display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+  width: 100%; min-width: 0; box-sizing: border-box; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
   -webkit-mask: linear-gradient(90deg, #000 94%, transparent); mask: linear-gradient(90deg, #000 94%, transparent); padding-right: 32px;
 }
 .switcherTrack::-webkit-scrollbar { display: none; }
@@ -50,6 +50,7 @@
   font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
   transition: background .2s, color .2s, border-color .2s;
 }
+.switcher .chip:focus-visible { outline: 2px solid var(--club); outline-offset: -2px; }
 .switcher .chip:hover { border-color: var(--club); color: var(--club); }
 .switcher .chip[aria-current] { background: var(--club); border-color: var(--club); color: #fff; }
 
@@ -364,16 +365,11 @@
   .lineTabs[data-indicator]::before, .pillTabs[data-indicator]::before { transition: none; }
 }
 
-/* Móvil: navegación completa, sin carriles cortados ni desplazamiento lateral. */
-.switcherMobile { display: none; }
+/* Móvil: carril de equipos desplazable sin ensanchar la página. */
 @media (max-width: 899px) {
-  .switcherTrack { display: none; }
-  .switcherMobile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
-  .switcherMobile > span { color: var(--muted); font-size: 13px; font-weight: 700; }
-  .switcherControl { position: relative; min-width: 0; }
-  .switcherControl select { appearance: none; width: 100%; min-width: 0; min-height: 46px; padding: 8px 36px 8px 12px; border: 1px solid var(--line); border-radius: 8px !important; color: var(--text); background: var(--surface); font-size: 16px; font-weight: 700; text-overflow: ellipsis; }
-  .switcherControl select:focus-visible { outline: 2px solid var(--club); outline-offset: 2px; }
-  .switcherControl svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--club); }
+  .switcher { min-width: 0; padding-block: 8px; }
+  .switcherTrack { width: 100%; min-width: 0; box-sizing: border-box; padding-block: 3px; scroll-padding-inline: 8px; }
+  .switcher .chip { min-height: 44px; padding-inline: 12px; font-size: 12px; }
   .pillTabs.pillTabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; max-width: 100%; box-sizing: border-box; overflow: visible; }
   .pillTabs button { min-width: 0; min-height: 44px; padding: 4px 3px; justify-content: center; font-size: clamp(11px, 3.3vw, 14px); letter-spacing: 0; text-transform: none; gap: 3px; }
   .lineTabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; overflow: visible; }

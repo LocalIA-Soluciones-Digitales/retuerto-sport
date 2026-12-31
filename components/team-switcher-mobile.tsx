@@ -1,26 +1,30 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { ChevronDown } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import type { SwitcherGroup } from './team-hub';
 import styles from './team-hub.module.css';
 
-export function TeamSwitcherMobile({ groups, current }: { groups: SwitcherGroup[]; current?: string }) {
-  const router = useRouter();
-  return <label className={styles.switcherMobile}>
-    <span>Equipo</span>
-    <div className={styles.switcherControl}>
-      <select aria-label="Cambiar equipo" value={current ?? ''} onChange={event => {
-        const id = event.target.value;
-        if (!id) router.push('/equipos');
-        else if (groups.some(group => group.teams.some(team => team.id === id))) router.push('/equipos/' + encodeURIComponent(id));
-      }}>
-        <option value="">Todos los equipos</option>
-        {groups.map(group => <optgroup key={group.id} label={group.name}>
-          {group.teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}
-        </optgroup>)}
-      </select>
-      <ChevronDown size={18} aria-hidden />
-    </div>
-  </label>;
+/** Carril de equipos agrupados; desplaza solo la barra para mostrar la selección actual. */
+export function TeamSwitcherTrack({ groups, current }: { groups: SwitcherGroup[]; current?: string }) {
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = track.current;
+    const active = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!row || !active) return;
+    const area = row.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.left < area.left || item.right > area.right - 32) {
+      row.scrollLeft += item.left - area.left - (row.clientWidth - item.width) / 2;
+    }
+  }, [current]);
+
+  return <div ref={track} className={styles.switcherTrack}>
+    <Link href="/equipos" className={styles.chip} aria-current={current ? undefined : 'page'}>Todos</Link>
+    {groups.map(group => <div key={group.id} className={styles.chipGroup} role="group" aria-label={group.name}>
+      <span className={styles.chipLabel} aria-hidden>{group.name}</span>
+      {group.teams.map(team => <Link key={team.id} href={`/equipos/${team.id}`} className={styles.chip}
+        aria-current={team.id === current ? 'page' : undefined}>{team.name}</Link>)}
+    </div>)}
+  </div>;
 }
