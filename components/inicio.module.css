@@ -341,12 +341,12 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
 
   /* El fondo oscuro acaba a media tarjeta: la tarjeta queda entre el hero y la página */
   .band { background: linear-gradient(var(--ink) calc(100% - 96px), var(--bg) 0); }
-  .bandFx { bottom: 96px; }
-  .shade { background: linear-gradient(180deg, rgb(17 14 16 / .25) 0%, rgb(17 14 16 / .15) 30%, rgb(17 14 16 / .75) 72%, var(--ink) 100%); }
+  .bandFx { bottom: 96px; overflow: hidden; }
+  .shade { background: linear-gradient(180deg, rgb(17 14 16 / .45) 0%, rgb(17 14 16 / .5) 35%, rgb(17 14 16 / .75) 72%, var(--ink) 100%); }
   .slash { width: 42%; height: 60%; opacity: .2; }
   .watermark, .dots { display: none; }
   .bandInner { gap: 0; padding: 0 var(--gutter); }
-  .bandCopy { min-height: min(52vh, 340px); align-content: end; gap: 10px; padding: 32px 0 26px; }
+  .bandCopy { gap: 10px; padding: 36px 0 26px; }
   .title { font-size: clamp(48px, 14vw, 92px); }
   .lead { max-width: 34ch; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / .8); }
 
