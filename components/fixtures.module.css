@@ -13,7 +13,7 @@
 
 /* Partidos: una fila de filtros; en ordenador, calendario fijo a la izquierda y la lista a la derecha */
 .layout { display: grid; gap: 16px; }
-.bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; }
 /* En el móvil el calendario cerrado no deja hueco */
 .aside { display: contents; }
 
