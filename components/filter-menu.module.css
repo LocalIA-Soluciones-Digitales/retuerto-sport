@@ -1,0 +1,35 @@
+/* Botón con desplegable de los filtros de Partidos */
+.root { min-width: 0; }
+.trigger {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 48px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 24px !important; background: var(--surface); color: var(--text);
+  font-size: 14.5px; font-weight: 700; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.trigger:hover, .trigger[aria-expanded=true] { border-color: var(--text); }
+.trigger:focus-visible { outline-offset: 2px; }
+/* Abierto ya se distingue por el borde: sin el anillo de foco encima */
+.trigger[aria-expanded=true]:focus-visible { outline: none; }
+.trigger[data-on] { border-color: var(--cat); background: color-mix(in srgb, var(--cat) 10%, var(--surface)); }
+.trigger > svg { flex: none; }
+.trigger[data-on] > svg:first-child { color: color-mix(in srgb, var(--cat) 70%, var(--text)); }
+.label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.root .long { display: none; }
+@media (min-width: 700px) { .root .long { display: inline; } .root .short { display: none; } }
+.chevron { margin-left: auto; transition: transform .2s; }
+.trigger[aria-expanded=true] .chevron { transform: rotate(180deg); }
+
+/* Móvil: a todo el ancho de la fila de filtros. Ordenador: bajo su botón. */
+.root .menu {
+  position: absolute; z-index: 15; top: calc(100% + 8px); left: 0; right: 0; max-height: min(62dvh, 600px); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 50%, transparent) transparent;
+  border: 1px solid var(--line); border-radius: 14px !important; background: var(--surface); box-shadow: 0 28px 56px -18px rgb(18 17 17 / .45);
+  animation: drop .18s cubic-bezier(.2, .8, .2, 1);
+}
+.menu button:focus-visible { outline-offset: -3px; }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+@media (min-width: 700px) {
+  .root { position: relative; }
+  .root .menu { right: auto; width: 100%; min-width: 280px; max-height: min(58dvh, 600px); }
+}
+@media (prefers-reduced-motion: reduce) { .menu { animation: none; } .trigger, .chevron { transition: none; } }
