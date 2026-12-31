@@ -1,0 +1,105 @@
+/* Pronóstico: dorado = estimación. Los colores salen de .dashboard (stats-dashboard.module.css). */
+.explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.list, .detail, .card { min-width: 0; padding: clamp(16px, 1.8vw, 26px); background: var(--surface); border: 1px solid var(--line); }
+.detail { order: -1; scroll-margin-top: 76px; }
+@media (min-width: 1000px) { .explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .detail { order: 0; } }
+
+/* ---------- Lista de equipos ---------- */
+.list { display: flex; flex-direction: column; }
+.list ul { flex: 1; display: grid; align-content: start; grid-auto-rows: minmax(41px, 56px); margin: 0; padding: 0; list-style: none; }
+.listHead, .list button { display: grid; grid-template-columns: 118px minmax(60px, 1fr) 62px 118px; align-items: center; column-gap: 14px; }
+.listHead { padding: 0 10px 8px; color: var(--muted); font-size: 12.5px; }
+.list li { display: grid; border-top: 1px solid var(--line); }
+.list button { width: 100%; min-height: 41px; padding: 4px 10px; color: var(--text); font: inherit; text-align: left; box-shadow: inset 0 0 0 0 var(--red); }
+.list button:hover { background: var(--row-hover); }
+.list button[aria-pressed=true] { background: var(--row-hover); box-shadow: inset 4px 0 0 0 var(--red); }
+.list button strong { font-size: 13.5px; white-space: nowrap; }
+.ladder { display: flex; align-items: center; gap: 2px; }
+.ladder i { flex: 1; height: 14px; background: color-mix(in srgb, var(--gold) calc(var(--p) * 1%), var(--empty)); }
+.ladder i[data-now] { height: 24px; border: solid var(--text); border-width: 3px 0; background-clip: padding-box; }
+.place { white-space: nowrap; font-size: 13px; }
+.place b { font: 800 22px/1 var(--font-display), "Arial Narrow", sans-serif; }
+.place small { color: var(--muted); font-size: 12px; }
+.stake { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.stake b { color: var(--text); }
+@media (max-width: 560px) {
+  .listHead { display: none; }
+  .list ul { grid-auto-rows: auto; }
+  .list button { grid-template-columns: minmax(0, 1fr) auto; row-gap: 5px; padding: 9px 8px; }
+  .list .ladder { grid-row: 2; }
+  .list .place, .list .stake { text-align: right; }
+}
+
+/* ---------- Ficha del equipo elegido ---------- */
+.detail header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.detail h3 { font: 800 clamp(30px, 3vw, 44px)/.95 var(--font-display), "Arial Narrow", sans-serif; text-transform: uppercase; }
+.card h3 { font: 800 26px/1 var(--font-display), "Arial Narrow", sans-serif; text-transform: uppercase; }
+.detail header p, .sub, .note { margin-top: 5px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.detail h4, .card h4 { margin: 22px 0 4px; font-size: 15px; font-weight: 800; }
+.more { display: inline-flex; align-items: center; gap: 5px; flex: none; color: var(--red); font-size: 13.5px; font-weight: 700; }
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 18px 0 12px; }
+.facts dt { color: var(--muted); font-size: 13px; }
+.facts dd { margin: 0; color: var(--muted); font-size: 12.5px; }
+.facts dt + dd { color: var(--text); font: 800 38px/1 var(--font-display), "Arial Narrow", sans-serif; }
+
+.path { margin-top: 14px; }
+.path svg { display: block; overflow: visible; }
+.path text { fill: var(--muted); font-size: 12px; }
+.path .strong { fill: var(--text); font-weight: 800; }
+.path .oddsLabel { fill: var(--text); font-weight: 700; }
+.gridLine { stroke: var(--line); }
+.promotion { fill: color-mix(in srgb, var(--w) 13%, transparent); }
+.playoff { fill: color-mix(in srgb, var(--w) 6%, transparent); }
+.relegation { fill: color-mix(in srgb, var(--l) 10%, transparent); }
+.cone { fill: var(--gold-soft); }
+.odds { fill: var(--gold); }
+.line { fill: none; stroke: var(--text); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.now { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; color: var(--muted); font-size: 13px; }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 11px; height: 11px; border-radius: 3px !important; }
+.key .keyLine { width: 16px; height: 3px; background: var(--text); }
+.keyOdds { background: var(--gold); }
+.key .keyNow { height: 15px; border: solid var(--text); border-width: 3px 0; border-radius: 0 !important; background: var(--empty); }
+.key_promotion { background: color-mix(in srgb, var(--w) 30%, var(--surface)); }
+.key_playoff { background: color-mix(in srgb, var(--w) 14%, var(--surface)); }
+.key_relegation { background: color-mix(in srgb, var(--l) 26%, var(--surface)); }
+
+/* ---------- Partidos con probabilidades ---------- */
+.matches { display: grid; margin: 0; padding: 0; list-style: none; }
+.matches li + li { border-top: 1px solid var(--line); }
+.match { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(150px, 42%); align-items: center; gap: 12px; padding: 9px 0; color: var(--text); }
+.match:hover { background: var(--row-hover); }
+.matchText { display: grid; gap: 1px; min-width: 0; font-size: 13.5px; line-height: 1.35; }
+.matchText b { font-size: 14px; }
+.matchText span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.matchText small { color: var(--muted); font-size: 12.5px; }
+.chance { display: flex; gap: 2px; height: 26px; }
+.chance span { display: grid; place-items: center; flex-basis: 0; min-width: 3px; border-radius: 4px !important; font-size: 12px; font-weight: 800; white-space: nowrap; }
+@media (max-width: 560px) { .match { grid-template-columns: 34px minmax(0, 1fr); row-gap: 7px; } .chance { grid-column: 1 / -1; } .matchText span { white-space: normal; } }
+
+/* ---------- Examen del modelo ---------- */
+.versus { display: grid; gap: 14px; margin: 20px 0 0; }
+.versus dt { margin-bottom: 4px; font-size: 13.5px; }
+.versus dd { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--text); font: 800 30px/1 var(--font-display), "Arial Narrow", sans-serif; }
+.versus i { width: calc(var(--v) * .8); height: 22px; border-radius: 0 4px 4px 0 !important; background: var(--d); }
+.versus i[data-own] { background: var(--gold); }
+.calibration { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; }
+.calibration th, .calibration td { width: 72px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
+.calibration th:last-child, .calibration td:last-child { width: auto; }
+.calibration thead th { border: 0; font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+.dumbbell { position: relative; display: block; height: 2px; margin-inline: 8px; background: var(--empty); }
+.dumbbell i { position: absolute; top: 50%; width: 14px; height: 14px; border: 3px solid var(--gold); border-radius: 50% !important; transform: translate(-50%, -50%); }
+.dumbbell i[data-real] { width: 6px; height: 6px; border: 0; background: var(--text); }
+.how { margin-top: 18px; font-size: 13.5px; line-height: 1.5; }
+.how summary { min-height: 32px; cursor: pointer; font-weight: 700; }
+.how p { margin-top: 8px; color: var(--muted); max-width: 68ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .line { animation: draw .9s cubic-bezier(.3, .6, .3, 1) both; }
+  .cone, .odds, .oddsLabel, .now { animation: appear .45s .7s ease-out both; }
+  @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } }
+}

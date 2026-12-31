@@ -1,67 +1,52 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, Shirt } from 'lucide-react';
+import { dateLabel } from '../lib/dates';
+import type { Match } from '../lib/models';
 import type { TeamGroup } from '../lib/team-groups';
+import { FilterMenu, Short, tint } from './filter-menu';
+import { Crest } from './players';
 import styles from './team-picker.module.css';
 
-const tint = (color: string) => ({ '--cat': color }) as React.CSSProperties;
+/** «sáb 2 ene, 10:45 · Union Sport "A"», o sin hora si la federación aún no la ha puesto. */
+const nextLine = (match: Match) => {
+  const rival = match.clubSide === 'home' ? match.away : match.home;
+  if (!match.date) return rival;
+  const day = dateLabel(match.date, { weekday: 'short', day: 'numeric', month: 'short' });
+  return `${day}${match.timeTbd ? '' : `, ${dateLabel(match.date, { hour: '2-digit', minute: '2-digit' })}`} · ${rival}`;
+};
 
 /**
- * Filtro de equipo: un desplegable en lista con los equipos separados por categoría, cada una con
- * el color que tiene en el menú Equipos. El nombre de la categoría también se puede elegir.
+ * Filtro de equipo: lista por categorías, cada una con el color que tiene en el menú Equipos.
+ * De cada equipo se ve su puesto en la liga y su próximo rival. La categoría entera también se puede elegir.
  */
-export function TeamPicker({ groups, category, team, onCategory, onTeam }: {
-  groups: TeamGroup[]; category: string; team: string;
+export function TeamPicker({ groups, next, category, team, onCategory, onTeam }: {
+  groups: TeamGroup[]; next: Map<string, Match>; category: string; team: string;
   onCategory: (id: string) => void; onTeam: (id: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
   const group = groups.find(item => item.id === category);
-  const label = group?.teams.find(item => item.id === team)?.name ?? group?.category ?? 'Todos los equipos';
-  const choose = (action: () => void) => { action(); setOpen(false); trigger.current?.focus({ preventScroll: true }); };
-
-  useEffect(() => {
-    if (!open) return;
-    // La lista se abre con lo elegido a la vista.
-    const box = menu.current;
-    const selected = box?.querySelector<HTMLElement>('[aria-pressed=true]');
-    if (box && selected) box.scrollTop += selected.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
-    const outside = (event: Event) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); trigger.current?.focus(); } };
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('focusin', outside);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('focusin', outside);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
-
-  return <div ref={root} className={styles.root}>
-    <button ref={trigger} type="button" className={styles.trigger} data-on={group ? '' : undefined} style={group && tint(group.color)}
-      aria-expanded={open} aria-controls="lista-equipos" aria-label={`Equipo: ${label}. Cambiar`} onClick={() => setOpen(value => !value)}>
-      {group && <i className={styles.dot} aria-hidden />}
-      <span>{label}</span><ChevronDown size={16} aria-hidden />
-    </button>
-
-    {open && <div ref={menu} id="lista-equipos" className={styles.menu} role="group" aria-label="Elige equipo">
-      <button type="button" className={styles.all} aria-pressed={!category} onClick={() => choose(() => onCategory(''))}>
-        <span>Todos los equipos</span>{!category && <Check size={16} aria-hidden />}
+  const label = group?.teams.find(item => item.id === team)?.name ?? group?.category ?? <Short long="Todos los equipos" short="Equipos" />;
+  return <FilterMenu name="Equipo" label={label} icon={<Shirt size={18} aria-hidden />} color={group?.color} className={styles.picker}>
+    <>
+      <button type="button" className={styles.all} aria-pressed={!category} onClick={() => onCategory('')}>
+        <Shirt size={18} aria-hidden /><span>Todos los equipos</span>{!category && <Check size={18} aria-hidden />}
       </button>
       {groups.map(item => <div key={item.id} className={styles.group} style={tint(item.color)}>
-        <button type="button" className={styles.category} aria-pressed={category === item.id && !team} onClick={() => choose(() => onCategory(item.id))}>
-          <span>{item.category}</span><small>Ver todos</small>
+        <button type="button" className={styles.category} aria-pressed={category === item.id && !team} onClick={() => onCategory(item.id)}>
+          <strong>{item.category}</strong><span>{item.age}</span>
+          <small>{category === item.id && !team ? <Check size={18} aria-label="Elegida" /> : 'Ver todos'}</small>
         </button>
-        <ul>{item.teams.map(entry => <li key={entry.id}>
-          <button type="button" className={styles.team} aria-pressed={team === entry.id} onClick={() => choose(() => onTeam(entry.id))}>
-            <span>{entry.name}</span>{team === entry.id && <Check size={16} aria-hidden />}
-          </button>
-        </li>)}</ul>
+        <ul>{item.teams.map(entry => {
+          const match = next.get(entry.id);
+          return <li key={entry.id}>
+            <button type="button" className={styles.team} aria-pressed={team === entry.id} onClick={() => onTeam(entry.id)}>
+              <b className={styles.position}>{entry.position ? <><span className="sr-only">Puesto </span>{entry.position}º</> : '–'}</b>
+              <span className={styles.text}><strong>{entry.name}</strong><small>{match ? nextLine(match) : entry.sub}</small></span>
+              {team === entry.id ? <Check size={18} aria-hidden /> : match && <Crest name={match.clubSide === 'home' ? match.away : match.home} size={28} />}
+            </button>
+          </li>;
+        })}</ul>
       </div>)}
-    </div>}
-  </div>;
+    </>
+  </FilterMenu>;
 }

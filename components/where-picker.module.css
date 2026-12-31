@@ -1,0 +1,12 @@
+.picker { flex: none; }
+@media (min-width: 700px) { .picker { flex: 0 0 210px; } }
+
+.option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 16px; text-align: left; cursor: pointer; transition: background .15s; }
+.option + .option { border-top: 1px solid var(--line); }
+.option:hover { background: var(--row-hover); }
+.option[aria-pressed=true] { background: var(--tint); }
+.icon { flex: none; display: grid; place-items: center; width: 38px; height: 34px; background: var(--tint); color: var(--red); }
+.option[aria-pressed=true] .icon { background: var(--club-deep); color: #fff; }
+.text { flex: 1; display: grid; gap: 2px; }
+.text strong { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.text small { font-size: 12.5px; color: var(--muted); }

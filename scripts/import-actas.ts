@@ -12,6 +12,7 @@ import { classifyCapturedGoals, repairCapturedOwnGoals, type CapturedGoal, type 
 import { categoryById } from '../lib/fvf/teams';
 import type { SportsData } from '../lib/models';
 import type { MatchSheet, SheetCard, SheetPlayer, SheetSub, TeamSheet } from '../lib/fvf/parsers';
+import type { SyncState } from '../lib/fvf/sync';
 import { key } from '../lib/fvf/text';
 
 const root = process.cwd();
@@ -21,9 +22,9 @@ const write = process.argv.includes('--write');
 const repairOwn = process.argv.includes('--repair-own-goals');
 if (!txtDir) { console.error('Falta el directorio con los .txt'); process.exit(1); }
 
-const state = JSON.parse(readFileSync(statePath, 'utf8'));
-const teams = Object.values(state.teams) as any[];
-const weekMatches = Object.values(state.weekMatches) as any[];
+const state = JSON.parse(readFileSync(statePath, 'utf8')) as SyncState;
+const teams = Object.values(state.teams);
+const weekMatches = Object.values(state.weekMatches);
 
 function teamFor(comp: string, group: string) {
   const cands = teams.filter(t => t.competition === comp);
@@ -33,7 +34,7 @@ function teamFor(comp: string, group: string) {
 
 // name(key) -> federation id, por teamCode, a partir de las actas ya guardadas.
 const idMaps = new Map<string, Map<string, string>>();
-for (const sheet of Object.values(state.sheets) as any[]) {
+for (const sheet of Object.values(state.sheets)) {
   const m = idMaps.get(sheet.teamCode) ?? new Map<string, string>();
   for (const p of sheet.players) if (p.id && p.name) m.set(key(p.name), p.id);
   idMaps.set(sheet.teamCode, m);
@@ -265,7 +266,7 @@ for (const f of files.sort()) {
   }
   if (existing) {
     // validación contra verdad conocida
-    const a = existing.players.map((p: any) => p.name).sort();
+    const a = existing.players.map(p => p.name).sort();
     const b = club.players.map(p => p.name).sort();
     const same = JSON.stringify(a) === JSON.stringify(b);
     const gg = existing.goals.length === club.goals.length;
