@@ -5,6 +5,8 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { playerUrl, type PlayerRow } from '../lib/players';
 
+import styles from './leaders.module.css';
+
 type Category = { id: string; name: string };
 
 const boards = [
@@ -17,8 +19,11 @@ const boards = [
 ] as const;
 
 function Chips({ categories, value, onChange, label }: { categories: Category[]; value: string; onChange: (value: string) => void; label: string }) {
-  return <div className="chips" role="group" aria-label={label}>
+  return <div className={styles.categories}>
+    <label className={styles.mobileFilter}><span>{label}</span><select value={value} onChange={event => onChange(event.target.value)}><option value="">Todas</option>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
+    <div className="chips" role="group" aria-label={label}>
     {[{ id: '', name: 'Todas' }, ...categories].map(category => <button key={category.id || 'all'} type="button" aria-pressed={value === category.id} onClick={() => onChange(category.id)}>{category.name}</button>)}
+    </div>
   </div>;
 }
 
@@ -41,9 +46,12 @@ export function Leaderboards({ players, categories }: { players: PlayerRow[]; ca
   const used = categories.filter(item => players.some(player => player.categoryId === item.id));
   if (!players.length) return <p className="empty">Los rankings aparecerán cuando se sincronicen las actas de los partidos.</p>;
   return <div className="leaderboards panel">
+    <div className={styles.rankingFilters}>
     <Chips categories={used} value={category} onChange={setCategory} label="Categoría" />
-    <div className="tabs" role="tablist" aria-label="Ranking">
+    <label className={styles.mobileFilter}><span>Estadística</span><select value={board} onChange={event => { const selected = boards.find(item => item.key === event.target.value); if (selected) setBoard(selected.key); }}>{boards.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}</select></label>
+    <div className={`tabs ${styles.boardTabs}`} role="tablist" aria-label="Ranking">
       {boards.map(item => <button key={item.key} type="button" role="tab" aria-selected={board === item.key} onClick={() => setBoard(item.key)}>{item.label}</button>)}
+    </div>
     </div>
     {rows.length ? <ol className="ranking">{rows.map((player, index) => <li key={player.id}>
       <span className={index < 3 ? `rank rank-${index + 1}` : 'rank'}>{index + 1}</span>

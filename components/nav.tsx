@@ -27,8 +27,10 @@ const CLUB: Item[] = [
 
 const SERVICES: Item[] = SERVICIOS.map(s => ({ href: `/servicios#${s.slug}`, label: s.titulo, sub: s.resumen }));
 
-/* Mi club y Gestión no van aquí: se entra por la llave de la cabecera. Noticias, desde la portada. */
+/* La gestión conserva el acceso autenticado existente; Mi club tiene también acceso visible desde Más. */
 const MORE: (Item & { mobileOnly?: boolean })[] = [
+  { href: '/mi-club', label: 'Mi club', sub: 'Citas, pagos y gestiones de tu familia' },
+  { href: '/anuncios', label: 'Noticias', sub: 'Actualidad, comunicados y avisos' },
   { href: '/estadisticas', label: 'Estadísticas', sub: 'Equipos, jugadores y comparador' },
   { href: '/club', label: 'El club', sub: 'Historia, familias y contacto', mobileOnly: true },
   { href: '/ajustes', label: 'La app del club', sub: 'Instálala y elige tu equipo' },
@@ -70,8 +72,8 @@ export function AccessKey() {
     </Link>;
   }
   const dentro = pathname.startsWith('/acceso') || pathname.startsWith('/mi-club');
-  return <Link href="/acceso" className={styles.key} aria-current={dentro ? 'page' : undefined} title="Acceso: Mi club y gestión">
-    <KeyRound size={19} aria-hidden /><span className={styles.keyLabel}>Acceso</span>
+  return <Link href="/acceso" className={styles.key} aria-current={dentro ? 'page' : undefined} title="Mi club y gestión" aria-label="Mi club y gestión">
+    <KeyRound size={19} aria-hidden /><span className={styles.keyLabel}>Mi club</span>
   </Link>;
 }
 
@@ -165,7 +167,7 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
   const more = useRef<HTMLDetailsElement>(null);
   const isActive = (href: string) => {
     const path = href.split('#')[0]!;
-    return path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(path + '/');
+    return path === '/' ? pathname === '/' : path === '/mi-club' ? pathname === path || pathname.startsWith(path + '/') || pathname.startsWith('/mi-club-demo') || pathname.startsWith('/acceso') : pathname === path || pathname.startsWith(path + '/');
   };
   const closeMore = () => { if (more.current) more.current.open = false; };
 

@@ -32,9 +32,11 @@ export function MatchHero({ match, teamName, teamId, competition, events }: { ma
   const scorers = (side: 'home' | 'away') => {
     const goals = events.filter(event => event.kind === 'goal' && event.side === side);
     if (!goals.length) return null;
-    return <ul className={styles.heroScorers}>{goals.map((goal, index) => <li key={index}>
-      <Ball size={12} /><span>{goal.who.split(' ').slice(0, goal.href ? 2 : 3).join(' ')}{goal.goal === 'penalty' ? ' (p)' : goal.goal === 'own' ? ' (p.p.)' : ''}</span><b>{minuteText(goal.minute)}</b>
-    </li>)}</ul>;
+    return <ul className={styles.heroScorers}>{goals.map((goal, index) => {
+      const name = goal.who.split(' ').slice(0, goal.href ? 2 : 3).join(' ');
+      const suffix = goal.goal === 'penalty' ? ' (p)' : goal.goal === 'own' ? ' (p.p.)' : '';
+      return <li key={index}><Ball size={12} />{goal.href ? <Link href={goal.href} aria-label={`Ver ficha de ${goal.who}`}>{name}{suffix}</Link> : <span>{name}{suffix}</span>}<b>{minuteText(goal.minute)}</b></li>;
+    })}</ul>;
   };
   const side = (name: string, own: boolean, label: string, key: 'home' | 'away') => <div className={`${styles.heroSide} ${own ? styles.heroOwn : ''}`}>
     <Crest name={name} club={own} size={72} />
@@ -72,25 +74,24 @@ function Marks({ man }: { man: Man }) {
   const own = man.goals.filter(goal => goal.type === 'own');
   const sentOff = man.cards.some(card => card.color !== 'yellow');
   return <>
-    {goals.length > 0 && <span className={`${styles.mark} ${styles.markGoal}`} title={goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')}>
-      <Ball size={18} />{goals.length > 1 && <small>{goals.length}</small>}
+    {man.goals.length > 0 && <span className={`${styles.mark} ${styles.markGoal}`} title={man.goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')} aria-label={man.goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')}>
+      <Ball size={18} />{(goals.length > 1 || goals.length > 0 && own.length > 0) && <small>{goals.length}</small>}
+      {own.length > 0 && <small className={styles.ownLabel}>{own.length > 1 ? own.length + ' ' : ''}PP</small>}
     </span>}
-    {own.length > 0 && <span className={`${styles.mark} ${styles.markOwn}`} title={`Gol en propia puerta ${own.map(goal => minuteText(goal.minute)).join(', ')}`}><Ball size={18} /><small>pp</small></span>}
     {man.cards.length > 0 && <span className={`${styles.mark} ${styles.markCard}`} title={man.cards.map(card => `${cardLabel[card.color]} ${minuteText(card.minute)}`).join(', ')}>
       <CardIcon color={man.cards.some(card => card.color === 'second-yellow') ? 'second-yellow' : sentOff ? 'red' : 'yellow'} />
-    </span>}
-    {man.starter && man.out !== undefined && !sentOff && <span className={`${styles.mark} ${styles.markOut}`} title={`Sustituido ${minuteText(man.out)}`}>
-      <ArrowDown size={10} strokeWidth={3} aria-hidden />{minuteText(man.out)}
     </span>}
   </>;
 }
 
 function Spot({ man, club, keeper }: { man: Man; club: boolean; keeper: boolean }) {
+  const substituted = man.starter && man.out !== undefined && !man.cards.some(card => card.color !== 'yellow');
   const body = <>
     <span className={`${styles.shirt} ${club ? styles.shirtClub : styles.shirtRival} ${keeper ? styles.keeper : ''}`}>{man.number ?? '–'}<Marks man={man} /></span>
-    {man.short && <span className={styles.spotName}>{man.short}</span>}
+    {substituted && <span className={`${styles.mark} ${styles.markOut}`} title={`Sustituido ${minuteText(man.out)}`}><ArrowDown size={10} strokeWidth={3} aria-hidden />{minuteText(man.out)}</span>}
+    {man.short && <span className={styles.spotName} title={man.name}>{man.short}</span>}
   </>;
-  return <li className={styles.spot}>{man.href ? <Link href={man.href} className={styles.spotLink}>{body}</Link> : <span className={styles.spotLink} aria-label={`Dorsal ${man.number ?? ''}`}>{body}</span>}</li>;
+  return <li className={styles.spot}>{man.href ? <Link href={man.href} className={styles.spotLink} title={man.name ? `Ver ficha de ${man.name}` : undefined}>{body}</Link> : <span className={styles.spotLink} aria-label={`Dorsal ${man.number ?? ''}`}>{body}</span>}</li>;
 }
 
 function Half({ side, where }: { side: Side; where: 'home' | 'away' }) {
@@ -107,8 +108,8 @@ export function Pitch({ home, away }: { home: Side; away: Side }) {
   const shape = (side: Side) => formation(side.men.filter(man => man.starter)).shape;
   const head = (side: Side) => <div className={styles.pitchTeam}>
     <Crest name={side.name} club={side.club} size={26} />
-    <strong>{side.name}</strong>
-    {shape(side) && <span>{shape(side)}</span>}
+    <div className={styles.pitchTeamText}><strong>{side.name}</strong>
+    {shape(side) && <span>{shape(side)}</span>}</div>
   </div>;
   return <figure className={styles.pitchWrap}>
     <div className={styles.pitchHead}>{head(home)}{head(away)}</div>
@@ -130,7 +131,7 @@ export function Pitch({ home, away }: { home: Side; away: Side }) {
   </figure>;
 }
 
-export type BenchSub = { minute: number | null; inKey: string; outLabel?: string };
+export type BenchSub = { minute: number | null; inKey: string; outLabel?: string; outHref?: string };
 
 /** Suplentes de un equipo: quién entró, cuándo y por quién. */
 function BenchList({ side, subs }: { side: Side; subs: BenchSub[] }) {
@@ -143,8 +144,8 @@ function BenchList({ side, subs }: { side: Side; subs: BenchSub[] }) {
       return <li key={man.key} className={detailed && man.in === undefined ? styles.unused : undefined}>
         <span className={`${styles.benchNum} ${side.club ? styles.benchClub : ''}`}>{man.number ?? '–'}</span>
         <span className={styles.benchMain}>
-          {man.href ? <Link href={man.href}>{man.name}</Link> : <span>Dorsal {man.number ?? '–'}</span>}
-          {sub ? <small><ArrowUp size={11} strokeWidth={3} className={styles.inIcon} aria-hidden />{minuteText(sub.minute) || 'Entró'}{sub.outLabel ? ` por ${sub.outLabel}` : ''}</small> : <small>{detailed ? 'No jugó' : 'Suplente'}</small>}
+          {man.href ? <Link href={man.href}>{man.name}</Link> : <span>{man.name ?? `Dorsal ${man.number ?? '–'}`}</span>}
+          {sub ? <small><ArrowUp size={11} strokeWidth={3} className={styles.inIcon} aria-hidden />{minuteText(sub.minute) || 'Entró'}{sub.outLabel ? <> por {sub.outHref ? <Link href={sub.outHref}>{sub.outLabel}</Link> : sub.outLabel}</> : ''}</small> : <small>{detailed ? 'No jugó' : 'Suplente'}</small>}
         </span>
         <span className={styles.benchMarks}><Marks man={{ ...man, out: undefined }} /></span>
       </li>;
@@ -160,7 +161,7 @@ function EventBody({ event }: { event: TimelineEvent }) {
   const who = event.href ? <Link href={event.href}>{event.who}</Link> : <span>{event.who}</span>;
   if (event.kind === 'goal') return <><b className={styles.evGoalTitle}>{event.goal === 'penalty' ? 'Gol de penalti' : event.goal === 'own' ? 'Gol en propia puerta' : 'Gol'}</b>{who}</>;
   if (event.kind === 'card') return <><b>{cardLabel[event.card!]}</b>{who}</>;
-  return <><b>Cambio</b><span className={styles.subIn}><ArrowUp size={11} strokeWidth={3} aria-hidden />{who}</span><span className={styles.subOut}><ArrowDown size={11} strokeWidth={3} aria-hidden />{event.outWho}</span></>;
+  return <><b>Cambio</b><span className={styles.subIn}><ArrowUp size={11} strokeWidth={3} aria-hidden />{who}</span><span className={styles.subOut}><ArrowDown size={11} strokeWidth={3} aria-hidden />{event.outHref ? <Link href={event.outHref}>{event.outWho}</Link> : event.outWho}</span></>;
 }
 
 function EventIcon({ event }: { event: TimelineEvent }) {
@@ -210,6 +211,7 @@ export function Compare({ rows }: { rows: { label: string; home: number; away: n
 export function Legend() {
   return <ul className={styles.legend} aria-label="Leyenda">
     <li><Ball size={13} /> Gol</li>
+    <li><span className={styles.ownLabel}>PP</span> Propia puerta</li>
     <li><i className={styles.cardYellow} aria-hidden /> Amarilla</li>
     <li><i className={styles.cardRed} aria-hidden /> Roja</li>
     <li><ArrowUp size={12} strokeWidth={3} className={styles.inIcon} aria-hidden /> Entra</li>

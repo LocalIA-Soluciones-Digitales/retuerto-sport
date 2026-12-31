@@ -25,7 +25,7 @@ function Silhouette() {
 function SquadCard({ stat, photo }: { stat: PlayerStat; photo?: string }) {
   const { first, last } = splitName(stat.name);
   const played = stat.starts + stat.subIn;
-  return <Link href={playerUrl(stat.playerId)} className={styles.card} aria-label={`${stat.name}${stat.number !== undefined ? `, dorsal ${stat.number}` : ''}`}>
+  return <Link href={`${playerUrl(stat.playerId)}?equipo=${encodeURIComponent(stat.teamId)}`} className={styles.card} aria-label={`${stat.name}${stat.number !== undefined ? `, dorsal ${stat.number}` : ''}`}>
     <span className={styles.photo}>
       {/* eslint-disable-next-line @next/next/no-img-element -- fotos propias ya recortadas */}
       {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : <Silhouette />}

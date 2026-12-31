@@ -1,6 +1,8 @@
 import { timeline, type TimelinePoint } from './insights';
-import type { LeagueResult, Match, Standing } from './models';
+import type { LeagueResult, Match, PlayerStat, Scorer, Standing, Team } from './models';
 import type { TeamStats } from './stats';
+import { scorerProfileId, type LinkedScorer } from './players';
+import { teamTitle } from './fvf/text';
 
 const norm = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/["'.]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -13,29 +15,77 @@ export interface Evolution {
   max: number;
   /** Ritmo del líder: puntos por jornada que lleva el primero (solo en la curva de puntos). */
   leaderPace?: number;
+  /** Histórico reconstruido con los resultados que cuadran con la tabla oficial actual. */
+  reconciled?: boolean;
+}
+
+/**
+ * Si TODOS los totales coinciden con la clasificación oficial, sabemos qué
+ * resultados cuentan actualmente. Esto permite reconstruir grupos con descansos,
+ * aplazados o equipos cuyos partidos han sido anulados y ya figuran con 0 PJ.
+ * No modifica los datos de origen y no supone que las jornadas estuvieran completas.
+ */
+function reconciledResults(results: LeagueResult[], official: Standing[]) {
+  const names = new Set(official.map(row => norm(row.club)));
+  const active = official.filter(row => row.played > 0);
+  if (names.size !== official.length || active.length < 2) return null;
+  const totals = new Map(active.map(row => [norm(row.club), { played: 0, won: 0, drawn: 0, lost: 0, for: 0, against: 0, points: 0 }]));
+  const valid: LeagueResult[] = [];
+  for (const result of results) {
+    if (result.status !== 'finished' || !result.score) continue;
+    const h = norm(result.home), a = norm(result.away);
+    if (!names.has(h) || !names.has(a) || h === a || !Number.isInteger(result.round) || result.round < 1) return null;
+    const home = totals.get(h), away = totals.get(a);
+    // Un equipo con cero partidos oficiales no tiene resultados válidos.
+    if (!home || !away) continue;
+    const add = (row: typeof home, gf: number, ga: number) => {
+      row.played++; row.for += gf; row.against += ga;
+      if (gf > ga) { row.won++; row.points += 3; }
+      else if (gf === ga) { row.drawn++; row.points++; }
+      else row.lost++;
+    };
+    add(home, result.score.home, result.score.away);
+    add(away, result.score.away, result.score.home);
+    valid.push(result);
+  }
+  const exact = active.every(row => {
+    const total = totals.get(norm(row.club))!;
+    return total.played === row.played && total.won === row.won && total.drawn === row.drawn &&
+      total.lost === row.lost && total.for === row.for && total.against === row.against && total.points === row.points;
+  });
+  return exact ? { results: valid, table: active } : null;
 }
 
 /**
  * Puesto del equipo tras cada jornada, recalculando la clasificación con todos los
  * resultados del grupo (3 puntos, diferencia y goles a favor para desempatar).
  */
-function positionEvolution(results: LeagueResult[], clubNames: string[]): EvolutionPoint[] {
-  const rounds = [...new Set(results.filter(result => result.score).map(result => result.round))].sort((a, b) => a - b);
-  const table = new Map<string, { points: number; diff: number; goals: number }>();
-  const row = (name: string) => table.get(name) ?? (table.set(name, { points: 0, diff: 0, goals: 0 }), table.get(name)!);
-  for (const result of results) { row(norm(result.home)); row(norm(result.away)); }
+function positionEvolution(results: LeagueResult[], clubNames: string[], official: Standing[], reconciled = false): EvolutionPoint[] {
+  if (!official.length) return [];
+  const table = new Map(official.map(row => [norm(row.club), { points: 0, diff: 0, goals: 0 }]));
+  if (table.size !== official.length) return [];
   const own = new Set(clubNames.map(norm));
+  if ([...table.keys()].filter(name => own.has(name)).length !== 1) return [];
   const out: EvolutionPoint[] = [];
-  for (const round of rounds) {
-    for (const result of results.filter(item => item.round === round && item.score)) {
-      const home = row(norm(result.home)), away = row(norm(result.away));
+  const rounds = [...new Set(results.map(result => result.round))].sort((a, b) => a - b);
+  for (const [index, round] of rounds.entries()) {
+    // Sin reconciliación, solo se admite el histórico continuo de jornadas completas.
+    // Con reconciliación se puede trabajar con los resultados válidos de cada jornada.
+    if (!reconciled && round !== index + 1) break;
+    const fixtures = results.filter(result => result.round === round);
+    const names = fixtures.flatMap(result => [norm(result.home), norm(result.away)]);
+    if ((!reconciled && fixtures.length !== Math.floor(table.size / 2)) ||
+        new Set(names).size !== names.length || names.some(name => !table.has(name)) ||
+        fixtures.some(result => result.status !== 'finished' || !result.score)) break;
+    for (const result of fixtures) {
+      const home = table.get(norm(result.home))!, away = table.get(norm(result.away))!;
       const { home: h, away: a } = result.score!;
       home.goals += h; away.goals += a; home.diff += h - a; away.diff += a - h;
-      if (h > a) home.points += 3; else if (h < a) away.points += 3; else { home.points += 1; away.points += 1; }
+      if (h > a) home.points += 3; else if (h < a) away.points += 3; else { home.points++; away.points++; }
     }
     const order = [...table.entries()].sort(([, x], [, y]) => y.points - x.points || y.diff - x.diff || y.goals - x.goals);
-    const index = order.findIndex(([name]) => own.has(name));
-    if (index >= 0) out.push({ round, value: index + 1, label: `${index + 1}º` });
+    const indexOwn = order.findIndex(([name]) => own.has(name));
+    out.push({ round, value: indexOwn + 1, label: `${indexOwn + 1}º` });
   }
   return out;
 }
@@ -43,18 +93,41 @@ function positionEvolution(results: LeagueResult[], clubNames: string[]): Evolut
 export function evolution(matches: Match[], results: LeagueResult[], table: Standing[]): Evolution {
   const line = timeline(matches);
   const clubNames = [...new Set(matches.map(match => match.clubSide === 'home' ? match.home : match.away))];
-  const byPosition = results.length ? positionEvolution(results, clubNames) : [];
-  if (byPosition.length >= 2) {
-    const teams = new Set(results.flatMap(result => [norm(result.home), norm(result.away)])).size;
-    return { kind: 'position', points: byPosition, max: Math.max(teams, table.length) };
+  const verified = reconciledResults(results, table);
+  const hasExcluded = table.some(row => row.played === 0 && results.some(result => result.status === 'finished' && result.score && [norm(result.home), norm(result.away)].includes(norm(row.club))));
+  const latestPlayedRound = Math.max(0, ...line.map(point => point.match.round));
+  const byPosition = verified ? positionEvolution(verified.results.filter(result => result.round <= latestPlayedRound), clubNames, verified.table, true) : hasExcluded ? [] : positionEvolution(results, clubNames, table);
+  if (byPosition.length >= 2 && (byPosition.at(-1)?.round ?? 0) >= latestPlayedRound - 3) {
+    return { kind: 'position', points: byPosition, max: table.length, reconciled: Boolean(verified) };
   }
   const leader = table[0];
-  return {
-    kind: 'points',
-    points: line.map(point => ({ round: point.match.round, value: point.points, label: String(point.points), result: point.result })),
-    max: Math.max(3, line.length * 3),
-    leaderPace: leader && leader.played ? leader.points / leader.played : undefined,
-  };
+  const playedRounds = [...new Set(line.map(point => point.match.round))].sort((a, b) => a - b);
+  let total = 0;
+  const points = playedRounds.map(round => {
+    const played = line.filter(point => point.match.round === round);
+    total += played.reduce((sum, point) => sum + (point.result === 'W' ? 3 : point.result === 'D' ? 1 : 0), 0);
+    return { round, value: total, label: String(total) };
+  });
+  return { kind: 'points', points, max: Math.max(3, line.length * 3),
+    leaderPace: leader && leader.played ? leader.points / leader.played : undefined };
+}
+
+export interface PointsBlock { start: number; end: number; played: number; points: number; possible: number; complete: boolean }
+
+/** Jornadas reales: los aplazados y descansos no cuentan como derrotas ni puntos posibles. */
+export function pointsBlocks(line: TimelinePoint[]): PointsBlock[] {
+  const blocks = new Map<number, TimelinePoint[]>();
+  for (const point of line) {
+    const round = point.match.round;
+    if (!Number.isInteger(round) || round < 1) continue;
+    const start = Math.floor((round - 1) / 5) * 5 + 1;
+    blocks.set(start, [...(blocks.get(start) ?? []), point]);
+  }
+  return [...blocks.entries()].sort(([a], [b]) => a - b).map(([start, list]) => ({
+    start, end: start + 4, played: list.length,
+    points: list.reduce((sum, point) => sum + (point.result === 'W' ? 3 : point.result === 'D' ? 1 : 0), 0),
+    possible: 3 * list.length, complete: list.length === 5 && new Set(list.map(p => p.match.round)).size === 5,
+  }));
 }
 
 /** Racha actual en palabras: «4 partidos sin perder», «3 victorias seguidas», «2 partidos sin ganar». */
@@ -107,4 +180,21 @@ export function records(line: TimelinePoint[], stats: TeamStats) {
     longestWin: longestRun(line, point => point.result === 'W'),
     longestUnbeaten: longestRun(line, point => point.result !== 'L'),
   };
+}
+
+/** La tabla pública de goleadores no está disponible en todos los grupos.
+ * Como respaldo usamos exclusivamente los datos individuales del mismo equipo
+ * ya publicados y calculados desde las actas (goals excluye los goles en propia).
+ * No mezclamos ambas fuentes, para no duplicar ni atribuir goles sin identificar. */
+export function teamScorers(team: Team, scorers: Scorer[], players: PlayerStat[]) {
+  if (!team.playerStats) return { rows: [] as LinkedScorer[], source: 'none' as const };
+  const official = scorers.filter(scorer => scorer.competitionId === team.competitionId &&
+    scorer.teamId === team.id && scorer.goals > 0).map(scorer => ({ ...scorer, playerId: scorerProfileId(scorer, players) }));
+  const local = players.filter(player => player.teamId === team.id && player.goals > 0).map(player => ({
+    competitionId: team.competitionId, teamId: team.id, name: player.name, playerId: player.playerId,
+    club: teamTitle(team.fvfName), played: player.starts + player.subIn, goals: player.goals,
+    penalties: player.penaltyGoals,
+  }));
+  const rows = [...(official.length ? official : local)].sort((a, b) => b.goals - a.goals || (official.length ? 0 : a.name.localeCompare(b.name, 'es')));
+  return { rows, source: official.length ? 'federation' as const : local.length ? 'sheets' as const : 'none' as const };
 }
