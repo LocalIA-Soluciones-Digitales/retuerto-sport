@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, BotMessageSquare, X } from 'lucide-react';
 import { PREGUNTAS_INICIALES, type Contexto, type Enlace, type Respuesta, type Sugerencia } from '../lib/asistente-tipos';
 import { InstallHelp } from './install';
-import { update, useFavorites, usePreference } from './preferences';
+import { useFavorites } from './preferences';
 import styles from './asistente.module.css';
 
 type Mensaje = { id: number; de: 'yo'; texto: string } | { id: number; de: 'club'; respuesta: Respuesta };
@@ -17,8 +17,6 @@ function Accion({ enlace, alPulsar }: { enlace: Enlace; alPulsar: () => void }) 
   return <a href={enlace.href} {...(enlace.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{enlace.label}</a>;
 }
 
-const AVISO = 'retuerto-asistente-aviso';
-
 /** Asistente de preguntas frecuentes. Las respuestas salen de reglas propias (lib/asistente.ts), sin IA. */
 export function Asistente() {
   const [abierto, setAbierto] = useState(false);
@@ -26,19 +24,11 @@ export function Asistente() {
   const [texto, setTexto] = useState('');
   const [pensando, setPensando] = useState(false);
   const [favorito] = useFavorites();
-  // El saludo junto al botón sale una vez; al cerrarlo o abrir el chat no vuelve.
-  const saludado = usePreference(AVISO, '') === '1';
-  const [aviso, setAviso] = useState(false);
   const contexto = useRef<Contexto>({});
   const panel = useRef<HTMLElement>(null);
   const lista = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLInputElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const espera = window.setTimeout(() => setAviso(true), 3000);
-    return () => window.clearTimeout(espera);
-  }, []);
 
   // Cada respuesta se enseña desde la pregunta que la provocó, no desde el final.
   useEffect(() => {
@@ -71,7 +61,6 @@ export function Asistente() {
     };
   }, [abierto]);
 
-  function abrir() { update(AVISO, '1'); setAbierto(true); }
   function cerrar() { setAbierto(false); requestAnimationFrame(() => boton.current?.focus()); }
   const alNavegar = () => { if (window.matchMedia('(max-width: 899px)').matches) setAbierto(false); };
 
@@ -99,13 +88,7 @@ export function Asistente() {
   const elegir = (s: Sugerencia) => preguntar(s.pregunta, s.jugador);
 
   return <>
-    {!abierto && <div className={styles.lanzador}>
-      {aviso && !saludado && <div className={`rounded ${styles.aviso}`}>
-        <button type="button" className={styles.avisoTexto} onClick={abrir}><strong>¿Tienes alguna duda?</strong><span>Pregúntame por partidos, goles, el fisio…</span></button>
-        <button type="button" className={styles.avisoCerrar} aria-label="Cerrar aviso" onClick={() => update(AVISO, '1')}><X size={16} aria-hidden /></button>
-      </div>}
-      <button ref={boton} type="button" className={styles.abrir} onClick={abrir} aria-haspopup="dialog" aria-label="Abrir el chat de consultas" title="Chat de consultas"><BotMessageSquare size={30} strokeWidth={1.8} aria-hidden /></button>
-    </div>}
+    {!abierto && <button ref={boton} type="button" className={styles.abrir} onClick={() => setAbierto(true)} aria-haspopup="dialog" aria-label="Abrir el chat de consultas" title="Chat de consultas"><BotMessageSquare size={30} strokeWidth={1.8} aria-hidden /></button>}
     {abierto && <section ref={panel} className={`rounded ${styles.panel}`} role="dialog" aria-labelledby="asistente-titulo" tabIndex={-1} onKeyDown={e => { if (e.key === 'Escape') cerrar(); }}>
       <header className={styles.cabecera}>
         <span className={`rounded ${styles.robot}`}><BotMessageSquare size={24} aria-hidden /></span>

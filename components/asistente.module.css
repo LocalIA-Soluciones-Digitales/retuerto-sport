@@ -1,26 +1,13 @@
 /* Asistente: botón flotante sobre la barra del móvil y panel (pantalla completa en móvil, esquina en ordenador). */
-.lanzador {
-  position: fixed; z-index: 18; right: calc(14px + env(safe-area-inset-right)); bottom: calc(72px + env(safe-area-inset-bottom));
-  display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
-}
-.lanzador > * { pointer-events: auto; }
 .abrir {
-  flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  position: fixed; z-index: 18; right: calc(14px + env(safe-area-inset-right)); bottom: calc(72px + env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
   background: var(--brand-action); color: #fff; border: 2px solid #fff; box-shadow: 0 8px 22px -6px rgb(18 17 17 / .6);
 }
 .abrir:hover { background: var(--brand-action-hover); }
 .abrir:focus-visible { outline-color: var(--text); }
-.aviso {
-  position: relative; display: flex; align-items: flex-start; max-width: min(270px, calc(100vw - 110px)); margin-bottom: 8px;
-  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px 14px 2px 14px; box-shadow: 0 12px 30px -12px rgb(18 17 17 / .5);
-}
-.avisoTexto { display: grid; gap: 2px; padding: 12px 0 12px 14px; text-align: left; line-height: 1.35; }
-.avisoTexto strong { font-size: 14.5px; }
-.avisoTexto span { color: var(--muted); font-size: 13px; }
-.avisoCerrar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; color: var(--muted); }
-.avisoCerrar:hover { color: var(--text); }
 /* El aviso de instalación ocupa la misma esquina: mientras está, el chat espera. */
-:global(body:has(.install-banner)) .lanzador { visibility: hidden; }
+:global(body:has(.install-banner)) .abrir { visibility: hidden; }
 
 .panel {
   position: fixed; z-index: 40; left: 10px; right: 10px;
@@ -65,10 +52,10 @@
 .formulario button:disabled { opacity: .45; cursor: default; }
 
 @media (min-width: 900px) {
-  .lanzador { right: 24px; bottom: 24px; }
+  .abrir { right: 24px; bottom: 24px; }
   .panel { left: auto; top: auto; right: 24px; bottom: 24px; width: 400px; height: min(620px, calc(100dvh - 120px)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .aviso, .panel { animation: entrar .2s cubic-bezier(.2, .8, .2, 1); }
+  .panel { animation: entrar .2s cubic-bezier(.2, .8, .2, 1); }
   @keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
 }
