@@ -2,9 +2,11 @@
 
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { enviarDespues } from '../avisos/enviar';
+import { endpointValido } from '../avisos/tipos';
 import { COOKIE_PERFIL, PERFILES_LOCALES, PGLITE_ACTIVO } from './dev-pglite';
 import { RECURSOS } from './recursos';
-import { mensajeError, rpc } from './rpc';
+import { mensajeError, rpc, rpcServicio } from './rpc';
 import { supabaseUsuario } from './supabase';
 
 // Acciones de servidor del panel y del portal. Todas llaman a Postgres con la
@@ -18,6 +20,10 @@ export interface Resultado<T = unknown> {
 
 const TABLAS = new Set<string>([...Object.values(RECURSOS).map(r => r.tabla), 'fisio_citas', 'fisio_notas', 'espacio_reservas', 'entrenamientos', 'asistencia', 'tienda_lineas']);
 
+// Lo que puede generar avisos al móvil (los encolan los triggers de la base de datos).
+const TABLAS_CON_AVISOS = new Set(['fisio_citas', 'avisos', 'cargos']);
+const ACCIONES_CON_AVISOS = /_(reservar|cancelar)_cita$/;
+
 async function llamar<T>(fn: string, args: Record<string, unknown>): Promise<Resultado<T>> {
   const { data, error } = await rpc<T>(fn, args);
   return error ? { ok: false, error: mensajeError(error) } : { ok: true, data: data as T };
@@ -30,7 +36,9 @@ export async function listarRecurso<T = Record<string, unknown>>(tabla: string, 
 
 export async function guardarRecurso<T = Record<string, unknown>>(tabla: string, datos: Record<string, unknown>): Promise<Resultado<T>> {
   if (!TABLAS.has(tabla)) return { ok: false, error: 'Sección no válida' };
-  return llamar<T>('retuerto_admin_guardar', { p_tabla: tabla, p_datos: datos });
+  const resultado = await llamar<T>('retuerto_admin_guardar', { p_tabla: tabla, p_datos: datos });
+  if (resultado.ok && TABLAS_CON_AVISOS.has(tabla)) enviarDespues();
+  return resultado;
 }
 
 export async function borrarRecurso(tabla: string, id: string): Promise<Resultado> {
@@ -49,7 +57,9 @@ const PERMITIDAS = new Set([
 
 export async function accion<T = unknown>(fn: string, args: Record<string, unknown> = {}): Promise<Resultado<T>> {
   if (!PERMITIDAS.has(fn)) return { ok: false, error: 'Acción no válida' };
-  return llamar<T>(fn, args);
+  const resultado = await llamar<T>(fn, args);
+  if (resultado.ok && ACCIONES_CON_AVISOS.test(fn)) enviarDespues();
+  return resultado;
 }
 
 // Acceso -----------------------------------------------------------------------
@@ -116,7 +126,10 @@ export async function cambiarContrasena(_: unknown, form: FormData): Promise<{ o
   return { ok: true, mensaje: 'Contraseña cambiada. La próxima vez entra con la nueva.' };
 }
 
-export async function salir() {
+export async function salir(form?: FormData) {
+  // Este dispositivo deja de recibir avisos privados (citas, pagos); los de partidos siguen.
+  const avisos = form?.get('avisos');
+  if (endpointValido(avisos)) await rpcServicio('retuerto_servicio_push_desvincular', { p_endpoint: avisos });
   if (PGLITE_ACTIVO) (await cookies()).delete(COOKIE_PERFIL);
   else await (await supabaseUsuario())?.auth.signOut();
   redirect('/acceso');

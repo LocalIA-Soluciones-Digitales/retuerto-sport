@@ -269,3 +269,11 @@
 @media (prefers-reduced-motion: reduce) {
   .list[data-mobile-active]::before { transition: none; }
 }
+
+/* Mi club permanece identificado en móvil; el enlace conserva el acceso autenticado. */
+@media (max-width: 899px) {
+  .key { width: auto; padding: 0 9px; gap: 5px; letter-spacing: 0; font-size: 11px; }
+  .key .keyLabel { display: inline; }
+  .key.keyIn { padding: 0 9px; }
+  .key svg { width: 16px; height: 16px; }
+}

@@ -9,6 +9,8 @@ import hub from '../../../components/team-hub.module.css';
 import { Heading } from '../../../components/content';
 import { NewsIndex } from '../../../components/news';
 import { CompareFromUrl, FixturesFromUrl } from '../../../components/url-state';
+import { PanelAvisos } from '../../../components/avisos';
+import { equiposParaAvisos } from '../../../lib/avisos/equipos';
 import { InstallGuide } from '../../../components/install';
 import { Leaderboards, PlayerDirectory } from '../../../components/leaders';
 import { SettingsPanel } from '../../../components/preferences';
@@ -28,7 +30,7 @@ const pages = {
   equipos: ['Equipos', 'Elige un equipo y lo tienes todo: próximo partido, cómo va, clasificación, resultados y plantilla.'],
   estadisticas: ['Estadísticas', 'Equipos y jugadores del club esta temporada: cifras, rankings, fichas y comparador.'],
   club: ['El club', 'Sociedad Deportiva Retuerto Sport · Barakaldo, Bizkaia'],
-  ajustes: ['La app del club', 'Instala la web en el móvil, marca tu equipo y elige cómo verla en este dispositivo.'],
+  ajustes: ['La app del club', 'Instala la web en el móvil, activa los avisos, marca tu equipo y elige cómo verla en este dispositivo.'],
 } as const;
 
 type Props = { params: Promise<{ section: string }> };
@@ -72,7 +74,7 @@ export default async function Section({ params }: Props) {
       comparar: <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />,
     }} />}
     {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><NewsIndex items={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
-    {section === 'ajustes' && <><InstallGuide /><div className="block"><SettingsPanel teams={data.teams} /></div></>}
+    {section === 'ajustes' && <><PanelAvisos equipos={await equiposParaAvisos()} /><div className="block"><InstallGuide /></div><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'club' && <ClubInfo crest={crest?.src ?? null} photo={heroPhoto?.src ?? '/campo.webp'} teamCount={data.teams.length}
       categories={data.categories.filter(category => data.teams.some(team => team.categoryId === category.id)).map(category => category.name)}
       familias={<Families rows={teamRows(data)} categories={data.categories} />} />}

@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, MapPin, Megaphone, Pin, Users } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
-import type { Announcement, FormResult, Match, PlayerStat, Scorer, Team } from '../lib/models';
+import type { Announcement, FormResult, Match, PlayerStat, Team } from '../lib/models';
 import { formLabel, formShort, resultFor } from '../lib/stats';
 import { Favorite } from './preferences';
 import { Crest } from './players';
-import { playerUrl } from '../lib/players';
+import { playerUrl, type LinkedScorer } from '../lib/players';
 import { categoryColor } from '../lib/insights';
 import { matchUrl } from '../lib/match-detail';
 
@@ -112,12 +112,12 @@ export function PlayerTable({ players, caption, teams }: { players: PlayerStat[]
   </table></div>;
 }
 
-export function ScorersTable({ scorers, caption }: { scorers: Scorer[]; caption: string }) {
+export function ScorersTable({ scorers, caption }: { scorers: LinkedScorer[]; caption: string }) {
   if (!scorers.length) return <p className="empty">No hay tabla de goleadores para esta competición.</p>;
   return <div className="table-wrap" tabIndex={0} role="region" aria-label={caption}><table className="compact"><caption>{caption}</caption>
     <thead><tr><th scope="col">#</th><th scope="col">Jugador</th><th scope="col">Equipo</th><th scope="col" title="Partidos jugados">PJ</th><th scope="col">Goles</th></tr></thead>
     <tbody>{scorers.map((scorer, index) => <tr key={`${scorer.name}-${index}`} className={scorer.teamId ? 'highlight' : undefined}>
-      <td>{index + 1}</td><th scope="row">{scorer.name}</th><td>{scorer.club}</td><td>{scorer.played}</td>
+      <td>{index + 1}</td><th scope="row">{scorer.playerId ? <Link href={playerUrl(scorer.playerId)}>{scorer.name}</Link> : scorer.name}</th><td>{scorer.club}</td><td>{scorer.played}</td>
       <td><strong>{scorer.goals}</strong>{scorer.penalties ? <small> ({scorer.penalties} pen.)</small> : null}</td>
     </tr>)}</tbody>
   </table></div>;

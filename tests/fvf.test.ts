@@ -5,7 +5,7 @@ import {
   parseClubTeams, parseJsArray, parseMatchSheet, parseScorers, parseStandings, parseTeamPage, parseWeekMatches,
 } from '../lib/fvf/parsers';
 import { aggregatePlayers, clubSheetFrom } from '../lib/fvf/players';
-import { buildSportsData, emptyState, hoursSinceOk, pendingWork, seasonWindows, syncLeagues, updateHealth, type FvfConfig, type SyncContext } from '../lib/fvf/sync';
+import { buildSportsData, emptyState, hoursSinceOk, pendingWork, seasonWindows, syncLeagues, updateHealth, type FvfConfig, type SyncContext, pendingLeagueWeeks } from '../lib/fvf/sync';
 import type { FvfClient } from '../lib/fvf/client';
 import { staleHours } from '../lib/freshness';
 import { categorize, nameTeams } from '../lib/fvf/teams';
@@ -220,12 +220,15 @@ test('descarga las jornadas completas de los grupos del club y las publica', asy
   const now = new Date('2026-12-26T10:00:00Z');
   const pending = pendingWork(config, state, now).leagues;
   assert.ok(pending > 0, 'hay semanas de liga por consultar');
+  // Además de las pasadas, como mucho dos semanas próximas por ejecución (no cuentan como trabajo pendiente).
+  const future = Math.min(2, pendingLeagueWeeks(config, state, now, true).length);
+  assert.equal(future, 2);
 
   const paths: string[] = [];
   const client = { requests: 0, get: async (path: string) => { paths.push(path); return fixture('semana.html'); } } as unknown as FvfClient;
   const ctx: SyncContext = { client, config, state, now, log: () => {}, warnings: [] };
   await syncLeagues(ctx);
-  assert.equal(paths.length, pending);
+  assert.equal(paths.length, pending + future);
   assert.ok(paths.every(path => path.includes('Sch_CodCompeticion=24058475') && !path.includes('Club=')));
   // Solo se guardan los partidos del grupo del club (la consulta de ejemplo trae también otras competiciones).
   const kept = Object.values(state.leagueMatches ?? {});

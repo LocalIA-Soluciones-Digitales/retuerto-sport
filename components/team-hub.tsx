@@ -8,20 +8,14 @@ import { zoneFor, zoneLabels, type StandingZones } from '../lib/standing-zones';
 import { Crest } from './players';
 import { CountUp } from './live';
 import styles from './team-hub.module.css';
+import { TeamSwitcherTrack } from './team-switcher-mobile';
 
 export interface SwitcherGroup { id: string; name: string; teams: { id: string; name: string }[] }
 
 /** Fila de equipos (como las pestañas de un club): «Todos» y cada equipo, agrupados por categoría. */
 export function TeamSwitcher({ groups, current }: { groups: SwitcherGroup[]; current?: string }) {
   return <nav className={styles.switcher} aria-label="Elegir equipo">
-    <div className={styles.switcherTrack}>
-      <Link href="/equipos" className={styles.chip} aria-current={current ? undefined : 'page'}>Todos</Link>
-      {groups.map(group => <div key={group.id} className={styles.chipGroup} role="group" aria-label={group.name}>
-        <span className={styles.chipLabel} aria-hidden>{group.name}</span>
-        {group.teams.map(team => <Link key={team.id} href={`/equipos/${team.id}`} className={styles.chip}
-          aria-current={team.id === current ? 'page' : undefined}>{team.name}</Link>)}
-      </div>)}
-    </div>
+    <TeamSwitcherTrack groups={groups} current={current} />
   </nav>;
 }
 
@@ -96,12 +90,11 @@ export function FormCard({ position, points, goalsFor, goalsAgainst, last, gaps 
       const result = resultFor(match)!;
       const goals = goalsOf(match);
       const rival = rivalName(match);
-      return <li key={match.id} title={`${formLabel[result]} ${goals.own}-${goals.rival} ${match.clubSide === 'home' ? 'contra' : 'en'} ${rival}`}>
+      return <li key={match.id}><Link href={matchUrl(match)} className={styles.lastLink} aria-label={`${formLabel[result]} ${goals.own}-${goals.rival} ${match.clubSide === 'home' ? 'contra' : 'en'} ${rival}`}>
         <span className={`${styles.lastScore} ${styles[`r${result}`]}`}>{match.score!.home}-{match.score!.away}</span>
         <Crest name={rival} size={26} />
         <small>{match.clubSide === 'home' ? 'Casa' : 'Fuera'}</small>
-        <span className="sr-only">{formLabel[result]} contra {rival}</span>
-      </li>;
+        </Link></li>;
     })}</ol> : <p className={styles.muted}>Todavía no ha jugado ningún partido.</p>}
   </article>;
 }

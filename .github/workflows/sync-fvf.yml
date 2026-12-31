@@ -59,6 +59,7 @@ jobs:
 
       # Se guarda también cuando la sincronización falla, para conservar el contador de fallos.
       - name: Guardar cambios
+        id: guardar
         if: success() || failure()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -80,10 +81,23 @@ jobs:
           fi
           # Si alguien ha subido cambios mientras tanto, se integran antes de subir.
           for attempt in 1 2 3; do
-            git pull --rebase --quiet && git push --quiet && exit 0
+            git pull --rebase --quiet && git push --quiet && echo "publicado=true" >> "$GITHUB_OUTPUT" && exit 0
             sleep 10
           done
           exit 1
+
+      # Avisos al móvil: la web compara los partidos y avisa de los cambios. Si se han publicado datos,
+      # se espera a que Vercel despliegue para que el aviso no abra una página sin actualizar.
+      # Un fallo aquí no estropea la sincronización: el cambio se vuelve a comparar en la siguiente.
+      - name: Avisar de los cambios
+        if: steps.sync.outcome == 'success' && steps.guardar.outcome == 'success'
+        continue-on-error: true
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          PUBLICADO: ${{ steps.guardar.outputs.publicado }}
+        run: |
+          if [ -n "$CRON_SECRET" ] && [ "$PUBLICADO" = "true" ]; then sleep 120; fi
+          npm run --silent avisos
 
       # Carga inicial (principio de temporada, equipos nuevos, muchas actas atrasadas): si queda
       # trabajo y esta ejecución ha avanzado, se lanza otra al terminar en vez de esperar al horario.

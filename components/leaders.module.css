@@ -1,0 +1,11 @@
+
+.mobileFilter { display: none; }
+.categories { min-width: 0; }
+@media (max-width: 760px) {
+  .categories :global(.chips), .rankingFilters .boardTabs { display: none; }
+  .rankingFilters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mobileFilter { display: grid; gap: 5px; min-width: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .mobileFilter select { width: 100%; min-width: 0; min-height: 46px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 7px !important; background-color: var(--surface); color: var(--text); font-size: 16px; }
+  .mobileFilter select:focus-visible { outline: 2px solid var(--club, var(--red)); outline-offset: 2px; }
+  :global(.leaderboards) :global(.ranking-name) strong { white-space: normal; overflow-wrap: anywhere; }
+}

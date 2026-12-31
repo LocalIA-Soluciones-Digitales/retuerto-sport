@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { GRUPOS, ROLES, type Grupo, type Icono, type Rol, type Seccion } from '@/lib/gestion/roles';
+import { CampoAvisosSalir } from '../avisos';
 import styles from './shell.module.css';
 
 const ICONOS: Record<Icono, LucideIcon> = {
@@ -24,7 +25,7 @@ interface Props {
   roles: Rol[];
   familia: boolean;
   local: boolean;
-  salir: () => Promise<void>;
+  salir: (form: FormData) => Promise<void>;
   children: React.ReactNode;
 }
 
@@ -72,7 +73,7 @@ export function Shell({ secciones, nombre, roles, familia, local, salir, childre
           <Link href="/gestion/cuenta">Mi cuenta</Link>
           {familia && <Link href="/mi-club">Mi club</Link>}
           <Link href="/">Web <ExternalLink size={12} aria-hidden /></Link>
-          <form action={salir}><button><LogOut size={14} aria-hidden />Salir</button></form>
+          <form action={salir}><CampoAvisosSalir /><button><LogOut size={14} aria-hidden />Salir</button></form>
         </div>
       </div>
     </aside>

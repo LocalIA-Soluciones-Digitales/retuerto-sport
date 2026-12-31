@@ -345,7 +345,7 @@ function leagueGroups(config: FvfConfig, state: SyncState) {
  * Semanas ya jugadas en las que hay jornada de cada competición (según el calendario de los
  * equipos del club) y que todavía no se han consultado o cuyos resultados aún pueden cambiar.
  */
-function pendingLeagueWeeks(config: FvfConfig, state: SyncState, now: Date) {
+export function pendingLeagueWeeks(config: FvfConfig, state: SyncState, now: Date, future = false) {
   const windows = seasonWindows(config.season.start, config.season.end);
   const done = state.leagueWeeks ?? {};
   const pending: { competitionCode: string; window: { start: string; end: string } }[] = [];
@@ -361,18 +361,20 @@ function pendingLeagueWeeks(config: FvfConfig, state: SyncState, now: Date) {
     }
     for (const window of windows) {
       const end = fromIsoDay(window.end).getTime() + DAY / 2;
-      if (end > now.getTime()) continue;
+      if (future ? end <= now.getTime() || fromIsoDay(window.start).getTime() > now.getTime() + 14 * DAY : end > now.getTime()) continue;
       if (![...days].some(day => day >= window.start && day <= window.end)) continue;
       const fetched = done[`${competitionCode}|${window.start}`];
       if (fetched) {
         const at = Date.parse(fetched);
-        if (at > end + LEAGUE_FINAL_DAYS * DAY || now.getTime() - at < 12 * 3600_000) continue;
+        if (future ? now.getTime() - at < 24 * 3600_000 : at > end + LEAGUE_FINAL_DAYS * DAY || now.getTime() - at < 12 * 3600_000) continue;
       }
       pending.push({ competitionCode, window });
     }
   }
   // Primero lo más reciente: es lo que más interesa en la web.
-  return pending.sort((a, b) => b.window.start.localeCompare(a.window.start));
+  return pending.sort((a, b) => future
+    ? (Date.parse(done[`${a.competitionCode}|${a.window.start}`] ?? '') || 0) - (Date.parse(done[`${b.competitionCode}|${b.window.start}`] ?? '') || 0) || a.window.start.localeCompare(b.window.start)
+    : b.window.start.localeCompare(a.window.start));
 }
 
 /** Resultados de todos los equipos de los grupos del club, semana a semana y por competición. */
@@ -380,7 +382,11 @@ export async function syncLeagues(ctx: SyncContext) {
   const { client, config, state, now } = ctx;
   state.leagueMatches ??= {};
   state.leagueWeeks ??= {};
-  const pending = pendingLeagueWeeks(config, state, now);
+  const past = pendingLeagueWeeks(config, state, now);
+  // Un máximo de dos consultas de próximas semanas dentro del cupo ya reservado.
+  // No se añaden a pendingWork: no provocan ejecuciones encadenadas.
+  const future = pendingLeagueWeeks(config, state, now, true).slice(0, 2);
+  const pending = [...past.slice(0, 2), ...future, ...past.slice(2)];
   if (!pending.length) return;
   ctx.log(`Semanas de liga por consultar: ${pending.length}`);
   const groups = leagueGroups(config, state);
@@ -652,6 +658,7 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
     const clubTeam = teams.find(team => team.competitionId === row.groupCode && (key(row.home) === key(team.fvfName) || key(row.away) === key(team.fvfName)));
     results.push({
       id: row.actaId, competitionId: row.groupCode, round: row.round, date: when?.iso ?? null,
+      ...(when ? { timeTbd: when.timeTbd } : {}),
       home: teamTitle(row.home), away: teamTitle(row.away),
       status: statusFor(when?.iso ?? null, row.score, row.resultText, now),
       ...(row.score ? { score: row.score } : {}),
