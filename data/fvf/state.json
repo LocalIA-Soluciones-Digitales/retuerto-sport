@@ -52250,9 +52250,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-31T10:42:14.717Z",
+ "updatedAt": "2026-12-31T14:33:49.892Z",
  "health": {
-  "lastOk": "2026-12-31T10:42:14.717Z",
+  "lastOk": "2026-12-31T14:33:49.892Z",
   "failures": 0
  },
  "leagueMatches": {
@@ -58757,6 +58757,107 @@
    "resultText": "1 - 0",
    "groupCode": "24153119"
   },
+  "10057795": {
+   "actaId": "10057795",
+   "date": "30-12-2026",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "DEUSTO \"B\"",
+   "away": "PADURA \"A\"",
+   "venue": "ETXEZURI",
+   "time": "19:00",
+   "round": 15,
+   "score": {
+    "home": 1,
+    "away": 2
+   },
+   "resultText": "1 - 2",
+   "groupCode": "24153119"
+  },
+  "10057796": {
+   "actaId": "10057796",
+   "date": "03-01-2027",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ERANDIO \"A\"",
+   "away": "BASCONIA \"A\"",
+   "venue": "ARTEAGA",
+   "time": "17:00",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24153119"
+  },
+  "10057798": {
+   "actaId": "10057798",
+   "date": "03-01-2027",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ITZUBALTZETA",
+   "away": "AURRERA DE ONDARROA",
+   "venue": "GOBELA",
+   "time": "18:15",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24153119"
+  },
+  "10057799": {
+   "actaId": "10057799",
+   "date": "03-01-2027",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BALMASEDA \"A\"",
+   "away": "BARAKALDO \"B\"",
+   "venue": "SALINILLAS",
+   "time": "18:45",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24153119"
+  },
+  "10057800": {
+   "actaId": "10057800",
+   "date": "02-01-2027",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BERMEO \"A\"",
+   "away": "GORLIZ \"A\"",
+   "venue": "PENTA",
+   "time": "11:00",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24153119"
+  },
+  "10057802": {
+   "actaId": "10057802",
+   "date": "03-01-2027",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BEGOÑA \"A\"",
+   "away": "RETUERTO \"A\"",
+   "venue": "MAIONA A",
+   "time": "16:00",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24153119"
+  },
+  "10057803": {
+   "actaId": "10057803",
+   "date": "02-01-2027",
+   "competition": "DIVISIÓN DE HONOR HJ / GAZTEEN OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ABADIÑO \"A\"",
+   "away": "PORTUGALETE \"A\"",
+   "venue": "ASTOLA 1",
+   "time": "12:30",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24153119"
+  },
   "10057975": {
    "actaId": "10057975",
    "date": "20-09-2026",
@@ -62980,6 +63081,118 @@
     "away": 1
    },
    "resultText": "2 - 1",
+   "groupCode": "24187141"
+  },
+  "10061303": {
+   "actaId": "10061303",
+   "date": "02-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ITURRIGORRI \"A\"",
+   "away": "ARENAS \"A\"",
+   "venue": "LA ROSETA",
+   "time": "11:30",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187141"
+  },
+  "10061304": {
+   "actaId": "10061304",
+   "date": "02-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BIZKERRE",
+   "away": "SANTUTXU \"B\"",
+   "venue": "BOLUE 1",
+   "time": "09:00",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187141"
+  },
+  "10061305": {
+   "actaId": "10061305",
+   "date": "03-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ABADIÑO \"A\"",
+   "away": "BASKAURI \"A\"",
+   "venue": "ASTOLA 1",
+   "time": "15:30",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187141"
+  },
+  "10061306": {
+   "actaId": "10061306",
+   "date": "02-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "INDARTSU \"A\"",
+   "away": "GURUTZETA \"A\"",
+   "venue": "SAN MIGUEL",
+   "time": "12:30",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187141"
+  },
+  "10061308": {
+   "actaId": "10061308",
+   "date": "02-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "LEIOA \"B\"",
+   "away": "AMOREBIETA \"A\"",
+   "venue": "SARRIENA 1",
+   "time": "10:00",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187141"
+  },
+  "10061309": {
+   "actaId": "10061309",
+   "date": "02-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "GERNIKA \"A\"",
+   "away": "ASTRABUDUAKO \"A\"",
+   "venue": "URBIETA 1 - Gernika",
+   "time": "11:15",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187141"
+  },
+  "10061310": {
+   "actaId": "10061310",
+   "date": "03-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "DANOK BAT \"B\"",
+   "away": "RETUERTO \"A\"",
+   "venue": "MAIONA A",
+   "time": "18:00",
+   "round": 15,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187141"
+  },
+  "10061311": {
+   "actaId": "10061311",
+   "date": "03-01-2027",
+   "competition": "DIVISIÓN DE HONOR HC / OHOREZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ROMO",
+   "away": "PORTUGALETE \"A\"",
+   "venue": "GOBELA",
+   "time": "16:00",
+   "round": 15,
+   "score": null,
+   "resultText": "",
    "groupCode": "24187141"
   },
   "10061483": {
@@ -89513,6 +89726,8 @@
   "24058479|2026-09-14": "2026-12-30T21:47:13.380Z",
   "24058476|2026-09-14": "2026-12-30T21:47:13.380Z",
   "24058475|2026-12-28": "2026-12-31T10:42:14.717Z",
-  "24058486|2026-12-28": "2026-12-31T10:42:14.717Z"
+  "24058486|2026-12-28": "2026-12-31T10:42:14.717Z",
+  "24058484|2026-12-28": "2026-12-31T14:33:49.892Z",
+  "24058478|2026-12-28": "2026-12-31T14:33:49.892Z"
  }
 }
