@@ -15,4 +15,12 @@ begin
 end;
 $$;
 
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule(jobname) from cron.job where jobname like 'retuerto-%';
+  end if;
+end;
+$$;
+
 drop schema if exists retuerto cascade;

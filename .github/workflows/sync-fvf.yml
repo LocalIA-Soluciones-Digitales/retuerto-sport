@@ -2,6 +2,8 @@ name: Sincronizar datos de la federación
 
 on:
   schedule:
+    # Reserva: GitHub se salta muchas ejecuciones programadas. Quien la lanza a su hora es una tarea de
+    # Supabase (retuerto.lanzar_sincronizacion, docs/AVISOS.md) con este mismo horario.
     # Horas en UTC (en España, +1 h en invierno y +2 h en verano).
     # Fines de semana, cuando se juega: cada hora de 6:15 a 21:15 UTC.
     - cron: '15 6-21 * * 0,6'

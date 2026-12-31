@@ -43,3 +43,10 @@ Si se cambian las claves VAPID, cada dispositivo tiene que volver a activar los 
 ## Quitar los avisos
 
 `drop trigger` de `fisio_citas_push`, `notificaciones_push` y `avisos_push` deja de generar avisos sin tocar nada más.
+
+## Sincronización a su hora
+
+GitHub se salta la mayoría de las ejecuciones programadas (unas 2 al día). Por eso la lanza una tarea de Supabase
+(`20261231110000_retuerto_sincronizacion.sql`): cada hora el fin de semana y cada 3 entre semana, de 6:05 a 21:05 UTC.
+Necesita en Supabase → Vault un secreto `retuerto_github_token`: un token *fine-grained* de GitHub, solo para este
+repositorio, con **Actions: Read and write**. Cuando caduque, se actualiza ahí; mientras, queda el horario de GitHub.
