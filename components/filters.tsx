@@ -1,18 +1,20 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, House, MapPin, X } from 'lucide-react';
 import { MatchWeeks } from './match-tile';
 import { MatchCalendar } from './match-calendar';
+import { TeamPicker } from './team-picker';
 import { addDays, dayKey } from '../lib/calendar-dates';
 import { byDate, isFinished, isUpcoming, undated } from '../lib/schedule';
 import styles from './fixtures.module.css';
 import type { Category, Match, Team } from '../lib/models';
+import type { TeamGroup } from '../lib/team-groups';
 
 const PAGE = 24;
 
-export function Fixtures({ matches, teams, categories, initialResults, initialTeam = '', initialCategory = '', initialWhere = '' }: {
-  matches: Match[]; teams: Team[]; categories: Category[]; initialResults: boolean; initialTeam?: string; initialCategory?: string; initialWhere?: string;
+export function Fixtures({ title, description, groups, matches, teams, categories, initialResults, initialTeam = '', initialCategory = '', initialWhere = '' }: {
+  title: string; description: string; groups: TeamGroup[]; matches: Match[]; teams: Team[]; categories: Category[]; initialResults: boolean; initialTeam?: string; initialCategory?: string; initialWhere?: string;
 }) {
   const knownTeam = teams.some(item => item.id === initialTeam) ? initialTeam : '';
   const [mode, setMode] = useState(initialResults ? 'results' : 'upcoming');
@@ -60,29 +62,31 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
 
   const label = (key: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-ES', { ...options, timeZone: 'UTC' }).format(new Date(`${key}T12:00:00Z`));
   const rangeTitle = day && label(day, { weekday: 'long', day: 'numeric', month: 'long' });
-  // El desplegable de equipo sirve también para elegir una categoría entera («cat:<id>»).
-  const pickTeam = (value: string) => {
-    if (value.startsWith('cat:')) { setCategory(value.slice(4)); setTeam(''); }
-    else { setTeam(value); setCategory(value ? teams.find(item => item.id === value)?.categoryId ?? '' : ''); }
-  };
+  const pickCategory = (id: string) => { setCategory(id); setTeam(''); };
+  const pickTeam = (id: string) => { setTeam(id); setCategory(teams.find(item => item.id === id)?.categoryId ?? ''); };
+  // Elegir pestaña quita la fecha: con un día elegido se ven jugados y por jugar a la vez.
+  const pickMode = (next: string) => { setMode(next); setDay(null); };
   const pick = (key: string) => { setDay(key); setShowCalendar(false); };
 
-  return <div className={styles.layout}>
-    {/* Fila de arriba: Próximos/Resultados (o la fecha elegida) y, en el móvil, el botón del calendario */}
+  return <>
+    <div className={`page-intro ${styles.hero}`}>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <div className={styles.tabs} aria-label="Tipo de partido" role="group">
+        <button type="button" aria-pressed={!day && mode === 'upcoming'} onClick={() => pickMode('upcoming')}>Próximos</button>
+        <button type="button" aria-pressed={!day && mode === 'results'} onClick={() => pickMode('results')}>Resultados</button>
+      </div>
+    </div>
+    <div className={styles.layout}>
+    {/* Filtros en una fila: equipo, «En casa» y, en el móvil, el calendario */}
     <div className={styles.bar}>
-      {rangeTitle
-        ? <div className={styles.rangeBar}>
-          <button type="button" onClick={() => setDay(addDays(day!, -1))} aria-label="Día anterior"><ChevronLeft size={18} aria-hidden /></button>
-          <h2>{rangeTitle}</h2>
-          <button type="button" onClick={() => setDay(addDays(day!, 1))} aria-label="Día siguiente"><ChevronRight size={18} aria-hidden /></button>
-          <button type="button" className={styles.clear} onClick={() => setDay(null)}><X size={15} aria-hidden /> Ver todos</button>
-        </div>
-        : <div className={styles.switch} aria-label="Tipo de partido" role="group">
-          <button type="button" aria-pressed={mode === 'upcoming'} onClick={() => setMode('upcoming')}>Próximos</button>
-          <button type="button" aria-pressed={mode === 'results'} onClick={() => setMode('results')}>Resultados</button>
-        </div>}
+      <TeamPicker groups={groups} category={category} team={team} onCategory={pickCategory} onTeam={pickTeam} />
+      {/* «Fuera» solo llega por dirección (?campo=fuera); el botón lo muestra y permite quitarlo */}
+      <button type="button" className={styles.home} aria-pressed={Boolean(where)} onClick={() => setWhere(where ? '' : 'home')}>
+        {where === 'away' ? <><MapPin size={16} aria-hidden />Fuera</> : <><House size={16} aria-hidden />En casa</>}
+      </button>
       <button type="button" className={styles.toggle} aria-expanded={showCalendar} aria-label="Buscar por fecha" title="Buscar por fecha" onClick={() => setShowCalendar(open => !open)}>
-        <CalendarDays size={19} aria-hidden />
+        <CalendarDays size={18} aria-hidden />
       </button>
     </div>
 
@@ -97,20 +101,12 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
     </aside>
 
     <div className={styles.content}>
-      <div className={`filters ${styles.selects}`}>
-        <label>Equipo<select value={team || (category ? `cat:${category}` : '')} onChange={event => pickTeam(event.target.value)}>
-          <option value="">Todos</option>
-          {/* Por categorías: primero «toda la categoría» y luego sus equipos */}
-          {categories.map(cat => {
-            const own = teams.filter(item => item.categoryId === cat.id);
-            return own.length ? <optgroup key={cat.id} label={cat.name}>
-              <option value={`cat:${cat.id}`}>Todos · {cat.name}</option>
-              {own.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </optgroup> : null;
-          })}
-        </select></label>
-        <label>Campo<select value={where} onChange={event => setWhere(event.target.value)}><option value="">Casa y fuera</option><option value="home">En casa</option><option value="away">Fuera</option></select></label>
-      </div>
+      {rangeTitle && <div className={styles.rangeBar}>
+        <button type="button" onClick={() => setDay(addDays(day!, -1))} aria-label="Día anterior"><ChevronLeft size={18} aria-hidden /></button>
+        <h2>{rangeTitle}</h2>
+        <button type="button" onClick={() => setDay(addDays(day!, 1))} aria-label="Día siguiente"><ChevronRight size={18} aria-hidden /></button>
+        <button type="button" className={styles.clear} onClick={() => setDay(null)}><X size={15} aria-hidden /> Ver todos</button>
+      </div>}
       {from && !visible.length
         ? <p className="empty">No hay partidos ese día. Prueba con otra fecha en el calendario.</p>
         : !from && !visible.length
@@ -126,5 +122,6 @@ export function Fixtures({ matches, teams, categories, initialResults, initialTe
             </p>}
           </>}
     </div>
-  </div>;
+    </div>
+  </>;
 }

@@ -1,34 +1,33 @@
-/* Partidos: arriba Próximos/Resultados con el botón del calendario al lado (móvil);
-   en ordenador, calendario fijo a la izquierda y la lista a la derecha */
-.layout { display: grid; gap: 12px; }
-.bar { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
-.bar > :first-child { flex: 1; min-width: 0; }
+/* Cabecera corta: título y, en su borde inferior, las pestañas Próximos / Resultados */
+.hero.hero { padding-top: 30px; padding-bottom: 0; }
+.hero.hero::after { display: none; }
+.hero.hero h1 { font-size: 52px; }
+.tabs { display: flex; gap: 32px; margin-top: 18px; }
+.tabs button {
+  min-height: 48px; border-bottom: 4px solid transparent; padding-top: 4px; background: none;
+  color: rgb(255 255 255 / .85); font-size: 15px; font-weight: 700; cursor: pointer; transition: color .2s, border-color .2s;
+}
+.tabs button:hover { color: #fff; border-color: rgb(255 255 255 / .4); }
+.tabs button[aria-pressed=true] { color: #fff; border-color: #fff; }
+.tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* Partidos: una fila de filtros; en ordenador, calendario fijo a la izquierda y la lista a la derecha */
+.layout { display: grid; gap: 16px; }
+.bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
 /* En el móvil el calendario cerrado no deja hueco */
 .aside { display: contents; }
 
-/* Próximos / Resultados: interruptor de dos mitades, la elegida en rojo macizo */
-.switch {
-  display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px;
-  border: 1px solid var(--line); border-radius: var(--radius) !important; background: var(--surface);
+.home, .toggle {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 44px;
+  border: 1px solid var(--line); border-radius: 22px !important; background: var(--surface); color: var(--text);
+  font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s, border-color .2s;
 }
-.switch button {
-  min-height: 40px; border-radius: calc(var(--radius) - 2px) !important; background: transparent; color: var(--muted);
-  font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
-  transition: background .2s, color .2s;
-}
-.switch button:hover { color: var(--text); }
-.switch button[aria-pressed=true] { background: var(--club-deep); color: #fff; }
-
-.toggle {
-  flex: none; display: grid; place-items: center; width: 48px; height: 48px;
-  border: 1px solid var(--line); border-radius: var(--radius) !important; background: var(--surface); color: var(--text); cursor: pointer;
-}
+.home { padding: 0 15px; }
+.toggle { width: 44px; }
+.home:hover, .toggle:hover { border-color: var(--text); }
+.home[aria-pressed=true] { border-color: var(--red); background: var(--tint); color: var(--red); }
 .toggle[aria-expanded=true] { border-color: var(--club-deep); background: var(--club-deep); color: #fff; }
 
-/* Equipo y Campo en la misma fila */
-.selects { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; margin: 0 0 14px !important; }
-.selects label { display: grid; gap: 2px; min-width: 0; }
-.selects select { min-height: 40px; width: 100%; font-size: 14px; }
 .panel { display: none; gap: 10px; }
 .open { display: grid; }
 .quick { display: flex; gap: 8px; }
@@ -36,7 +35,7 @@
 .quick button:hover { border-color: var(--red); color: var(--red); }
 
 .content { min-width: 0; }
-.rangeBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.rangeBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .rangeBar h2 { font-family: var(--font-display), sans-serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; text-transform: uppercase; line-height: 1; }
 .rangeBar h2::first-letter { text-transform: uppercase; }
 .rangeBar > button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius) !important; }
@@ -44,13 +43,19 @@
 .rangeBar h2 { order: -1; flex-basis: 100%; margin-bottom: 6px; }
 .rangeBar .clear { width: auto; display: inline-flex; gap: 6px; padding: 0 14px; margin-left: auto; font-weight: 700; font-size: 14px; }
 
+@media (max-width: 699px) {
+  .hero.hero { padding-top: 16px; }
+  .hero.hero h1 { font-size: 36px; }
+  .hero.hero p { display: none; }
+  .tabs { gap: 26px; margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .tabs button, .home, .toggle { transition: none; } }
+
 @media (min-width: 1000px) {
   .layout { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: 'aside bar' 'aside content'; grid-template-rows: auto 1fr; column-gap: 40px; row-gap: 14px; align-items: start; }
   .bar { grid-area: bar; }
   .aside { grid-area: aside; display: grid; gap: 10px; align-content: start; position: sticky; top: 90px; }
   .content { grid-area: content; }
-  .switch { max-width: 360px; }
-  .selects { max-width: 560px; }
   .toggle { display: none; }
   .panel { display: grid; }
   .rangeBar h2 { order: 0; flex-basis: auto; margin: 0 8px; }
