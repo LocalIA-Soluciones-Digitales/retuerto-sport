@@ -57,3 +57,6 @@
 
 @media (prefers-reduced-motion: reduce) { .bloque, .asa::after { transition: none; } .bloque[data-arrastrando] { transform: none; } }
 .linea[data-encogida] { border-top-style: dotted; }
+/* En carriles estrechos manda la hora: «pendiente» ya se ve por el borde y el color. */
+.bloque { container-type: inline-size; }
+@container (max-width: 125px) { .marca { display: none; } }

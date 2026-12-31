@@ -1,21 +1,20 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { Activity, CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, HeartPulse, History, Info, ShieldCheck, Stethoscope, TriangleAlert, UserRound } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
-import { diaMadrid, euros, fechaCorta, hora, sumarDias, madridAIso } from '@/lib/gestion/formato';
+import { diaMadrid, euros, fechaCorta, hora } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
 import styles from './fisio.module.css';
+import { CalendarioFisio, type Hueco } from './fisio-calendario';
 import { Progreso, ResultadoGestion } from './flujo';
 
 interface Tipo { id: string; nombre: string; minutos: number; precio_centimos: number | null }
-interface Hueco { staff_id: string; fisio: string; inicio: string; fin: string }
 export interface EstadoJugador { id: string; activas: number; proxima: string | null; faltas: number }
 interface Cita { id: string; inicio: string; fin: string; estado: string; jugador: string | null; tipo: string | null; fisio: string | null; motivo: string | null }
 
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-const mes = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
 const mesCorto = new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: 'Europe/Madrid' });
 const diaCalendario = (d: string) => new Date(d + 'T12:00:00Z');
 
@@ -55,65 +54,29 @@ export function bloqueoFisio(e: EstadoJugador | undefined, maxActivas: number, f
 
 export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActivas = 0, faltasMax = 0, demo = false }: ReservaProps) {
   const router = useRouter();
-  const hoy = diaMadrid();
-  const dias = useMemo(() => Array.from({ length: diasMax + 1 }, (_, i) => sumarDias(hoy, i)), [hoy, diasMax]);
   const inicioPaso = jugadores.length === 1 && !bloqueoFisio(estados.find(e => e.id === jugadores[0]?.id), maxActivas, faltasMax) ? 1 : 0;
   const [paso, setPaso] = useState(inicioPaso);
   const [jugador, setJugador] = useState(jugadores.length === 1 ? jugadores[0]!.id : '');
   const [tipo, setTipo] = useState(tipos.length === 1 ? tipos[0]!.id : '');
-  const [dia, setDia] = useState('');
-  const [semana, setSemana] = useState(0);
-  const diasSemana = dias.slice(semana * 7, semana * 7 + 7);
-  // Las horas se guardan con la consulta que las pidió: si cambia jugador, tipo o día, dejan de valer.
-  const [resultado, setResultado] = useState<{ clave: string; huecos: Hueco[] } | null>(null);
-  const [seleccion, setSeleccion] = useState<Hueco | null>(null);
+  const [elegido, setElegido] = useState<Hueco | null>(null);
   const [motivo, setMotivo] = useState('');
   const [error, setError] = useState('');
   const [hecho, setHecho] = useState<{ titulo: string; detalle: string; hueco: Hueco; jugador: string; tipo: string } | null>(null);
   const [recarga, setRecarga] = useState(0);
-  const [cargando, empezarCarga] = useTransition();
   const [reservando, empezarReserva] = useTransition();
-  const clave = jugador && tipo && dia ? `${jugador}|${tipo}|${dia}|${recarga}` : '';
-  const huecos = clave && resultado?.clave === clave ? resultado.huecos : null;
-  const elegido = seleccion && huecos?.some(h => h.inicio === seleccion.inicio && h.staff_id === seleccion.staff_id) ? seleccion : null;
-  const setElegido = setSeleccion;
-
-  useEffect(() => {
-    if (!clave) return;
-    let vigente = true;
-    empezarCarga(async () => {
-      if (demo) {
-        const minutos = tipos.find(t => t.id === tipo)?.minutos ?? 30;
-        const huecos = ['16:00', '16:30', '17:30', '18:00', '19:00'].map(h => { const inicio = madridAIso(dia + 'T' + h); return { staff_id: 'demo-fisio', fisio: 'Fisio de ejemplo', inicio, fin: new Date(new Date(inicio).getTime() + minutos * 60000).toISOString() }; });
-        if (vigente) setResultado({ clave, huecos });
-        return;
-      }
-      const r = await accion<Hueco[]>('retuerto_portal_huecos', { p_fecha: dia, p_tipo_id: tipo, p_jugador_id: jugador });
-      if (!vigente) return;
-      if (!r.ok) setError(r.error ?? 'No se han podido cargar las horas.');
-      setResultado({ clave, huecos: r.ok ? r.data ?? [] : [] });
-    });
-    return () => { vigente = false; };
-  }, [clave, jugador, tipo, dia, demo, tipos]);
-
-  const porFisio = useMemo(() => {
-    const m = new Map<string, Hueco[]>();
-    for (const h of huecos ?? []) m.set(h.fisio, [...(m.get(h.fisio) ?? []), h]);
-    return [...m.entries()];
-  }, [huecos]);
   const tipoElegido = tipos.find(t => t.id === tipo);
   const bloqueo = jugador ? bloqueoFisio(estados.find(e => e.id === jugador), maxActivas, faltasMax) : null;
 
   const reservar = () => empezarReserva(async () => {
     if (!elegido || bloqueo) return;
-    if (demo) { setHecho({ titulo: '¡Reserva simulada!', detalle: 'No se ha reservado ninguna cita real.', hueco: elegido, jugador: jugadores.find(j => j.id === jugador)?.nombre ?? '', tipo: tipoElegido?.nombre ?? '' }); setElegido(null); setResultado(null); setDia(''); setMotivo(''); return; }
+    if (demo) { setHecho({ titulo: '¡Reserva simulada!', detalle: 'No se ha reservado ninguna cita real.', hueco: elegido, jugador: jugadores.find(j => j.id === jugador)?.nombre ?? '', tipo: tipoElegido?.nombre ?? '' }); setElegido(null); setMotivo(''); return; }
     const r = await accion<{ estado: string }>('retuerto_portal_reservar_cita', {
       p_jugador_id: jugador, p_tipo_id: tipo, p_staff_id: elegido.staff_id, p_inicio: elegido.inicio, p_motivo: motivo.trim() || null,
     });
     // Si el hueco se ha ocupado mientras tanto, se vuelven a pedir las horas libres.
-    if (!r.ok) { setError(r.error ?? 'No se ha podido reservar.'); setRecarga(n => n + 1); return; }
+    if (!r.ok) { setError(r.error ?? 'No se ha podido reservar.'); setElegido(null); setRecarga(n => n + 1); return; }
     setHecho({ titulo: r.data?.estado === 'confirmada' ? '¡Cita confirmada!' : 'Solicitud registrada', detalle: r.data?.estado === 'confirmada' ? 'Ya puedes consultarla en Mis citas.' : 'La fisioterapeuta debe confirmar la solicitud.', hueco: elegido, jugador: jugadores.find(j => j.id === jugador)?.nombre ?? '', tipo: tipoElegido?.nombre ?? '' });
-    setElegido(null); setResultado(null); setDia(''); setMotivo('');
+    setElegido(null); setMotivo('');
     router.refresh();
   });
 
@@ -123,7 +86,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
   const pasos = ['Jugador', 'Tratamiento', 'Día y hora'];
   const nombreJugador = jugadores.find(j => j.id === jugador)?.nombre;
   const reiniciar = () => {
-    setHecho(null); setError(''); setDia(''); setElegido(null); setSemana(0);
+    setHecho(null); setError(''); setElegido(null);
     setJugador(jugadores.length === 1 ? jugadores[0]!.id : '');
     setTipo(tipos.length === 1 ? tipos[0]!.id : '');
     setPaso(inicioPaso);
@@ -132,10 +95,6 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
     if (bloqueo || (paso === 0 && !jugador) || (paso === 1 && !tipo)) return;
     setPaso(p => Math.min(2, p + 1));
   };
-  const cambiarDia = (d: string) => { if (d === dia) return; setDia(d); setElegido(null); setHecho(null); setError(''); };
-  const cambiarSemana = (n: number) => { setSemana(n); setDia(''); setElegido(null); setError(''); };
-  const mesInicio = diasSemana[0] ? mes.format(diaCalendario(diasSemana[0])) : '';
-  const mesFin = diasSemana.length ? mes.format(diaCalendario(diasSemana[diasSemana.length - 1])) : '';
   return <section className={styles.reserva} aria-labelledby="nueva-cita">
     <div className={styles.reservaHeader}>
       <div><h2 id="nueva-cita">Pedir cita</h2><p>{hecho ? 'Solicitud finalizada' : `Paso ${paso + 1} de 3`}</p></div>
@@ -161,7 +120,7 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
           const info = estados.find(e => e.id === j.id);
           const motivoBloqueo = bloqueoFisio(info, maxActivas, faltasMax);
           return <button key={j.id} type="button" className={styles.jugador} aria-pressed={jugador === j.id}
-            onClick={() => { if (jugador === j.id) return; setJugador(j.id); setHecho(null); setDia(''); setMotivo(''); setElegido(null); setError(''); setSemana(0); }}>
+            onClick={() => { if (jugador === j.id) return; setJugador(j.id); setHecho(null); setMotivo(''); setElegido(null); setError(''); }}>
             <span className={styles.avatar}><UserRound size={23} aria-hidden /></span>
             <span className={styles.opcionTexto}><strong>{j.nombre}</strong><small>{motivoBloqueo ? (info?.activas ? 'Ya tiene cita' : 'Por su entrenador') : 'Puede pedir cita'}</small></span>
             <span className={styles.radio}>{jugador === j.id && <Check size={14} aria-hidden />}</span>
@@ -183,38 +142,9 @@ export function ReservaFisio({ jugadores, tipos, diasMax, estados = [], maxActiv
     </div>}
     {paso === 2 && <div className={styles.grupo}>
       <h3>Elige fecha y hora</h3>
-      <div className={styles.calendario}>
-        <div className={styles.mes}>
-          <div><CalendarDays size={18} aria-hidden /><strong>{mesInicio}{mesInicio !== mesFin ? ' / ' + mesFin : ''}</strong></div>
-          <div className={styles.flechas}>
-            <button type="button" aria-label="Semana anterior" disabled={semana === 0} onClick={() => cambiarSemana(Math.max(0, semana - 1))}><ChevronLeft size={20} aria-hidden /></button>
-            <button type="button" aria-label="Semana siguiente" disabled={(semana + 1) * 7 >= dias.length} onClick={() => cambiarSemana(semana + 1)}><ChevronRight size={20} aria-hidden /></button>
-          </div>
-        </div>
-        <div className={styles.semana} role="group" aria-label="Selecciona un día">{diasSemana.map(d => {
-          const f = diaCalendario(d);
-          return <button key={d} type="button" className={styles.dia} aria-pressed={dia === d} data-hoy={d === hoy || undefined}
-            disabled={!jugador || !tipo || !!bloqueo} onClick={() => cambiarDia(d)} aria-label={fechaCorta(d)}>
-            <small>{d === hoy ? 'Hoy' : DIAS[f.getUTCDay()]}</small><strong>{f.getUTCDate()}</strong><span>{mesCorto.format(f)}</span>
-          </button>;
-        })}</div>
-        {(!jugador || !tipo || bloqueo) && <p className={styles.ayuda}>{bloqueo ? 'Selecciona otro jugador para consultar los horarios.' : 'Elige jugador y tratamiento para consultar los horarios.'}</p>}
-        {jugador && tipo && !bloqueo && !dia && <p className={styles.ayuda}>Selecciona un día para consultar sus horas libres.</p>}
-        {dia && !bloqueo && <div className={styles.disponibilidad} aria-live="polite">
-          <div className={styles.horasHeader}><strong>{fechaCorta(dia)}</strong>{huecos && !cargando && !error && <span>{huecos.length} {huecos.length === 1 ? 'hueco libre' : 'huecos libres'}</span>}</div>
-          {cargando || huecos === null ? <p className={styles.ayuda}>Buscando horas libres…</p>
-            : error ? <p className={styles.ayuda}>No se pudo consultar la disponibilidad.</p>
-            : porFisio.length === 0 ? <p className={styles.ayuda}>No quedan horas libres este día. Prueba con otro.</p>
-            : <><div className={styles.leyenda}><span><i />Disponible</span><span><i />Seleccionada</span></div>
-              {porFisio.map(([fisio, lista]) => <div key={fisio} className={styles.fisioHoras}>
-                <span className={styles.fisioNombre}><Stethoscope size={15} aria-hidden />{fisio}</span>
-                <div className={styles.horas}>{lista.map(h => <button key={h.staff_id + h.inicio} type="button" className={styles.hora}
-                  aria-pressed={elegido?.inicio === h.inicio && elegido.staff_id === h.staff_id} onClick={() => setElegido(h)}>{hora(h.inicio)}</button>)}</div>
-              </div>)}
-              <p className={styles.ayuda}>Solo se muestran las horas disponibles para tu selección.</p>
-            </>}
-        </div>}
-      </div>
+      {bloqueo ? <p className={styles.ayuda}>Selecciona otro jugador para consultar los horarios.</p>
+        : <CalendarioFisio jugador={jugador} tipo={tipo} minutos={tipoElegido?.minutos ?? 30} diasMax={diasMax} demo={demo} recarga={recarga}
+          elegido={elegido} onElegir={h => { setElegido(h); if (h) setError(''); }} />}
     </div>}
     {paso === 2 && error && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />{error}</p>}
     {paso === 2 && elegido && !bloqueo && <div className={styles.confirmacion}>

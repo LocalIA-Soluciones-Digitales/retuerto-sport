@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { ShoppingBag, Trash2, TriangleAlert, Shirt, ChevronRight } from 'lucide-react';
+import { useEffect, useState, useTransition } from 'react';
+import { Backpack, Check, ChevronRight, Plus, Shirt, ShoppingBag, Trash2, TriangleAlert, X } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { euros } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
@@ -17,40 +17,56 @@ export interface Producto {
 }
 interface Linea { clave: string; producto: Producto; talla: string; cantidad: number; personalizacion: string }
 
+const CANTIDADES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
 function TarjetaProducto({ p, alAnadir }: { p: Producto; alAnadir: (l: Omit<Linea, 'clave' | 'producto'>) => void }) {
   const [talla, setTalla] = useState('');
   const [cantidad, setCantidad] = useState(1);
+  const [conNombre, setConNombre] = useState(false);
   const [personalizacion, setPersonalizacion] = useState('');
   const [falta, setFalta] = useState(false);
+  const [anadido, setAnadido] = useState(0);
+  useEffect(() => {
+    if (!anadido) return;
+    const t = setTimeout(() => setAnadido(0), 2000);
+    return () => clearTimeout(t);
+  }, [anadido]);
   const id = `p-${p.id.slice(0, 8)}`;
-  return <article className={styles.producto}>
-    <div className={styles.productoCabecera}><span className={styles.productoIcono}><Shirt size={27} aria-hidden /></span><div>
+  const Icono = /mochila|bolsa|macuto/i.test(p.nombre) ? Backpack : /bot[ií]n|bidón/i.test(p.nombre) ? ShoppingBag : Shirt;
+  return <article className={styles.producto} data-agotado={p.agotado || undefined}>
+    <div className={styles.productoCabecera}>
+      <span className={styles.productoIcono}><Icono size={24} aria-hidden /></span>
       <h3>{p.nombre}</h3>
-      {p.descripcion && <p className={ui.muted} style={{ fontSize: 14 }}>{p.descripcion}</p>}
-    </div><span className={styles.precio}>{euros(p.precio_centimos)}</span></div>
-    {p.agotado ? <span className={`${ui.badge} ${ui.neutro}`}>Agotado</span> : <>
-      {p.tallas.length > 0 && <div className={ui.field}>
-        <span className={ui.label} id={`${id}-talla`}>Elige talla</span>
-        <div className={styles.tallas} role="group" aria-labelledby={`${id}-talla`}>{p.tallas.map(t => <button key={t} type="button" aria-pressed={talla === t} onClick={() => { setTalla(t); setFalta(false); }}>{t}</button>)}</div>
-        {falta && <span className={ui.help} role="alert">Elige una talla.</span>}
-      </div>}
-      {p.personalizable && <div className={ui.field}>
-        <label className={ui.label} htmlFor={`${id}-pers`}>Nombre y dorsal (opcional)</label>
-        <input id={`${id}-pers`} className={ui.input} maxLength={40} value={personalizacion} onChange={e => setPersonalizacion(e.target.value)} placeholder="Ej.: MARTA 7" />
-      </div>}
-      <div className={styles.filaEntre}>
-        <div className={styles.stepper} role="group" aria-label={`Cantidad de ${p.nombre}`}>
-          <button type="button" onClick={() => setCantidad(c => Math.max(1, c - 1))} disabled={cantidad <= 1} aria-label="Una menos">−</button>
-          <output>{cantidad}</output>
-          <button type="button" onClick={() => setCantidad(c => Math.min(20, c + 1))} disabled={cantidad >= 20} aria-label="Una más">+</button>
+      <span className={styles.precio}>{euros(p.precio_centimos)}</span>
+    </div>
+    <p className={styles.productoTexto}>{p.descripcion}</p>
+    {p.agotado ? <p className={styles.agotado}>Agotado</p> : <div className={styles.compra}>
+      {p.personalizable && (conNombre ? <div className={ui.field}>
+        <label className={ui.label} htmlFor={`${id}-pers`}>Nombre y dorsal</label>
+        <div className={styles.personalizar}>
+          <input id={`${id}-pers`} className={ui.input} maxLength={40} value={personalizacion} autoFocus onChange={e => setPersonalizacion(e.target.value)} placeholder="Ej.: MARTA 7" />
+          <button type="button" aria-label="Sin nombre ni dorsal" onClick={() => { setConNombre(false); setPersonalizacion(''); }}><X size={17} aria-hidden /></button>
         </div>
-        <button className={ui.btn} onClick={() => {
-          if (p.tallas.length && !talla) return setFalta(true);
-          alAnadir({ talla, cantidad, personalizacion: personalizacion.trim() });
-          setCantidad(1); setPersonalizacion('');
-        }}>Añadir al pedido</button>
+      </div> : <button type="button" className={styles.anadirNombre} onClick={() => setConNombre(true)}><Plus size={15} aria-hidden />Añadir nombre y dorsal</button>)}
+      <div className={styles.opcionesCompra} data-sin-talla={!p.tallas.length || undefined}>
+        {p.tallas.length > 0 && <div className={ui.field}>
+          <label className={ui.label} htmlFor={`${id}-talla`}>Talla</label>
+          <select id={`${id}-talla`} className={ui.select} value={talla} aria-invalid={falta || undefined} aria-describedby={falta ? `${id}-falta` : undefined} onChange={e => { setTalla(e.target.value); setFalta(false); }}>
+            <option value="">Elige talla</option>{p.tallas.map(t => <option key={t}>{t}</option>)}
+          </select>
+        </div>}
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor={`${id}-cant`}>Cantidad</label>
+          <select id={`${id}-cant`} className={ui.select} value={cantidad} onChange={e => setCantidad(Number(e.target.value))}>{CANTIDADES.map(n => <option key={n}>{n}</option>)}</select>
+        </div>
       </div>
-    </>}
+      {falta && <span className={styles.faltaTalla} id={`${id}-falta`} role="alert">Elige una talla para añadirlo.</span>}
+      <button type="button" className={`${ui.btn} ${styles.anadir}`} data-hecho={anadido > 0 || undefined} onClick={() => {
+        if (p.tallas.length && !talla) return setFalta(true);
+        alAnadir({ talla, cantidad, personalizacion: personalizacion.trim() });
+        setCantidad(1); setPersonalizacion(''); setConNombre(false); setAnadido(Date.now());
+      }}>{anadido ? <><Check size={17} aria-hidden />Añadido</> : 'Añadir al pedido'}</button>
+    </div>}
   </article>;
 }
 
@@ -94,7 +110,7 @@ export function Tienda({ productos, jugadores, demo = false }: { productos: Prod
     <Progreso pasos={['Elegir productos', 'Revisar pedido', 'Pedido enviado']} actual={vista === 'catalogo' ? 0 : 1} terminado={!!hecho && vista === 'pedido'} />
     <div className={styles.catalogo} hidden={vista !== 'catalogo'}>
     {productos.length
-      ? <div className={styles.tarjetas}>{productos.map(p => <TarjetaProducto key={p.id} p={p} alAnadir={anadir(p)} />)}</div>
+      ? <div className={styles.productos}>{productos.map(p => <TarjetaProducto key={p.id} p={p} alAnadir={anadir(p)} />)}</div>
       : <p className={ui.empty}>La tienda no tiene productos ahora mismo.</p>}
     {carrito.length > 0 && <button className={styles.revisarPedido} type="button" disabled={pendiente} onClick={() => setVista('pedido')}><ShoppingBag size={21} aria-hidden /><span><strong>{unidades} {unidades === 1 ? 'artículo' : 'artículos'} · {euros(total)}</strong><small>Revisar mi pedido</small></span><ChevronRight size={22} aria-hidden /></button>}
     </div>
