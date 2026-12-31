@@ -65,10 +65,9 @@ export default async function Section({ params }: Props) {
       equipos: <StatsDashboard data={clubStats(data)} />,
       jugadores: <>
         <Heading title="Rankings" />
-        <Leaderboards players={rows} categories={data.categories} />
-        <p className="note">Calculado con las actas oficiales de la federación. Los minutos son aproximados.</p>
+        <Leaderboards players={rows} groups={teamGroups(data)} />
         <div className="block"><Heading title="Todos los jugadores" />
-          <PlayerDirectory players={rows} categories={data.categories} teams={data.teams.map(team => ({ id: team.id, name: team.name, categoryId: team.categoryId }))} /></div>
+          <PlayerDirectory players={rows} groups={teamGroups(data)} /></div>
       </>,
       comparar: <CompareFromUrl players={rows} teams={data.teams.filter(team => rows.some(row => row.teamId === team.id)).map(team => ({ id: team.id, name: team.name }))} />,
     }} />}

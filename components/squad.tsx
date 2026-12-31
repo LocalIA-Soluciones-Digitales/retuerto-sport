@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { PlayerStat } from '../lib/models';
 import { playerUrl } from '../lib/players';
-import { groupByPosition } from '../lib/positions';
+import { bySquadNumber, groupByPosition } from '../lib/positions';
 import styles from './squad.module.css';
 
 const particles = new Set(['de', 'del', 'la', 'las', 'los', 'y']);
@@ -46,7 +46,7 @@ function SquadCard({ stat, photo }: { stat: PlayerStat; photo?: string }) {
 /** Plantilla del equipo en cromos, por puestos y por dorsal. */
 export function Squad({ players, photos = {} }: { players: PlayerStat[]; photos?: Record<string, string> }) {
   if (!players.length) return <p className="empty">Las estadísticas de los jugadores aparecerán cuando se sincronicen las actas de los partidos.</p>;
-  const byNumber = [...players].sort((a, b) => (a.number ?? 99) - (b.number ?? 99) || a.name.localeCompare(b.name, 'es'));
+  const byNumber = [...players].sort(bySquadNumber);
   return <div className={styles.squad}>{groupByPosition(byNumber).map(group => <section key={group.id} className={styles.group} aria-labelledby={`puesto-${group.id}`}>
     <h3 id={`puesto-${group.id}`} className={styles.groupTitle}>{group.label}<span>{group.players.length}</span></h3>
     <div className={styles.grid}>{group.players.map(stat => <SquadCard key={stat.playerId} stat={stat} photo={photos[stat.playerId]} />)}</div>

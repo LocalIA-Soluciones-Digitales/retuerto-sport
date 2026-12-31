@@ -1,3 +1,4 @@
+import { squadPositions, type Position } from './positions';
 import type { ClubData, Match, PlayerAppearance, PlayerStat, Scorer, Team } from './models';
 
 /** Un jugador del club con sus estadísticas en cada equipo en el que ha jugado. */
@@ -105,15 +106,19 @@ export interface PlayerRow {
   teamId: string;
   teamName: string;
   categoryId: string;
+  /** Puesto orientativo en su equipo principal (ver lib/positions.ts). */
+  position?: Position;
   metrics: Record<string, number>;
 }
 
 export function playerRows(players: ClubPlayer[]): PlayerRow[] {
+  const positions = squadPositions(players.flatMap(player => player.stats));
   return players.map(player => {
     const extra = derived(player.total);
     return {
       id: player.id, name: player.name, number: player.number,
       teamId: player.team.id, teamName: player.team.name, categoryId: player.team.categoryId,
+      position: positions.get(`${player.team.id}|${player.id}`),
       metrics: {
         ...player.total,
         cards: player.total.yellow + player.total.red,

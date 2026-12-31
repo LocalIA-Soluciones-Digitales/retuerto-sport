@@ -64,3 +64,17 @@ export function groupByPosition<T extends Rosterable>(players: T[]) {
     .map(group => ({ ...group, players: players.filter(player => positions.get(player) === group.id) }))
     .filter(group => group.players.length);
 }
+
+/** Orden de la plantilla: por dorsal y, a igualdad, por nombre. */
+export const bySquadNumber = (a: { number?: number; name: string }, b: { number?: number; name: string }) =>
+  (a.number ?? 99) - (b.number ?? 99) || a.name.localeCompare(b.name, 'es');
+
+/** Puesto de cada jugador en cada equipo, el mismo que se ve en la plantilla. Clave: `equipo|jugador`. */
+export function squadPositions<T extends Rosterable & { teamId: string; name: string }>(stats: T[]): Map<string, Position> {
+  const teams = new Map<string, T[]>();
+  for (const stat of stats) teams.set(stat.teamId, [...(teams.get(stat.teamId) ?? []), stat]);
+  const result = new Map<string, Position>();
+  for (const [teamId, squad] of teams)
+    for (const [stat, position] of assignPositions(squad.sort(bySquadNumber))) result.set(`${teamId}|${stat.playerId}`, position);
+  return result;
+}
