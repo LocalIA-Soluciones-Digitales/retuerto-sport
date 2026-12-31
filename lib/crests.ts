@@ -65,8 +65,11 @@ export function clubCodeFor(teamName: string): string | null {
   return firstWord.length === 1 ? firstWord[0] : null;
 }
 
+/** Se sube al regenerar escudos, para que los navegadores no sigan enseñando los guardados. */
+const CREST_VERSION = 2;
+
 /** Ruta del escudo recortado de un equipo, o null si no lo tenemos. */
 export function crestFor(teamName: string): string | null {
   const code = clubCodeFor(teamName);
-  return code && known.has(code) ? `/escudos/${code}.webp` : null;
+  return code && known.has(code) ? `/escudos/${code}.webp?v=${CREST_VERSION}` : null;
 }

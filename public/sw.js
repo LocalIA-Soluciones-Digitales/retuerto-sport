@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión con lo último que se vio.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const PAGES = `retuerto-pages-${VERSION}`;
 const ASSETS = `retuerto-assets-${VERSION}`;
 const OFFLINE = '/offline.html';
@@ -36,6 +36,19 @@ async function cacheFirst(request) {
   return response;
 }
 
+// Imágenes con nombre fijo (escudos, fotos): se enseña la guardada y se actualiza por detrás.
+async function staleWhileRevalidate(event) {
+  const cache = await caches.open(ASSETS);
+  const cached = await cache.match(event.request);
+  const update = fetch(event.request).then(async response => {
+    if (response.ok) await cache.put(event.request, response.clone());
+    return response;
+  });
+  if (!cached) return update;
+  event.waitUntil(update.catch(() => {}));
+  return cached;
+}
+
 self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -45,7 +58,8 @@ self.addEventListener('fetch', event => {
   // para que una retirada de datos no se quede guardada en los dispositivos.
   if (/^\/(gestion|mi-club|acceso|auth|api|jugadores|comparar)(\/|$)/.test(url.pathname)) return;
   if (request.mode === 'navigate') return event.respondWith(networkFirst(request));
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/club-icons/') || /\.(png|jpe?g|webp|svg|woff2?)$/.test(url.pathname)) {
-    event.respondWith(cacheFirst(request));
+  if (url.pathname.startsWith('/_next/static/')) return event.respondWith(cacheFirst(request));
+  if (url.pathname.startsWith('/club-icons/') || /\.(png|jpe?g|webp|svg|woff2?)$/.test(url.pathname)) {
+    event.respondWith(staleWhileRevalidate(event));
   }
 });

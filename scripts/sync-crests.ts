@@ -10,6 +10,7 @@
  * en data/fvf/clubs.json. Los escudos son ficheros estáticos
  * (`/pnfg/pimg/MigracionPV/escudosFVF/<código>_grande.png`), se recortan al contenido
  * con fondo transparente y se guardan en public/escudos/<código>.webp.
+ * Si se cambia un escudo ya publicado hay que subir CREST_VERSION en lib/crests.ts.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -55,6 +56,9 @@ const BETTER_SOURCES: Record<string, string> = {
   '1311': 'https://www.lapreferente.com/imagenes/escudos/escudo-6100.jpg',
   '1400': 'https://www.lapreferente.com/imagenes/escudos/escudo-6098.jpg',
 };
+
+/** Escudos con letras oscuras sueltas o sin contorno: solo se leen sobre blanco, así que llevan placa blanca. */
+const WHITE_PLATE = new Set(['1013', '1016', '1066', '1147', '1165', '1417', '1530', '1632']);
 
 /** Clubes que juegan en las ligas del club pero no salen en el desplegable de la federación. */
 const EXTRA_CLUBS = [{ code: '1017', name: 'ABANTO CLUB' }];
@@ -133,7 +137,7 @@ async function main() {
     try {
       const image = await download(club.code);
       if (image) {
-        writeFileSync(file, await cropCrest(image));
+        writeFileSync(file, await cropCrest(image, undefined, { plate: WHITE_PLATE.has(club.code) }));
         downloaded += 1;
         console.log(`  ✓ ${club.code} ${club.name}`);
       } else {
