@@ -25,7 +25,7 @@
   border: 1px solid var(--line); border-radius: 14px !important; background: var(--surface); box-shadow: 0 28px 56px -18px rgb(18 17 17 / .45);
   animation: drop .18s cubic-bezier(.2, .8, .2, 1);
 }
-.menu button:focus-visible { outline-offset: -3px; }
+.menu :is(button, a):focus-visible { outline-offset: -3px; }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 
 @media (min-width: 700px) {

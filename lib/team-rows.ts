@@ -34,10 +34,3 @@ export function teamRows(data: Pick<ClubData, 'teams' | 'matches' | 'tables' | '
     };
   });
 }
-
-/** Equipos por categoría (del primer equipo a los benjamines) para el selector de equipos. */
-export function switcherGroups(data: Pick<ClubData, 'teams' | 'categories'>) {
-  return [...data.categories].sort((a, b) => a.order - b.order)
-    .map(category => ({ id: category.id, name: category.name, teams: data.teams.filter(team => team.categoryId === category.id).map(({ id, name }) => ({ id, name })) }))
-    .filter(group => group.teams.length);
-}

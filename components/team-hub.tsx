@@ -8,16 +8,6 @@ import { zoneFor, zoneLabels, type StandingZones } from '../lib/standing-zones';
 import { Crest } from './players';
 import { CountUp } from './live';
 import styles from './team-hub.module.css';
-import { TeamSwitcherTrack } from './team-switcher-mobile';
-
-export interface SwitcherGroup { id: string; name: string; teams: { id: string; name: string }[] }
-
-/** Fila de equipos (como las pestañas de un club): «Todos» y cada equipo, agrupados por categoría. */
-export function TeamSwitcher({ groups, current }: { groups: SwitcherGroup[]; current?: string }) {
-  return <nav className={styles.switcher} aria-label="Elegir equipo">
-    <TeamSwitcherTrack groups={groups} current={current} />
-  </nav>;
-}
 
 const madridDay = (date: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 /** Días de calendario (hora de Madrid) que faltan hasta el partido. */

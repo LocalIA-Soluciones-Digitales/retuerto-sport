@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowUpRight, Bell, CalendarPlus, GitCompareArrows } from 'lucide-react';
 import { Heading } from '../../../../components/content';
 import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
-import { FormCard, MatchRows, MiniStandings, NextMatchCard, TeamSwitcher } from '../../../../components/team-hub';
+import { FormCard, MatchRows, MiniStandings, NextMatchCard } from '../../../../components/team-hub';
 import { PlayerStatDetail } from '../../../../components/player-stat-detail';
 import { PlayerBack } from '../../../../components/detail-back';
 import { matchUrl } from '../../../../lib/match-detail';
@@ -13,7 +13,8 @@ import ts from '../../../../components/team-stats.module.css';
 import { currentRun, evolution, pointsBlocks, records, sideSummary, teamScorers } from '../../../../lib/team-stats';
 import hub from '../../../../components/team-hub.module.css';
 import profile from '../../../../components/player-profile.module.css';
-import { switcherGroups } from '../../../../lib/team-rows';
+import { teamGroups } from '../../../../lib/team-groups';
+import { TeamSwitcher } from '../../../../components/team-switcher';
 import { Bars, Crest, LeaderCards, teamLeaders } from '../../../../components/players';
 import { Squad } from '../../../../components/squad';
 import { playerPhotos } from '../../../../lib/player-photos';
@@ -326,7 +327,7 @@ export default async function Detail({ params }: Props) {
       </div>
       <div className={hub.introActions}><Link className={hub.introAvisos} href={`/ajustes?equipo=${team.id}#avisos`}><Bell size={16} aria-hidden />Avisos</Link><Favorite team={team} /></div>
     </header>
-    <TeamSwitcher groups={switcherGroups(data)} current={team.id} />
+    <TeamSwitcher groups={teamGroups(data)} current={team.id} />
 
     <section key={`summary-${team.id}`} className={hub.dash} aria-label="Resumen del equipo">
       <NextMatchCard match={next} teamName={team.name} rival={rivalRow} firstLeg={firstLeg} />

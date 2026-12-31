@@ -12,7 +12,7 @@
   position: sticky; top: 0; z-index: 1; gap: 10px; min-height: 46px; padding: 0 16px;
   background: linear-gradient(100deg, color-mix(in srgb, var(--cat) 72%, #000), color-mix(in srgb, var(--cat) 82%, #000)); color: #fff;
 }
-.category:hover { background: color-mix(in srgb, var(--cat) 64%, #000); }
+:is(a, button).category:hover { background: color-mix(in srgb, var(--cat) 64%, #000); }
 .category strong { font-family: var(--font-display), sans-serif; font-size: 22px; font-weight: 800; line-height: 1; text-transform: uppercase; }
 .category span { padding: 3px 7px; background: rgb(255 255 255 / .2); font-size: 11px; font-weight: 700; line-height: 1.2; }
 .category small { display: flex; margin-left: auto; font-size: 12.5px; font-weight: 600; }
@@ -21,7 +21,7 @@
 .group li + li { border-top: 1px solid var(--line); }
 .team { gap: 12px; min-height: 58px; padding: 7px 16px; background: color-mix(in srgb, var(--cat) 4%, var(--surface)); }
 .team:hover { background: color-mix(in srgb, var(--cat) 13%, var(--surface)); }
-.team[aria-pressed=true] { background: color-mix(in srgb, var(--cat) 20%, var(--surface)); }
+.team:is([aria-pressed=true], [aria-current]) { background: color-mix(in srgb, var(--cat) 20%, var(--surface)); }
 .team > svg, .team > img { flex: none; }
 .team > img { width: 28px; height: 28px; object-fit: contain; }
 .position {
