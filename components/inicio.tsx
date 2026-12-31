@@ -117,13 +117,20 @@ export function LastResult({ match, teamName }: { match?: Match; teamName?: stri
   </Link>;
 }
 
-/** Posición en la liga, en una frase. */
-export function Standing({ position, points, played, competition, teamId = 'primer-equipo', teamName }: { position?: number; points?: number; played: number; competition?: string; teamId?: string; teamName?: string }) {
+export interface NearbyRow { position: number; club: string; points: number; own: boolean }
+
+/** Posición en la liga. En el móvil, además, los rivales de al lado en la tabla. */
+export function Standing({ position, points, played, competition, teamId = 'primer-equipo', teamName, nearby = [] }: { position?: number; points?: number; played: number; competition?: string; teamId?: string; teamName?: string; nearby?: NearbyRow[] }) {
   return <Link href={`/equipos/${teamId}`} className={`${styles.card} ${styles.standing}`} data-reveal>
     <h2 className={styles.cardLabel}>Clasificación{teamName && <small className={styles.cardTeam}>{teamName}</small>}</h2>
     <p className={styles.big}>{position ? <><CountUp value={position} /><span className={styles.ord}>º</span></> : '–'}</p>
-    <p className={styles.muted}>{competition ?? 'Liga'}</p>
+    <p className={`${styles.muted} ${styles.league}`}>{competition ?? 'Liga'}</p>
     <dl><div><dt>Puntos</dt><dd>{points !== undefined ? <CountUp value={points} /> : '–'}</dd></div><div><dt>Jugados</dt><dd><CountUp value={played} /></dd></div></dl>
+    {nearby.length > 1 && <ol className={styles.nearby} aria-label="Equipos cercanos en la tabla">
+      {nearby.map(row => <li key={`${row.position}-${row.club}`} className={row.own ? styles.nearbyOwn : undefined}>
+        <span>{row.position}º</span><Crest name={row.club} club={row.own} size={24} /><b>{row.club}</b><strong>{row.points}<small> pts</small></strong>
+      </li>)}
+    </ol>}
     <span className={styles.link}>Ver clasificación <ArrowRight size={14} aria-hidden /></span>
   </Link>;
 }
