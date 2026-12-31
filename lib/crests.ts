@@ -8,7 +8,10 @@ export interface ClubCrest { code: string; name: string; crest: boolean }
  * Equipos cuyo nombre no permite deducir el club. Clave: nombre del equipo tal como
  * lo muestra la web, sin comillas ni tildes (ver `key`); valor: código de club FVF.
  */
-const OVERRIDES: Record<string, string> = {};
+const OVERRIDES: Record<string, string> = {
+  // La federación llama «Zorroza F.C.» al club; por nombre se confundía con el Zorrotzako (fútbol sala).
+  'ZORROTZA FC 2017': '1015',
+};
 
 /** Formas jurídicas y abreviaturas que no identifican al club. */
 const LEGAL = new Set([
@@ -66,7 +69,7 @@ export function clubCodeFor(teamName: string): string | null {
 }
 
 /** Se sube al regenerar escudos, para que los navegadores no sigan enseñando los guardados. */
-const CREST_VERSION = 2;
+const CREST_VERSION = 3;
 
 /** Ruta del escudo recortado de un equipo, o null si no lo tenemos. */
 export function crestFor(teamName: string): string | null {
