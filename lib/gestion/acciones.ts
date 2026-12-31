@@ -62,6 +62,21 @@ export async function accion<T = unknown>(fn: string, args: Record<string, unkno
   return resultado;
 }
 
+/** Huecos del fisio de varios días en una sola llamada: { '2027-01-02': [...] }. Mismos permisos que la RPC de un día. */
+export async function huecosPortal<T = { staff_id: string; fisio: string; inicio: string; fin: string }>(dias: string[], tipo: string, jugador: string): Promise<Resultado<Record<string, T[]>>> {
+  if (!Array.isArray(dias) || dias.length > 42 || !dias.every(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))) return { ok: false, error: 'Fechas no válidas' };
+  const data: Record<string, T[]> = {};
+  // De ocho en ocho, para no abrir una conexión por cada día del mes a la vez.
+  for (let i = 0; i < dias.length; i += 8) {
+    const tanda = await Promise.all(dias.slice(i, i + 8).map(async d => [d, await llamar<T[]>('retuerto_portal_huecos', { p_fecha: d, p_tipo_id: tipo, p_jugador_id: jugador })] as const));
+    for (const [d, r] of tanda) {
+      if (!r.ok) return { ok: false, error: r.error };
+      data[d] = r.data ?? [];
+    }
+  }
+  return { ok: true, data };
+}
+
 // Acceso -----------------------------------------------------------------------
 const destinoSeguro = (next: unknown) => typeof next === 'string' && /^\/(gestion|mi-club)(\/[\w/-]*)?$/.test(next) ? next : '';
 
@@ -95,7 +110,7 @@ export async function enviarEnlace(_: unknown, form: FormData): Promise<{ ok: bo
 export async function entrarConContrasena(_: unknown, form: FormData): Promise<{ ok: boolean; mensaje: string }> {
   const email = String(form.get('email') ?? '').trim().toLowerCase();
   const password = String(form.get('password') ?? '');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) return { ok: false, mensaje: 'Escribe tu email y tu contraseña.' };
+  if (!/^[^\s@]+@[^\s@]+$/.test(email) || !password) return { ok: false, mensaje: 'Escribe tu email y tu contraseña.' };
   const supabase = await supabaseUsuario();
   if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado. Habla con el club.' };
   const { error } = await supabase.auth.signInWithPassword({ email, password });

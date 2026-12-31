@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Bell, BellOff, BellRing, Share, SquarePlus, TriangleAlert } from 'lucide-react';
+import { Bell, BellOff, BellRing, Check, ChevronDown, Share, SquarePlus, TriangleAlert, X } from 'lucide-react';
 import { estadoAvisos, guardarAvisos, quitarAvisos, type EstadoAvisos } from '@/lib/avisos/acciones';
 import { CLAVE_LOCAL, CLAVE_VINCULADO, compatible, datos, esIphoneSinInstalar, leerPista, suscribir, suscripcionActual } from '@/lib/avisos/navegador';
 import { PREFERENCIAS_INICIALES, type Ambito, type Preferencias } from '@/lib/avisos/tipos';
 import { update, useFavorites, usePreference } from './preferences';
 import styles from './avisos.module.css';
 
-export interface EquipoAviso { id: string; name: string; categoria: string }
+export interface EquipoAviso { id: string; name: string; categoria: string; color: string }
 type Interruptor = Exclude<keyof Preferencias, 'ambito' | 'equipos'>;
 type Situacion = 'cargando' | 'sin-configurar' | 'iphone' | 'incompatible' | 'bloqueado' | 'inactivo' | 'activo' | 'error';
 
@@ -135,7 +135,6 @@ export function PanelAvisos({ equipos }: { equipos: EquipoAviso[] }) {
     <input type="checkbox" role="switch" checked={prefs[clave]} disabled={ocupado} onChange={e => cambiar({ [clave]: e.target.checked })} />
   </label>;
 
-  const categorias = [...new Set(equipos.map(e => e.categoria))];
   const nombreFavorito = equipos.find(e => e.id === favorito)?.name;
   const activo = situacion === 'activo';
   const elegible = activo || situacion === 'inactivo';
@@ -178,15 +177,7 @@ export function PanelAvisos({ equipos }: { equipos: EquipoAviso[] }) {
                 : <>Todavía no tienes equipo favorito. Márcalo con la estrella en <Link href="/equipos">Equipos</Link> o usa «Elegir equipos».</>}
         </p>}
         {prefs.ambito === 'todos' && <p className={styles.detalle}>Si hay varios a la vez, llegan juntos en un solo aviso.</p>}
-        {prefs.ambito === 'elegidos' && <div className={styles.equipos}>
-          {categorias.map(categoria => <div key={categoria} role="group" aria-label={categoria}><span>{categoria}</span>
-            {equipos.filter(e => e.categoria === categoria).map(e => {
-              const marcado = prefs.equipos.includes(e.id);
-              return <label key={e.id} data-marcado={marcado || undefined}><input type="checkbox" checked={marcado} disabled={ocupado}
-                onChange={() => cambiar({ equipos: marcado ? prefs.equipos.filter(x => x !== e.id) : [...prefs.equipos, e.id] })} />{e.name}</label>;
-            })}</div>)}
-          {!prefs.equipos.length && <p className={styles.detalle}>Elige al menos un equipo para recibir avisos de partidos.</p>}
-        </div>}
+        {prefs.ambito === 'elegidos' && <ElegirEquipos equipos={equipos} elegidos={prefs.equipos} ocupado={ocupado} onCambio={lista => cambiar({ equipos: lista })} />}
       </fieldset>
 
       {cuenta?.familia && <fieldset className={styles.grupo}><legend>Mi familia</legend>{FAMILIA.map(fila)}</fieldset>}
@@ -198,6 +189,34 @@ export function PanelAvisos({ equipos }: { equipos: EquipoAviso[] }) {
     </>}
     <p className={mensaje?.error ? styles.error : styles.exito} role="status">{mensaje?.texto}</p>
   </section>;
+}
+
+/** Desplegable con los equipos por categoría, cada una con su color, y los elegidos siempre a la vista. */
+function ElegirEquipos({ equipos, elegidos, ocupado, onCambio }: { equipos: EquipoAviso[]; elegidos: string[]; ocupado: boolean; onCambio: (ids: string[]) => void }) {
+  const [abierto, setAbierto] = useState(!elegidos.length);
+  const marcados = equipos.filter(e => elegidos.includes(e.id));
+  const categorias = [...new Set(equipos.map(e => e.categoria))].map(nombre => ({ nombre, lista: equipos.filter(e => e.categoria === nombre) }));
+  const alternar = (ids: string[], poner: boolean) => onCambio(poner ? [...new Set([...elegidos, ...ids])] : elegidos.filter(x => !ids.includes(x)));
+  return <div className={styles.elegir}>
+    <button type="button" className={styles.desplegable} aria-expanded={abierto} aria-controls="avisos-equipos" onClick={() => setAbierto(a => !a)}>
+      <span>{marcados.length === 0 ? 'Elige equipos' : marcados.length === 1 ? '1 equipo elegido' : `${marcados.length} equipos elegidos`}</span><ChevronDown size={19} aria-hidden />
+    </button>
+    {marcados.length > 0 && <ul className={styles.elegidos} aria-label="Equipos elegidos">{marcados.map(e => <li key={e.id} style={{ '--cat': e.color } as React.CSSProperties}>
+      {e.name}<button type="button" disabled={ocupado} aria-label={`Quitar ${e.name}`} onClick={() => alternar([e.id], false)}><X size={15} aria-hidden /></button></li>)}</ul>}
+    {abierto && <div className={styles.categorias} id="avisos-equipos">{categorias.map(({ nombre, lista }) => {
+      const todos = lista.every(e => elegidos.includes(e.id));
+      return <div key={nombre} className={styles.categoria} role="group" aria-label={nombre} style={{ '--cat': lista[0]!.color } as React.CSSProperties}>
+        <div className={styles.categoriaCab}><strong>{nombre}</strong>
+          {lista.length > 1 && <button type="button" disabled={ocupado} aria-label={`${todos ? 'Quitar' : 'Elegir'} todos: ${nombre}`} onClick={() => alternar(lista.map(e => e.id), !todos)}>{todos ? 'Quitar todos' : 'Todos'}</button>}</div>
+        {lista.map(e => {
+          const marcado = elegidos.includes(e.id);
+          return <label key={e.id} data-marcado={marcado || undefined}><input type="checkbox" checked={marcado} disabled={ocupado} onChange={() => alternar([e.id], !marcado)} />
+            <span>{e.name}</span><i aria-hidden>{marcado && <Check size={14} />}</i></label>;
+        })}
+      </div>;
+    })}</div>}
+    {!marcados.length && <p className={styles.detalle}>Elige al menos un equipo para recibir avisos de partidos.</p>}
+  </div>;
 }
 
 /** Campo oculto de los botones de salir: deja este dispositivo sin avisos privados. */

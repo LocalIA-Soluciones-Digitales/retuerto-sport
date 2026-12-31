@@ -230,8 +230,6 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
       </button>)}
     </div>}
 
-    {!datos.clinico && <p className={ui.notice}><CircleAlert size={17} aria-hidden />Ves la ocupación de la agenda. El motivo de cada cita y los datos de contacto solo los ve fisioterapia.</p>}
-
     {vista === 'mes' ? <div className={styles.conPanel}>
       <VistaMes dias={rejilla} mes={ancla} seleccionado={ancla} porDia={porDia} ocupacion={ocupacion}
         onElegir={setAncla} onAbrirDia={abrirDia} onAbrirCita={abrir} />
@@ -241,11 +239,11 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
       </>}>{listaDia(ancla)}</PanelDia>
     </div>
     : vista === 'semana' && movil ? <ListaCitas dias={semana} porDia={porDia} bloqueos={bloqueosVis} nombreFisio={nombreFisio} multi={visibles.length > 1} onAbrir={abrir} />
-    : vista === 'semana' ? <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined} px={1.2} comprimir
+    : vista === 'semana' ? <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined} px={1.2} comprimir reserva={48}
         onMover={editable ? mover : undefined} onCrear={editable ? crear : undefined} onAbrir={abrir} enfoque={enfoque}
         anchoDia={visibles.length > 1 ? 72 * visibles.length : undefined} etiquetaVacio={vacio} />
     : <div className={styles.conPanel}>
-      <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined} px={Math.min(1.8, Math.max(1, 680 / ((hastaH - desdeH) * 60)))}
+      <Semana dias={dias} desde={desdeH} hasta={hastaH} bloques={bloques} fondos={fondos.length ? fondos : undefined} px={Math.min(1.8, Math.max(1, 680 / ((hastaH - desdeH) * 60)))} reserva={48}
         onMover={editable ? mover : undefined} onCrear={editable ? crear : undefined} onAbrir={abrir} enfoque={enfoque} etiquetaVacio={vacio} />
       {!movil && <PanelDia dia={ancla}>{listaDia(ancla)}</PanelDia>}
     </div>}
@@ -257,6 +255,8 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
       {editable && vista !== 'mes' && !(vista === 'semana' && movil) && <span className={ui.muted}>Arrastra una cita para moverla; tira del borde inferior para alargarla.</span>}
       {vista === 'mes' && <span className={ui.muted}>La barra de cada día es la ocupación de su horario. Doble clic abre el día.</span>}
     </div>
+
+    {!datos.clinico && <p className={ui.notice}><CircleAlert size={17} aria-hidden />Ves la ocupación de la agenda. El motivo de cada cita y los datos de contacto solo los ve fisioterapia.</p>}
 
     {editable && pendientes.length > 0 && <section className={ui.section}>
       <h2 className={ui.sectionTitle}>Pendientes de confirmar <small>{pendientes.length}</small></h2>

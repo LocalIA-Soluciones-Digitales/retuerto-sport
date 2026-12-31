@@ -20,7 +20,8 @@ export function Motion() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const onScroll = () => root.classList.toggle('scrolled', window.scrollY > 24);
+    // Dos umbrales: al encoger, la cabecera mueve la página; con uno solo temblaba si se paraba justo ahí.
+    const onScroll = () => root.classList.toggle('scrolled', window.scrollY > (root.classList.contains('scrolled') ? 4 : 48));
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);

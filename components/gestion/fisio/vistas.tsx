@@ -1,8 +1,10 @@
 'use client';
 
+import { useRef } from 'react';
 import { CalendarRange, CircleCheck, CircleCheckBig, Clock, Globe, Hourglass, Phone, UserX } from 'lucide-react';
 import { enMadrid, etiquetaLarga, hhmm } from '@/lib/gestion/calendario';
 import { diaMadrid } from '@/lib/gestion/formato';
+import { useAltoDisponible } from '../calendario/alto-disponible';
 import { INICIALES } from '../calendario/mini-calendario';
 import ui from '../ui.module.css';
 import { horas, porcentaje, type Ocupacion } from './metricas';
@@ -112,10 +114,15 @@ export function VistaMes({ dias, mes, seleccionado, porDia, ocupacion, onElegir,
   onElegir: (d: string) => void; onAbrirDia: (d: string) => void; onAbrirCita: (id: string) => void;
 }) {
   const hoy = diaMadrid();
-  return <div className={styles.mes} role="grid" aria-label="Mes">
+  const marco = useRef<HTMLDivElement>(null);
+  const disponible = useAltoDisponible(marco, 48);
+  // Las semanas se reparten el alto de la pantalla; con poco sitio se enseñan menos citas por día.
+  const fila = disponible == null ? null : Math.min(150, Math.max(64, Math.floor((disponible - 40) / (dias.length / 7))));
+  const max = fila == null ? 3 : Math.max(1, Math.min(4, Math.floor((fila - 70) / 22)));
+  return <div ref={marco} className={styles.mes} role="grid" aria-label="Mes">
     <div className={styles.mesCab} role="row">{INICIALES.map((l, i) => <span key={l} role="columnheader">
       <span className={styles.largo}>{['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'][i]}</span><span className={styles.corto}>{l}</span></span>)}</div>
-    <div className={styles.mesRejilla}>
+    <div className={styles.mesRejilla} style={fila == null ? undefined : { gridAutoRows: `minmax(${fila}px, auto)` }}>
       {dias.map(d => {
         const citas = porDia.get(d) ?? [];
         const o = ocupacion.get(d);
@@ -129,13 +136,13 @@ export function VistaMes({ dias, mes, seleccionado, porDia, ocupacion, onElegir,
             onClick={e => { e.stopPropagation(); onElegir(d); }}>{Number(d.slice(8))}</button>
           {citas.length > 0 && <span className={styles.celdaTotal}>{citas.length}</span>}
           <ul className={styles.celdaCitas}>
-            {citas.slice(0, 3).map(c => <li key={c.id}>
+            {citas.slice(0, max).map(c => <li key={c.id}>
               <button type="button" style={{ ['--color' as string]: c.color }} data-pendiente={c.estado === 'pendiente' || undefined}
                 onClick={e => { e.stopPropagation(); onAbrirCita(c.id); }} title={`${hhmm(enMadrid(c.inicio).min)} ${c.titulo ?? 'Cita'}`}>
                 <b>{hhmm(enMadrid(c.inicio).min)}</b> {c.titulo ?? 'Cita'}
               </button>
             </li>)}
-            {citas.length > 3 && <li className={styles.mas}>+{citas.length - 3} más</li>}
+            {citas.length > max && <li className={styles.mas}>+{citas.length - max} más</li>}
           </ul>
           <span className={styles.puntos} aria-hidden>{citas.slice(0, 4).map(c => <i key={c.id} style={{ background: c.color }} />)}</span>
           {pct != null && !fuera && <span className={styles.celdaBarra} title={`${Math.round(pct * 100)} % ocupado`} aria-hidden><i style={{ width: `${pct * 100}%` }} /></span>}

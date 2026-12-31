@@ -2,7 +2,7 @@ import 'server-only';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { PGLITE_ACTIVO } from './dev-pglite';
-import { puedeVer, type Rol } from './roles';
+import { paginaInicial, puedeVer, type Rol } from './roles';
 import { perfilLocal, rpc } from './rpc';
 import { supabaseConfigurado, supabaseUsuario } from './supabase';
 
@@ -35,7 +35,7 @@ export async function exigirSeccion(href: string): Promise<Sesion> {
   const sesion = await obtenerSesion();
   if (!sesion) redirect(`/acceso?next=${encodeURIComponent(href)}`);
   if (!sesion.roles.length) redirect(sesion.familia ? '/mi-club' : '/acceso?error=sin-acceso');
-  if (!puedeVer(sesion.roles, href)) redirect('/gestion?aviso=sin-permiso');
+  if (!puedeVer(sesion.roles, href)) redirect(href === '/gestion' ? paginaInicial(sesion.roles) : `${paginaInicial(sesion.roles)}?aviso=sin-permiso`);
   return sesion;
 }
 
