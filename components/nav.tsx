@@ -28,7 +28,7 @@ const MORE: (Item & { mobileOnly?: boolean })[] = [
   { href: '/anuncios', label: 'Noticias', sub: 'Actualidad, comunicados y avisos' },
   { href: '/estadisticas', label: 'Estadísticas', sub: 'Equipos, jugadores y comparador' },
   { href: '/club', label: 'El club', sub: 'Historia, familias y contacto', mobileOnly: true },
-  { href: '/ajustes', label: 'La app del club', sub: 'Instálala y elige tu equipo' },
+  { href: '/ajustes', label: 'Avisos y app', sub: 'Notificaciones de tu equipo e instalar la app' },
 ];
 
 export function Brand({ crest }: { crest: string | null }) {

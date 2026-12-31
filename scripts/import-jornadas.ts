@@ -6,6 +6,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import type { WeekMatch } from '../lib/fvf/parsers';
+import type { SyncState } from '../lib/fvf/sync';
 import { key } from '../lib/fvf/text';
 
 const root = process.cwd();
@@ -23,19 +25,19 @@ const OK_GROUPS = new Set([
   '25133647', '25193094', '25195768', '25215072', '25215075', '25215111',
 ]);
 
-const state = JSON.parse(readFileSync(statePath, 'utf8'));
+const state = JSON.parse(readFileSync(statePath, 'utf8')) as SyncState;
 const parsed = JSON.parse(readFileSync(parsedPath, 'utf8')) as Record<string, { file: string; matches: { round: number; date: string; home: string; away: string; s1: number; s2: number }[] }>;
-const teams = Object.values(state.teams) as any[];
-const weekMatches = Object.values(state.weekMatches) as any[];
+const teams = Object.values(state.teams);
+const weekMatches = Object.values(state.weekMatches);
 
-state.leagueMatches ??= {};
+const leagueMatches = (state.leagueMatches ??= {});
 state.leagueWeeks ??= {};
 
 let total = 0, retuertoRows = 0;
 const summary: string[] = [];
 // elimina entradas sintéticas previas de estos grupos (idempotente)
-for (const id of Object.keys(state.leagueMatches)) {
-  if (id.startsWith('L') && OK_GROUPS.has(state.leagueMatches[id].groupCode)) delete state.leagueMatches[id];
+for (const id of Object.keys(leagueMatches)) {
+  if (id.startsWith('L') && OK_GROUPS.has(leagueMatches[id].groupCode)) delete leagueMatches[id];
 }
 
 for (const groupCode of OK_GROUPS) {
@@ -47,7 +49,7 @@ for (const groupCode of OK_GROUPS) {
   const group = team.group ?? '';
   const fvfKey = key(team.fvfName ?? '');
   // weekMatches de este grupo, por ronda (para usar el marcador real del Retuerto)
-  const wmByRound = new Map<number, any>();
+  const wmByRound = new Map<number, WeekMatch>();
   for (const m of weekMatches) if (m.competition === competition && m.group === group) wmByRound.set(m.round, m);
 
   let n = 0;
@@ -66,7 +68,7 @@ for (const groupCode of OK_GROUPS) {
         retuertoRows++;
       }
     }
-    state.leagueMatches[actaId] = {
+    leagueMatches[actaId] = {
       actaId, date, competition, group, home, away, venue: '', time,
       round: m.round, score, resultText: `${score.home} - ${score.away}`, groupCode,
     };
@@ -81,7 +83,7 @@ console.log(`\ntotal partidos: ${total} · filas del Retuerto con marcador real:
 if (write) {
   state.updatedAt = new Date().toISOString();
   writeFileSync(statePath, JSON.stringify(state, null, 1) + '\n');
-  console.log(`\nEscrito ${statePath} · leagueMatches ahora: ${Object.keys(state.leagueMatches).length}`);
+  console.log(`\nEscrito ${statePath} · leagueMatches ahora: ${Object.keys(leagueMatches).length}`);
 } else {
   console.log('\n(dry-run; usa --write para guardar)');
 }
