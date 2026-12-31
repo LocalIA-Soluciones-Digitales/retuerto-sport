@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { CalendarPlus, Flame, House, Mountain, Shield, Star, Target, Trophy, Zap } from 'lucide-react';
 import { dateLabel } from '../lib/dates';
-import { categoryColor, type Badge, type Fact, type Podium, type TeamSummary, type TimelinePoint } from '../lib/insights';
+import { categoryColor, type Badge, type TeamSummary, type TimelinePoint } from '../lib/insights';
 import type { Category, FormResult, Match, Team } from '../lib/models';
 import { formLabel, goalsOf, resultFor } from '../lib/stats';
 import { FormBadges } from './content';
@@ -125,50 +125,6 @@ export function TeamCromo({ summary, categories, badgeCount, crest }: { summary:
     </Link>
     <Favorite team={team} />
   </article>;
-}
-
-export function FactCards({ facts }: { facts: Fact[] }) {
-  if (!facts.length) return null;
-  return <div className="facts" tabIndex={0} role="region" aria-label="Datos curiosos">{facts.map(fact => {
-    const Icon = icons[fact.icon];
-    const body = <><span className="fact-icon"><Icon size={22} aria-hidden /></span><span className="fact-title">{fact.title}</span><strong className="fact-value">{fact.value}</strong><span className="fact-detail">{fact.detail}</span></>;
-    return fact.href ? <Link key={fact.title} href={fact.href} className="fact">{body}</Link> : <div key={fact.title} className="fact">{body}</div>;
-  })}</div>;
-}
-
-/** Top 5 de equipos del club por métrica. */
-export function Podiums({ items }: { items: Podium[] }) {
-  if (!items.length) return null;
-  return <div className="podiums">{items.map(podium => <section key={podium.key} className="panel podium">
-    <h3>{podium.title}<small>{podium.unit}</small></h3>
-    <ol>{podium.rows.map((row, index) => <li key={row.team.id} className={index === 0 ? 'podium-first' : undefined} style={tint(categoryColor[row.team.categoryId])}>
-      <span className={index < 3 ? `rank rank-${index + 1}` : 'rank'}>{index + 1}</span>
-      <Link href={`/equipos/${row.team.id}`}><span className="cat-dot" />{row.team.name}</Link>
-      <b>{row.label}</b>
-    </li>)}</ol>
-  </section>)}</div>;
-}
-
-/** Mapa de calor: todos los equipos y todos sus partidos de un vistazo. */
-export function ResultsHeatmap({ rows }: { rows: { team: Team; points: TimelinePoint[] }[] }) {
-  const visible = rows.filter(row => row.points.length);
-  if (!visible.length) return null;
-  const columns = Math.max(...visible.map(row => row.points.length));
-  return <div className="heatmap panel">
-    <div className="heatmap-scroll" tabIndex={0} role="region" aria-label="Resultados de cada equipo partido a partido">
-      <table>
-        <thead><tr><th scope="col">Equipo</th>{Array.from({ length: columns }, (_, index) => <th scope="col" key={index}>{index + 1}</th>)}</tr></thead>
-        <tbody>{visible.map(({ team, points }) => <tr key={team.id}>
-          <th scope="row" style={tint(categoryColor[team.categoryId])}><Link href={`/equipos/${team.id}`}><span className="cat-dot" />{team.name}</Link></th>
-          {Array.from({ length: columns }, (_, index) => {
-            const point = points[index];
-            return <td key={index}>{point && <span className={`heat result-${point.result}`} title={`${point.match.clubSide === 'home' ? 'vs' : 'en'} ${point.rivalName}: ${point.own}-${point.rival}`}>{point.own}-{point.rival}</span>}</td>;
-          })}
-        </tr>)}</tbody>
-      </table>
-    </div>
-    <p className="legend"><span><i className="heat result-W" /> Victoria</span><span><i className="heat result-D" /> Empate</span><span><i className="heat result-L" /> Derrota</span><span>Cada columna es un partido, en orden.</span></p>
-  </div>;
 }
 
 /** Botón para llevarse el calendario de un equipo al móvil. */
