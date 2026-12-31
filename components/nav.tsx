@@ -5,14 +5,9 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, CalendarDays, ChevronDown, CircleUserRound, HandHeart, House, KeyRound, Landmark, Menu, Shirt, type LucideIcon } from 'lucide-react';
 import { SERVICIOS } from '../lib/servicios';
+import type { TeamGroup } from '../lib/team-groups';
 import { ClubMark } from './club-mark';
 import styles from './nav.module.css';
-
-/** Equipos agrupados por categoría para el desplegable (los prepara el layout con los datos de la federación). */
-export interface TeamGroup {
-  id: string; category: string; color: string; age: string; born: string;
-  teams: { id: string; name: string; sub: string; position?: number; points?: number }[];
-}
 
 interface Item { href: string; label: string; sub?: string }
 
