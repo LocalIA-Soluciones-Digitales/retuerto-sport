@@ -2,7 +2,7 @@
 
 import { Star } from 'lucide-react';
 import type { Match } from '../lib/models';
-import { LastResult, NextMatch, Standing } from './inicio';
+import { LastResult, NextMatch, Standing, type NearbyRow } from './inicio';
 import { useFavorites } from './preferences';
 import styles from './inicio.module.css';
 
@@ -17,6 +17,8 @@ export interface HomeTeam {
   points?: number;
   played: number;
   competition?: string;
+  /** Su fila y las de los rivales de al lado en la tabla. */
+  nearby?: NearbyRow[];
 }
 
 /**
@@ -43,6 +45,6 @@ export function HomeSummary({ teams, defaultId }: { teams: HomeTeam[]; defaultId
   if (!current) return null;
   return <>
     <LastResult match={current.last} teamName={teamName} />
-    <Standing position={current.position} points={current.points} played={current.played} competition={current.competition} teamId={current.id} teamName={teamName} />
+    <Standing position={current.position} points={current.points} played={current.played} competition={current.competition} teamId={current.id} teamName={teamName} nearby={current.nearby} />
   </>;
 }

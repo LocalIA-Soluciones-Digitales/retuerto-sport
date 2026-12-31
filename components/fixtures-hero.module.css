@@ -1,0 +1,83 @@
+/* Cabecera de Partidos: rojo del club a la izquierda y la foto de Ibarreta a la derecha, con el corte inclinado de las rayas */
+.hero.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'copy card' 'tabs card'; align-items: end; column-gap: 32px;
+  padding-top: 40px; padding-bottom: 0;
+}
+.hero.hero::before, .hero.hero::after { display: none; }
+.media { position: absolute; z-index: -1; inset: 0 0 0 34%; overflow: hidden; clip-path: polygon(110px 0, 100% 0, 100% 100%, 0 100%); }
+.media img { object-fit: cover; object-position: center 58%; }
+/* Velo rojo que une la foto con el título y oscurece el lado de la tarjeta */
+.media::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(180 16 47 / .55), rgb(180 16 47 / .12) 55%, rgb(24 6 12 / .5));
+}
+.hero .copy::before, .hero .copy::after {
+  content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 34%; width: 140px; background: #fff;
+  clip-path: polygon(109px 0, 122px 0, 12px 100%, -1px 100%);
+}
+.hero .copy::after { background: rgb(255 255 255 / .5); clip-path: polygon(130px 0, 135px 0, 25px 100%, 20px 100%); }
+.copy { grid-area: copy; align-self: center; padding-bottom: 6px; }
+.hero.hero h1 { font-size: clamp(76px, 8.4vw, 136px); line-height: .86; text-shadow: 0 4px 24px rgb(80 0 20 / .35); }
+.hero.hero p { max-width: 30ch; margin-top: 14px; font-size: 17px; line-height: 1.4; color: #fff !important; }
+
+.tabs { grid-area: tabs; display: flex; gap: 32px; margin-top: 18px; }
+.tabs button {
+  min-height: 52px; padding-top: 4px; border-bottom: 4px solid transparent; background: none;
+  color: rgb(255 255 255 / .88); font-size: 16px; font-weight: 700; cursor: pointer; transition: color .2s, border-color .2s;
+}
+.tabs button:hover { color: #fff; border-color: rgb(255 255 255 / .4); }
+.tabs button[aria-pressed=true] { color: #fff; border-color: #fff; }
+.tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* Partido destacado */
+.hero .card.card {
+  grid-area: card; align-self: center; width: 430px; margin-bottom: 34px; display: grid; gap: 14px; padding: 16px 20px 18px;
+  border-radius: 14px !important; background: rgb(22 10 14 / .84); color: #fff; box-shadow: 0 24px 48px -20px rgb(0 0 0 / .7); transition: background .2s;
+}
+.hero .card.card:hover { background: rgb(22 10 14 / .95); }
+.cardHead { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.cardHead b { font-weight: 700; }
+.cardHead span { color: rgb(255 255 255 / .8); }
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.side { display: grid; justify-items: center; gap: 8px; text-align: center; font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+.side img { width: 54px; height: 54px; object-fit: contain; }
+.side > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.center { display: grid; justify-items: center; gap: 4px; }
+.center strong { font-family: var(--font-display), sans-serif; font-size: 46px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.center small { font-size: 13px; color: rgb(255 255 255 / .85); }
+.foot { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .18); font-size: 13.5px; }
+.foot :global(.countdown) { flex: 1; gap: 6px; }
+.foot :global(.countdown span) { display: flex; align-items: baseline; justify-content: center; gap: 4px; padding: 0; border: 0; background: none; }
+.foot :global(.countdown b) { font-size: 24px; line-height: 1.2; }
+.foot :global(.countdown small) { font-size: 12px; color: rgb(255 255 255 / .8); }
+.form { display: flex; gap: 5px; }
+.form i { display: grid; place-items: center; width: 28px; height: 28px; background: #6b6268; font-size: 13px; font-style: normal; font-weight: 800; }
+.form i[data-result=W] { background: #15803d; }
+.form i[data-result=L] { background: #be123c; }
+
+@media (max-width: 1099px) { .hero .card.card { width: 360px; } .hero.hero h1 { font-size: 76px; } }
+
+/* Móvil: la foto detrás de todo y la tarjeta en una franja, para no alejar la lista */
+@media (max-width: 799px) {
+  .hero.hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'card' 'tabs'; padding-top: 18px; }
+  .media { inset: 0; clip-path: none; }
+  .media::after { background: linear-gradient(180deg, rgb(180 16 47 / .5), rgb(150 10 38 / .84)); }
+  .hero .copy::before, .hero .copy::after { display: none; }
+  .hero.hero h1 { font-size: clamp(60px, 19vw, 84px); }
+  .hero.hero p { display: none; }
+  .hero .card.card { width: 100%; margin: 12px 0 0; gap: 8px; padding: 10px 14px 12px; }
+  .side img { width: 38px; height: 38px; }
+  .side { gap: 4px; font-size: 12.5px; }
+  .center strong { font-size: 34px; }
+  .foot { display: none; }
+  .tabs { gap: 26px; margin-top: 4px; }
+  .tabs button { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .media img { animation: travelling 26s ease-in-out infinite alternate; }
+  @keyframes travelling { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, -1.5%); } }
+  .hero .card.card { animation: enter .45s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+}
+@media (prefers-reduced-motion: reduce) { .tabs button { transition: none; } }

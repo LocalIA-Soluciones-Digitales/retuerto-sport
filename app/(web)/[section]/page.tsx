@@ -61,7 +61,7 @@ export default async function Section({ params }: Props) {
     {section !== 'club' && section !== 'equipos' && section !== 'partidos' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && <TeamSwitcher groups={switcherGroups(data)} />}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
-    {section === 'partidos' && <FixturesFromUrl title={title} description={description} groups={teamGroups(data)} matches={data.matches} teams={data.teams} categories={data.categories} />}
+    {section === 'partidos' && <FixturesFromUrl photo={heroPhoto?.src ?? null} title={title} description={description} groups={teamGroups(data)} matches={data.matches} teams={data.teams} categories={data.categories} />}
     {section === 'estadisticas' && <StatsTabs panels={{
       equipos: <StatsDashboard data={clubStats(data)} />,
       jugadores: <>

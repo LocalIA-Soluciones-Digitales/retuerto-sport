@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight, House, MapPin, X } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MatchWeeks } from './match-tile';
 import { MatchCalendar } from './match-calendar';
+import { FixturesHero } from './fixtures-hero';
 import { TeamPicker } from './team-picker';
+import { WherePicker } from './where-picker';
 import { addDays, dayKey } from '../lib/calendar-dates';
 import { byDate, isFinished, isUpcoming, undated } from '../lib/schedule';
 import styles from './fixtures.module.css';
@@ -13,8 +15,8 @@ import type { TeamGroup } from '../lib/team-groups';
 
 const PAGE = 24;
 
-export function Fixtures({ title, description, groups, matches, teams, categories, initialResults, initialTeam = '', initialCategory = '', initialWhere = '' }: {
-  title: string; description: string; groups: TeamGroup[]; matches: Match[]; teams: Team[]; categories: Category[]; initialResults: boolean; initialTeam?: string; initialCategory?: string; initialWhere?: string;
+export function Fixtures({ title, description, photo, groups, matches, teams, categories, initialResults, initialTeam = '', initialCategory = '', initialWhere = '' }: {
+  title: string; description: string; photo: string | null; groups: TeamGroup[]; matches: Match[]; teams: Team[]; categories: Category[]; initialResults: boolean; initialTeam?: string; initialCategory?: string; initialWhere?: string;
 }) {
   const knownTeam = teams.some(item => item.id === initialTeam) ? initialTeam : '';
   const [mode, setMode] = useState(initialResults ? 'results' : 'upcoming');
@@ -43,7 +45,17 @@ export function Fixtures({ title, description, groups, matches, teams, categorie
   const inResults = (match: Match) => isFinished(match) || !inUpcoming(match);
 
   const eligible = teams.filter(item => !category || item.categoryId === category);
-  const filtered = matches.filter(match => eligible.some(item => item.id === match.teamId) && (!team || team === match.teamId) && (!where || match.clubSide === where));
+  const ofTeams = matches.filter(match => eligible.some(item => item.id === match.teamId) && (!team || team === match.teamId));
+  const filtered = ofTeams.filter(match => !where || match.clubSide === where);
+  const inMode = ofTeams.filter(match => mode === 'results' ? inResults(match) : inUpcoming(match));
+  const home = inMode.filter(match => match.clubSide === 'home').length;
+  const whereCounts = { '': inMode.length, home, away: inMode.length - home };
+  // Próximo partido con fecha de cada equipo, para la lista del filtro.
+  const next = new Map<string, Match>();
+  for (const match of matches.filter(item => item.date && isUpcoming(item, now)).sort(byDate)) if (!next.has(match.teamId)) next.set(match.teamId, match);
+  // Lo que enseña la cabecera sigue a los filtros: el próximo partido o el último resultado de lo elegido.
+  const recent = filtered.filter(isFinished).sort((a, b) => byDate(b, a)).slice(0, 5);
+  const highlight = mode === 'results' ? recent[0] : filtered.filter(match => match.date && isUpcoming(match, now)).sort(byDate)[0];
   const counts = new Map<string, number>();
   for (const match of filtered) if (match.date) { const key = dayKey(match.date); counts.set(key, (counts.get(key) ?? 0) + 1); }
 
@@ -69,22 +81,16 @@ export function Fixtures({ title, description, groups, matches, teams, categorie
   const pick = (key: string) => { setDay(key); setShowCalendar(false); };
 
   return <>
-    <div className={`page-intro ${styles.hero}`}>
-      <h1>{title}</h1>
-      <p>{description}</p>
-      <div className={styles.tabs} aria-label="Tipo de partido" role="group">
-        <button type="button" aria-pressed={!day && mode === 'upcoming'} onClick={() => pickMode('upcoming')}>Próximos</button>
-        <button type="button" aria-pressed={!day && mode === 'results'} onClick={() => pickMode('results')}>Resultados</button>
-      </div>
-    </div>
+    <FixturesHero title={title} description={description} photo={photo} results={mode === 'results'} match={highlight} recent={recent}
+      teamName={teams.find(item => item.id === highlight?.teamId)?.name ?? ''}>
+      <button type="button" aria-pressed={!day && mode === 'upcoming'} onClick={() => pickMode('upcoming')}>Próximos</button>
+      <button type="button" aria-pressed={!day && mode === 'results'} onClick={() => pickMode('results')}>Resultados</button>
+    </FixturesHero>
     <div className={styles.layout}>
-    {/* Filtros en una fila: equipo, «En casa» y, en el móvil, el calendario */}
+    {/* Filtros en una fila: equipo, campo y, en el móvil, el calendario */}
     <div className={styles.bar}>
-      <TeamPicker groups={groups} category={category} team={team} onCategory={pickCategory} onTeam={pickTeam} />
-      {/* «Fuera» solo llega por dirección (?campo=fuera); el botón lo muestra y permite quitarlo */}
-      <button type="button" className={styles.home} aria-pressed={Boolean(where)} onClick={() => setWhere(where ? '' : 'home')}>
-        {where === 'away' ? <><MapPin size={16} aria-hidden />Fuera</> : <><House size={16} aria-hidden />En casa</>}
-      </button>
+      <TeamPicker groups={groups} next={next} category={category} team={team} onCategory={pickCategory} onTeam={pickTeam} />
+      <WherePicker value={where} counts={whereCounts} onChange={setWhere} />
       <button type="button" className={styles.toggle} aria-expanded={showCalendar} aria-label="Buscar por fecha" title="Buscar por fecha" onClick={() => setShowCalendar(open => !open)}>
         <CalendarDays size={18} aria-hidden />
       </button>

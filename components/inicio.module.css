@@ -204,6 +204,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
 .standing { align-content: start; }
 .big { font-family: var(--font-display), sans-serif; font-size: 72px; font-weight: 800; line-height: .9; color: var(--club); }
 .big .ord { display: inline-block; font-size: .42em; margin-left: 3px; vertical-align: top; line-height: 1.2; }
+.nearby { display: none; }
 .standing dl { display: flex; gap: 22px; margin: 4px 0 0; }
 .standing dt { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .standing dd { margin: 0; font-family: var(--font-display), sans-serif; font-size: 26px; font-weight: 800; }
@@ -282,6 +283,24 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
   .grid { gap: 12px; }
   .card { padding: 24px var(--gutter); }
   .ticker { box-shadow: 0 1px 0 var(--line), 0 -1px 0 var(--line); }
+  /* Clasificación: puesto y puntos a la izquierda, rivales de al lado a la derecha */
+  .standing { grid-template-columns: auto minmax(0, 1fr); gap: 12px 20px; }
+  .standing .cardLabel { grid-column: 1; }
+  .league { grid-column: 2; align-self: center; font-size: 12px; text-align: right; }
+  .standing .big { grid-area: 2 / 1; align-self: end; font-size: 84px; }
+  .standing dl { grid-area: 3 / 1; gap: 18px; margin: 0; }
+  /* Sin tabla publicada: puntos y jugados ocupan el lado derecho */
+  .standing:not(:has(.nearby)) dl { grid-area: 2 / 2; align-self: center; justify-self: end; gap: 28px; }
+  .nearby { grid-area: 2 / 2 / 4 / 3; align-self: stretch; display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+  .nearby li { display: grid; grid-template-columns: 24px 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .nearby li + li { border-top: 1px solid var(--line); }
+  .nearby b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text); }
+  .nearby strong { font-weight: 800; color: var(--text); }
+  .nearby small { font-size: 10px; font-weight: 600; }
+  .nearby .nearbyOwn, .nearbyOwn b, .nearbyOwn strong { color: #fff; }
+  .nearby .nearbyOwn { background: var(--club); }
+  .nearbyOwn b { font-weight: 800; }
+  .standing .link { grid-column: 1 / -1; justify-content: center; margin: 4px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
   /* Accesos: una fila continua con separadores, sin cajas */
   .quick { gap: 0; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 -1px 0 var(--line); }
   .quick a { padding: 18px 4px; background: transparent; box-shadow: none; }
@@ -291,6 +310,17 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
   .news { gap: 0; }
   .news a { padding: 20px var(--gutter); border-left: 0; border-top: 1px solid var(--line); box-shadow: none; }
   .news li:first-child a { border-top: 3px solid var(--club); }
+}
+
+/* Móviles estrechos: sitio para el nombre de los rivales */
+@media (max-width: 380px) {
+  .standing { column-gap: 14px; }
+  .nearby li { grid-template-columns: 22px 24px minmax(0, 1fr) auto; gap: 6px; padding: 0 6px; }
+  .nearby small { display: none; }
+}
+@media (max-width: 339px) {
+  .nearby li { grid-template-columns: 22px minmax(0, 1fr) auto; }
+  .nearby li > :nth-child(2) { display: none; }
 }
 
 /* La tarjeta del partido manda sobre el estilo general de tarjeta */

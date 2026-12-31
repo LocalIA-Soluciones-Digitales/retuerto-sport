@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { bestRun, firstGoal, goalEvents, goalPhases, tally, weekendOf, type GoalEvent, type StatMatch, type StatTeam } from '../lib/club-stats';
 import type { MatchLineup } from '../lib/models';
 
-const team = (id: string, minutes = 90): StatTeam => ({ id, name: id, categoryId: 'senior', color: '#000', minutes });
+const team = (id: string, minutes = 90): StatTeam => ({ id, name: id, categoryId: 'senior', color: '#000', minutes, path: [], rounds: 0, zones: {}, next: [] });
 const match = (own: number, against: number, goals?: GoalEvent[], teamId = 'a'): StatMatch => ({
   id: `${own}-${against}`, teamId, date: '2026-10-17T10:00:00+02:00', home: true, rival: 'X', own, against,
   result: own > against ? 'W' : own < against ? 'L' : 'D', href: '/', goals,
