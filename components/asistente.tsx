@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { BotMessageSquare, CalendarDays, ChevronRight, Download, HeartPulse, Phone, RotateCcw, SendHorizontal, Trophy, Volleyball, X, type LucideIcon } from 'lucide-react';
+import { BotMessageSquare, CalendarDays, ChevronRight, Download, HeartPulse, Phone, RotateCcw, Search, SendHorizontal, Trophy, Volleyball, X, type LucideIcon } from 'lucide-react';
+import { completar } from '../lib/asistente-ayuda';
 import { PREGUNTAS_INICIALES, type Contexto, type Enlace, type Respuesta, type Sugerencia } from '../lib/asistente-tipos';
 import { InstallHelp } from './install';
 import { useFavorites } from './preferences';
@@ -26,6 +27,7 @@ export function Asistente() {
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState('');
   const [pensando, setPensando] = useState(false);
+  const [equipos, setEquipos] = useState<string[]>([]);
   const [favorito] = useFavorites();
   const contexto = useRef<Contexto>({});
   const panel = useRef<HTMLElement>(null);
@@ -64,6 +66,14 @@ export function Asistente() {
     };
   }, [abierto]);
 
+  // Nombres de los equipos para completar lo que se escribe. Si falla, se propone el resto de preguntas.
+  useEffect(() => {
+    if (!abierto || equipos.length) return;
+    let vigente = true;
+    fetch('/api/asistente').then(r => r.ok ? r.json() : []).then((lista: string[]) => { if (vigente && lista.length) setEquipos(lista); }).catch(() => {});
+    return () => { vigente = false; };
+  }, [abierto, equipos.length]);
+
   function cerrar() { setAbierto(false); requestAnimationFrame(() => boton.current?.focus()); }
   const alNavegar = () => { if (window.matchMedia('(max-width: 899px)').matches) setAbierto(false); };
 
@@ -89,6 +99,7 @@ export function Asistente() {
     setPensando(false);
   }
   function reiniciar() { contexto.current = {}; setMensajes([]); campo.current?.focus(); }
+  const propuestas = pensando ? [] : completar(texto, equipos);
   const opciones = (lista: Sugerencia[]) => <ul className={styles.opciones}>{lista.map((s, i) => {
     const Icono = ICONOS[s.label];
     return <li key={i}><button type="button" disabled={pensando} onClick={() => preguntar(s.pregunta, s.jugador)}>
@@ -107,7 +118,7 @@ export function Asistente() {
       </header>
       <div ref={lista} className={styles.mensajes} role="log" aria-live="polite" aria-busy={pensando}>
         <div className={styles.inicio}>
-          <p><strong>¿En qué podemos ayudarte?</strong>Escribe tu pregunta o elige un tema.</p>
+          <p><strong>¿En qué podemos ayudarte?</strong>Escríbelo como lo dirías, por ejemplo «a qué hora juega el cadete B», o elige un tema.</p>
           {opciones(PREGUNTAS_INICIALES)}
         </div>
         {mensajes.map(m => m.de === 'yo'
@@ -121,6 +132,7 @@ export function Asistente() {
           </div>)}
         {pensando && <p className={`rounded ${styles.club} ${styles.pensando}`}>Buscando…</p>}
       </div>
+      {propuestas.length > 0 && <ul className={styles.propuestas} aria-label="Preguntas sugeridas">{propuestas.map(p => <li key={p.label}><button type="button" onClick={() => preguntar(p.pregunta)}><Search size={16} aria-hidden /><span>{p.label}</span></button></li>)}</ul>}
       <form className={`rounded ${styles.formulario}`} onSubmit={e => { e.preventDefault(); void preguntar(texto); }}>
         <input ref={campo} value={texto} onChange={e => setTexto(e.target.value)} maxLength={200} aria-label="Tu pregunta" placeholder="Escribe tu pregunta" enterKeyHint="send" autoComplete="off" />
         <button type="submit" disabled={!texto.trim() || pensando} aria-label="Enviar"><SendHorizontal size={19} aria-hidden /></button>
