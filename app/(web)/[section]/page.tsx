@@ -57,14 +57,17 @@ export default async function Section({ params }: Props) {
   const rows = section === 'estadisticas' ? playerRows(clubPlayers(data)) : [];
   return <>
     {section === 'equipos' && <header className={hub.intro}><div className={hub.introText}><h1>{title}</h1><p>{description}</p></div></header>}
-    {section !== 'club' && section !== 'equipos' && section !== 'partidos' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
+    {section !== 'club' && section !== 'equipos' && section !== 'partidos' && section !== 'estadisticas' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && <TeamSwitcher groups={teamGroups(data)} />}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
     {section === 'partidos' && <FixturesFromUrl photo={heroPhoto?.src ?? null} title={title} description={description} groups={teamGroups(data)} matches={data.matches} teams={data.teams} categories={data.categories} />}
-    {section === 'estadisticas' && <StatsTabs panels={{
+    {section === 'estadisticas' && <StatsTabs title={title} facts={[
+      { label: 'Temporada', value: data.seasons[0]?.name ?? '' },
+      { label: 'Equipos', value: String(data.teams.length) },
+      { label: 'Jugadores', value: rows.length.toLocaleString('es-ES') },
+    ].filter(fact => fact.value && fact.value !== '0')} panels={{
       equipos: <StatsDashboard data={clubStats(data)} />,
       jugadores: <>
-        <Heading title="Rankings" />
         <Leaderboards players={rows} groups={teamGroups(data)} />
         <div className="block"><Heading title="Todos los jugadores" />
           <PlayerDirectory players={rows} groups={teamGroups(data)} /></div>
