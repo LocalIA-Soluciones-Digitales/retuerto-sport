@@ -78,11 +78,9 @@ describe('seguridad', () => {
     await rechaza(t.rpc('loteria', 'retuerto_admin_listar', { p_tabla: 'mandatos_sepa' }), /permiso/);
     const mov = await t.rpc<unknown[]>('presidencia', 'retuerto_admin_listar', { p_tabla: 'movimientos' });
     assert.ok(mov.length > 0);
-    // Presidencia lee la contabilidad pero no la modifica.
-    await rechaza(t.rpc('presidencia', 'retuerto_admin_guardar', { p_tabla: 'movimientos', p_datos: { tipo: 'gasto', importe_centimos: 100, concepto: 'x' } }), /permiso/);
   });
 
-  test('presidencia añade, edita y borra lo deportivo y lo del club, pero no toca dinero, talonarios ni pedidos', async () => {
+  test('presidencia añade, edita y borra lo deportivo y lo del club, y apunta gastos, pero no toca cobros, cuentas, talonarios ni pedidos', async () => {
     const uno = async (sql: string) => (await t.one<{ id: string }>(sql)).id;
     const equipo = await uno(`select id from retuerto.equipos where slug = 'juvenil-b'`), jugador = await uno('select id from retuerto.jugadores limit 1');
     const familia = await uno('select id from retuerto.familias limit 1'), persona = await uno('select id from retuerto.staff limit 1'), espacio = await uno('select id from retuerto.espacios limit 1');
@@ -101,13 +99,14 @@ describe('seguridad', () => {
       ['familia_tutores', { familia_id: familia, nombre: 'Tutor', email: 'tutor.prueba@ejemplo.com' }, { nombre: 'Tutora' }],
       ['documentos', { jugador_id: jugador, tipo: 'otro' }, { estado: 'validado' }],
       ['espacio_reservas', { espacio_id: espacio, titulo: 'Prueba', inicio: '2027-08-06T08:00:00Z', fin: '2027-08-06T09:00:00Z' }, { titulo: 'Prueba 2' }],
+      ['movimientos', { tipo: 'gasto', importe_centimos: 30250, concepto: 'Albarán de prueba', fecha: '2026-12-14' }, { conciliado: true }],
     ];
     for (const [p_tabla, datos, cambio] of casos) {
       const { id } = await t.rpc<{ id: string }>('presidencia', 'retuerto_admin_guardar', { p_tabla, p_datos: datos });
       await t.rpc('presidencia', 'retuerto_admin_guardar', { p_tabla, p_datos: { id, ...cambio } });
       await t.rpc('presidencia', 'retuerto_admin_borrar', { p_tabla, p_id: id });
     }
-    for (const p_tabla of ['loteria_asignaciones', 'loteria_pedidos', 'tienda_pedidos', 'cargos', 'movimientos', 'cuentas', 'mandatos_sepa'])
+    for (const p_tabla of ['loteria_asignaciones', 'loteria_pedidos', 'tienda_pedidos', 'cargos', 'cuentas', 'categorias_contables', 'mandatos_sepa'])
       await rechaza(t.rpc('presidencia', 'retuerto_admin_guardar', { p_tabla, p_datos: {} }), /permiso/);
   });
 

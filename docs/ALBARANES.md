@@ -1,6 +1,6 @@
 # Lector de albaranes
 
-Contabilidad › Movimientos › **Escanear albarán** (administración y tesorería, que son quienes apuntan gastos).
+Contabilidad › Movimientos › **Escanear albarán** (administración, presidencia y tesorería, que son quienes apuntan gastos).
 Una foto o un PDF de un albarán, factura o ticket rellena el formulario de gasto; nada se guarda hasta que alguien lo
 revisa y pulsa «Guardar».
 

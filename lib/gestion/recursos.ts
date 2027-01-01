@@ -377,7 +377,7 @@ export const RECURSOS = {
     columnas: ['categoria_id', 'temporada', 'importe_centimos'], buscar: [],
   },
   movimientos: {
-    tabla: 'movimientos', singular: 'apunte', plural: 'Movimientos', escribir: ['tesoreria'],
+    tabla: 'movimientos', singular: 'apunte', plural: 'Movimientos', escribir: ['presidencia', 'tesoreria'],
     descripcion: 'Los cobros de cuotas, lotería, tienda y eventos se apuntan solos al marcarlos como pagados.',
     campos: [
       { clave: 'fecha', etiqueta: 'Fecha', tipo: 'fecha', requerido: true },
