@@ -158,8 +158,8 @@ export function Avatar({ nombre }: { nombre: string }) {
   return <span className={ui.avatar} style={{ ['--h' as string]: h }} aria-hidden>{ini}</span>;
 }
 
-export function Formulario({ recurso: r, fila, fijos = {}, opciones, puedeEscribir, cerrar, guardado }: {
-  recurso: Recurso; fila: Fila | null; fijos?: Record<string, unknown>; opciones: Opciones; puedeEscribir: boolean;
+export function Formulario({ recurso: r, fila, fijos = {}, titulo: tituloNuevo, opciones, puedeEscribir, cerrar, guardado }: {
+  recurso: Recurso; fila: Fila | null; fijos?: Record<string, unknown>; /** Título al crear. */ titulo?: string; opciones: Opciones; puedeEscribir: boolean;
   cerrar: () => void; guardado: (fila: Fila | null, borrada?: string) => void;
 }) {
   const [b, setB] = useState<Borrador>(() => aBorrador(r, fila, fijos));
@@ -190,7 +190,7 @@ export function Formulario({ recurso: r, fila, fijos = {}, opciones, puedeEscrib
     guardado(null, String(fila!.id));
   });
 
-  const titulo = creando ? `Añadir ${r.singular}` : puedeEscribir ? `Editar ${r.singular}` : r.singular[0]!.toUpperCase() + r.singular.slice(1);
+  const titulo = creando ? tituloNuevo ?? `Añadir ${r.singular}` : puedeEscribir ? `Editar ${r.singular}` : r.singular[0]!.toUpperCase() + r.singular.slice(1);
   return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
     <form className={ui.drawer} role="dialog" aria-modal="true" aria-label={titulo} onSubmit={guardar}>
       <div className={ui.drawerHead}><h2>{titulo}</h2><button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button></div>

@@ -1,165 +1,131 @@
 import Link from 'next/link';
-import { diaMadrid, euros, fecha, sumarDias } from '@/lib/gestion/formato';
-import ui from '../ui.module.css';
+import { ArrowRight, CircleCheck, HandCoins, PackageCheck, Ticket, Trophy, Undo2 } from 'lucide-react';
+import { categoriaDe, ordenarEquipos, type EquipoPanel } from '@/lib/gestion/categorias';
+import { diaMadrid, euros, fecha } from '@/lib/gestion/formato';
+import { conColor } from '../color';
+import ls from '../listas.module.css';
+import { diasEntre } from './apuntes';
+import { cuentaTalonario, dineroSorteo, porSemanas, unidad, type Pedido, type ResumenSorteo, type Talonario } from './loteria';
 import s from './loteria.module.css';
 import pn from './panel.module.css';
 
-export interface ResumenSorteo {
-  id: string; nombre: string; numero: string; fecha_sorteo: string; formato: 'participacion' | 'decimo';
-  precio_centimos: number; juega_centimos: number; unidades_total: number; venta_online: boolean; activo: boolean;
-  premio_centimos: number | null; asignadas: number; cobrado_talonarios_centimos: number; talonarios_sin_liquidar: number;
-  vendidas_pedidos: number; pagadas_pedidos: number; pendiente_pedidos_centimos: number; disponibles: number;
-  recaudacion_prevista_centimos: number; beneficio_previsto_centimos: number;
-}
-export interface Talonario { id: string; sorteo_id: string; responsable: string; unidades: number; devueltas: number; cobrado_centimos: number; entregado: string; liquidado: boolean }
-export interface Pedido { id: string; sorteo_id: string; nombre: string; unidades: number; importe_centimos: number; estado: string; canal: string; created_at: string }
+const num = (n: number) => n.toLocaleString('es-ES', { useGrouping: 'always' });
+const plural = (x: number, uno: string, varios: string) => `${num(x)} ${x === 1 ? uno : varios}`;
+const TALONARIOS = '#1763c6', PEDIDOS = '#7c3aed', BIEN = '#12803b', DEBE = '#c62828', JUEGA = '#64748b';
 
-const num = (n: number) => n.toLocaleString('es-ES');
-const dias = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
-const ESTADOS = [
-  { k: 'reservado', txt: 'Reservado, sin pagar', color: 'var(--aviso)' },
-  { k: 'pagado', txt: 'Pagado, por entregar', color: 'var(--serie-1)' },
-  { k: 'entregado', txt: 'Entregado', color: 'var(--bien)' },
-] as const;
-
-export function PanelLoteria({ x, talonarios, pedidos }: { x: ResumenSorteo; talonarios: Talonario[]; pedidos: Pedido[] }) {
-  const hoy = diaMadrid();
-  const unidad = x.formato === 'decimo' ? 'décimos' : 'participaciones';
-  const quedan = Math.max(0, dias(hoy, x.fecha_sorteo));
-  const comprometidas = x.asignadas + x.vendidas_pedidos;
-  const pct = x.unidades_total ? comprometidas / x.unidades_total : 0;
-  const activos = pedidos.filter(p => p.estado !== 'cancelado');
-
-  // Lo que debe cada talonario: lo vendido (entregado menos devuelto) menos lo ya cobrado.
-  const deuda = (t: Talonario) => Math.max(0, (t.unidades - t.devueltas) * x.precio_centimos - t.cobrado_centimos);
-  const porLiquidar = talonarios.filter(t => !t.liquidado).map(t => ({ ...t, debe: deuda(t) })).sort((a, b) => b.debe - a.debe);
-  const deudaTalonarios = porLiquidar.reduce((n, t) => n + t.debe, 0);
-  const cobradoPedidos = activos.filter(p => p.estado !== 'reservado').reduce((n, p) => n + p.importe_centimos, 0);
-  const cobrado = x.cobrado_talonarios_centimos + cobradoPedidos;
-  const porCobrar = deudaTalonarios + x.pendiente_pedidos_centimos;
-  const coste = comprometidas * x.juega_centimos;
-  const ritmo = quedan > 0 ? Math.ceil(x.disponibles / quedan) : 0;
-
-  // Ritmo de venta: unidades por semana (talonarios por fecha de entrega, pedidos por fecha de compra).
-  const semanas = Array.from({ length: 8 }, (_, i) => sumarDias(hoy > x.fecha_sorteo ? x.fecha_sorteo : hoy, -7 * (7 - i)));
-  const enSemana = (d: string, ini: string) => d > sumarDias(ini, -7) && d <= ini;
-  const porSemana = semanas.map(ini =>
-    talonarios.filter(t => enSemana(t.entregado, ini)).reduce((n, t) => n + t.unidades - t.devueltas, 0)
-    + activos.filter(p => enSemana(p.created_at.slice(0, 10), ini)).reduce((n, p) => n + p.unidades, 0));
-  const maxSemana = Math.max(1, ...porSemana);
-
-  const porEstado = ESTADOS.map(e => ({ ...e, n: activos.filter(p => p.estado === e.k).reduce((a, p) => a + p.unidades, 0) }));
-  const online = activos.filter(p => p.canal === 'online').reduce((a, p) => a + p.unidades, 0);
-  const sinPagar = activos.filter(p => p.estado === 'reservado').sort((a, b) => b.importe_centimos - a.importe_centimos).slice(0, 5);
-  const R = 34, C = 2 * Math.PI * R;
-
-  return <div className={pn.panel} style={{ ['--serie-1' as string]: '#2f6fdb', ['--serie-2' as string]: '#8a4baf' }}>
-    <div className={pn.kpis}>
-      <div className={pn.kpi} data-tono="destacado">
-        <span className={pn.kpiLabel}>Vendido o repartido</span>
-        <div className={pn.anillo}>
-          <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label={`${Math.round(pct * 100)} % de las ${unidad}`}>
-            <circle cx="42" cy="42" r={R} stroke="#ffffff22" />
-            <circle cx="42" cy="42" r={R} stroke="#8fe3a8" strokeDasharray={`${C * Math.min(pct, 1)} ${C}`} strokeLinecap="round" transform="rotate(-90 42 42)" />
-            <text x="42" y="49" textAnchor="middle" className={pn.anilloTexto} style={{ fill: '#fff' }}>{Math.round(pct * 100)}%</text>
-          </svg>
-          <span className={pn.kpiSub}><b>{num(comprometidas)}</b> de {num(x.unidades_total)}<br />repartidas</span>
-        </div>
-      </div>
-      <div className={pn.kpi}>
-        <span className={pn.kpiLabel}>Recaudado</span>
-        <span className={pn.kpiValor}>{euros(cobrado)}</span>
-        <span className={pn.pista}><i style={{ width: `${x.recaudacion_prevista_centimos ? Math.min(100, (cobrado / x.recaudacion_prevista_centimos) * 100) : 0}%`, background: 'var(--bien)' }} /></span>
-        <span className={pn.kpiSub}>de {euros(x.recaudacion_prevista_centimos)} si se cobra todo lo repartido</span>
-      </div>
-      <div className={pn.kpi}>
-        <span className={pn.kpiLabel}>Beneficio para el club</span>
-        <span className={pn.kpiValor} style={{ color: 'var(--bien)' }}>{euros(x.beneficio_previsto_centimos)}</span>
-        <span className={pn.kpiSub}>{euros(x.precio_centimos - x.juega_centimos)} por {x.formato === 'decimo' ? 'décimo' : 'participación'} · juega {euros(coste)}</span>
-      </div>
-      <Link href="/gestion/loteria?tab=talonarios" className={pn.kpi} data-tono={porCobrar ? 'critico' : undefined}>
-        <span className={pn.kpiLabel}>Por cobrar</span>
-        <span className={pn.kpiValor}>{euros(porCobrar)}</span>
-        <span className={pn.kpiSub}>{porLiquidar.length} talonarios sin liquidar · {euros(x.pendiente_pedidos_centimos)} en pedidos</span>
-      </Link>
-      <div className={pn.kpi}>
-        <span className={pn.kpiLabel}>{quedan ? 'Faltan para el sorteo' : 'Sorteo'}</span>
-        <span className={pn.kpiValor}>{quedan ? `${quedan} ${quedan === 1 ? 'día' : 'días'}` : fecha(x.fecha_sorteo)}</span>
-        <span className={pn.kpiSub}>{x.disponibles ? <>Quedan <b>{num(x.disponibles)}</b>{ritmo ? <> · hay que colocar <b>{num(ritmo)}</b> al día</> : null}</> : 'Todo repartido o vendido'}</span>
-      </div>
-    </div>
-
-    <section className={`${pn.card} ${pn.c5} ${s.boleto}`} aria-label={`${x.nombre}, número ${x.numero}`}>
-      <div className={s.boletoCab}>
-        <span>SD Retuerto Sport</span>
-        {x.venta_online ? <span className={`${ui.badge} ${ui.ok}`}>A la venta en «Mi club»</span> : <span className={`${ui.badge} ${ui.neutro}`}>Sin venta online</span>}
-      </div>
-      <h2 className={s.boletoTitulo}>{x.nombre}</h2>
+/** Cabecera del sorteo: el número como en un décimo y a dónde han ido las papeletas. Se ve en todas las pestañas. */
+export function Boleto({ x }: { x: ResumenSorteo }) {
+  const hoy = diaMadrid(), quedan = diasEntre(hoy, x.fecha_sorteo);
+  const colocadas = x.asignadas + x.vendidas_pedidos, pct = x.unidades_total ? Math.round((colocadas / x.unidades_total) * 100) : 0;
+  return <section className={s.boleto} aria-label={`${x.nombre}, número ${x.numero}`}>
+    <div className={s.numero}>
       <p className={s.digitos} aria-hidden>{x.numero.split('').map((d, i) => <span key={i}>{d}</span>)}</p>
-      <dl className={s.boletoDatos}>
-        <div><dt>Sorteo</dt><dd>{fecha(x.fecha_sorteo)}</dd></div>
-        <div><dt>Precio</dt><dd>{euros(x.precio_centimos)}</dd></div>
-        <div><dt>Juega</dt><dd>{euros(x.juega_centimos)}</dd></div>
-        <div><dt>Emitidas</dt><dd>{num(x.unidades_total)}</dd></div>
-      </dl>
-      <div>
-        <div className={s.reparto} role="img" aria-label={`${num(x.asignadas)} en talonarios, ${num(x.vendidas_pedidos)} en pedidos y ${num(x.disponibles)} disponibles`}>
-          {x.asignadas > 0 && <span className={s.tramoTalonarios} style={{ flexGrow: x.asignadas }} />}
-          {x.vendidas_pedidos > 0 && <span className={s.tramoPedidos} style={{ flexGrow: x.vendidas_pedidos }} />}
-          {x.disponibles > 0 && <span className={s.tramoLibre} style={{ flexGrow: x.disponibles }} />}
-        </div>
-        <ul className={s.leyenda}>
-          <li><span className={s.muestra} style={{ background: 'var(--serie-1)' }} />Talonarios <b>{num(x.asignadas)}</b></li>
-          <li><span className={s.muestra} style={{ background: 'var(--serie-2)' }} />Pedidos <b>{num(x.vendidas_pedidos)}</b></li>
-          <li><span className={s.muestraLibre} />Disponibles <b>{num(x.disponibles)}</b></li>
-        </ul>
-      </div>
-      {x.premio_centimos ? <p className={`${ui.alert} ${ui.success}`} style={{ margin: 0 }}>Premiado: {euros(x.premio_centimos)} por {x.formato === 'decimo' ? 'décimo' : 'participación'}.</p> : null}
+    </div>
+    <div className={s.ficha}>
+      <h2>{x.nombre}</h2>
+      <p>{fecha(x.fecha_sorteo)} · {unidad(x.formato, 1)} a <b>{euros(x.precio_centimos)}</b>, juega <b>{euros(x.juega_centimos)}</b></p>
+      <p className={s.marcas}>
+        <span className={ls.pill} style={conColor(x.venta_online ? BIEN : JUEGA)}>{x.venta_online ? 'A la venta en «Mi club»' : 'Sin venta en «Mi club»'}</span>
+        {!x.activo && <span className={ls.pill}>Inactivo</span>}
+        {x.premio_centimos ? <span className={ls.pill} style={conColor('#a16207')}><Trophy size={13} aria-hidden />Premio de {euros(x.premio_centimos)} por {unidad(x.formato, 1)}</span> : null}
+      </p>
+    </div>
+    <div className={s.colocadas}>
+      <p><b>{pct} %</b><span>colocado<br />{num(colocadas)} de {num(x.unidades_total)}</span></p>
+      <span className={ls.pista} role="img" aria-label={`${num(x.asignadas)} en talonarios, ${num(x.vendidas_pedidos)} en ventas y ${num(x.disponibles)} sin colocar`}>
+        <i style={{ flexGrow: x.asignadas, background: TALONARIOS }} /><i style={{ flexGrow: x.vendidas_pedidos, background: PEDIDOS }} /><i style={{ flexGrow: Math.max(0, x.disponibles) }} />
+      </span>
+      <ul className={s.leyenda}>
+        <li><i style={{ background: TALONARIOS }} />Talonarios <b>{num(x.asignadas)}</b></li>
+        <li><i style={{ background: PEDIDOS }} />Ventas <b>{num(x.vendidas_pedidos)}</b></li>
+        <li><i className={s.libre} />Quedan <b>{num(x.disponibles)}</b></li>
+      </ul>
+    </div>
+    <p className={s.cuenta} data-hecho={quedan < 0 || undefined}>{quedan > 0 ? <><b>{quedan}</b><span>{quedan === 1 ? 'día' : 'días'} para<br />el sorteo</span></> : <><b>{quedan === 0 ? 'Hoy' : 'Jugado'}</b><span>{quedan === 0 ? 'es el sorteo' : `hace ${plural(-quedan, 'día', 'días')}`}</span></>}</p>
+  </section>;
+}
+
+/** Lo que hay que hacer, el dinero, el ritmo y cómo va cada equipo. */
+export function ResumenLoteria({ x, talonarios, pedidos, equipoDe, equipos, enlace }: {
+  x: ResumenSorteo; talonarios: Talonario[]; pedidos: Pedido[]; equipoDe: Record<string, string>; equipos: EquipoPanel[]; enlace: (tab: string) => string;
+}) {
+  const hoy = diaMadrid(), quedan = diasEntre(hoy, x.fecha_sorteo);
+  const d = dineroSorteo(x, talonarios, pedidos);
+  const abiertos = talonarios.filter(t => !t.liquidado);
+  const reservas = pedidos.filter(p => p.estado === 'reservado'), porEntregar = pedidos.filter(p => p.estado === 'pagado');
+  const uds = (l: Pedido[]) => l.reduce((n, p) => n + p.unidades, 0);
+
+  const tareas = [
+    abiertos.length > 0 && { I: HandCoins, color: DEBE, tab: 'talonarios', titulo: plural(abiertos.length, 'talonario sin liquidar', 'talonarios sin liquidar'), nota: d.debenTalonarios ? 'Falta que entreguen el dinero' : 'El dinero ya está: solo falta cerrarlos', valor: d.debenTalonarios ? euros(d.debenTalonarios) : '' },
+    reservas.length > 0 && { I: Ticket, color: '#b87708', tab: 'ventas', titulo: plural(reservas.length, 'reserva sin pagar', 'reservas sin pagar'), nota: `${num(uds(reservas))} ${unidad(x.formato, uds(reservas))} apartadas`, valor: euros(d.debenPedidos) },
+    porEntregar.length > 0 && { I: PackageCheck, color: TALONARIOS, tab: 'ventas', titulo: plural(porEntregar.length, 'venta pagada por entregar', 'ventas pagadas por entregar'), nota: 'Hay que darles las papeletas', valor: `${num(uds(porEntregar))} uds.` },
+    quedan >= 0 && x.disponibles > 0 && { I: Undo2, color: JUEGA, tab: 'talonarios', titulo: `Quedan ${num(x.disponibles)} sin colocar`, nota: quedan > 0 ? `Para venderlas todas, ${num(Math.ceil(x.disponibles / quedan))} al día` : 'Hoy es el último día', valor: euros(x.disponibles * x.precio_centimos) },
+    quedan < 0 && x.premio_centimos == null && { I: Trophy, color: '#a16207', tab: 'sorteos', titulo: 'Apunta si ha tocado', nota: 'Pon el premio por unidad, o 0 € si no ha tocado', valor: '' },
+  ].filter(t => !!t);
+
+  const semanas = porSemanas(x, talonarios, pedidos, hoy), maxSemana = Math.max(1, ...semanas.map(w => w.talonarios + w.pedidos));
+  const dia = (v: string) => `${Number(v.slice(8))}/${Number(v.slice(5, 7))}`;
+
+  // Por equipo: solo talonarios, que son los que van a nombre de un jugador.
+  const grupos = new Map<string, Talonario[]>();
+  for (const t of talonarios) { const e = equipoDe[t.jugador_id ?? ''] || ''; grupos.set(e, [...(grupos.get(e) ?? []), t]); }
+  const orden = ordenarEquipos(equipos).map(e => e.nombre);
+  const pos = (n: string) => { const i = orden.indexOf(n); return n === '' ? 1e4 : i < 0 ? 1e3 : i; };
+  const porEquipo = [...grupos].sort((a, b) => pos(a[0]) - pos(b[0]) || a[0].localeCompare(b[0], 'es')).map(([nombre, l]) => ({
+    nombre, n: l.length, cerrados: l.filter(t => t.liquidado).length, cobrado: l.reduce((a, t) => a + t.cobrado_centimos, 0), debe: l.filter(t => !t.liquidado).reduce((a, t) => a + cuentaTalonario(t, x.precio_centimos).debe, 0),
+    color: categoriaDe(equipos.find(e => e.nombre === nombre)?.categoria).color,
+  }));
+  const maxEquipo = Math.max(1, ...porEquipo.map(e => e.cobrado + e.debe));
+  const ganado = d.cobrado - d.juega, tope = Math.max(1, d.cobrado + d.porCobrar);
+
+  return <div className={pn.panel}>
+    <section className={`${pn.card} ${pn.c5}`}>
+      <div className={pn.cardCab}><h2>Qué toca ahora</h2></div>
+      {tareas.length ? <ul className={s.tareas}>{tareas.map(t => <li key={t.titulo}><Link href={enlace(t.tab)} style={conColor(t.color)}>
+        <span className={ls.icono}><t.I size={18} aria-hidden /></span><span className={ls.texto}><strong>{t.titulo}</strong><small>{t.nota}</small></span><b>{t.valor}</b><ArrowRight size={16} aria-hidden />
+      </Link></li>)}</ul> : <p className={s.hecho}><CircleCheck size={18} aria-hidden />Todo cobrado, entregado y cerrado.</p>}
     </section>
 
     <section className={`${pn.card} ${pn.c7}`}>
-      <div className={pn.cardCab}><h2>Ritmo de venta</h2><p>{unidad} por semana</p></div>
+      <div className={pn.cardCab}><h2>El dinero</h2><p>{euros(x.precio_centimos - x.juega_centimos)} para el club por {unidad(x.formato, 1)}</p></div>
       <div className={pn.cuerpo}>
-        <div className={pn.columnas} style={{ height: 170, gridTemplateColumns: 'repeat(8, minmax(0, 1fr))' }} role="img" aria-label={semanas.map((d, i) => `semana del ${fecha(sumarDias(d, -6))}: ${porSemana[i]}`).join(', ')}>
-          {semanas.map((d, i) => <div key={d} title={`Semana del ${fecha(sumarDias(d, -6))}: ${num(porSemana[i]!)}`}>
-            <span>{porSemana[i] ? num(porSemana[i]!) : ''}</span>
-            <i style={{ height: `${(porSemana[i]! / maxSemana) * 100}%` }} data-actual={i === 7 || undefined} />
-            <small>{Number(sumarDias(d, -6).slice(8))}/{Number(sumarDias(d, -6).slice(5, 7))}</small>
-          </div>)}
+        <dl className={s.cifras}>
+          <div><dt>Cobrado</dt><dd className={ls.mas}>{euros(d.cobrado)}</dd></div>
+          <div><dt>Falta por cobrar</dt><dd className={d.porCobrar ? ls.menos : undefined}>{euros(d.porCobrar)}</dd></div>
+          <div><dt>Beneficio al cobrarlo todo</dt><dd>{euros(d.cobrado + d.porCobrar - d.juega)}</dd></div>
+        </dl>
+        <div className={s.dinero}>
+          <span className={ls.pista} role="img" aria-label={`Cobrado ${euros(d.cobrado)}, por cobrar ${euros(d.porCobrar)}; lo que se juega cuesta ${euros(d.juega)}`}>
+            <i style={{ width: `${(d.cobrado / tope) * 100}%`, background: BIEN }} /><i style={{ width: `${(d.porCobrar / tope) * 100}%`, background: '#e7a8a8' }} />
+            {d.juega > 0 && d.juega <= tope && <i className={ls.marca} style={{ left: `${(d.juega / tope) * 100}%` }} />}
+          </span>
+          <p className={pn.nota}>{d.colocadas === 0 ? 'Todavía no se ha colocado nada.' : <>La raya marca los <b>{euros(d.juega)}</b> que cuesta lo que se juega. {ganado >= 0 ? <>Ya está cubierto y quedan <b>{euros(ganado)}</b> para el club.</> : <>Faltan <b>{euros(-ganado)}</b> para cubrirlo.</>}</>}</p>
         </div>
         <dl className={pn.filas}>
-          <div><dt><i className={pn.punto} style={{ background: 'var(--serie-1)' }} />Cobrado de talonarios</dt><dd>{euros(x.cobrado_talonarios_centimos)}</dd></div>
-          <div><dt><i className={pn.punto} style={{ background: 'var(--serie-2)' }} />Cobrado de pedidos</dt><dd>{euros(cobradoPedidos)}</dd></div>
-          <div><dt><i className={pn.punto} style={{ background: 'var(--critico)' }} />Falta por cobrar</dt><dd>{euros(porCobrar)}</dd></div>
+          <div><dt><i className={pn.punto} style={{ background: TALONARIOS }} />Talonarios</dt><dd>{euros(d.deTalonarios)}{d.debenTalonarios > 0 && <small className={s.falta}>faltan {euros(d.debenTalonarios)}</small>}</dd></div>
+          <div><dt><i className={pn.punto} style={{ background: PEDIDOS }} />Ventas</dt><dd>{euros(d.dePedidos)}{d.debenPedidos > 0 && <small className={s.falta}>faltan {euros(d.debenPedidos)}</small>}</dd></div>
         </dl>
       </div>
     </section>
 
-    <section className={`${pn.card} ${pn.c6}`}>
-      <div className={pn.cardCab}><h2>Talonarios por liquidar</h2><Link href="/gestion/loteria?tab=talonarios">Todos</Link></div>
-      {porLiquidar.length ? <ul className={pn.ranking}>{porLiquidar.slice(0, 6).map(t => <li key={t.id}>
-        <span>{t.responsable}<small> · {t.unidades - t.devueltas} {unidad} · hace {dias(t.entregado, hoy)} días</small></span>
-        <b>{euros(t.debe)}{t.cobrado_centimos > 0 && <small>{euros(t.cobrado_centimos)} ya cobrado</small>}</b>
-        <span className={pn.pista}>
-          <i style={{ width: `${((t.cobrado_centimos) / Math.max(1, (t.unidades - t.devueltas) * x.precio_centimos)) * 100}%`, background: 'var(--bien)' }} />
-          <i style={{ width: `${(t.debe / Math.max(1, (t.unidades - t.devueltas) * x.precio_centimos)) * 100}%`, background: dias(t.entregado, hoy) > 21 ? 'var(--critico)' : 'var(--aviso)' }} />
-        </span>
-      </li>)}</ul> : <p className={ui.empty}>Todos los talonarios están liquidados.</p>}
-      {porLiquidar.length > 6 && <p className={pn.nota}>Y {porLiquidar.length - 6} más, que deben {euros(porLiquidar.slice(6).reduce((n, t) => n + t.debe, 0))}.</p>}
-    </section>
+    {porEquipo.length > 0 && <section className={`${pn.card} ${pn.c7}`}>
+      <div className={pn.cardCab}><h2>Talonarios por equipo</h2><p className={s.leyendaEquipos}><i style={{ background: BIEN }} />Cobrado <i style={{ background: '#e7a8a8' }} />Falta</p></div>
+      <ul className={s.equipos}>{porEquipo.map(e => <li key={e.nombre} style={conColor(e.nombre ? e.color : JUEGA)}>
+        <strong>{e.nombre || 'Sin equipo'}</strong>
+        <span className={ls.pista}><i style={{ width: `${(e.cobrado / maxEquipo) * 100}%`, background: BIEN }} /><i style={{ width: `${(e.debe / maxEquipo) * 100}%`, background: '#e7a8a8' }} /></span>
+        <small>{e.cerrados}/{e.n} cerrados</small>
+        <b className={e.debe ? ls.menos : ls.mas}>{e.debe ? `faltan ${euros(e.debe)}` : 'todo cobrado'}</b>
+      </li>)}</ul>
+    </section>}
 
-    <section className={`${pn.card} ${pn.c6}`}>
-      <div className={pn.cardCab}><h2>Pedidos</h2><Link href="/gestion/loteria?tab=ventas">Ver todos</Link></div>
-      <div className={pn.cuerpo}>
-        <span className={pn.apilada} role="img" aria-label={porEstado.map(e => `${e.txt}: ${e.n}`).join(', ')}>
-          {porEstado.filter(e => e.n > 0).map(e => <i key={e.k} style={{ flexGrow: e.n, background: e.color }} />)}
-        </span>
-        <ul className={pn.leyenda}>{porEstado.map(e => <li key={e.k}><i className={pn.punto} style={{ background: e.color }} />{e.txt}<b>{num(e.n)}</b></li>)}</ul>
-        <p className={pn.nota}>{activos.length} pedidos · {num(online)} {unidad} desde «Mi club» y {num(x.vendidas_pedidos - online)} en el club.</p>
-        {sinPagar.length > 0 && <>
-          <p className={pn.etiqueta}>Reservados sin pagar</p>
-          <ul className={pn.ranking}>{sinPagar.map(p => <li key={p.id}><span>{p.nombre}<small> · {p.unidades} · {fecha(p.created_at)}</small></span><b>{euros(p.importe_centimos)}</b></li>)}</ul>
-        </>}
+    <section className={`${pn.card} ${porEquipo.length ? pn.c5 : pn.c12}`}>
+      <div className={pn.cardCab}><h2>Ritmo de venta</h2><p>{unidad(x.formato)} por semana</p></div>
+      <div className={s.semanas} role="img" aria-label={semanas.map(w => `semana del ${fecha(w.desde)}: ${w.talonarios + w.pedidos}`).join(', ')}>
+        {semanas.map(w => <div key={w.desde} title={`Del ${fecha(w.desde)} al ${fecha(w.hasta)}: ${num(w.talonarios)} en talonarios y ${num(w.pedidos)} en ventas`}>
+          <span>{w.talonarios + w.pedidos ? num(w.talonarios + w.pedidos) : ''}</span>
+          <p><i style={{ height: `${(w.pedidos / maxSemana) * 100}%`, background: PEDIDOS }} /><i style={{ height: `${(w.talonarios / maxSemana) * 100}%`, background: TALONARIOS }} /></p>
+          <small>{dia(w.desde)}</small>
+        </div>)}
       </div>
     </section>
   </div>;

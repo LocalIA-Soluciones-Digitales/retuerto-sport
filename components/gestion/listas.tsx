@@ -7,7 +7,7 @@ import ui from './ui.module.css';
 /** Texto sin tildes ni mayúsculas, para buscar. */
 export const normal = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-export const conColor = (color: string) => ({ '--c': color }) as React.CSSProperties;
+export { conColor } from './color';
 
 export function Buscador({ valor, cambiar, placeholder, etiqueta }: { valor: string; cambiar: (v: string) => void; placeholder: string; etiqueta: string }) {
   return <label className={ui.search}>
