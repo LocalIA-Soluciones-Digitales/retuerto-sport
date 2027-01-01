@@ -6,41 +6,48 @@ import { Phone } from 'lucide-react';
 import { CopyButton } from './contact-tools';
 import styles from './contact-page.module.css';
 
-export interface ContactCategory { name: string; born: string; from?: number; to?: number }
+export interface ContactCategory { name: string; from?: number; to?: number }
 export interface ContactArea { name: string; label: string; href: string; photo: string; list: ContactCategory[] }
 
-/** Los dos teléfonos, con un buscador: se pulsa el año de nacimiento y señala la categoría y a quién llamar. */
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
+
+/** Los dos teléfonos en una escena partida. Cada mitad lleva sus años de nacimiento; al pulsar uno, se señala su categoría y su teléfono. */
 export function ContactPhones({ areas }: { areas: ContactArea[] }) {
   const [year, setYear] = useState<number | null>(null);
-  const all = areas.flatMap(area => area.list.map(item => ({ ...item, area })));
-  const dated = all.filter(item => item.from && item.to);
+  const dated = areas.flatMap(area => area.list).filter(item => item.from && item.to);
   const first = Math.min(...dated.map(item => item.from!));
   const last = Math.max(...dated.map(item => item.to!));
-  const years = dated.length ? Array.from({ length: last - first + 3 }, (_, index) => first - 1 + index) : [];
-  // Los extremos no llevan fechas: antes del primer año, aficionados; después del último, los más pequeños.
-  const match = year === null ? undefined
-    : year < first ? all.find(item => !item.from) : year > last ? all.findLast(item => !item.from) : dated.find(item => year >= item.from! && year <= item.to!);
+  // Los extremos no llevan fechas: en la primera mitad, los mayores; en la segunda, los más pequeños.
+  const halves = areas.map((area, index) => ({
+    ...area,
+    groups: area.list.map(item => item.from && item.to
+      ? { name: item.name, years: range(item.from, item.to), note: '' }
+      : { name: item.name, years: dated.length ? [index === 0 ? first - 1 : last + 1] : [], note: index === 0 ? 'o antes' : 'o después' }),
+  }));
+  const chosen = year === null ? undefined : halves.flatMap(half => half.groups.map(group => ({ half, group }))).find(({ group }) => group.years.includes(year));
 
-  return <section className={styles.phones} aria-label="Teléfonos">
-    {years.length > 0 && <div className={styles.finder}>
-      <h2 id="t-ano">¿En qué año nació el jugador?</h2>
-      <div className={styles.years} role="group" aria-labelledby="t-ano">{years.map(value =>
-        <button key={value} type="button" aria-pressed={year === value} onClick={() => setYear(year === value ? null : value)}>
-          {value < first ? `${value} o antes` : value > last ? `${value} o después` : value}
-        </button>)}</div>
-      <p className={styles.result} aria-live="polite">{match
-        ? <span key={match.name}><b>{match.name}</b> Llama a {match.area.name.toLowerCase()}: <a href={match.area.href}>{match.area.label}</a></span>
-        : <span>Pulsa el año y te decimos su categoría y a qué teléfono llamar.</span>}</p>
-    </div>}
-    {areas.map(area => <article key={area.name} data-dim={match && match.area.name !== area.name || undefined}>
-      <div className={styles.cardPhoto}><Image src={area.photo} alt="" fill sizes="(min-width: 900px) 26vw, 50vw" /></div>
-      <h2>{area.name}</h2>
-      <ul>{area.list.map(item => <li key={item.name} data-on={match?.name === item.name || undefined}><b>{item.name}</b><span>{item.born}</span></li>)}</ul>
-      <a className={styles.number} href={area.href}>{area.label}</a>
-      <div className={styles.actions}>
-        <a className={styles.call} href={area.href} aria-label={`Llamar a ${area.name.toLowerCase()}`}><Phone size={18} aria-hidden />Llamar</a>
-        <CopyButton value={area.label} label={`el teléfono de ${area.name.toLowerCase()}`} />
-      </div>
-    </article>)}
+  return <section className={styles.split} aria-label="Teléfonos">
+    {halves.map(half => {
+      const mine = chosen?.half.name === half.name ? chosen.group : undefined;
+      return <article key={half.name} data-dim={chosen && !mine || undefined}>
+        <div className={styles.player}><Image src={half.photo} alt="" fill sizes="(min-width: 900px) 30vw, 60vw" /></div>
+        <div className={styles.line}>
+          <h2>{half.name}</h2>
+          <p aria-live="polite">{mine ? <span key={mine.name}>Le toca <b>{mine.name.toLowerCase()}</b>. Llama aquí:</span> : 'Plazas, inscripciones y dudas'}</p>
+          <a className={styles.number} href={half.href}>{half.label}</a>
+          <div className={styles.actions}>
+            <a className={styles.call} href={half.href} aria-label={`Llamar a ${half.name.toLowerCase()}`}><Phone size={18} aria-hidden />Llamar</a>
+            <CopyButton value={half.label} label={`el teléfono de ${half.name.toLowerCase()}`} />
+          </div>
+        </div>
+        <ol className={styles.ruler} aria-label={`Año de nacimiento, ${half.name.toLowerCase()}`}>{half.groups.map(group =>
+          <li key={group.name} data-on={mine?.name === group.name || undefined} style={{ flexGrow: group.note ? 1.6 : group.years.length }}>
+            <b>{group.name}</b>
+            <span>{group.years.map(value => <button key={value} type="button" aria-pressed={year === value} onClick={() => setYear(year === value ? null : value)}>
+              {value}{group.note && <small> {group.note}</small>}
+            </button>)}</span>
+          </li>)}</ol>
+      </article>;
+    })}
   </section>;
 }

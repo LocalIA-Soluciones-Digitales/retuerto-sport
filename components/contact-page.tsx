@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Bus, CalendarHeart, Footprints, Handshake, IdCard, Mail, MapPin, ShieldCheck, UserPlus, Trophy, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bus, CalendarHeart, Footprints, Handshake, IdCard, MapPin, ShieldCheck, UserPlus, Trophy, type LucideIcon } from 'lucide-react';
 import { clubContact, mapsUrl } from '../lib/club-info';
 import type { TeamGroup } from '../lib/team-groups';
 import { socials } from './club-bar';
@@ -40,11 +40,11 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
   const [escolar, federado] = clubContact.areas;
   const category = ({ category, born }: TeamGroup) => {
     const years = born.match(/\d{4}/g)?.map(Number) ?? [];
-    return { name: category, born, from: years[0], to: years[1] };
+    return { name: category, from: years[0], to: years[1] };
   };
   const areas = [
     { ...federado, photo: '/fotos/dorsal-17.webp', list: groups.filter(group => !SCHOOL.includes(group.id)).map(category) },
-    { ...escolar, photo: '/fotos/jugadores.webp', list: [...groups.filter(group => SCHOOL.includes(group.id)).map(category), { name: 'Prebenjamines', born: 'Los más pequeños' }] },
+    { ...escolar, photo: '/fotos/duelo.webp', list: [...groups.filter(group => SCHOOL.includes(group.id)).map(category), { name: 'Prebenjamines' }] },
   ];
 
   return <div className={styles.page}>
@@ -52,7 +52,7 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
       <Image src={photo} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" />
       <div className={styles.heroText}>
         <h1>Habla <em>con el club</em></h1>
-        <p>Dos teléfonos, un correo y una casa: Ibarreta.</p>
+        <p>Busca el año de nacimiento del jugador y llama al teléfono de su categoría.</p>
       </div>
       <WeekHours />
     </header>
@@ -61,21 +61,19 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
       <ContactPhones areas={areas} />
       <section className={styles.mail} aria-labelledby="t-correo">
         <div className={styles.write}>
-          <span className={styles.badge}><Mail size={24} strokeWidth={1.8} aria-hidden /></span>
-          <div>
-            <h2 id="t-correo">¿Prefieres escribir?</h2>
-            <p className={styles.address}><a href={`mailto:${clubContact.email}`}>{clubContact.email}</a><CopyButton value={clubContact.email} label="el correo" /></p>
-            <p>Elige el tema y el correo se abre con el asunto puesto.</p>
-            <ul>{TOPICS.map(topic => <li key={topic}><a href={mail(topic)}>{topic}<ArrowUpRight size={15} aria-hidden /></a></li>)}</ul>
-          </div>
+          <h2 id="t-correo">¿Prefieres escribir?</h2>
+          <p className={styles.address}><a href={`mailto:${clubContact.email}`}>{clubContact.email}</a><CopyButton value={clubContact.email} label="el correo" /></p>
+          <p>Elige el tema y el correo se abre con el asunto puesto.</p>
+          <ul>{TOPICS.map(topic => <li key={topic}><a href={mail(topic)}>{topic}<ArrowUpRight size={15} aria-hidden /></a></li>)}</ul>
         </div>
-        <div className={styles.save}>
-          <span className={styles.badge}><UserPlus size={24} strokeWidth={1.8} aria-hidden /></span>
-          <div>
-            <h2>El club, en tu agenda</h2>
-            <p>Guarda de una vez los dos teléfonos, el correo, la dirección y el horario.</p>
-            <a className={styles.call} href="/contacto.vcf" download="retuerto-sport.vcf">Guardar contacto</a>
-          </div>
+        <div className={styles.card} data-reveal>
+          <header><Image src="/escudo-retuerto.png" alt="" width={56} height={56} /><div><h2>SD Retuerto Sport</h2><p>Ficha de contacto para tu móvil</p></div></header>
+          <dl>
+            {clubContact.areas.map(area => <div key={area.name}><dt>{area.name}</dt><dd>{area.label}</dd></div>)}
+            <div><dt>Horario</dt><dd>L a V, 18:00 – 20:00</dd></div>
+            <div><dt>Campo</dt><dd>Jose Vara Kalea, 2</dd></div>
+          </dl>
+          <a className={styles.call} href="/contacto.vcf" download="retuerto-sport.vcf"><UserPlus size={18} aria-hidden />Guardar en mis contactos</a>
         </div>
       </section>
     </div>
