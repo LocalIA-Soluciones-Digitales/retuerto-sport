@@ -7,6 +7,7 @@ import {
   Box, Building2, CalendarDays, ChartColumn, ClipboardCheck, Clock, ExternalLink, FileText, Handshake, HandHeart, House, KeyRound,
   LogOut, Megaphone, Menu, PartyPopper, Receipt, Settings, Shield, Shirt, ShoppingBag, Stethoscope, Ticket, User, Users, Wallet, X,
   type LucideIcon,
+  MessageCircleQuestion,
 } from 'lucide-react';
 import { GRUPOS, ROLES, type Grupo, type Icono, type Rol, type Seccion } from '@/lib/gestion/roles';
 import { CampoAvisosSalir } from '../avisos';
@@ -16,7 +17,7 @@ const ICONOS: Record<Icono, LucideIcon> = {
   home: House, users: Users, user: User, shirt: Shirt, calendar: CalendarDays, clipboard: ClipboardCheck, stethoscope: Stethoscope,
   heart: HandHeart, clock: Clock, wallet: Wallet, receipt: Receipt, chart: ChartColumn, ticket: Ticket, bag: ShoppingBag,
   party: PartyPopper, megaphone: Megaphone, handshake: Handshake, hands: HandHeart, box: Box, building: Building2, file: FileText,
-  shield: Shield, settings: Settings, key: KeyRound,
+  shield: Shield, settings: Settings, chat: MessageCircleQuestion, key: KeyRound,
 };
 
 interface Props {
