@@ -13,7 +13,7 @@ Una persona puede tener **varios roles** (por ejemplo, entrenador y lotería).
 | Rol | Qué gestiona |
 | --- | --- |
 | Administración | Todo, más usuarios, roles y ajustes. **No** ve datos de salud. |
-| Presidencia / Junta | Contabilidad (solo lectura), cobros, patrocinio, familias, registro de cambios |
+| Presidencia / Junta | Contabilidad (solo lectura), cobros y familias. Añade y edita patrocinio, sorteos de lotería, anuncios, eventos, voluntariado, productos de la tienda y espacios |
 | Tesorería | Contabilidad, cobros y cuotas, domiciliaciones SEPA, lotería |
 | Secretaría | Familias y tutores, jugadores, documentación, avisos, voluntariado |
 | Coordinación deportiva | Equipos y cuerpo técnico, instalaciones, material, asistencia |

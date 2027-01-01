@@ -27,7 +27,7 @@ const ORDEN = ['pendiente_pago', 'lista_espera', 'confirmada', 'cancelada'];
 const ocupa = (i: Inscripcion) => i.estado === 'confirmada' || i.estado === 'pendiente_pago';
 
 /** `inscripciones`: null si este perfil no puede verlas. */
-export function Eventos({ eventos, inscripciones, opciones, puedeEscribir, verCobros }: { eventos: Evento[]; inscripciones: Inscripcion[] | null; opciones: Opciones; puedeEscribir: boolean; verCobros: boolean }) {
+export function Eventos({ eventos, inscripciones, opciones, puedeEscribir, puedeInscribir, verCobros }: { eventos: Evento[]; inscripciones: Inscripcion[] | null; opciones: Opciones; puedeEscribir: boolean; puedeInscribir: boolean; verCobros: boolean }) {
   const [buscar, setBuscar] = useState('');
   const [tipo, setTipo] = useState('');
   const [pasados, setPasados] = useState(false);
@@ -74,17 +74,17 @@ export function Eventos({ eventos, inscripciones, opciones, puedeEscribir, verCo
         {[...suyas].sort((a, b) => ORDEN.indexOf(a.estado) - ORDEN.indexOf(b.estado) || (jugador[a.jugador_id]?.label ?? '').localeCompare(jugador[b.jugador_id]?.label ?? '', 'es')).map(i => {
           const j = jugador[i.jugador_id], [t, c] = ESTADO[i.estado];
           return <div key={i.id} className={s.inscrito}>
-            <span className={ls.texto}><button type="button" onClick={() => editor.abrir('inscripciones', i as Fila, { escribir: puedeEscribir })}>{j?.label ?? 'Jugador'}</button><small>{j?.grupo ?? 'Sin equipo'}</small></span>
+            <span className={ls.texto}><button type="button" onClick={() => editor.abrir('inscripciones', i as Fila, { escribir: puedeInscribir })}>{j?.label ?? 'Jugador'}</button><small>{j?.grupo ?? 'Sin equipo'}</small></span>
             <span className={s.obs}>{i.observaciones}</span>
             <span className={ls.pill} style={conColor(c)}>{t}</span>
             <span className={ls.acciones}>
-              {i.estado === 'lista_espera' && !e.precio_centimos && puedeEscribir && !lleno && <button type="button" className={`${ui.btnSec} ${ui.small}`} disabled={g.enCurso === i.id} onClick={() => g.guardar('inscripciones', { id: i.id, estado: 'confirmada' }, `${j?.label ?? 'El jugador'} ya tiene plaza.`)}><Check size={15} aria-hidden />Dar plaza</button>}
+              {i.estado === 'lista_espera' && !e.precio_centimos && puedeInscribir && !lleno && <button type="button" className={`${ui.btnSec} ${ui.small}`} disabled={g.enCurso === i.id} onClick={() => g.guardar('inscripciones', { id: i.id, estado: 'confirmada' }, `${j?.label ?? 'El jugador'} ya tiene plaza.`)}><Check size={15} aria-hidden />Dar plaza</button>}
               {i.estado === 'pendiente_pago' && verCobros && <Link className={`${ui.btnSec} ${ui.small}`} href="/gestion/cobros?tab=pendientes">Cobrar<ArrowRight size={14} aria-hidden /></Link>}
             </span>
           </div>;
         })}
         {!suyas.length && <p className={k.nota}>Todavía no se ha apuntado nadie.</p>}
-        {puedeEscribir && !pasado && <button type="button" className={ui.btnSec} onClick={() => editor.abrir('inscripciones', null, { fijos: { evento_id: e.id }, titulo: 'Apuntar a un jugador' })}><Plus size={16} aria-hidden />Apuntar a un jugador</button>}
+        {puedeInscribir && !pasado && <button type="button" className={ui.btnSec} onClick={() => editor.abrir('inscripciones', null, { fijos: { evento_id: e.id }, titulo: 'Apuntar a un jugador' })}><Plus size={16} aria-hidden />Apuntar a un jugador</button>}
       </div>}
     </article>;
   };

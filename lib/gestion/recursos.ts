@@ -168,7 +168,7 @@ export const RECURSOS = {
     estado: { campo: 'estado', tonos: { pendiente: 'aviso', entregado: 'info', validado: 'ok', rechazado: 'error' } },
   },
   avisos: {
-    tabla: 'avisos', singular: 'anuncio', plural: 'Avisos', escribir: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador'],
+    tabla: 'avisos', singular: 'anuncio', plural: 'Avisos', escribir: ['presidencia', 'comunicacion', 'secretaria', 'coordinacion', 'entrenador'],
     descripcion: 'Las familias los ven en «Mi club». Los avisos de equipo solo los ven las familias de ese equipo; los de staff, solo el panel.',
     campos: [
       { clave: 'titulo', etiqueta: 'Título', tipo: 'texto', requerido: true, ancho: true, ejemplo: 'Cambio de horario del viernes' },
@@ -182,7 +182,7 @@ export const RECURSOS = {
     columnas: ['titulo', 'destino', 'equipo_id', 'fijado', 'publicado', 'caduca'], buscar: ['titulo', 'cuerpo'],
   },
   espacios: {
-    tabla: 'espacios', singular: 'espacio', plural: 'Espacios', escribir: ['coordinacion'],
+    tabla: 'espacios', singular: 'espacio', plural: 'Espacios', escribir: ['presidencia', 'coordinacion'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
       { clave: 'tipo', etiqueta: 'Tipo', tipo: 'opcion', opciones: s(['campo', 'Campo'], ['vestuario', 'Vestuario'], ['sala', 'Sala'], ['gimnasio', 'Gimnasio'], ['otro', 'Otro']), defecto: 'campo' },
@@ -238,7 +238,7 @@ export const RECURSOS = {
     estado: { campo: 'estado', tonos: { negociando: 'info', activo: 'ok', vencido: 'aviso', baja: 'neutro' } },
   },
   voluntarios: {
-    tabla: 'voluntarios', singular: 'voluntario', plural: 'Voluntariado', escribir: ['secretaria', 'eventos'],
+    tabla: 'voluntarios', singular: 'voluntario', plural: 'Voluntariado', escribir: ['presidencia', 'secretaria', 'eventos'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
       { clave: 'telefono', etiqueta: 'Teléfono', tipo: 'tel' },
@@ -252,7 +252,7 @@ export const RECURSOS = {
     columnas: ['nombre', 'telefono', 'puestos', 'certificado_caduca', 'activo'], buscar: ['nombre', 'telefono'],
   },
   turnos: {
-    tabla: 'turnos', singular: 'turno', plural: 'Turnos', escribir: ['secretaria', 'eventos'],
+    tabla: 'turnos', singular: 'turno', plural: 'Turnos', escribir: ['presidencia', 'secretaria', 'eventos'],
     campos: [
       { clave: 'titulo', etiqueta: 'Turno', tipo: 'texto', requerido: true },
       { clave: 'puesto', etiqueta: 'Puesto', tipo: 'opcion', opciones: s(['cantina', 'Cantina'], ['mesa', 'Mesa'], ['taquilla', 'Taquilla'], ['arbitro', 'Árbitro'], ['montaje', 'Montaje'], ['otro', 'Otro']), defecto: 'otro' },
@@ -264,7 +264,7 @@ export const RECURSOS = {
     columnas: ['titulo', 'puesto', 'inicio', 'fin', 'voluntario_id'], buscar: ['titulo'],
   },
   eventos: {
-    tabla: 'eventos', singular: 'evento', plural: 'Eventos y campus', escribir: ['eventos', 'coordinacion'],
+    tabla: 'eventos', singular: 'evento', plural: 'Eventos y campus', escribir: ['presidencia', 'eventos', 'coordinacion'],
     campos: [
       { clave: 'titulo', etiqueta: 'Título', tipo: 'texto', requerido: true, ancho: true },
       { clave: 'tipo', etiqueta: 'Tipo', tipo: 'opcion', opciones: s(['campus', 'Campus'], ['torneo', 'Torneo'], ['viaje', 'Viaje'], ['social', 'Social'], ['formacion', 'Formación'], ['otro', 'Otro']), defecto: 'otro' },
@@ -422,7 +422,7 @@ export const RECURSOS = {
     estado: { campo: 'estado', tonos: { pendiente: 'aviso', pagado: 'ok', anulado: 'neutro' } },
   },
   loteria_sorteos: {
-    tabla: 'loteria_sorteos', singular: 'sorteo', plural: 'Sorteos', escribir: ['loteria', 'tesoreria'],
+    tabla: 'loteria_sorteos', singular: 'sorteo', plural: 'Sorteos', escribir: ['presidencia', 'loteria', 'tesoreria'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true, ancho: true, ejemplo: 'Lotería de Navidad 2027' },
       { clave: 'fecha_sorteo', etiqueta: 'Fecha del sorteo', tipo: 'fecha', requerido: true },
@@ -471,7 +471,7 @@ export const RECURSOS = {
     estado: { campo: 'estado', tonos: { reservado: 'aviso', pagado: 'ok', entregado: 'info', cancelado: 'neutro' } },
   },
   tienda_productos: {
-    tabla: 'tienda_productos', singular: 'producto', plural: 'Productos', escribir: ['tienda'],
+    tabla: 'tienda_productos', singular: 'producto', plural: 'Productos', escribir: ['presidencia', 'tienda'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
       { clave: 'precio_centimos', etiqueta: 'Precio (€)', tipo: 'dinero', requerido: true },

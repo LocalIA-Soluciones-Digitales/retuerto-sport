@@ -82,6 +82,30 @@ describe('seguridad', () => {
     await rechaza(t.rpc('presidencia', 'retuerto_admin_guardar', { p_tabla: 'movimientos', p_datos: { tipo: 'gasto', importe_centimos: 100, concepto: 'x' } }), /permiso/);
   });
 
+  test('presidencia añade, edita y borra sorteos, anuncios, eventos, voluntariado, productos y espacios, y nada más de esas secciones', async () => {
+    const casos: [string, Record<string, unknown>, Record<string, unknown>][] = [
+      ['loteria_sorteos', { nombre: 'Prueba', numero: '01234', fecha_sorteo: '2027-12-22', precio_centimos: 500, juega_centimos: 400, unidades_total: 10 }, { unidades_total: 20 }],
+      ['avisos', { titulo: 'Hola', destino: 'familias' }, { fijado: true }],
+      ['eventos', { titulo: 'Cena', inicio: '2027-03-05T20:00:00Z' }, { publicado: true }],
+      ['voluntarios', { nombre: 'Ana' }, { telefono: '600000000' }],
+      ['turnos', { titulo: 'Cantina', inicio: '2027-03-06T08:00:00Z', fin: '2027-03-06T10:00:00Z' }, { puesto: 'cantina' }],
+      ['tienda_productos', { nombre: 'Gorra', precio_centimos: 900 }, { activo: false }],
+      ['espacios', { nombre: 'Campo prueba' }, { orden: 3 }],
+    ];
+    for (const [p_tabla, datos, cambio] of casos) {
+      const { id } = await t.rpc<{ id: string }>('presidencia', 'retuerto_admin_guardar', { p_tabla, p_datos: datos });
+      await t.rpc('presidencia', 'retuerto_admin_guardar', { p_tabla, p_datos: { id, ...cambio } });
+      await t.rpc('presidencia', 'retuerto_admin_borrar', { p_tabla, p_id: id });
+    }
+    for (const p_tabla of ['loteria_asignaciones', 'loteria_pedidos', 'tienda_pedidos', 'inscripciones', 'cargos'])
+      await rechaza(t.rpc('presidencia', 'retuerto_admin_guardar', { p_tabla, p_datos: {} }), /permiso/);
+  });
+
+  test('los permisos de escritura del panel son los de la base de datos', async () => {
+    const bd = new Map((await t.all<{ tabla: string; escribir: string[] }>('select tabla, escribir from retuerto.recursos')).map(r => [r.tabla, r.escribir]));
+    for (const r of Object.values(RECURSOS) as Recurso[]) assert.deepEqual([...r.escribir].sort(), [...bd.get(r.tabla) ?? []].sort(), r.tabla);
+  });
+
   test('el entrenador solo ve los jugadores de sus equipos', async () => {
     const jugadores = await t.rpc<{ equipo_id: string }[]>('entrenador', 'retuerto_admin_listar', { p_tabla: 'jugadores' });
     const suyos = await t.all<{ id: string }>(`select e.id from retuerto.equipos e where e.slug in ('alevin-2015-a', 'alevin-2015-b')`);
