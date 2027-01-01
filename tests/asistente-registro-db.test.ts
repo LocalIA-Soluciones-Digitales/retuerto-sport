@@ -20,17 +20,17 @@ test('se guarda sin emails, teléfonos, documentos ni nombres de quien se presen
 });
 test('agrupa las repetidas y las más preguntadas van primero', async () => {
   await apuntar('hay baños'); await apuntar('¿Puedo llevar al perro?'); await apuntar('puedo llevar al PERRO');
-  const lista = await ver('presidencia');
+  const lista = await ver('admin');
   assert.deepEqual(lista.map(p => [p.pregunta, p.veces]), [['¿Puedo llevar al perro?', 2], ['hay baños', 1]]);
 });
-test('solo escribe el servidor; solo ven y quitan junta, secretaría y comunicación', async () => {
+test('solo escribe el servidor; solo ve y quita administración', async () => {
   for (const quien of ['anon', 'familia', 'admin'] as const) await assert.rejects(t.rpc(quien, 'retuerto_servicio_asistente_registrar', { p_clave: 'hola', p_pregunta: 'hola' }), /permission denied/);
   await assert.rejects(ver('anon'), /permission denied/);
-  for (const quien of ['familia', 'entrenador', 'fisio'] as const) await assert.rejects(ver(quien), /permiso/);
-  assert.equal((await t.como('familia', () => t.all('select * from retuerto.asistente_preguntas'))).length, 0);
-  const [primera] = await ver('secretaria');
-  await assert.rejects(t.rpc('entrenador', 'retuerto_asistente_quitar', { p_id: primera.id }), /permiso/);
-  await t.rpc('secretaria', 'retuerto_asistente_quitar', { p_id: primera.id });
+  for (const quien of ['familia', 'entrenador', 'fisio', 'presidencia', 'secretaria', 'coordinacion'] as const) await assert.rejects(ver(quien), /permiso/);
+  for (const quien of ['familia', 'presidencia'] as const) assert.equal((await t.como(quien, () => t.all('select * from retuerto.asistente_preguntas'))).length, 0);
+  const [primera] = await ver('admin');
+  await assert.rejects(t.rpc('presidencia', 'retuerto_asistente_quitar', { p_id: primera.id }), /permiso/);
+  await t.rpc('admin', 'retuerto_asistente_quitar', { p_id: primera.id });
   assert.equal((await ver('admin')).length, 1);
 });
 test('a los 90 días se borran y la tabla tiene tope', async () => {
