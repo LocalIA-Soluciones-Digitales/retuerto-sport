@@ -48,7 +48,7 @@ export function Leaderboards({ players, groups: all }: { players: PlayerRow[]; g
   if (!players.length) return <p className="empty">Los rankings aparecerán cuando se sincronicen las actas de los partidos.</p>;
   const eligible = players.filter(matches);
   return <>
-    <div className={styles.bar}>{picker}</div>
+    <div className={styles.rankingHead}><h2>Rankings</h2>{picker}</div>
     <div className={styles.boards} data-expanded={expanded || undefined}>{boards.map(board => {
       const min = 'minMinutes' in board ? board.minMinutes : 0;
       const value = (player: PlayerRow) => player.metrics[board.key];
