@@ -23,7 +23,7 @@ export async function responderFisio({ dia, citas, palabras }: NonNullable<Respu
   };
   if (!sesion.familia) return {
     texto: 'Tu cuenta no está vinculada a una familia, así que no puedo mirar huecos de cita desde aquí.',
-    enlaces: sesion.roles.length ? [{ label: 'Panel de gestión', href: '/gestion' }] : [{ label: 'Contactar con el club', href: '/club#familias' }],
+    enlaces: sesion.roles.length ? [{ label: 'Panel de gestión', href: '/gestion' }] : [{ label: 'Contactar con el club', href: '/contacto' }],
   };
   const inicio = await portalInicio();
   if (!inicio) return ERROR;
@@ -41,7 +41,7 @@ export async function responderFisio({ dia, citas, palabras }: NonNullable<Respu
   const nombrado = (nombre: string) => normalizar(nombre).split(' ').some(p => p.length >= 4 && palabras.includes(p));
   const tipo = data.tipos.find(t => nombrado(t.nombre)) ?? data.tipos[0];
   const jugador = inicio.jugadores.find(j => nombrado(j.nombre)) ?? inicio.jugadores[0];
-  if (!tipo || !jugador) return { texto: 'Ahora mismo no hay citas que se puedan reservar por internet. Pregunta en el club.', enlaces: [{ label: 'Contactar con el club', href: '/club#familias' }] };
+  if (!tipo || !jugador) return { texto: 'Ahora mismo no hay citas que se puedan reservar por internet. Pregunta en el club.', enlaces: [{ label: 'Contactar con el club', href: '/contacto' }] };
 
   const hoy = diaMadrid(new Date(ahora));
   const limite = sumarDias(hoy, data.dias_max);

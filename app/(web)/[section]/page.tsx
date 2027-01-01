@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { ClubPage } from '../../../components/club-page';
+import { ContactPage } from '../../../components/contact-page';
 import { TeamCards } from '../../../components/team-cards';
 import { teamGroups } from '../../../lib/team-groups';
 import { teamRows } from '../../../lib/team-rows';
@@ -29,6 +30,7 @@ const pages = {
   equipos: ['Equipos', 'Elige un equipo y lo tienes todo: próximo partido, cómo va, clasificación, resultados y plantilla.'],
   estadisticas: ['Estadísticas', 'Equipos y jugadores del club esta temporada: cifras, rankings, fichas y comparador.'],
   club: ['El club', 'Sociedad Deportiva Retuerto Sport · Barakaldo, Bizkaia'],
+  contacto: ['Contacto', 'Teléfonos por categoría, correo, horario de atención y cómo llegar al campo de Ibarreta.'],
   ajustes: ['Avisos y app', 'Activa las notificaciones, instala la web en el móvil y marca tu equipo favorito.'],
 } as const;
 
@@ -57,7 +59,7 @@ export default async function Section({ params }: Props) {
   const rows = section === 'estadisticas' ? playerRows(clubPlayers(data)) : [];
   return <>
     {section === 'equipos' && <header className={hub.intro}><div className={hub.introText}><h1>{title}</h1><p>{description}</p></div></header>}
-    {section !== 'club' && section !== 'equipos' && section !== 'partidos' && section !== 'estadisticas' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
+    {section !== 'club' && section !== 'contacto' && section !== 'equipos' && section !== 'partidos' && section !== 'estadisticas' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && <TeamSwitcher groups={teamGroups(data)} />}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
     {section === 'partidos' && <FixturesFromUrl photo={heroPhoto?.src ?? null} title={title} description={description} groups={teamGroups(data)} matches={data.matches} teams={data.teams} categories={data.categories} />}
@@ -77,5 +79,6 @@ export default async function Section({ params }: Props) {
     {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><NewsIndex items={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><PanelAvisos equipos={await equiposParaAvisos()} /><div className="block"><InstallGuide /></div><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'club' && <ClubPage photo={heroPhoto?.src ?? '/campo.webp'} groups={teamGroups(data)} rows={teamRows(data)} />}
+    {section === 'contacto' && <ContactPage photo={heroPhoto?.src ?? '/campo.webp'} groups={teamGroups(data)} />}
   </>;
 }

@@ -5,7 +5,7 @@ import { absoluteUrl } from '../lib/site';
 export const revalidate = 3600;
 
 /** Secciones públicas que interesa indexar (Estadísticas, con el listado de jugadores, y La app llevan noindex). */
-const sections = ['partidos', 'equipos', 'anuncios', 'club', 'servicios'];
+const sections = ['partidos', 'equipos', 'anuncios', 'club', 'contacto', 'servicios'];
 
 /**
  * Mapa del sitio. Las fichas de jugadores no se incluyen: la mayoría son menores y

@@ -1,6 +1,6 @@
 /* Navegación principal.
    Móvil: barra inferior de 5 accesos (Inicio, Partidos, Equipos, Servicios, Más).
-   Ordenador: Partidos · Equipos ▾ · Club ▾ · Servicios ▾ · Más ▾ y la llave de acceso. */
+   Ordenador: Partidos · Equipos ▾ · Club · Servicios ▾ · Contacto · Más ▾ y la llave de acceso. */
 .nav {
   position: fixed; z-index: 20; inset: auto 0 0;
   background: var(--surface);
