@@ -193,9 +193,6 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
           <TeamsMenu groups={teams} crest={crest} pathname={pathname} />
         </Dropdown>
       </li>
-      <li className={styles.desktopOnly}>
-        <Link href="/club" className={styles.link} aria-current={isActive('/club') ? 'page' : undefined}>Club</Link>
-      </li>
       <li>
         <Dropdown label="Servicios" short="Servicios" Icon={HandHeart} href="/servicios" active={isActive('/servicios')}>
           <div className={styles.panelHead}>
@@ -204,6 +201,9 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
           </div>
           <Items items={SERVICES} isActive={isActive} />
         </Dropdown>
+      </li>
+      <li className={styles.desktopOnly}>
+        <Link href="/club" className={styles.link} aria-current={isActive('/club') ? 'page' : undefined}>Club</Link>
       </li>
       <li className={styles.desktopOnly}>
         <Link href="/contacto" className={styles.link} aria-current={isActive('/contacto') ? 'page' : undefined}>Contacto</Link>
