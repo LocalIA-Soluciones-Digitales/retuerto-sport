@@ -9,6 +9,7 @@ import type { TeamGroup } from '../lib/team-groups';
 import type { TeamRow } from '../lib/team-rows';
 import { socials } from './club-bar';
 import { ClubNav } from './club-nav';
+import { ClubTimeline } from './club-timeline';
 import { FamilyTeam } from './family-team';
 import { CountUp } from './live';
 import styles from './club-page.module.css';
@@ -47,9 +48,7 @@ export function ClubPage({ photo, groups, rows }: { photo: string; groups: TeamG
 
     <section id="historia" className={styles.section} aria-labelledby="t-historia">
       <h2 id="t-historia">Del barrio a <em>Tercera División</em></h2>
-      <ol className={styles.timeline} data-animate-chart>{milestones.map(item => <li key={item.year}>
-        <b>{item.year}</b><h3>{item.title}</h3><p>{item.text}</p>
-      </li>)}</ol>
+      <ClubTimeline items={milestones} />
     </section>
 
     <section id="cantera" className={`${styles.section} ${styles.dark}`} aria-labelledby="t-cantera">
@@ -77,10 +76,13 @@ export function ClubPage({ photo, groups, rows }: { photo: string; groups: TeamG
           <Pitch />
           <dl>
             <div><dt>Aforo</dt><dd><CountUp value={822} /></dd></div>
+            <div><dt>Medidas</dt><dd>98 × 58 <i>m</i></dd></div>
             <div><dt>Superficie</dt><dd>Césped artificial</dd></div>
           </dl>
-          <address>Jose Vara Kalea, 2 · 48903 Barakaldo</address>
-          <a className={styles.cta} href={mapsUrl}><MapPin size={18} aria-hidden />Cómo llegar</a>
+          <div className={styles.venueFoot}>
+            <address>Jose Vara Kalea, 2<br />48903 Barakaldo</address>
+            <a className={styles.cta} href={mapsUrl}><MapPin size={18} aria-hidden />Cómo llegar</a>
+          </div>
         </div>
       </div>
     </section>
@@ -121,18 +123,21 @@ export function ClubPage({ photo, groups, rows }: { photo: string; groups: TeamG
   </div>;
 }
 
-/** El campo a escala: 1 unidad = 1 metro (98 × 58), con las áreas y el círculo reglamentarios. */
+/** El campo a escala: 1 unidad = 1 metro (98 × 58), con las áreas y el círculo reglamentarios. Las porterías sobresalen del recuadro. */
 function Pitch() {
-  return <svg className={styles.pitch} viewBox="-1 -9 108 68" role="img" aria-label="Terreno de juego de 98 por 58 metros" data-animate-chart>
-    <g>
+  return <svg className={styles.pitch} viewBox="0 0 98 58" role="img" aria-label="Terreno de juego de 98 por 58 metros" data-animate-chart>
+    <g className={styles.grass}>{[0, 2, 4, 6].map(band => <rect key={band} x={band * 14} y="0" width="14" height="58" />)}</g>
+    <g className={styles.lines}>
       <rect x="0" y="0" width="98" height="58" pathLength={1} />
       <path d="M49 0V58" pathLength={1} />
       <circle cx="49" cy="29" r="9.15" pathLength={1} />
-      <path d="M0 8.85H16.5V49.15H0M0 19.85H5.5V38.15H0" pathLength={1} />
-      <path d="M98 8.85H81.5V49.15H98M98 19.85H92.5V38.15H98" pathLength={1} />
-      <path d="M16.5 21.7A9.15 9.15 0 0 1 16.5 36.3M81.5 21.7A9.15 9.15 0 0 0 81.5 36.3" pathLength={1} />
+      <path d="M0 8.85H16.5V49.15H0" pathLength={1} /><path d="M0 19.85H5.5V38.15H0" pathLength={1} />
+      <path d="M98 8.85H81.5V49.15H98" pathLength={1} /><path d="M98 19.85H92.5V38.15H98" pathLength={1} />
+      <path d="M16.5 21.69A9.15 9.15 0 0 1 16.5 36.31" pathLength={1} /><path d="M81.5 21.69A9.15 9.15 0 0 0 81.5 36.31" pathLength={1} />
+      <path d="M0 25.34H-2V32.66H0" pathLength={1} /><path d="M98 25.34H100V32.66H98" pathLength={1} />
+      <path d="M1 0A1 1 0 0 1 0 1" pathLength={1} /><path d="M97 0A1 1 0 0 0 98 1" pathLength={1} />
+      <path d="M0 57A1 1 0 0 1 1 58" pathLength={1} /><path d="M98 57A1 1 0 0 0 97 58" pathLength={1} />
     </g>
-    <text x="49" y="-3" textAnchor="middle">98 m</text>
-    <text x="103" y="29" textAnchor="middle" transform="rotate(90 103 29)" dy="1.6">58 m</text>
+    <g className={styles.spots}><circle cx="11" cy="29" r=".55" /><circle cx="49" cy="29" r=".55" /><circle cx="87" cy="29" r=".55" /></g>
   </svg>;
 }
