@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Ban, Check, ChevronRight, CircleCheck, Mail, MessageCircle, Pencil, Phone, Plus, Send, X } from 'lucide-react';
+import { Ban, Check, ChevronRight, CircleCheck, HandCoins, Mail, MessageCircle, Pencil, Phone, Plus, Send } from 'lucide-react';
 import { accion, guardarRecurso } from '@/lib/gestion/acciones';
 import { categoriaDe, CATEGORIAS, type EquipoPanel } from '@/lib/gestion/categorias';
 import type { Opciones } from '@/lib/gestion/datos';
@@ -13,6 +13,7 @@ import ls from '../listas.module.css';
 import { Formulario } from '../formulario';
 import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
+import { Bloque, Botones, Tarjeta, Ventana } from '../ventana';
 import { conceptoBase, cuando, mesLargo, sumar, telefonoWhatsapp, urgenciaDe, type Urgencia } from './apuntes';
 import estilos from './cobros.module.css';
 import { colorOrigen, IconoOrigen } from './iconos';
@@ -187,14 +188,8 @@ function DialogoCargo({ cargo, modo, familia, cerrar, hecho }: { cargo: Cargo; m
   const [metodo, setMetodo] = useState<string>('efectivo');
   const [error, setError] = useState<string | null>(null);
   const [pendiente, iniciar] = useTransition();
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [cerrar]);
 
-  const confirmar = (e: React.FormEvent) => {
-    e.preventDefault();
+  const confirmar = () => {
     setError(null);
     iniciar(async () => {
       const datos = modo === 'cobrar'
@@ -206,32 +201,14 @@ function DialogoCargo({ cargo, modo, familia, cerrar, hecho }: { cargo: Cargo; m
     });
   };
   const titulo = modo === 'cobrar' ? 'Registrar cobro' : 'Anular cargo';
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <form className={ui.drawer} role="dialog" aria-modal="true" aria-label={titulo} onSubmit={confirmar}>
-      <div className={ui.drawerHead}><h2>{titulo}</h2><button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button></div>
-      <div className={ui.drawerBody}>
-        <div className={ui.cardFlat}>
-          <p className={ui.strong} style={{ margin: 0 }}>{cargo.concepto}</p>
-          <p className={ui.muted} style={{ margin: '4px 0 0' }}>{familia}{cargo.vence ? ` · vence ${fechaCorta(cargo.vence)}` : ''}</p>
-          <p className={ui.kpiValue} style={{ margin: '8px 0 0' }}>{euros(cargo.importe_centimos)}</p>
-        </div>
-        {modo === 'cobrar' ? <fieldset className={ui.field} style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className={ui.label}>Forma de pago</legend>
-          <div className={ui.chips} role="radiogroup">
-            {METODOS.map(([v, l]) => <label key={v} className={ui.chip} data-on={metodo === v || undefined}>
-              <input type="radio" name="metodo" value={v} checked={metodo === v} onChange={() => setMetodo(v)} className="sr-only" />{l}
-            </label>)}
-          </div>
-          <p className={ui.help}>Se marcará como pagado hoy y se creará el ingreso en contabilidad.</p>
-        </fieldset> : <p>El cargo dejará de contar como pendiente. No se borra: queda en el historial como anulado.</p>}
-        {error && <p className={ui.alert} role="alert">{error}</p>}
-      </div>
-      <div className={ui.drawerFoot}>
-        <button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button>
-        <button type="submit" className={modo === 'cobrar' ? ui.btn : ui.btnDanger} disabled={pendiente}>{pendiente ? 'Guardando…' : modo === 'cobrar' ? 'Marcar como cobrado' : 'Anular cargo'}</button>
-      </div>
-    </form>
-  </div>;
+  const cobrar = modo === 'cobrar';
+  return <Ventana titulo={titulo} nota={cobrar ? 'Se marca como pagado hoy y se apunta el ingreso en contabilidad.' : undefined} Icono={cobrar ? HandCoins : Ban} color={cobrar ? '#157a43' : '#a02020'} cerrar={cerrar} enviar={confirmar} error={error}
+    acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button>
+      <button type="submit" className={cobrar ? ui.btn : ui.btnDanger} disabled={pendiente}>{pendiente ? 'Guardando…' : cobrar ? 'Marcar como cobrado' : 'Anular cargo'}</button></>}>
+    <Tarjeta arriba={familia} grande={euros(cargo.importe_centimos)} abajo={cargo.concepto} lineas={[['Vence', cargo.vence && fechaCorta(cargo.vence)]]} />
+    {cobrar ? <Bloque titulo="Cómo lo paga"><Botones etiqueta="Forma de pago" valor={metodo} cambiar={setMetodo} opciones={METODOS} /></Bloque>
+      : <p className={ui.notice} style={{ margin: 0 }}>El cargo dejará de contar como pendiente. No se borra: queda en el historial como anulado.</p>}
+  </Ventana>;
 }
 
 export interface ConceptoCuota { id: string; nombre: string; temporada: string; importe_centimos: number; aplica: string; vence: string | null; activo: boolean; equipo_ids: string[] | null; [k: string]: unknown }

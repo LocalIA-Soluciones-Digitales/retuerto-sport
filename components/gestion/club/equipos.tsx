@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, House, Pencil, Plane, Plus, UserRoundX, Users, X } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowUpRight, House, Pencil, Plane, Plus, Shirt, UserRoundX, Users } from 'lucide-react';
 import { CATEGORIAS, ordenarEquipos, tinte, categoriaDe, type EquipoPanel } from '@/lib/gestion/categorias';
 import type { Opciones } from '@/lib/gestion/datos';
 import type { FichaFederacion, PartidoFicha } from '@/lib/gestion/federacion';
@@ -15,6 +15,7 @@ import { Buscador, normal } from '../listas';
 import { Formulario } from '../formulario';
 import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
+import { Bloque, Tarjeta, Ventana } from '../ventana';
 import styles from './equipos.module.css';
 
 /** noAptos: null si el rol no puede ver el estado médico. */
@@ -131,45 +132,31 @@ export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, 
 function Ficha({ equipo, ficha: f, plantilla, tecnicos, cerrar, editar }: {
   equipo: Fila; ficha?: FichaFederacion; plantilla?: Plantilla; tecnicos: Tecnico[]; cerrar: () => void; editar?: () => void;
 }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [cerrar]);
   const maxMin = Math.max(1, ...(f?.plantilla ?? []).map(j => j.minutos));
   const c = categoriaDe(equipo.categoria);
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <div className={`${ui.drawer} ${styles.ficha}`} role="dialog" aria-modal="true" aria-label={String(equipo.nombre)} style={tinte(c.color)}>
-      <div className={styles.fichaCab}>
-        <div><small>{c.nombre}{c.edad ? ` · ${c.edad}` : ''}</small><h2>{String(equipo.nombre)}</h2><p>{f?.competicion}</p></div>
-        <button type="button" onClick={cerrar} aria-label="Cerrar" autoFocus><X size={20} aria-hidden /></button>
-      </div>
-      <div className={ui.drawerBody}>
-        {f && <div className={styles.numeros}>
-          <p><b>{f.puesto ? `${f.puesto}º` : '–'}</b>puesto</p><p><b>{f.puntos ?? '–'}</b>puntos</p>
-          <p><b>{f.ganados}<i>-</i>{f.empatados}<i>-</i>{f.perdidos}</b>V-E-D</p><p><b>{f.gf}<i>:</i>{f.gc}</b>goles</p>
-        </div>}
-        <section className={styles.bloque}><h3>Cuerpo técnico</h3>
-          {tecnicos.length ? <ul className={styles.tecnicos}>{tecnicos.map(t => <li key={t.staff_id} className={styles.tecnico}><Avatar nombre={t.nombre} /><span><b>{t.nombre}</b><small>{FUNCION[t.funcion ?? ''] ?? ''}</small></span></li>)}</ul>
-            : <p className={styles.sinTecnico}><UserRoundX size={15} aria-hidden />Nadie asignado todavía</p>}
-        </section>
-        {f && f.proximos.length > 0 && <section className={styles.bloque}><h3>Próximos partidos</h3><div className={styles.partidos}>{f.proximos.map(p => <Partido key={p.id} p={p} titulo={`Jornada ${p.jornada}`} />)}</div></section>}
-        {f && f.plantilla.length > 0 && <section className={styles.bloque}><h3>Plantilla según las actas<small>{f.plantilla.length} jugadores</small></h3>
-          <ul className={styles.plantilla}>{f.plantilla.map(j => <li key={j.id}>
-            <b className={styles.dorsal}>{j.dorsal ?? '–'}</b>
-            <span className={styles.partidoTexto}><b>{j.nombre}</b><small>{[j.puesto && PUESTO[j.puesto], `${j.partidos} ${j.partidos === 1 ? 'partido' : 'partidos'}`, `${j.titular} de titular`].filter(Boolean).join(' · ')}</small></span>
-            <span className={styles.minutos} title={`${j.minutos} minutos`}><i style={{ width: `${j.minutos / maxMin * 100}%` }} /><small>{j.minutos}′</small></span>
-            <span className={styles.goles} data-cero={!j.goles || undefined}>{j.goles} {j.goles === 1 ? 'gol' : 'goles'}</span>
-          </li>)}</ul></section>}
-        {!f && <p className={ui.notice}>La federación no tiene datos con el identificador «{String(equipo.slug)}».</p>}
-      </div>
-      <div className={ui.drawerFoot}>
-        <Link className={ui.btnSec} href={`/gestion/jugadores?equipo=${equipo.id}`}><Users size={16} aria-hidden />{plantilla?.total ?? 0} fichas{plantilla?.noAptos ? ` · ${plantilla.noAptos} no aptos` : ''}</Link>
-        <span className={ui.actions}>
-          {f && <a className={ui.btnSec} href={`/equipos/${equipo.slug}`} target="_blank" rel="noreferrer">Ver en la web<ArrowUpRight size={15} aria-hidden /></a>}
-          {editar && <button type="button" className={ui.btn} onClick={editar}><Pencil size={15} aria-hidden />Editar</button>}
-        </span>
-      </div>
-    </div>
-  </div>;
+  return <Ventana titulo={String(equipo.nombre)} nota={[c.nombre, c.edad, f?.competicion].filter(Boolean).join(' · ')} Icono={Shirt} color={c.color} cerrar={cerrar}
+    tituloLado="El equipo" lado={<>
+      {f && <Tarjeta arriba="Clasificación" grande={f.puesto ? `${f.puesto}º` : 'Sin puesto'} abajo={`${f.puntos ?? 0} puntos en ${f.jugados} partidos`}
+        lineas={[['Ganados', f.ganados], ['Empatados', f.empatados], ['Perdidos', f.perdidos], ['Goles', `${f.gf} a favor · ${f.gc} en contra`]]} />}
+      <Bloque titulo="Cuerpo técnico">
+        {tecnicos.length ? <ul className={styles.tecnicos}>{tecnicos.map(t => <li key={t.staff_id} className={styles.tecnico}><Avatar nombre={t.nombre} /><span><b>{t.nombre}</b><small>{FUNCION[t.funcion ?? ''] ?? ''}</small></span></li>)}</ul>
+          : <p className={styles.sinTecnico}><UserRoundX size={15} aria-hidden />Nadie asignado todavía</p>}
+      </Bloque>
+    </>}
+    izquierda={<Link className={ui.btnSec} href={`/gestion/jugadores?equipo=${equipo.id}`}><Users size={16} aria-hidden />{plantilla?.total ?? 0} fichas{plantilla?.noAptos ? ` · ${plantilla.noAptos} no aptos` : ''}</Link>}
+    acciones={<>
+      {f && <a className={ui.btnSec} href={`/equipos/${equipo.slug}`} target="_blank" rel="noreferrer">Ver en la web<ArrowUpRight size={15} aria-hidden /></a>}
+      {editar && <button type="button" className={ui.btn} onClick={editar}><Pencil size={15} aria-hidden />Editar</button>}
+    </>}>
+    {f && f.proximos.length > 0 && <Bloque titulo="Próximos partidos"><div className={styles.partidos}>{f.proximos.map(p => <Partido key={p.id} p={p} titulo={`Jornada ${p.jornada}`} />)}</div></Bloque>}
+    {f && f.plantilla.length > 0 && <Bloque titulo="Plantilla según las actas" extra={`${f.plantilla.length} jugadores`}>
+      <ul className={styles.plantilla}>{f.plantilla.map(j => <li key={j.id}>
+        <b className={styles.dorsal}>{j.dorsal ?? '–'}</b>
+        <span className={styles.partidoTexto}><b>{j.nombre}</b><small>{[j.puesto && PUESTO[j.puesto], `${j.partidos} ${j.partidos === 1 ? 'partido' : 'partidos'}`, `${j.titular} de titular`].filter(Boolean).join(' · ')}</small></span>
+        <span className={styles.minutos} title={`${j.minutos} minutos`}><i style={{ width: `${j.minutos / maxMin * 100}%` }} /><small>{j.minutos}′</small></span>
+        <span className={styles.goles} data-cero={!j.goles || undefined}>{j.goles} {j.goles === 1 ? 'gol' : 'goles'}</span>
+      </li>)}</ul></Bloque>}
+    {f && !f.proximos.length && !f.plantilla.length && <p className={ui.notice}>Todavía no hay partidos programados ni actas de este equipo.</p>}
+    {!f && <p className={ui.notice}>La federación no tiene datos con el identificador «{String(equipo.slug)}».</p>}
+  </Ventana>;
 }

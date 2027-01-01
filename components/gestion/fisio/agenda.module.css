@@ -32,11 +32,7 @@
 @keyframes subir { from { transform: translate(-50%, 8px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
 
-.resumen { display: grid; gap: 8px; padding: 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-.resumen p { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.resumenTitulo { font-size: 18px !important; font-weight: 800; }
 .telefono { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--red); text-decoration: none; justify-self: start; }
-.resumen > a:last-child { justify-self: start; }
 
 /* Resumen del periodo */
 .resumen2 { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }

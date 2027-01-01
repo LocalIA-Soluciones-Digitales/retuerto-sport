@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { Ban, CalendarClock, Check, CheckCheck, ChevronLeft, ChevronRight, CircleAlert, Copy, Globe, Minus, Pencil, Phone, Plus, UserX, X } from 'lucide-react';
+import { Ban, CalendarClock, Check, CheckCheck, ChevronLeft, ChevronRight, CircleAlert, Copy, Globe, HeartPulse, Minus, Pencil, Phone, Plus, UserX, X } from 'lucide-react';
 import { accion, guardarRecurso } from '@/lib/gestion/acciones';
 import { aIso, aMinutos, diaIso, diasSemana, duracion, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
@@ -10,6 +10,8 @@ import { diaMadrid, fechaCorta, fechaHora, lunesDe, sumarDias } from '@/lib/gest
 import { etiquetaMes, rejillaMes, SelectorFecha, sumarMeses, useMovil } from '../calendario/mini-calendario';
 import { Semana, type BloqueCal, type Fondo } from '../calendario/semana';
 import ui from '../ui.module.css';
+import { Elegir } from '../campos';
+import { Bloque, Botones, Tarjeta, Ventana } from '../ventana';
 import { citasPorDia, ocupacionDia, sumar, type Ocupacion } from './metricas';
 import { ESTADOS_CITA, type Agenda, type Cita, type EstadoCita } from './tipos';
 import { EstadoBadge, ListaCitas, PanelDia, Resumen, VistaMes } from './vistas';
@@ -27,7 +29,6 @@ interface Props {
 type Vista = 'mes' | 'semana' | 'dia';
 type Edicion = { cita: Cita } | { nueva: { inicio: string; staff_id: string } };
 
-const ESTADO_TONO: Record<EstadoCita, string> = { pendiente: ui.aviso!, confirmada: ui.ok!, realizada: ui.info!, cancelada: ui.neutro!, no_presentado: ui.error! };
 const VISTAS: [Vista, string][] = [['mes', 'Mes'], ['semana', 'Semana'], ['dia', 'Día']];
 
 
@@ -284,7 +285,7 @@ export function AgendaFisio({ inicial, desdeInicial, jugadores, editable, miStaf
         cambiar={async (cambios, texto) => { if (await cambiar(c.id, cambios, texto)) setRapida(null); }} /> : null;
     })()}
 
-    {edicion && <CitaDrawer edicion={edicion} datos={datos} jugadores={jugadores} editable={editable}
+    {edicion && <VentanaCita edicion={edicion} datos={datos} jugadores={jugadores} editable={editable}
       cerrar={() => setEdicion(null)}
       hecho={texto => { setEdicion(null); setAviso({ tipo: 'ok', texto }); recargar(rango.desde, rango.hasta); }} />}
   </div>;
@@ -389,7 +390,7 @@ function CitaRapida({ cita, punto, editable, clinico, fisio, cerrar, editar, cam
   </div>;
 }
 
-function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
+function VentanaCita({ edicion, datos, jugadores, editable, cerrar, hecho }: {
   edicion: Edicion; datos: Agenda; jugadores: Opcion[]; editable: boolean; cerrar: () => void; hecho: (texto: string) => void;
 }) {
   const cita = 'cita' in edicion ? edicion.cita : null;
@@ -409,12 +410,6 @@ function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
   const [error, setError] = useState('');
   const [confirmarCancelar, setConfirmarCancelar] = useState(false);
   const [pendiente, empezar] = useTransition();
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [cerrar]);
 
   const guardar = (extra: Record<string, unknown> = {}, texto?: string) => {
     if (!jugador && !titulo.trim()) return setError('Elige un jugador o escribe un título.');
@@ -443,111 +438,72 @@ function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
     hecho(texto);
   });
 
-  const grupos = [...new Set(jugadores.map(j => j.grupo ?? 'Sin equipo'))];
-  const titulo2 = cita ? (editable ? 'Cita' : 'Cita (solo lectura)') : 'Nueva cita';
+  const titulo2 = cita ? (editable ? 'Editar cita' : 'Cita') : 'Nueva cita';
+  const quien = jugadores.find(j => j.id === jugador), activa = cita && (cita.estado === 'pendiente' || cita.estado === 'confirmada');
+  const empieza = /^\d{2}:\d{2}$/.test(hora) ? aMinutos(hora) : null;
+  const tarjeta = <Tarjeta arriba={fecha ? etiquetaLarga(fecha) : 'Sin fecha'} grande={empieza === null ? '—' : `${hhmm(empieza)} – ${hhmm((empieza + Number(minutos)) % 1440)}`}
+    abajo={(jugador ? quien?.label ?? cita?.titulo : titulo.trim() || cita?.titulo) || 'Elige un jugador'}
+    lineas={[['Equipo', quien?.grupo ?? cita?.equipo], ['Tipo', datos.tipos.find(t => t.id === tipo)?.nombre ?? 'Sin tipo'], ['Dura', `${minutos} min`], ['Estado', ESTADOS_CITA[estado]],
+      ['Fisio', datos.fisios.length > 1 && datos.fisios.find(f => f.id === staff)?.nombre], ['Se repite', repetir > 0 && `${repetir + 1} semanas seguidas`], ['Motivo', datos.clinico && !editable && cita?.motivo]]}>
+    {cita && (cita.telefono || cita.origen !== 'panel' || (cita.estado_medico && cita.estado_medico !== 'apto') || (datos.clinico && cita.jugador_id)) && <>
+      {cita.origen !== 'panel' && <span className={`${ui.badge} ${ui.info}`}><Globe size={12} aria-hidden />{cita.origen === 'entrenador' ? 'Pedida por el entrenador' : 'Pedida por la familia'}</span>}
+      {cita.estado_medico && cita.estado_medico !== 'apto' && <span className={`${ui.badge} ${ui.error}`}>{cita.estado_medico === 'lesionado' ? 'Lesionado' : 'En recuperación'}</span>}
+      {cita.telefono && <a className={styles.telefono} href={`tel:${cita.telefono.replace(/\s/g, '')}`}><Phone size={15} aria-hidden />{cita.telefono}</a>}
+      {datos.clinico && cita.jugador_id && <Link className={`${ui.btnSec} ${ui.small}`} href={`/gestion/fisio/jugador/${cita.jugador_id}`}>Ficha clínica</Link>}
+    </>}
+  </Tarjeta>;
 
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <form className={ui.drawer} role="dialog" aria-modal="true" aria-label={titulo2} onSubmit={e => { e.preventDefault(); guardar(); }}>
-      <div className={ui.drawerHead}>
-        <h2>{titulo2}</h2>
-        <button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button>
-      </div>
-      <div className={ui.drawerBody}>
-        {cita && <div className={styles.resumen}>
-          <p className={styles.resumenTitulo}>{cita.titulo}</p>
-          <p className={ui.muted}><CalendarClock size={15} aria-hidden /> {fechaHora(cita.inicio)} – {hhmm(enMadrid(cita.fin).min)} · {cita.tipo ?? 'Sin tipo'}</p>
-          <div className={ui.chips}>
-            <span className={`${ui.badge} ${ESTADO_TONO[cita.estado]}`}>{ESTADOS_CITA[cita.estado]}</span>
-            {cita.equipo && <span className={ui.badge}>{cita.equipo}</span>}
-            {cita.origen !== 'panel' && <span className={`${ui.badge} ${ui.info}`}><Globe size={12} aria-hidden />{cita.origen === 'entrenador' ? 'Pedida por el entrenador' : 'Pedida por la familia'}</span>}
-            {cita.estado_medico && cita.estado_medico !== 'apto' && <span className={`${ui.badge} ${ui.error}`}>{cita.estado_medico === 'lesionado' ? 'Lesionado' : 'En recuperación'}</span>}
-          </div>
-          {cita.telefono && <a className={styles.telefono} href={`tel:${cita.telefono.replace(/\s/g, '')}`}><Phone size={15} aria-hidden />{cita.telefono}</a>}
-          {datos.clinico && cita.jugador_id && <Link className={`${ui.btnSec} ${ui.small}`} href={`/gestion/fisio/jugador/${cita.jugador_id}`}>Ficha clínica</Link>}
-        </div>}
-
-        {editable && cita && (cita.estado === 'pendiente' || cita.estado === 'confirmada') && <div className={ui.actions}>
-          {cita.estado === 'pendiente' && <button type="button" className={`${ui.btn} ${ui.small}`} disabled={pendiente} onClick={() => cambiarEstado('confirmada', 'Cita confirmada. La familia recibe el aviso.')}>Confirmar</button>}
-          <button type="button" className={`${ui.btnSec} ${ui.small}`} disabled={pendiente} onClick={() => cambiarEstado('realizada', 'Cita marcada como realizada.')}>Realizada</button>
-          <button type="button" className={`${ui.btnSec} ${ui.small}`} disabled={pendiente} onClick={() => cambiarEstado('no_presentado', 'Marcada como no presentada.')}>No se presentó</button>
-          {confirmarCancelar
-            ? <><button type="button" className={`${ui.btnDanger} ${ui.small}`} disabled={pendiente} onClick={() => cambiarEstado('cancelada', 'Cita cancelada. La familia recibe el aviso.')}>Sí, cancelar</button>
-              <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={() => setConfirmarCancelar(false)}>No</button></>
-            : <button type="button" className={`${ui.btnDanger} ${ui.small}`} onClick={() => setConfirmarCancelar(true)}>Cancelar cita</button>}
-        </div>}
-
-        {editable && <div className={ui.form}>
-          <label className={`${ui.field} ${ui.fieldWide}`}>
-            <span className={ui.label}>Jugador</span>
-            <select className={ui.select} value={jugador} onChange={e => setJugador(e.target.value)}>
-              <option value="">Otra (sin jugador)</option>
-              {grupos.map(g => <optgroup key={g} label={g}>{jugadores.filter(j => (j.grupo ?? 'Sin equipo') === g).map(j => <option key={j.id} value={j.id}>{j.label}</option>)}</optgroup>)}
-            </select>
-          </label>
-          {!jugador && <label className={`${ui.field} ${ui.fieldWide}`}>
-            <span className={ui.label}>Título <em>*</em></span>
-            <input className={ui.input} value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="P. ej. Revisiones primer equipo" />
-          </label>}
-          <label className={ui.field}>
-            <span className={ui.label}>Tipo</span>
-            <select className={ui.select} value={tipo} onChange={e => {
-              setTipo(e.target.value);
-              const t = datos.tipos.find(x => x.id === e.target.value);
-              if (t && !cita) setMinutos(t.minutos);
-            }}>
-              <option value="">Sin tipo</option>
-              {datos.tipos.map(t => <option key={t.id} value={t.id}>{t.nombre} ({t.minutos} min)</option>)}
-            </select>
-          </label>
-          {datos.fisios.length > 1 && <label className={ui.field}>
-            <span className={ui.label}>Fisio</span>
-            <select className={ui.select} value={staff} onChange={e => setStaff(e.target.value)}>
-              {datos.fisios.map(f => <option key={f.id} value={f.id}>{f.nombre}</option>)}
-            </select>
-          </label>}
-          <label className={ui.field}>
-            <span className={ui.label}>Fecha</span>
-            <input className={ui.input} type="date" value={fecha} onChange={e => setFecha(e.target.value)} required />
-          </label>
-          <label className={ui.field}>
-            <span className={ui.label}>Hora</span>
-            <input className={ui.input} type="time" step={300} value={hora} onChange={e => setHora(e.target.value)} required />
-          </label>
-          <label className={ui.field}>
-            <span className={ui.label}>Duración</span>
-            <select className={ui.select} value={minutos} onChange={e => setMinutos(Number(e.target.value))}>
-              {[...new Set([...DURACIONES, minutos])].sort((a, b) => a - b).map(m => <option key={m} value={m}>{m} min</option>)}
-            </select>
-          </label>
-          {!cita && <label className={ui.field}>
-            <span className={ui.label}>Repetir</span>
-            <select className={ui.select} value={repetir} onChange={e => setRepetir(Number(e.target.value))}>
-              <option value={0}>No se repite</option>
-              {[2, 3, 4, 6, 8, 12].map(n => <option key={n} value={n - 1}>{n} semanas seguidas</option>)}
-            </select>
-          </label>}
-          <label className={ui.field}>
-            <span className={ui.label}>Estado</span>
-            <select className={ui.select} value={estado} onChange={e => setEstado(e.target.value as EstadoCita)}>
-              {Object.entries(ESTADOS_CITA).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </label>
-          <label className={`${ui.field} ${ui.fieldWide}`}>
-            <span className={ui.label}>Motivo</span>
-            <textarea className={ui.textarea} value={motivo} onChange={e => setMotivo(e.target.value)} maxLength={500} />
-          </label>
-        </div>}
-        {!editable && cita && <p className={ui.help}>Solo fisioterapia puede cambiar las citas.</p>}
-        {datos.clinico && cita?.motivo && !editable && <p>{cita.motivo}</p>}
-        {error && <p className={ui.alert} role="alert">{error}</p>}
-      </div>
-      <div className={ui.drawerFoot}>
-        <span />
-        <span className={ui.actions}>
-          <button type="button" className={ui.btnSec} onClick={cerrar}>{editable ? 'Cerrar' : 'Cerrar'}</button>
-          {editable && <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : cita ? 'Guardar cambios' : 'Crear cita'}</button>}
-        </span>
-      </div>
-    </form>
-  </div>;
+  return <Ventana titulo={titulo2} nota={editable ? undefined : 'Solo fisioterapia puede cambiar las citas.'} Icono={HeartPulse} color="#0e7f8c" cerrar={cerrar} enviar={editable ? () => guardar() : undefined} error={error}
+    tituloLado={cita ? 'La cita' : 'Así quedará'} lado={editable ? tarjeta : undefined}
+    izquierda={editable && activa ? confirmarCancelar
+      ? <span className={ui.actions}><button type="button" className={ui.btnDanger} disabled={pendiente} onClick={() => cambiarEstado('cancelada', 'Cita cancelada. La familia recibe el aviso.')}>Sí, cancelar la cita</button>
+        <button type="button" className={ui.btnGhost} onClick={() => setConfirmarCancelar(false)}>No</button></span>
+      : <button type="button" className={ui.btnDanger} onClick={() => setConfirmarCancelar(true)}><Ban size={16} aria-hidden />Cancelar cita</button> : undefined}
+    acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>Cerrar</button>
+      {editable && <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : cita ? 'Guardar cambios' : 'Crear cita'}</button>}</>}>
+    {!editable ? tarjeta : <>
+      {activa && <Bloque titulo="Cómo ha ido"><div className={ui.actions}>
+        {cita.estado === 'pendiente' && <button type="button" className={ui.btn} disabled={pendiente} onClick={() => cambiarEstado('confirmada', 'Cita confirmada. La familia recibe el aviso.')}><Check size={16} aria-hidden />Confirmar</button>}
+        <button type="button" className={ui.btnSec} disabled={pendiente} onClick={() => cambiarEstado('realizada', 'Cita marcada como realizada.')}><CheckCheck size={16} aria-hidden />Realizada</button>
+        <button type="button" className={ui.btnSec} disabled={pendiente} onClick={() => cambiarEstado('no_presentado', 'Marcada como no presentada.')}><UserX size={16} aria-hidden />No se presentó</button>
+      </div></Bloque>}
+      <Bloque titulo="Quién y qué"><div className={ui.form}>
+        <div className={`${ui.field} ${ui.fieldWide}`}><label htmlFor="cita-jugador"><span className={ui.label}>Jugador</span></label>
+          <Elegir id="cita-jugador" lista={jugadores} valor={jugador} cambiar={v => setJugador(String(v))} nombre="Jugador" /></div>
+        {!jugador && <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>O, sin jugador, un título</span>
+          <input className={ui.input} value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="P. ej. Revisiones primer equipo" /></label>}
+        <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Tipo</span>
+          <select className={ui.select} value={tipo} onChange={e => {
+            setTipo(e.target.value);
+            const t = datos.tipos.find(x => x.id === e.target.value);
+            if (t && !cita) setMinutos(t.minutos);
+          }}>
+            <option value="">Sin tipo</option>
+            {datos.tipos.map(t => <option key={t.id} value={t.id}>{t.nombre} ({t.minutos} min)</option>)}
+          </select></label>
+        <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Motivo</span>
+          <textarea className={ui.textarea} value={motivo} onChange={e => setMotivo(e.target.value)} maxLength={500} rows={2} /></label>
+      </div></Bloque>
+      <Bloque titulo="Cuándo"><div className={ui.form}>
+        <label className={ui.field}><span className={ui.label}>Fecha</span>
+          <input className={ui.input} type="date" value={fecha} onChange={e => setFecha(e.target.value)} required /></label>
+        <label className={ui.field}><span className={ui.label}>Hora</span>
+          <input className={ui.input} type="time" step={300} value={hora} onChange={e => setHora(e.target.value)} required /></label>
+        <label className={ui.field}><span className={ui.label}>Duración</span>
+          <select className={ui.select} value={minutos} onChange={e => setMinutos(Number(e.target.value))}>
+            {[...new Set([...DURACIONES, minutos])].sort((a, b) => a - b).map(m => <option key={m} value={m}>{m} min</option>)}
+          </select></label>
+        {!cita && <label className={ui.field}><span className={ui.label}>Repetir</span>
+          <select className={ui.select} value={repetir} onChange={e => setRepetir(Number(e.target.value))}>
+            <option value={0}>No se repite</option>
+            {[2, 3, 4, 6, 8, 12].map(n => <option key={n} value={n - 1}>{n} semanas seguidas</option>)}
+          </select></label>}
+        {datos.fisios.length > 1 && <label className={ui.field}><span className={ui.label}>Fisio</span>
+          <select className={ui.select} value={staff} onChange={e => setStaff(e.target.value)}>
+            {datos.fisios.map(f => <option key={f.id} value={f.id}>{f.nombre}</option>)}
+          </select></label>}
+        <Botones etiqueta="Estado" valor={estado} cambiar={setEstado} opciones={Object.entries(ESTADOS_CITA) as [EstadoCita, string][]} />
+      </div></Bloque>
+    </>}
+  </Ventana>;
 }
