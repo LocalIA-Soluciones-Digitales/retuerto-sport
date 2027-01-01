@@ -17,8 +17,8 @@ Una persona puede tener **varios roles** (por ejemplo, entrenador y lotería).
 | Tesorería | Contabilidad, cobros y cuotas, domiciliaciones SEPA, lotería |
 | Secretaría | Familias y tutores, jugadores, documentación, avisos, voluntariado |
 | Coordinación deportiva | Equipos y cuerpo técnico, instalaciones, material, asistencia |
-| Entrenador/a | Solo **sus** equipos: plantilla (con «apto/lesionado»), asistencia, avisos a su equipo |
-| Fisioterapia | Agenda visual, horario, bloqueos, tipos de cita, lesiones y notas clínicas |
+| Entrenador/a | Solo **sus** equipos: plantilla (con «apto/lesionado»), lesionados (fase, qué pueden hacer y vuelta), aviso de lesión a fisio, asistencia, avisos a su equipo |
+| Fisioterapia | Jornada de hoy, agenda visual (con citas semanales en serie), horario, bloqueos, tipos de cita, fichas clínicas con lesiones por fases |
 | Lotería | Sorteos, talonarios entregados, ventas |
 | Tienda | Productos y pedidos de equipaciones |
 | Eventos y campus | Eventos, inscripciones, voluntariado y turnos |
@@ -29,8 +29,9 @@ Las familias no tienen rol: entran con el email de un **tutor** (dado de alta po
 ### Datos de salud (RGPD)
 
 Lesiones, notas clínicas y el motivo de las citas son **solo de fisioterapia**: ni Administración ni Presidencia
-los ven, y el registro de cambios no guarda su contenido. El cuerpo técnico solo ve el estado del jugador
-(apto, en recuperación o lesionado), que se actualiza solo con las lesiones.
+los ven, y el registro de cambios no guarda su contenido, aunque sí quién abre cada ficha y cuándo.
+El entrenador ve la fase (no entrena, entrena aparte, con el grupo con límites), la vuelta prevista y lo que fisio
+escriba en «Para el entrenador». La familia lee lo que fisio escriba en «Para casa». Ni uno ni otra ven la lesión.
 
 ## Cómo está hecho
 

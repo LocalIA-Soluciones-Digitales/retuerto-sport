@@ -4,9 +4,9 @@ import { paginaInicial, puedeVer, seccionesVisibles } from '../lib/gestion/roles
 
 const rutas = (...roles: string[]) => seccionesVisibles(roles).map(s => s.href);
 
-test('fisio: solo ve fisioterapia y empieza en su agenda', () => {
-  assert.deepEqual(rutas('fisio'), ['/gestion/fisio', '/gestion/fisio/lesiones', '/gestion/fisio/disponibilidad']);
-  assert.equal(paginaInicial(['fisio']), '/gestion/fisio');
+test('fisio: solo ve fisioterapia y empieza en su jornada de hoy', () => {
+  assert.deepEqual(rutas('fisio'), ['/gestion/fisio/hoy', '/gestion/fisio', '/gestion/fisio/lesiones', '/gestion/fisio/disponibilidad']);
+  assert.equal(paginaInicial(['fisio']), '/gestion/fisio/hoy');
   assert.equal(puedeVer(['fisio'], '/gestion'), false);
   assert.equal(puedeVer(['fisio'], '/gestion/material'), false);
   assert.equal(puedeVer(['fisio'], '/gestion/fisio/jugador/x'), true);

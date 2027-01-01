@@ -57,3 +57,9 @@
 .faltas li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; }
 .faltas li > span:nth-child(2) { flex: 1; }
 .faltas small { color: var(--muted); font-weight: 500; }
+.bajas { list-style: none; margin: 0; padding: 0; display: grid; }
+.bajas li { display: grid; gap: 3px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.bajas li:first-child { border-top: 0; padding-top: 0; }
+.bajas p { margin: 0; overflow-wrap: anywhere; }
+.bajas p:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.bajas small { color: var(--muted); font-size: 12.5px; }

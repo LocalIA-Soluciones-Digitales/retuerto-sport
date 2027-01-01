@@ -43,7 +43,7 @@ export function Shell({ secciones, nombre, roles, familia, local, salir, childre
   }, [abierto]);
 
   // La sección activa es la de href más largo que encaje.
-  const activa = [...secciones].sort((a, b) => b.href.length - a.href.length).find(s => pathname === s.href || pathname.startsWith(`${s.href}/`))?.href;
+  const activa = secciones.find(s => s.incluye && pathname.startsWith(`${s.incluye}/`))?.href ?? [...secciones].sort((a, b) => b.href.length - a.href.length).find(s => pathname === s.href || pathname.startsWith(`${s.href}/`))?.href;
   const grupos = (Object.keys(GRUPOS) as Grupo[]).map(g => [g, secciones.filter(s => s.grupo === g)] as const).filter(([, l]) => l.length);
 
   return <div className={styles.shell}>

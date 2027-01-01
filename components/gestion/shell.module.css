@@ -49,3 +49,4 @@
   .main { padding-top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+@media print { .shell { display: block; } .top, .side, .velo { display: none; } .main { margin: 0; padding: 0; } }
