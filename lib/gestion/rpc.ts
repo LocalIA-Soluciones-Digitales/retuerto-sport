@@ -27,7 +27,7 @@ export async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Pr
   return { data: (data as T) ?? null, error: error ? { message: error.message, code: error.code } : null };
 }
 
-/** RPC con service_role: solo el webhook de Stripe y los avisos al móvil. */
+/** RPC con service_role: solo el webhook de Stripe, los avisos al móvil y las solicitudes de acceso. */
 export async function rpcServicio<T>(fn: string, args: Record<string, unknown> = {}): Promise<RpcResult<T>> {
   if (PGLITE_ACTIVO) return rpcLocal<T>(fn, args, null, 'service_role');
   const supabase = supabaseServicio();

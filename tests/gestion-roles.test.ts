@@ -14,7 +14,8 @@ test('fisio: solo ve fisioterapia y empieza en su jornada de hoy', () => {
 
 test('directivo (presidencia): ve la gestión del club, nada de fisio ni de administración', () => {
   const r = rutas('presidencia');
-  assert.ok(r.includes('/gestion') && r.includes('/gestion/contabilidad') && r.includes('/gestion/familias'));
+  assert.ok(r.includes('/gestion') && r.includes('/gestion/contabilidad') && r.includes('/gestion/familias') && r.includes('/gestion/accesos'));
+  assert.ok(!rutas('entrenador').includes('/gestion/accesos'));
   assert.ok(!r.some(h => h.startsWith('/gestion/fisio')));
   assert.ok(!r.includes('/gestion/usuarios') && !r.includes('/gestion/ajustes'));
 });
