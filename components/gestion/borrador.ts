@@ -76,7 +76,7 @@ export function deBorrador(r: Recurso, b: Borrador, creando: boolean): { datos: 
       case 'fechahora': datos[c.clave] = vacio ? null : madridAIso(String(v)); break;
       default:
         if (c.cifras && !vacio && !new RegExp(`^\\d{${c.cifras}}$`).test(String(v))) return { datos, error: `«${c.etiqueta}» tiene que tener ${c.cifras} cifras.` };
-        datos[c.clave] = vacio ? null : v;
+        datos[c.clave] = vacio ? (c.defecto === '' ? '' : null) : v;
     }
   }
   return { datos };

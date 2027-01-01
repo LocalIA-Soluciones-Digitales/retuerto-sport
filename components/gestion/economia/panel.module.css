@@ -7,7 +7,7 @@
 .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
 .kpis { grid-column: 1 / -1; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 @media (max-width: 1180px) { .c3, .c4, .c5 { grid-column: span 6; } .c6, .c7, .c8 { grid-column: 1 / -1; } }
-@media (max-width: 760px) { .panel { gap: 10px; } .c3, .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+@media (max-width: 760px) { .panel { gap: 10px; } .c3, .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 .kpi { position: relative; display: grid; align-content: start; gap: 3px; min-width: 0; padding: 13px 15px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: inherit; text-decoration: none; overflow: hidden; }
 a.kpi:hover { border-color: color-mix(in srgb, var(--text) 25%, var(--line)); box-shadow: var(--shadow); }

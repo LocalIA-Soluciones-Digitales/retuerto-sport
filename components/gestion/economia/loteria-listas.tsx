@@ -118,7 +118,7 @@ export function Talonarios({ x, talonarios, contactos, opciones, puedeEscribir }
         })}</ul>}
       </section>;
     })}</div>}
-    {edicion && <Formulario recurso={RECURSOS.loteria_asignaciones} fila={edicion === 'nuevo' ? null : edicion} fijos={edicion === 'nuevo' ? { sorteo_id: x.id } : undefined} opciones={opciones} puedeEscribir={puedeEscribir}
+    {edicion && <Formulario recurso={RECURSOS.loteria_asignaciones} fila={edicion === 'nuevo' ? null : edicion} fijos={edicion === 'nuevo' ? { sorteo_id: x.id, entregado: diaMadrid() } : undefined} opciones={opciones} puedeEscribir={puedeEscribir}
       cerrar={() => setEdicion(null)} guardado={() => { setEdicion(null); router.refresh(); }} />}
     {liquidar && <DialogoLiquidar t={liquidar} x={x} cerrar={() => setLiquidar(null)} hecho={m => { setLiquidar(null); setHecho(m); router.refresh(); }} />}
   </section>;

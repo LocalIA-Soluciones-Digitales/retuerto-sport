@@ -3,6 +3,7 @@
 // eventos, instalaciones y reversión. Postgres real en memoria (PGlite).
 import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
+import { RECURSOS, type Recurso } from '../lib/gestion/recursos';
 import { crearBd, read, REVERSIONES, type TestDb } from './db-helpers';
 
 let t: TestDb;
@@ -25,6 +26,14 @@ describe('arranque', () => {
       select c.relname as tabla from pg_class c join pg_namespace n on n.oid = c.relnamespace
        where n.nspname = 'retuerto' and c.relkind = 'r' and (not c.relrowsecurity or c.relname not in (select tabla from retuerto.recursos))`);
     assert.deepEqual(sin, []);
+  });
+
+  test('formularios: lo que se puede dejar vacío no choca con un campo obligatorio de la base de datos', async () => {
+    const obligatorios = await t.all<{ tabla: string; columna: string }>(`select table_name tabla, column_name columna from information_schema.columns where table_schema = 'retuerto' and is_nullable = 'NO'`);
+    const mal = (Object.values(RECURSOS) as Recurso[]).flatMap(r => r.campos
+      .filter(c => !c.requerido && !c.soloLectura && c.defecto === undefined && ['texto', 'textarea', 'fecha', 'fechahora', 'hora', 'numero', 'dinero', 'ref'].includes(c.tipo)
+        && obligatorios.some(o => o.tabla === r.tabla && o.columna === c.clave)).map(c => `${r.tabla}.${c.clave}`));
+    assert.deepEqual(mal, []);
   });
 });
 

@@ -96,7 +96,7 @@ export function GraficoMeses({ meses, alto = 250, acumulado = true }: { meses: M
               aria-label={`${nombreMes(mm.mes, true)}${mm.previsto ? ' (previsión)' : ''}: ingresos ${euros(mm.ingresos)}, gastos ${euros(mm.gastos)}`} />
             <path className={mm.previsto ? undefined : g.ingreso} fill={mm.previsto ? 'url(#rayas-ing)' : undefined} d={barra(cx - barW - 1, y(mm.ingresos), barW, y(0) - y(mm.ingresos))} pointerEvents="none" />
             <path className={mm.previsto ? undefined : g.gasto} fill={mm.previsto ? 'url(#rayas-gas)' : undefined} d={barra(cx + 1, y(mm.gastos), barW, y(0) - y(mm.gastos))} pointerEvents="none" />
-            <text x={cx} y={H - 8} textAnchor="middle" className={mm.previsto ? g.textoPrev : undefined}>{nombreMes(mm.mes)}</text>
+            <text x={cx} y={H - 8} textAnchor="middle" className={mm.previsto ? g.textoPrev : undefined}>{ancho < 24 ? nombreMes(mm.mes)[0]!.toUpperCase() : nombreMes(mm.mes)}</text>
           </g>;
         })}
         {acumulado && meses.length > 1 && <>

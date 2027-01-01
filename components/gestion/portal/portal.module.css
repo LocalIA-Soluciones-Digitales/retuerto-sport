@@ -322,6 +322,7 @@
 .billete .numero { color: white; text-align: center; letter-spacing: .12em; font-size: clamp(40px, 9vw, 55px); }
 .billete .datos { border-top: 1px solid #6f4a58; padding-top: 10px; }
 .billete .datos dt, .billete .filaEntre > span { color: #e7cbd6; }
+.billete .datos dd { color: #fff; }
 .compraCantidad { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .compraCantidad > div:first-child, .totalLoteria { display: grid; gap: 5px; }
 .totalLoteria { text-align: right; }

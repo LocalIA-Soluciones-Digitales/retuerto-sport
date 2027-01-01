@@ -3,22 +3,13 @@
 import Link from 'next/link';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, CalendarDays, ChevronDown, CircleUserRound, HandHeart, House, KeyRound, Landmark, Menu, Shirt, type LucideIcon } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronDown, CircleUserRound, HandHeart, House, KeyRound, Menu, Shirt, type LucideIcon } from 'lucide-react';
 import { SERVICIOS } from '../lib/servicios';
 import type { TeamGroup } from '../lib/team-groups';
 import { ClubMark } from './club-mark';
 import styles from './nav.module.css';
 
 interface Item { href: string; label: string; sub?: string }
-
-const CLUB: Item[] = [
-  { href: '/club#historia', label: 'Historia', sub: 'Desde 1923, el club del barrio' },
-  { href: '/club#cantera', label: 'Cantera', sub: 'Formamos futbolistas' },
-  { href: '/club#ibarreta', label: 'Instalaciones', sub: 'Campo de Ibarreta' },
-  { href: '/club#directiva', label: 'Directiva y organigrama', sub: 'Quién es quién en el club' },
-  { href: '/club#familias', label: 'Familias', sub: 'Guía de la temporada' },
-  { href: '/club#contacto', label: 'Contacto', sub: 'Teléfonos, correo y horario' },
-];
 
 const SERVICES: Item[] = SERVICIOS.map(s => ({ href: `/servicios#${s.slug}`, label: s.titulo, sub: s.resumen }));
 
@@ -27,7 +18,8 @@ const MORE: (Item & { mobileOnly?: boolean })[] = [
   { href: '/mi-club', label: 'Mi club', sub: 'Citas, pagos y gestiones de tu familia' },
   { href: '/anuncios', label: 'Noticias', sub: 'Actualidad, comunicados y avisos' },
   { href: '/estadisticas', label: 'Estadísticas', sub: 'Equipos, jugadores y comparador' },
-  { href: '/club', label: 'El club', sub: 'Historia, familias y contacto', mobileOnly: true },
+  { href: '/club', label: 'El club', sub: 'Historia, cantera, Ibarreta y directiva', mobileOnly: true },
+  { href: '/contacto', label: 'Contacto', sub: 'Teléfonos, correo y cómo llegar', mobileOnly: true },
   { href: '/ajustes', label: 'Avisos y app', sub: 'Notificaciones de tu equipo e instalar la app' },
 ];
 
@@ -180,7 +172,6 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
     return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
   }, []);
 
-  const clubActive = isActive('/club');
   const moreActive = MORE.some(item => !item.mobileOnly && isActive(item.href));
   const mobileIndex = isActive('/') ? 0 : isActive('/partidos') ? 1 : isActive('/equipos') ? 2 : isActive('/servicios') ? 3 : MORE.some(item => isActive(item.href)) ? 4 : -1;
 
@@ -203,10 +194,7 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
         </Dropdown>
       </li>
       <li className={styles.desktopOnly}>
-        <Dropdown label="Club" short="Club" Icon={Landmark} href="/club" active={clubActive}>
-          <p className={styles.panelTitle}>El club</p>
-          <Items items={CLUB} isActive={isActive} />
-        </Dropdown>
+        <Link href="/club" className={styles.link} aria-current={isActive('/club') ? 'page' : undefined}>Club</Link>
       </li>
       <li>
         <Dropdown label="Servicios" short="Servicios" Icon={HandHeart} href="/servicios" active={isActive('/servicios')}>
@@ -216,6 +204,9 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
           </div>
           <Items items={SERVICES} isActive={isActive} />
         </Dropdown>
+      </li>
+      <li className={styles.desktopOnly}>
+        <Link href="/contacto" className={styles.link} aria-current={isActive('/contacto') ? 'page' : undefined}>Contacto</Link>
       </li>
       <li>
         <details ref={more} className={styles.more} onClick={event => { if ((event.target as HTMLElement).closest('a')) closeMore(); }}>

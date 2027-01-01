@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { alumni, clubContact, coordinacion, directiva, FOUNDED, mapsUrl, milestones } from '../lib/club-info';
 import { dateLabel } from '../lib/dates';
 import { matchUrl } from '../lib/match-detail';
 import type { Match } from '../lib/models';
 import type { TeamGroup } from '../lib/team-groups';
 import type { TeamRow } from '../lib/team-rows';
-import { socials } from './club-bar';
 import { ClubNav } from './club-nav';
 import { ClubTimeline } from './club-timeline';
 import { FamilyTeam } from './family-team';
@@ -110,14 +109,11 @@ export function ClubPage({ photo, groups, rows }: { photo: string; groups: TeamG
             {clubContact.areas.map(area => <li key={area.name}><a href={area.href}><Phone size={20} aria-hidden /><span><b>{area.label}</b><small>{area.name}: {area.who.toLowerCase()}</small></span></a></li>)}
             <li><a href={`mailto:${clubContact.email}`}><Mail size={20} aria-hidden /><span><b>{clubContact.email}</b><small>Correo del club</small></span></a></li>
           </ul>
-          <p className={styles.minor}><b>Protección del menor.</b> El club tiene un delegado al que familias y jugadores pueden dirigirse de forma confidencial. <a href={clubContact.form}>Escribir desde la web del club <ArrowUpRight size={14} aria-hidden /></a></p>
           <div className={styles.contactFoot}>
-            <Link className={styles.cta} href="/servicios#socios">Hazte socio <ArrowRight size={18} aria-hidden /></Link>
-            {socials.map(({ name, url, Icon }) => <a key={name} href={url} aria-label={name} title={name}><Icon size={20} aria-hidden /></a>)}
+            <Link className={styles.cta} href="/contacto">Contacto y cómo llegar <ArrowRight size={18} aria-hidden /></Link>
           </div>
         </div>
       </div>
-      <p className={styles.registry}>Entidad inscrita en el <a href="https://www.euskadi.eus/gobierno-vasco/-/entidad/s-d-retuerto-sport/">Registro de Entidades Deportivas de Euskadi</a> con el número CD0000434.</p>
     </section>
   </div>;
 }

@@ -39,7 +39,7 @@ export default async function WebLayout({ children }: Readonly<{ children: React
         </nav>
         <div className="footer-links">
           <p className="footer-label">El club</p>
-          <Link href="/club">Información y contacto</Link><Link href="/club#familias">Familias</Link><Link href="/servicios">Servicios</Link><Link href="/servicios#socios">Hazte socio</Link><Link href="/acceso">Acceso · Mi club</Link>
+          <Link href="/club">Historia y directiva</Link><Link href="/contacto">Contacto</Link><Link href="/club#familias">Familias</Link><Link href="/servicios">Servicios</Link><Link href="/servicios#socios">Hazte socio</Link><Link href="/acceso">Acceso · Mi club</Link>
           <Link href="/gestion">Gestión del club</Link><Link href="/ajustes">Avisos y app</Link>
         </div>
       </div>

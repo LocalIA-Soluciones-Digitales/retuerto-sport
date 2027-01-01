@@ -117,7 +117,7 @@ export function EditorRecurso({ recurso: r, filas: iniciales, opciones, puedeEsc
               const nombre = r.persona.map(k => String(f[k] ?? '')).filter(Boolean).join(' ');
               return <td key={c.clave} className={ui.strong}><span className={ui.persona}><Avatar nombre={nombre} />{nombre}</span></td>;
             }
-            return <td key={c.clave} data-label={c.etiqueta.replace(/ \(€\)$/, '')} className={[claseCol(c, i, r), i === 0 ? ui.strong : c.tipo === 'textarea' ? ui.ancho : ''].filter(Boolean).join(' ') || undefined}>
+            return <td key={c.clave} data-label={c.etiqueta.replace(/ \(€\)$/, '')} className={[claseCol(c, i, r), i === 0 ? ui.strong : c.tipo === 'textarea' || c.tipo === 'email' || c.clave === 'iban' ? ui.ancho : ''].filter(Boolean).join(' ') || undefined}>
               {caducidad && !(r.estado?.campo === c.clave) ? <span className={`${ui.badge} ${ui[caducidad]}`} title={caducidad === 'error' ? 'Caducado' : 'Caduca en menos de 30 días'}>{texto}</span>
                 : tono ? <span className={`${ui.badge} ${ui[tono]}`}>{texto}</span>
                 : c.tipo === 'si_no' ? <span className={`${ui.badge} ${v ? ui.ok : ui.neutro}`}>{texto}</span>

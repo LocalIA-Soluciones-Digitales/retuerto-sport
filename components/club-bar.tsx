@@ -32,7 +32,7 @@ export function TopBar({ next }: { next?: TopBarMatch }) {
       <nav className={styles.quick} aria-label="Accesos rápidos">
         <Link href="/servicios#socios">Hazte socio</Link>
         <Link href="/club#familias">Familias</Link>
-        <Link href="/club#contacto">Contacto</Link>
+        <Link href="/contacto">Contacto</Link>
         <a href="tel:+34665710582" className={styles.phone}><Phone size={13} aria-hidden /> 665 71 05 82</a>
       </nav>
       <span className={styles.socials}>{socials.map(({ name, url, Icon }) =>
