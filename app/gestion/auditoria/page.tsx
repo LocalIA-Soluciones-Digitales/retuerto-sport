@@ -7,7 +7,7 @@ import ls from '@/components/gestion/listas.module.css';
 import { Cabecera } from '@/components/gestion/pagina';
 import { plural, porDias } from '@/components/gestion/resumenes';
 import ui from '@/components/gestion/ui.module.css';
-import { diaMadrid, fechaCorta, hora, sumarDias } from '@/lib/gestion/formato';
+import { diaMadrid, euros, fechaCorta, hora, sumarDias } from '@/lib/gestion/formato';
 import { RECURSOS } from '@/lib/gestion/recursos';
 import { mensajeError, rpc } from '@/lib/gestion/rpc';
 import { exigirSeccion } from '@/lib/gestion/sesion';
@@ -40,8 +40,11 @@ const corto = (v: unknown): string => {
 const etiqueta = (tabla: string, campo: string) => {
   const r = Object.values(RECURSOS).find(x => x.tabla === tabla);
   const c = r?.campos.find(x => x.clave === campo);
-  return c?.etiqueta ?? campo.replace(/_centimos$/, '').replace(/_id$/, '').replace(/_/g, ' ');
+  return c?.etiqueta.replace(/ \(€\)$/, '') ?? campo.replace(/_centimos$/, '').replace(/_id$/, '').replace(/_/g, ' ');
 };
+
+/** Los importes se guardan en céntimos: aquí se leen en euros. */
+const valor = (campo: string, v: unknown) => campo.endsWith('_centimos') && (typeof v === 'number' || typeof v === 'string') ? euros(v) : corto(v);
 
 /** Resumen legible de qué cambió. */
 function Cambios({ e }: { e: Entrada }) {
@@ -50,12 +53,12 @@ function Cambios({ e }: { e: Entrada }) {
     const campos = Object.keys(e.despues).filter(k => !IGNORAR.has(k) && JSON.stringify(e.antes![k]) !== JSON.stringify(e.despues![k]));
     if (!campos.length) return <span className={ui.muted}>Sin cambios visibles</span>;
     return <ul>{campos.slice(0, 6).map(k => <li key={k}>
-      <span className={ui.strong}>{etiqueta(e.tabla, k)}</span>: <span className={ui.muted}><s>{corto(e.antes![k])}</s></span> → {corto(e.despues![k])}
+      <span className={ui.strong}>{etiqueta(e.tabla, k)}</span>: <span className={ui.muted}><s>{valor(k, e.antes![k])}</s></span> → {valor(k, e.despues![k])}
     </li>)}{campos.length > 6 && <li className={ui.muted}>y {campos.length - 6} más</li>}</ul>;
   }
   const fila = e.despues ?? e.antes ?? {};
   const titulo = ['nombre', 'concepto', 'titulo', 'email', 'clave'].map(k => fila[k]).find(Boolean);
-  const importe = typeof fila.importe_centimos === 'number' ? ` · ${(fila.importe_centimos / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}` : '';
+  const importe = typeof fila.importe_centimos === 'number' ? ` · ${euros(fila.importe_centimos)}` : '';
   return <span>{titulo ? corto(titulo) : <span className={ui.muted}>Registro {e.registro_id?.slice(0, 8) ?? ''}</span>}{importe}</span>;
 }
 
