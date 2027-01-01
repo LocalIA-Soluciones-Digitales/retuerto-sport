@@ -52,6 +52,8 @@ export interface Recurso {
   /** Campo con un estado que se pinta como etiqueta de color. */
   estado?: { campo: string; tonos: Record<string, 'ok' | 'aviso' | 'error' | 'neutro' | 'info'> };
   sinBorrar?: boolean;
+  /** Qué más se pierde al borrar: se avisa antes de confirmar. */
+  alBorrar?: string;
   sinCrear?: boolean;
   /** Campo (opción o referencia) por el que se puede filtrar la lista con un desplegable. */
   filtro?: string;
@@ -65,7 +67,7 @@ export const ESTADOS_MEDICOS = s(['apto', 'Apto'], ['recuperacion', 'En recupera
 
 export const RECURSOS = {
   equipos: {
-    tabla: 'equipos', singular: 'equipo', plural: 'Equipos', escribir: ['coordinacion', 'secretaria'],
+    tabla: 'equipos', alBorrar: 'Sus jugadores se quedan sin equipo y se pierden sus entrenamientos, la asistencia y el cuerpo técnico asignado. Si solo deja de competir, edítalo y quita «Activo».', singular: 'equipo', plural: 'Equipos', escribir: ['presidencia', 'coordinacion', 'secretaria'],
     descripcion: 'Equipos de la temporada. El identificador enlaza con la web pública (datos de la federación).',
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
@@ -78,7 +80,7 @@ export const RECURSOS = {
     columnas: ['nombre', 'categoria', 'temporada', 'activo'], buscar: ['nombre', 'categoria'],
   },
   equipo_staff: {
-    tabla: 'equipo_staff', singular: 'miembro del cuerpo técnico', plural: 'Cuerpo técnico', escribir: ['coordinacion'],
+    tabla: 'equipo_staff', singular: 'miembro del cuerpo técnico', plural: 'Cuerpo técnico', escribir: ['presidencia', 'coordinacion'],
     campos: [
       { clave: 'equipo_id', etiqueta: 'Equipo', tipo: 'ref', ref: 'equipos', requerido: true },
       { clave: 'staff_id', etiqueta: 'Persona', tipo: 'ref', ref: 'staff', requerido: true },
@@ -87,7 +89,7 @@ export const RECURSOS = {
     columnas: ['staff_id', 'equipo_id', 'funcion'], buscar: [],
   },
   jugadores: {
-    tabla: 'jugadores', singular: 'jugador', plural: 'Jugadores', escribir: ['secretaria', 'coordinacion'],
+    tabla: 'jugadores', alBorrar: 'Se pierden también sus documentos, su asistencia, sus inscripciones y su historial de fisioterapia. Si solo deja el club, edítalo y quita «Activo».', singular: 'jugador', plural: 'Jugadores', escribir: ['presidencia', 'secretaria', 'coordinacion'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
       { clave: 'apellidos', defecto: '', etiqueta: 'Apellidos', tipo: 'texto' },
@@ -105,7 +107,7 @@ export const RECURSOS = {
     estado: { campo: 'estado_medico', tonos: { apto: 'ok', recuperacion: 'aviso', lesionado: 'error' } },
   },
   familias: {
-    tabla: 'familias', singular: 'familia', plural: 'Familias y socios', escribir: ['secretaria', 'tesoreria'],
+    tabla: 'familias', alBorrar: 'Se pierden también sus tutores con acceso a «Mi club» y su domiciliación; sus jugadores se quedan sin familia. Si solo deja el club, edítala y quita «Activa».', singular: 'familia', plural: 'Familias y socios', escribir: ['presidencia', 'secretaria', 'tesoreria'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true, ayuda: 'P. ej. Familia García López' },
       { clave: 'telefono', etiqueta: 'Teléfono', tipo: 'tel' },
@@ -118,7 +120,7 @@ export const RECURSOS = {
     columnas: ['nombre', 'telefono', 'socio', 'numero_socio', 'activa'], buscar: ['nombre', 'telefono'],
   },
   socio_solicitudes: {
-    tabla: 'socio_solicitudes', singular: 'solicitud', plural: 'Solicitudes de socio', escribir: ['secretaria', 'tesoreria'], sinCrear: true,
+    tabla: 'socio_solicitudes', singular: 'solicitud', plural: 'Solicitudes de socio', escribir: ['presidencia', 'secretaria', 'tesoreria'], sinCrear: true,
     descripcion: 'Las familias las envían desde «Mi club». Al marcar una como aceptada, la familia pasa a socia y recibe el siguiente número libre.',
     campos: [
       { clave: 'familia_id', etiqueta: 'Familia', tipo: 'ref', ref: 'familias', soloLectura: true },
@@ -133,7 +135,7 @@ export const RECURSOS = {
     estado: { campo: 'estado', tonos: { pendiente: 'aviso', aceptada: 'ok', rechazada: 'neutro' } },
   },
   familia_tutores: {
-    tabla: 'familia_tutores', singular: 'tutor', plural: 'Tutores con acceso al portal', escribir: ['secretaria'],
+    tabla: 'familia_tutores', singular: 'tutor', plural: 'Tutores con acceso al portal', escribir: ['presidencia', 'secretaria'],
     descripcion: 'Cada tutor entra en «Mi club» con este email (recibe un enlace de acceso). Se vincula solo la primera vez.',
     campos: [
       { clave: 'familia_id', etiqueta: 'Familia', tipo: 'ref', ref: 'familias', requerido: true },
@@ -156,7 +158,7 @@ export const RECURSOS = {
     columnas: ['familia_id', 'titular', 'iban', 'firmado', 'activo'], buscar: ['titular', 'referencia'],
   },
   documentos: {
-    tabla: 'documentos', singular: 'documento', plural: 'Documentación', escribir: ['secretaria'],
+    tabla: 'documentos', singular: 'documento', plural: 'Documentación', escribir: ['presidencia', 'secretaria'],
     campos: [
       { clave: 'jugador_id', etiqueta: 'Jugador', tipo: 'ref', ref: 'jugadores', requerido: true },
       { clave: 'tipo', etiqueta: 'Documento', tipo: 'opcion', requerido: true, opciones: s(['licencia', 'Licencia federativa'], ['reconocimiento_medico', 'Reconocimiento médico'], ['autorizacion_imagen', 'Autorización de imagen'], ['rgpd', 'Protección de datos'], ['dni', 'DNI'], ['seguro', 'Seguro'], ['otro', 'Otro']) },
@@ -282,7 +284,7 @@ export const RECURSOS = {
     columnas: ['titulo', 'tipo', 'inicio', 'precio_centimos', 'plazas', 'inscripcion_abierta'], buscar: ['titulo', 'lugar'],
   },
   inscripciones: {
-    tabla: 'inscripciones', singular: 'inscripción', plural: 'Inscripciones', escribir: ['eventos', 'coordinacion'],
+    tabla: 'inscripciones', singular: 'inscripción', plural: 'Inscripciones', escribir: ['presidencia', 'eventos', 'coordinacion'],
     campos: [
       { clave: 'evento_id', etiqueta: 'Evento', tipo: 'ref', ref: 'eventos', requerido: true },
       { clave: 'jugador_id', etiqueta: 'Jugador', tipo: 'ref', ref: 'jugadores', requerido: true },

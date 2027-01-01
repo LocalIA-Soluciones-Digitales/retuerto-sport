@@ -17,7 +17,7 @@ export default async function Pagina() {
     cargarRecurso(RECURSOS.equipos),
     rpc<{ equipo_id: string | null; estado_medico?: string; activo: boolean }[]>('retuerto_admin_listar', { p_tabla: 'jugadores', p_filtros: { activo: true }, p_limite: 5000 }),
     rpc<{ equipo_id: string; staff_id: string; funcion: string | null }[]>('retuerto_admin_listar', { p_tabla: 'equipo_staff', p_filtros: {} }),
-    opciones(['staff']),
+    opciones(['staff', 'equipos']),
     fichasFederacion(),
   ]);
   const plantillas: Record<string, Plantilla> = {};
@@ -42,7 +42,7 @@ export default async function Pagina() {
     <Cabecera titulo="Equipos" sub={`Clasificación, partidos y plantilla de la federación${actualizado ? ` (actualizado el ${fechaHora(actualizado)})` : ''}, con el cuerpo técnico de cada equipo. Pulsa un equipo para ver su ficha.`} />
     {equipos.error ? <p className={ui.alert} role="alert">{equipos.error}</p>
       : <TableroEquipos equipos={equipos.filas} plantillas={plantillas} tecnicos={tecnicos} fichas={fichas}
-        semana={{ casa: enSemana.filter(p => p.casa).length, fuera: enSemana.filter(p => !p.casa).length }} opciones={equipos.opciones} puedeEscribir={puedeEscribir(sesion, 'equipos')} />}
+        semana={{ casa: enSemana.filter(p => p.casa).length, fuera: enSemana.filter(p => !p.casa).length }} opciones={{ ...equipos.opciones, ...ops }} puedeEscribir={puedeEscribir(sesion, 'equipos')} puedeAsignar={puedeEscribir(sesion, 'equipo_staff')} />}
     <SeccionRecurso clave="equipo_staff" sesion={sesion} titulo="Cuerpo técnico" vacio="Asigna entrenadores a cada equipo para que vean su plantilla y pasen lista." />
   </div>;
 }

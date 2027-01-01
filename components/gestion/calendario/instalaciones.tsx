@@ -250,7 +250,7 @@ function VentanaReserva({ edicion, espacios, equipos, espacioActual, editable, c
   const tarjeta = <Tarjeta arriba={dia ? etiquetaLarga(dia) : 'Sin día'} grande={`${desde || '—'} – ${hasta || '—'}`} abajo={titulo.trim() || nombreEquipo || 'Sin título'}
     lineas={[['Espacio', espacios.find(e => e.id === espacio)?.label], ['Parte', divisible && FRACCION[fraccion]], ['Equipo', nombreEquipo], ['Dura', dura > 0 && `${dura} min`],
       ['Se repite', semanas > 0 && `${semanas} ${semanas === 1 ? 'semana' : 'semanas'} más`], ['Notas', notas.trim()]]} />;
-  return <Ventana titulo={titVentana} nota={editable ? reserva ? undefined : 'Un equipo, un partido o cualquier otro uso del espacio.' : 'Solo coordinación puede cambiar las reservas.'} Icono={CalendarClock} color="#157a43"
+  return <Ventana titulo={titVentana} nota={editable ? reserva ? undefined : 'Un equipo, un partido o cualquier otro uso del espacio.' : 'Las reservas las cambian coordinación y la junta.'} Icono={CalendarClock} color="#157a43"
     cerrar={cerrar} enviar={editable ? guardar : undefined} error={error} tituloLado="Así quedará" lado={editable ? tarjeta : undefined}
     izquierda={editable && reserva ? borrar
       ? <span className={ui.actions}><button type="button" className={ui.btnDanger} disabled={pendiente} onClick={eliminar}>Sí, borrar</button>
