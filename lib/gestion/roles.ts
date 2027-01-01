@@ -41,6 +41,8 @@ export interface Seccion {
   roles: readonly Rol[];
   /** true = admin NO la ve por defecto (datos de salud). */
   estricta?: boolean;
+  /** Otra ruta que también la marca como activa en el menú. */
+  incluye?: string;
 }
 
 export const SECCIONES: Seccion[] = [
@@ -52,8 +54,9 @@ export const SECCIONES: Seccion[] = [
   { href: '/gestion/instalaciones', label: 'Instalaciones', icono: 'building', grupo: 'deportivo', roles: ['presidencia', 'secretaria', 'coordinacion', 'entrenador', 'eventos'] },
   { href: '/gestion/material', label: 'Material', icono: 'box', grupo: 'deportivo', roles: ['coordinacion', 'entrenador'] },
 
+  { href: '/gestion/fisio/hoy', label: 'Hoy', icono: 'clipboard', grupo: 'fisio', roles: ['fisio'], estricta: true },
   { href: '/gestion/fisio', label: 'Agenda', icono: 'calendar', grupo: 'fisio', roles: ['fisio', 'coordinacion'] },
-  { href: '/gestion/fisio/lesiones', label: 'Lesiones y fichas', icono: 'stethoscope', grupo: 'fisio', roles: ['fisio'], estricta: true },
+  { href: '/gestion/fisio/lesiones', label: 'Lesiones y fichas', icono: 'stethoscope', grupo: 'fisio', roles: ['fisio'], estricta: true, incluye: '/gestion/fisio/jugador' },
   { href: '/gestion/fisio/disponibilidad', label: 'Horario y tipos', icono: 'clock', grupo: 'fisio', roles: ['fisio'] },
   { href: '/gestion/fisio/equipo', label: 'Fisio de mi equipo', icono: 'heart', grupo: 'fisio', roles: ['entrenador', 'coordinacion'] },
 

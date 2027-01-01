@@ -10,17 +10,17 @@ import { exigirSeccion } from '@/lib/gestion/sesion';
 export const metadata: Metadata = { title: 'Registro de cambios' };
 
 interface Entrada {
-  id: number; at: string; email: string | null; tabla: string; accion: 'insert' | 'update' | 'delete';
+  id: number; at: string; email: string | null; tabla: string; accion: 'insert' | 'update' | 'delete' | 'ver';
   registro_id: string | null; antes: Record<string, unknown> | null; despues: Record<string, unknown> | null;
 }
 
 const EXTRA: Record<string, string> = {
-  fisio_citas: 'Citas de fisio', fisio_notas: 'Notas clínicas', lesiones: 'Lesiones', espacio_reservas: 'Reservas de instalaciones',
+  fisio_citas: 'Citas de fisio', fisio_notas: 'Notas clínicas', fisio_fichas: 'Fichas clínicas', lesiones: 'Lesiones', espacio_reservas: 'Reservas de instalaciones',
   entrenamientos: 'Entrenamientos', asistencia: 'Asistencia', tienda_lineas: 'Líneas de pedido', staff: 'Usuarios del panel',
   staff_roles: 'Roles', ajustes: 'Ajustes', inscripciones: 'Inscripciones', notificaciones: 'Notificaciones',
 };
 const NOMBRE_TABLA: Record<string, string> = { ...Object.fromEntries(Object.values(RECURSOS).map(r => [r.tabla, r.plural])), ...EXTRA };
-const ACCION = { insert: ['Alta', 'ok'], update: ['Cambio', 'info'], delete: ['Baja', 'error'] } as const;
+const ACCION = { insert: ['Alta', 'ok'], update: ['Cambio', 'info'], delete: ['Baja', 'error'], ver: ['Consulta', 'neutro'] } as const;
 const IGNORAR = new Set(['id', 'created_at', 'updated_at', 'created_by', 'updated_by']);
 
 const corto = (v: unknown): string => {
