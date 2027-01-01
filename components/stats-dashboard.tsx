@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, CalendarCheck, Flame, Mountain, Shield, Target, Trophy, Undo2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CalendarCheck, Check, Flame, Mountain, Shield, Shirt, Target, Trophy, Undo2 } from 'lucide-react';
 import {
   bestRun, firstGoal, goalPhases, PHASES, tally, weekendOf, weekends,
   type ClubStats, type StatMatch, type StatTeam, type Tally,
 } from '../lib/club-stats';
 import type { FormResult } from '../lib/models';
 import { formLabel, formShort } from '../lib/stats';
+import { FilterMenu, tint } from './filter-menu';
 import { useFavorites } from './preferences';
 import { ForecastExplorer, ModelCheck, Upcoming } from './stats-forecast';
 import { count, dayMonth, month, num, share, signed, vars } from './stats-format';
@@ -242,6 +243,21 @@ function placeTip(mark: Element, pointer?: number): Tip {
   return { text: mark.getAttribute('data-tip') ?? '', x: Math.min(window.innerWidth - half - 8, Math.max(half + 8, center)), y: below ? box.bottom + 8 : box.top - 8, below };
 }
 
+/** Filtro de categoría: una lista desplegable, cada categoría con su color y cuántos equipos tiene. */
+function CategoryPicker({ data, value, onChange }: { data: ClubStats; value: string; onChange: (id: string) => void }) {
+  const options = data.categories.map(item => {
+    const teams = data.teams.filter(team => team.categoryId === item.id);
+    return { ...item, color: teams[0]?.color, size: teams.length };
+  });
+  const current = options.find(item => item.id === value);
+  return <FilterMenu name="Categoría" className={styles.picker} label={current?.name ?? 'Todo el club'} color={current?.color} icon={<Shirt size={18} aria-hidden />}>
+    {[{ id: '', name: 'Todo el club', color: undefined, size: data.teams.length }, ...options].map(item =>
+      <button key={item.id || 'all'} type="button" className={styles.option} style={tint(item.color)} aria-pressed={value === item.id} onClick={() => onChange(item.id)}>
+        <strong>{item.name}</strong><small>{count(item.size, 'equipo', 'equipos')}</small>{value === item.id && <Check size={18} aria-hidden />}
+      </button>)}
+  </FilterMenu>;
+}
+
 /** Panel de estadísticas de equipos: un filtro de categoría arriba y todo lo demás responde a él. */
 export function StatsDashboard({ data }: { data: ClubStats }) {
   const [category, setCategory] = useState('');
@@ -284,9 +300,7 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
 
   return <div className={styles.dashboard} onPointerOver={showTip} onPointerLeave={() => setTip(null)} onFocus={showTip} onBlur={() => setTip(null)}>
     <div className={styles.filter}>
-      <div className="chips" role="group" aria-label="Categoría">
-        {[{ id: '', name: 'Todo el club' }, ...data.categories].map(item => <button key={item.id || 'all'} type="button" aria-pressed={category === item.id} onClick={() => { setTip(null); setCategory(item.id); }}>{item.id && <span className="cat-dot" style={vars({ '--cat': data.teams.find(team => team.categoryId === item.id)!.color })} />}{item.name}</button>)}
-      </div>
+      <CategoryPicker data={data} value={category} onChange={id => { setTip(null); setCategory(id); }} />
       <nav aria-label="Secciones de estadísticas">{SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{id === 'pronostico' && !predicts ? 'Equipos' : label}</a>)}</nav>
     </div>
 
