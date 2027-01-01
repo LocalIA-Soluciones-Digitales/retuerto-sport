@@ -9,7 +9,8 @@ import { diaMadrid, euros, fecha, fechaCorta } from '@/lib/gestion/formato';
 import { RECURSOS } from '@/lib/gestion/recursos';
 import { Buscador, conColor, Desplegable, normal, Segmento } from '../listas';
 import ls from '../listas.module.css';
-import { Avatar, Formulario } from '../recurso';
+import { Formulario } from '../formulario';
+import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
 import { diasEntre, telefonoWhatsapp } from './apuntes';
 import { cuentaTalonario, haceDias, otroNumero, situacionDe, unidad, type EstadoPedido, type Pedido, type ResumenSorteo, type Situacion, type Talonario } from './loteria';
@@ -117,7 +118,7 @@ export function Talonarios({ x, talonarios, contactos, opciones, puedeEscribir }
         })}</ul>}
       </section>;
     })}</div>}
-    {edicion && <Formulario recurso={RECURSOS.loteria_asignaciones} fila={edicion === 'nuevo' ? null : edicion} fijos={edicion === 'nuevo' ? { sorteo_id: x.id } : undefined} opciones={opciones} puedeEscribir={puedeEscribir}
+    {edicion && <Formulario recurso={RECURSOS.loteria_asignaciones} fila={edicion === 'nuevo' ? null : edicion} fijos={edicion === 'nuevo' ? { sorteo_id: x.id, entregado: diaMadrid() } : undefined} opciones={opciones} puedeEscribir={puedeEscribir}
       cerrar={() => setEdicion(null)} guardado={() => { setEdicion(null); router.refresh(); }} />}
     {liquidar && <DialogoLiquidar t={liquidar} x={x} cerrar={() => setLiquidar(null)} hecho={m => { setLiquidar(null); setHecho(m); router.refresh(); }} />}
   </section>;

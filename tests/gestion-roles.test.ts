@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { paginaInicial, puedeVer, seccionesVisibles } from '../lib/gestion/roles';
+import { LISTA_ROLES, paginaInicial, puedeVer, seccionesVisibles } from '../lib/gestion/roles';
 
 const rutas = (...roles: string[]) => seccionesVisibles(roles).map(s => s.href);
 
@@ -18,6 +18,13 @@ test('directivo (presidencia): ve la gestión del club, nada de fisio ni de admi
   assert.ok(!rutas('entrenador').includes('/gestion/accesos'));
   assert.ok(!r.some(h => h.startsWith('/gestion/fisio')));
   assert.ok(!r.includes('/gestion/usuarios') && !r.includes('/gestion/ajustes'));
+});
+
+test('las preguntas del chat y el registro de cambios solo los ve administración', () => {
+  for (const ruta of ['/gestion/preguntas', '/gestion/auditoria']) {
+    assert.ok(puedeVer(['admin'], ruta));
+    for (const rol of LISTA_ROLES.filter(r => r !== 'admin')) assert.equal(puedeVer([rol], ruta), false, `${rol} ${ruta}`);
+  }
 });
 
 test('sin roles (familia) no se ve ninguna sección del panel', () => {

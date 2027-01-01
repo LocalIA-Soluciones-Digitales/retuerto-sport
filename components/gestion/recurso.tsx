@@ -1,13 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState, useTransition } from 'react';
-import { Plus, Search, Trash2, X } from 'lucide-react';
-import { borrarRecurso, guardarRecurso } from '@/lib/gestion/acciones';
+import { useMemo, useState } from 'react';
+import { Plus, Search } from 'lucide-react';
 import { diaMadrid } from '@/lib/gestion/formato';
 import type { Opciones } from '@/lib/gestion/datos';
 import type { Recurso } from '@/lib/gestion/recursos';
-import { aBorrador, CampoInput, deBorrador, textoValor, type Borrador, type Fila } from './campos';
+import { textoValor, type Fila } from './campos';
+import { Formulario } from './formulario';
 import ui from './ui.module.css';
 
 interface Props {
@@ -156,61 +156,4 @@ export function Avatar({ nombre }: { nombre: string }) {
   let h = 0;
   for (const ch of nombre) h = (h * 31 + ch.charCodeAt(0)) % 360;
   return <span className={ui.avatar} style={{ ['--h' as string]: h }} aria-hidden>{ini}</span>;
-}
-
-export function Formulario({ recurso: r, fila, fijos = {}, titulo: tituloNuevo, opciones, puedeEscribir, cerrar, guardado }: {
-  recurso: Recurso; fila: Fila | null; fijos?: Record<string, unknown>; /** Título al crear. */ titulo?: string; opciones: Opciones; puedeEscribir: boolean;
-  cerrar: () => void; guardado: (fila: Fila | null, borrada?: string) => void;
-}) {
-  const [b, setB] = useState<Borrador>(() => aBorrador(r, fila, fijos));
-  const [error, setError] = useState('');
-  const [confirmar, setConfirmar] = useState(false);
-  const [pendiente, empezar] = useTransition();
-  const creando = !fila;
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [cerrar]);
-
-  const guardar = (e: React.FormEvent) => {
-    e.preventDefault();
-    const { datos, error: invalido } = deBorrador(r, b, creando);
-    if (invalido) return setError(invalido);
-    empezar(async () => {
-      const res = await guardarRecurso<Fila>(r.tabla, fila ? { ...datos, id: fila.id } : { ...fijos, ...datos });
-      if (!res.ok) return setError(res.error ?? 'No se ha podido guardar.');
-      guardado(res.data ?? null);
-    });
-  };
-  const borrar = () => empezar(async () => {
-    const res = await borrarRecurso(r.tabla, String(fila!.id));
-    if (!res.ok) { setConfirmar(false); return setError(res.error ?? 'No se ha podido borrar.'); }
-    guardado(null, String(fila!.id));
-  });
-
-  const titulo = creando ? tituloNuevo ?? `Añadir ${r.singular}` : puedeEscribir ? `Editar ${r.singular}` : r.singular[0]!.toUpperCase() + r.singular.slice(1);
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <form className={ui.drawer} role="dialog" aria-modal="true" aria-label={titulo} onSubmit={guardar}>
-      <div className={ui.drawerHead}><h2>{titulo}</h2><button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button></div>
-      <div className={ui.drawerBody}>
-        {r.descripcion && creando && <p className={ui.help} style={{ margin: 0 }}>{r.descripcion}</p>}
-        <div className={ui.form}>
-          {r.campos.filter(c => !(c.soloLectura && creando)).map(c => <CampoInput key={c.clave} c={c} valor={b[c.clave]!} ops={opciones}
-            desactivado={!puedeEscribir || c.soloLectura || (c.soloAlCrear && !creando)} cambiar={v => setB(prev => ({ ...prev, [c.clave]: v }))} />)}
-        </div>
-        {error && <p className={ui.alert} role="alert">{error}</p>}
-      </div>
-      <div className={ui.drawerFoot}>
-        {puedeEscribir && !creando && !r.sinBorrar ? confirmar
-          ? <span className={ui.actions}><button type="button" className={ui.btnDanger} onClick={borrar} disabled={pendiente}>Sí, borrar</button><button type="button" className={ui.btnGhost} onClick={() => setConfirmar(false)}>No</button></span>
-          : <button type="button" className={ui.btnDanger} onClick={() => setConfirmar(true)}><Trash2 size={16} aria-hidden />Borrar</button> : <span />}
-        <span className={ui.actions}>
-          <button type="button" className={ui.btnSec} onClick={cerrar}>{puedeEscribir ? 'Cancelar' : 'Cerrar'}</button>
-          {puedeEscribir && <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : 'Guardar'}</button>}
-        </span>
-      </div>
-    </form>
-  </div>;
 }

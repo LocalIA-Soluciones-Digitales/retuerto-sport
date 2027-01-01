@@ -1,0 +1,14 @@
+.cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.cab > span { flex: none; }
+.importe { font-size: 14px; color: var(--muted); }
+.importe b { font-family: var(--font-display), system-ui, sans-serif; font-size: 30px; font-weight: 800; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.periodo { display: grid; gap: 5px; }
+.periodo small { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+.titulillo { margin: 0 0 4px !important; font-size: 12.5px; font-weight: 800; }
+.cambio { margin: 0; padding-left: 17px; font-size: 13.5px; line-height: 1.5; }
+.cambio li::marker { color: var(--c); }
+.web { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #157a43; text-decoration: none; }
+.web:hover { text-decoration: underline; }
+.nuevo { display: grid; place-items: center; align-content: center; gap: 8px; width: 100%; height: 100%; min-height: 190px; border: 2px dashed color-mix(in srgb, var(--text) 22%, var(--line)); background: none; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; }
+.nuevo:hover { border-color: var(--red); color: var(--red); }
+.nuevo:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }

@@ -1,0 +1,14 @@
+.material { grid-template-columns: minmax(180px, 1.2fr) minmax(160px, 1fr) 90px 104px 112px; }
+.sitio { display: flex; align-items: center; gap: 5px; }
+.nivel { display: grid; gap: 4px; }
+.nivel small { font-size: 12.5px; color: var(--muted); }
+.prestamo { grid-template-columns: minmax(200px, 1.2fr) minmax(160px, 1fr) minmax(150px, .8fr) 124px; }
+.que { font-size: 14px; }
+.que b { display: inline-block; min-width: 28px; margin-right: 8px; padding: 2px 7px; text-align: center; background: color-mix(in srgb, var(--text) 7%, var(--surface)); }
+@media (max-width: 960px) {
+  .material { grid-template-columns: minmax(0, 1fr) auto; row-gap: 9px; }
+  .material .nivel { grid-column: 1 / -1; grid-row: 2; }
+  .material > :nth-child(3) { grid-row: 1; grid-column: 2; }
+  .material > :nth-child(4) { justify-self: start; }
+  .prestamo { grid-template-columns: minmax(0, 1fr) auto; row-gap: 9px; }
+}

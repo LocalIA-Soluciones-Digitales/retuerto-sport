@@ -10,7 +10,7 @@ import { diaMadrid, euros } from '@/lib/gestion/formato';
 import { RECURSOS } from '@/lib/gestion/recursos';
 import { Buscador, conColor, Desplegable, normal, Segmento } from '../listas';
 import ls from '../listas.module.css';
-import { Formulario } from '../recurso';
+import { Formulario } from '../formulario';
 import ui from '../ui.module.css';
 import { conSigno, lineasDelDia, mesCorto, mesLargo, mesesTemporada, sumar, type Apunte } from './apuntes';
 import { EscanearAlbaran } from './escanear';

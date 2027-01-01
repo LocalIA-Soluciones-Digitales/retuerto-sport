@@ -27,6 +27,13 @@ export interface Campo {
   soloAlCrear?: boolean;
   /** Fecha de caducidad: en la lista se marca si ya pasó o pasa en 30 días. */
   vence?: boolean;
+  /** Solo se pide si otro campo tiene ese valor; si no, se guarda vacío. */
+  si?: { campo: string; valor: string | boolean };
+  /** Etiquetas que se ofrecen para pulsar en vez de escribir. */
+  sugerencias?: readonly string[];
+  /** Solo cifras, y cuántas. */
+  cifras?: number;
+  ejemplo?: string;
 }
 
 export interface Recurso {
@@ -83,7 +90,7 @@ export const RECURSOS = {
     tabla: 'jugadores', singular: 'jugador', plural: 'Jugadores', escribir: ['secretaria', 'coordinacion'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
-      { clave: 'apellidos', etiqueta: 'Apellidos', tipo: 'texto' },
+      { clave: 'apellidos', defecto: '', etiqueta: 'Apellidos', tipo: 'texto' },
       { clave: 'equipo_id', etiqueta: 'Equipo', tipo: 'ref', ref: 'equipos' },
       { clave: 'familia_id', etiqueta: 'Familia', tipo: 'ref', ref: 'familias' },
       { clave: 'fecha_nacimiento', etiqueta: 'Fecha de nacimiento', tipo: 'fecha' },
@@ -104,7 +111,7 @@ export const RECURSOS = {
       { clave: 'telefono', etiqueta: 'Teléfono', tipo: 'tel' },
       { clave: 'direccion', etiqueta: 'Dirección', tipo: 'texto', ancho: true },
       { clave: 'socio', etiqueta: 'Socio/a del club', tipo: 'si_no', defecto: false },
-      { clave: 'numero_socio', etiqueta: 'Nº de socio', tipo: 'numero' },
+      { clave: 'numero_socio', etiqueta: 'Nº de socio', tipo: 'numero', si: { campo: 'socio', valor: true } },
       { clave: 'activa', etiqueta: 'Activa', tipo: 'si_no', defecto: true },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
     ],
@@ -143,7 +150,7 @@ export const RECURSOS = {
       { clave: 'titular', etiqueta: 'Titular de la cuenta', tipo: 'texto', requerido: true },
       { clave: 'iban', etiqueta: 'IBAN', tipo: 'texto', requerido: true },
       { clave: 'referencia', etiqueta: 'Referencia del mandato', tipo: 'texto', requerido: true },
-      { clave: 'firmado', etiqueta: 'Firmado el', tipo: 'fecha' },
+      { clave: 'firmado', etiqueta: 'Firmado el', tipo: 'fecha', requerido: true },
       { clave: 'activo', etiqueta: 'Activo', tipo: 'si_no', defecto: true },
     ],
     columnas: ['familia_id', 'titular', 'iban', 'firmado', 'activo'], buscar: ['titular', 'referencia'],
@@ -161,13 +168,13 @@ export const RECURSOS = {
     estado: { campo: 'estado', tonos: { pendiente: 'aviso', entregado: 'info', validado: 'ok', rechazado: 'error' } },
   },
   avisos: {
-    tabla: 'avisos', singular: 'aviso', plural: 'Avisos', escribir: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador'],
+    tabla: 'avisos', singular: 'anuncio', plural: 'Avisos', escribir: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador'],
     descripcion: 'Las familias los ven en «Mi club». Los avisos de equipo solo los ven las familias de ese equipo; los de staff, solo el panel.',
     campos: [
-      { clave: 'titulo', etiqueta: 'Título', tipo: 'texto', requerido: true, ancho: true },
-      { clave: 'cuerpo', etiqueta: 'Texto', tipo: 'textarea', ancho: true },
+      { clave: 'titulo', etiqueta: 'Título', tipo: 'texto', requerido: true, ancho: true, ejemplo: 'Cambio de horario del viernes' },
+      { clave: 'cuerpo', defecto: '', etiqueta: 'Texto', tipo: 'textarea', ancho: true },
       { clave: 'destino', etiqueta: 'Para', tipo: 'opcion', opciones: s(['familias', 'Todas las familias'], ['equipo', 'Un equipo'], ['staff', 'Solo staff (panel)']), defecto: 'familias' },
-      { clave: 'equipo_id', etiqueta: 'Equipo', tipo: 'ref', ref: 'equipos', ayuda: 'Solo si es para un equipo.' },
+      { clave: 'equipo_id', etiqueta: 'Equipo', tipo: 'ref', ref: 'equipos', requerido: true, si: { campo: 'destino', valor: 'equipo' } },
       { clave: 'fijado', etiqueta: 'Fijado arriba', tipo: 'si_no', defecto: false },
       { clave: 'publicado', etiqueta: 'Publicado', tipo: 'si_no', defecto: true },
       { clave: 'caduca', etiqueta: 'Visible hasta', tipo: 'fecha' },
@@ -206,7 +213,7 @@ export const RECURSOS = {
       { clave: 'cantidad', etiqueta: 'Cantidad', tipo: 'numero', defecto: 1 },
       { clave: 'responsable', etiqueta: 'Quién lo tiene', tipo: 'texto', requerido: true },
       { clave: 'equipo_id', etiqueta: 'Equipo', tipo: 'ref', ref: 'equipos' },
-      { clave: 'salida', etiqueta: 'Salida', tipo: 'fecha' },
+      { clave: 'salida', etiqueta: 'Salida', tipo: 'fecha', requerido: true },
       { clave: 'devolucion_prevista', etiqueta: 'Devolución prevista', tipo: 'fecha' },
       { clave: 'devuelto', etiqueta: 'Devuelto el', tipo: 'fecha' },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
@@ -218,7 +225,7 @@ export const RECURSOS = {
     campos: [
       { clave: 'nombre', etiqueta: 'Empresa', tipo: 'texto', requerido: true },
       { clave: 'estado', etiqueta: 'Estado', tipo: 'opcion', opciones: s(['negociando', 'Negociando'], ['activo', 'Activo'], ['vencido', 'Vencido'], ['baja', 'Baja']), defecto: 'negociando' },
-      { clave: 'importe_centimos', etiqueta: 'Importe (€)', tipo: 'dinero' },
+      { clave: 'importe_centimos', etiqueta: 'Importe (€)', tipo: 'dinero', defecto: 0 },
       { clave: 'inicio', etiqueta: 'Desde', tipo: 'fecha' },
       { clave: 'fin', etiqueta: 'Hasta', tipo: 'fecha', vence: true },
       { clave: 'contacto', etiqueta: 'Persona de contacto', tipo: 'texto' },
@@ -237,7 +244,7 @@ export const RECURSOS = {
       { clave: 'telefono', etiqueta: 'Teléfono', tipo: 'tel' },
       { clave: 'email', etiqueta: 'Email', tipo: 'email' },
       { clave: 'familia_id', etiqueta: 'Familia', tipo: 'ref', ref: 'familias' },
-      { clave: 'puestos', etiqueta: 'Puestos', tipo: 'etiquetas', ayuda: 'Separados por comas: cantina, mesa, arbitro…' },
+      { clave: 'puestos', etiqueta: 'Puestos', tipo: 'etiquetas', ancho: true, sugerencias: ['cantina', 'mesa', 'taquilla', 'arbitro', 'montaje'] },
       { clave: 'certificado_caduca', etiqueta: 'Certificado de delitos sexuales: caduca', tipo: 'fecha', vence: true, ayuda: 'Obligatorio para quien trata con menores.' },
       { clave: 'activo', etiqueta: 'Activo', tipo: 'si_no', defecto: true },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
@@ -267,7 +274,7 @@ export const RECURSOS = {
       { clave: 'precio_centimos', etiqueta: 'Precio por jugador (€)', tipo: 'dinero', defecto: 0 },
       { clave: 'plazas', etiqueta: 'Plazas', tipo: 'numero', ayuda: 'Vacío = sin límite. Si se llenan, lista de espera.' },
       { clave: 'inscripcion_abierta', etiqueta: 'Inscripción abierta en «Mi club»', tipo: 'si_no', defecto: false },
-      { clave: 'cierre_inscripcion', etiqueta: 'Cierre de inscripción', tipo: 'fecha' },
+      { clave: 'cierre_inscripcion', etiqueta: 'Cierre de inscripción', tipo: 'fecha', ayuda: 'Vacío = hasta que empiece.' },
       { clave: 'equipo_ids', etiqueta: 'Solo para estos equipos', tipo: 'refs', ref: 'equipos', ayuda: 'Vacío = todos.', ancho: true },
       { clave: 'publicado', etiqueta: 'Visible para las familias', tipo: 'si_no', defecto: true },
       { clave: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', ancho: true },
@@ -329,7 +336,7 @@ export const RECURSOS = {
       { clave: 'descripcion', etiqueta: 'Lesión', tipo: 'texto', requerido: true, ancho: true },
       { clave: 'zona', etiqueta: 'Zona', tipo: 'texto' },
       { clave: 'estado', etiqueta: 'Estado', tipo: 'opcion', opciones: s(['valorar', 'Por valorar'], ['activa', 'No entrena'], ['recuperacion', 'Entrena aparte'], ['grupo', 'Con el grupo, con límites'], ['alta', 'Alta']), defecto: 'activa' },
-      { clave: 'inicio', etiqueta: 'Desde', tipo: 'fecha' },
+      { clave: 'inicio', etiqueta: 'Desde', tipo: 'fecha', requerido: true },
       { clave: 'alta_prevista', etiqueta: 'Alta prevista', tipo: 'fecha' },
       { clave: 'alta', etiqueta: 'Alta el', tipo: 'fecha' },
     ],
@@ -417,15 +424,15 @@ export const RECURSOS = {
   loteria_sorteos: {
     tabla: 'loteria_sorteos', singular: 'sorteo', plural: 'Sorteos', escribir: ['loteria', 'tesoreria'],
     campos: [
-      { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true, ayuda: 'P. ej. Lotería de Navidad 2027' },
+      { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true, ancho: true, ejemplo: 'Lotería de Navidad 2027' },
       { clave: 'fecha_sorteo', etiqueta: 'Fecha del sorteo', tipo: 'fecha', requerido: true },
-      { clave: 'numero', etiqueta: 'Número', tipo: 'texto', requerido: true, ayuda: '5 cifras' },
+      { clave: 'numero', etiqueta: 'Número', tipo: 'texto', requerido: true, cifras: 5, ejemplo: '00000' },
       { clave: 'formato', etiqueta: 'Se vende en', tipo: 'opcion', opciones: s(['participacion', 'Participaciones'], ['decimo', 'Décimos']), defecto: 'participacion' },
       { clave: 'precio_centimos', etiqueta: 'Precio de venta (€)', tipo: 'dinero', requerido: true },
       { clave: 'juega_centimos', etiqueta: 'Juega (€)', tipo: 'dinero', requerido: true, ayuda: 'Lo que juega cada unidad. La diferencia es el beneficio del club.' },
       { clave: 'unidades_total', etiqueta: 'Unidades disponibles', tipo: 'numero', requerido: true },
       { clave: 'venta_online', etiqueta: 'Venta en «Mi club»', tipo: 'si_no', defecto: false },
-      { clave: 'max_por_compra', etiqueta: 'Máximo por compra online', tipo: 'numero', defecto: 10 },
+      { clave: 'max_por_compra', etiqueta: 'Máximo por compra online', tipo: 'numero', defecto: 10, si: { campo: 'venta_online', valor: true } },
       { clave: 'activo', etiqueta: 'Activo', tipo: 'si_no', defecto: true },
       { clave: 'premio_centimos', etiqueta: 'Premio por unidad (€)', tipo: 'dinero', ayuda: 'Tras el sorteo.' },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
@@ -442,7 +449,7 @@ export const RECURSOS = {
       { clave: 'unidades', etiqueta: 'Unidades entregadas', tipo: 'numero', requerido: true },
       { clave: 'devueltas', etiqueta: 'Devueltas sin vender', tipo: 'numero', defecto: 0 },
       { clave: 'cobrado_centimos', etiqueta: 'Dinero entregado (€)', tipo: 'dinero', defecto: 0 },
-      { clave: 'entregado', etiqueta: 'Entregado el', tipo: 'fecha' },
+      { clave: 'entregado', etiqueta: 'Entregado el', tipo: 'fecha', requerido: true },
       { clave: 'liquidado', etiqueta: 'Liquidado', tipo: 'si_no', defecto: false },
       { clave: 'notas', etiqueta: 'Notas', tipo: 'textarea', ancho: true },
     ],
@@ -468,7 +475,7 @@ export const RECURSOS = {
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
       { clave: 'precio_centimos', etiqueta: 'Precio (€)', tipo: 'dinero', requerido: true },
-      { clave: 'tallas', etiqueta: 'Tallas', tipo: 'etiquetas', ayuda: 'Separadas por comas. Vacío = talla única.' },
+      { clave: 'tallas', etiqueta: 'Tallas', tipo: 'etiquetas', ancho: true, sugerencias: ['6', '8', '10', '12', '14', '16', 'XS', 'S', 'M', 'L', 'XL', 'XXL'], ayuda: 'Sin tallas = talla única.' },
       { clave: 'stock', etiqueta: 'Stock', tipo: 'numero', ayuda: 'Vacío = bajo pedido.' },
       { clave: 'personalizable', etiqueta: 'Admite nombre/dorsal', tipo: 'si_no', defecto: false },
       { clave: 'activo', etiqueta: 'A la venta', tipo: 'si_no', defecto: true },

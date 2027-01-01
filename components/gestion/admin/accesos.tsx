@@ -2,10 +2,14 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Check, CircleCheck, Copy, Mail, MessageCircle, Phone, TriangleAlert, X } from 'lucide-react';
+import { Check, CircleCheck, Copy, KeyRound, Mail, MessageCircle, Phone, TriangleAlert, X } from 'lucide-react';
 import { resolverAcceso } from '@/lib/gestion/acciones';
 import { fechaCorta } from '@/lib/gestion/formato';
 import { ROLES, type Rol } from '@/lib/gestion/roles';
+import k from '../kit.module.css';
+import { conColor } from '../color';
+import ls from '../listas.module.css';
+import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
 import styles from './accesos.module.css';
 
@@ -16,7 +20,7 @@ export interface Solicitud {
 interface Familia { id: string; nombre: string; jugadores: string | null }
 export interface Datos { pendientes: Solicitud[]; resueltas: Solicitud[]; familias: Familia[] }
 
-const TIPO = { familia: 'Familia', jugador: 'Jugador/a', socio: 'Socio/a', personal: 'Personal del club' } as const;
+const TIPO = { familia: ['Familia', '#1763c6'], jugador: ['Jugador/a', '#157a43'], socio: ['Socio/a', '#b87708'], personal: ['Personal del club', '#b4102f'] } as const;
 interface Hecho { nombre: string; email: string; telefono: string | null; aceptada: boolean; fallo: string | null }
 
 export function Accesos({ datos, roles }: { datos: Datos; roles: Rol[] }) {
@@ -25,18 +29,15 @@ export function Accesos({ datos, roles }: { datos: Datos; roles: Rol[] }) {
     {hecho && <Resultado key={hecho.email} {...hecho} />}
     {datos.pendientes.length ? <ul className={styles.lista}>
       {datos.pendientes.map(s => <li key={s.id}><Ficha s={s} familias={datos.familias} roles={roles} hecho={setHecho} /></li>)}
-    </ul> : <p className={ui.empty}>No hay solicitudes pendientes. Cuando alguien pida acceso en la web, aparecerá aquí.</p>}
-    {datos.resueltas.length > 0 && <section className={ui.section}>
-      <h2 className={ui.sectionTitle}>Últimas resueltas</h2>
-      <div className={ui.tableWrap}><table className={ui.table}>
-        <thead><tr><th scope="col">Persona</th><th scope="col">Tipo</th><th scope="col">Resultado</th><th scope="col">Quién y cuándo</th></tr></thead>
-        <tbody>{datos.resueltas.map(s => <tr key={s.id}>
-          <td><span className={ui.strong}>{s.nombre}</span><br /><span className={ui.muted}>{s.email}</span></td>
-          <td data-label="Tipo">{TIPO[s.tipo]}</td>
-          <td data-label="Resultado"><span className={`${ui.badge} ${s.estado === 'aceptada' ? ui.ok : ui.neutro}`}>{s.estado === 'aceptada' ? 'Aceptada' : 'Rechazada'}</span></td>
-          <td data-label="Quién y cuándo">{s.resuelta_por}{s.resuelta_at && ` · ${fechaCorta(s.resuelta_at)}`}</td>
-        </tr>)}</tbody>
-      </table></div>
+    </ul> : <div className={k.vacio}><KeyRound size={34} aria-hidden /><strong>Nadie espera respuesta</strong><p>Cuando alguien pida entrar en la web, aparecerá aquí para que lo aceptes o lo rechaces.</p></div>}
+    {datos.resueltas.length > 0 && <section className={ls.grupo} style={conColor('#64748b')}>
+      <div className={ls.grupoCab}><h3>Ya respondidas</h3><small>Las últimas {datos.resueltas.length}</small></div>
+      <ul className={ls.filas}>{datos.resueltas.map(s => <li key={s.id} className={`${ls.fila} ${styles.resuelta}`}>
+        <span className={ls.quien}><Avatar nombre={s.nombre} /><span className={ls.texto}><strong>{s.nombre}</strong><small>{s.email}</small></span></span>
+        <span className={ls.pill} style={conColor(TIPO[s.tipo][1])}>{TIPO[s.tipo][0]}</span>
+        <span className={ls.dato}>{s.resuelta_por}{s.resuelta_at && <><br />{fechaCorta(s.resuelta_at)}</>}</span>
+        <span className={ls.pill} style={conColor(s.estado === 'aceptada' ? '#157a43' : '#64748b')}>{s.estado === 'aceptada' ? <><Check size={13} aria-hidden />Aceptada</> : <><X size={13} aria-hidden />Rechazada</>}</span>
+      </li>)}</ul>
     </section>}
   </>;
 }
@@ -87,15 +88,15 @@ function Ficha({ s, familias, roles, hecho }: { s: Solicitud; familias: Familia[
     });
   };
 
-  return <article className={`${ui.card} ${styles.ficha}`}>
+  return <article className={`${k.tarjeta} ${styles.ficha}`} style={conColor(TIPO[s.tipo][1])}>
     <header className={styles.cabecera}>
-      <div><h2>{s.nombre}</h2>{s.detalle && <p>{s.detalle}</p>}</div>
-      <span className={`${ui.badge} ${personal ? ui.info : ui.neutro}`}>{TIPO[s.tipo]}</span>
+      <Avatar nombre={s.nombre} /><div><h2>{s.nombre}</h2><span>Pedida el {fechaCorta(s.created_at)}</span></div>
+      <span className={k.etiqueta}>{TIPO[s.tipo][0]}</span>
     </header>
+    {s.detalle && <p className={styles.detalle}>{s.detalle}</p>}
     <p className={styles.datos}>
       <a href={`mailto:${s.email}`}><Mail size={15} aria-hidden />{s.email}</a>
       {s.telefono && <a href={`tel:${s.telefono.replace(/[^\d+]/g, '')}`}><Phone size={15} aria-hidden />{s.telefono}</a>}
-      <span>Pedida el {fechaCorta(s.created_at)}</span>
     </p>
 
     {paso === 'aceptar' && (personal ? <label className={ui.field}><span className={ui.label}>Función en el club</span>
@@ -114,7 +115,7 @@ function Ficha({ s, familias, roles, hecho }: { s: Solicitud; familias: Familia[
       : familia ? 'Verá los jugadores, citas y pagos de esa familia. Acepta solo si conoces a esta persona.' : 'Después, asígnale sus jugadores en «Jugadores».'}</p>}
     {error && <p className={ui.alert} role="alert">{error}</p>}
 
-    {personal && !roles.length ? <p className={ui.muted}>Las solicitudes de personal las resuelve la junta.</p> : <div className={ui.actions}>
+    {personal && !roles.length ? <p className={ui.muted}>Las solicitudes de personal las resuelve la junta.</p> : <div className={k.tarjetaPie}>
       {paso === 'ver' && <>
         <button type="button" className={ui.btn} onClick={() => setPaso('aceptar')}><Check size={16} aria-hidden />Aceptar…</button>
         <button type="button" className={ui.btnSec} onClick={() => setPaso('rechazar')}><X size={16} aria-hidden />Rechazar</button></>}

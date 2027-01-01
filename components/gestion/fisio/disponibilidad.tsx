@@ -8,7 +8,7 @@ import { euros, fechaCorta } from '@/lib/gestion/formato';
 import { enMadrid, hhmm } from '@/lib/gestion/calendario';
 import { RECURSOS, type ClaveRecurso } from '@/lib/gestion/recursos';
 import type { Fila } from '../campos';
-import { Formulario } from '../recurso';
+import { Formulario } from '../formulario';
 import ui from '../ui.module.css';
 import styles from './disponibilidad.module.css';
 

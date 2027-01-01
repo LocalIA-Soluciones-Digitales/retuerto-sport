@@ -12,7 +12,8 @@ import { RECURSOS } from '@/lib/gestion/recursos';
 import type { Fila } from '../campos';
 import pn from '../economia/panel.module.css';
 import { Buscador, normal } from '../listas';
-import { Avatar, Formulario } from '../recurso';
+import { Formulario } from '../formulario';
+import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
 import styles from './equipos.module.css';
 

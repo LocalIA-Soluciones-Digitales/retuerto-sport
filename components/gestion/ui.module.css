@@ -150,8 +150,10 @@
 /* Panel lateral (formularios) */
 .overlay { position: fixed; inset: 0; z-index: 60; background: #12060d66; display: flex; justify-content: flex-end; animation: fade .18s ease; }
 .drawer { width: min(560px, 100%); height: 100%; background: var(--bg); display: flex; flex-direction: column; box-shadow: -20px 0 50px -20px #000a; animation: slide .22s cubic-bezier(.2, .8, .2, 1); }
-.drawerHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.drawerHead h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.drawerHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 4px solid var(--brand-action); background: var(--brand-ink); color: #fff; }
+.drawerHead h2 { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 25px; font-weight: 800; line-height: 1.05; text-transform: uppercase; }
+.drawerHead .btnGhost { color: #fff; }
+.drawerHead .btnGhost:hover { background: #ffffff1f; }
 .drawerBody { flex: 1; overflow-y: auto; padding: 20px; display: grid; gap: 16px; align-content: start; }
 .drawerFoot { display: flex; gap: 8px; justify-content: space-between; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
 @keyframes fade { from { opacity: 0; } }
