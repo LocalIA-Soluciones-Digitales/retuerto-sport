@@ -1,5 +1,6 @@
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { NextResponse, type NextRequest } from 'next/server';
+import { destinoSeguro } from '@/lib/gestion/acceso';
 import { supabaseUsuario } from '@/lib/gestion/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -7,12 +8,12 @@ export const dynamic = 'force-dynamic';
 /**
  * Vuelta del enlace de acceso enviado por email. Admite los dos formatos de
  * Supabase: ?code= (PKCE) y ?token_hash=&type= (plantilla de email propia).
- * Solo redirige dentro de /gestion o /mi-club (sin redirecciones abiertas).
+ * Solo redirige dentro de /gestion, /mi-club o /acceso/contrasena (sin redirecciones abiertas).
  */
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
   const next = url.searchParams.get('next') ?? '';
-  const destino = /^\/(gestion|mi-club)(\/[\w/-]*)?$/.test(next) ? next : '/acceso/entrar';
+  const destino = destinoSeguro(next) || (url.searchParams.get('type') === 'recovery' ? '/acceso/contrasena' : '/acceso/entrar');
   const supabase = await supabaseUsuario();
   if (!supabase) return NextResponse.redirect(new URL('/acceso?error=configuracion', url));
 

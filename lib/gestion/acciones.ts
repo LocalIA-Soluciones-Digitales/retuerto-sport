@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { enviarDespues } from '../avisos/enviar';
 import { endpointValido } from '../avisos/tipos';
+import { destinoSeguro, entroConEnlace, errorContrasenaNueva } from './acceso';
 import { COOKIE_PERFIL, PERFILES_LOCALES, PGLITE_ACTIVO } from './dev-pglite';
 import { RECURSOS } from './recursos';
 import { mensajeError, rpc, rpcServicio } from './rpc';
@@ -78,7 +79,7 @@ export async function huecosPortal<T = { staff_id: string; fisio: string; inicio
 }
 
 // Acceso -----------------------------------------------------------------------
-const destinoSeguro = (next: unknown) => typeof next === 'string' && /^\/(gestion|mi-club)(\/[\w/-]*)?$/.test(next) ? next : '';
+interface Respuesta { ok: boolean; mensaje: string }
 
 /** Backend local: entra con un perfil de prueba. */
 export async function entrarLocal(form: FormData) {
@@ -89,21 +90,36 @@ export async function entrarLocal(form: FormData) {
   redirect(destinoSeguro(form.get('next')) || (perfil.clave === 'familia' ? '/mi-club' : '/gestion'));
 }
 
-/** Envía el enlace de acceso por email (Supabase Auth, sin contraseñas). */
-export async function enviarEnlace(_: unknown, form: FormData): Promise<{ ok: boolean; mensaje: string }> {
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const urlConfirmar = (next: string) => {
+  const sitio = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'http://localhost:3000';
+  return `${sitio}/auth/confirmar?next=${encodeURIComponent(next)}`;
+};
+
+/** Primera vez: enlace por email que lleva a crear la contraseña (también sirve para entrar sin ella). */
+export async function enviarEnlace(_: unknown, form: FormData): Promise<Respuesta> {
   const email = String(form.get('email') ?? '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, mensaje: 'Escribe un email válido.' };
+  if (!EMAIL.test(email)) return { ok: false, mensaje: 'Escribe un email válido.' };
   const supabase = await supabaseUsuario();
   if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado. Habla con el club.' };
-  const sitio = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'http://localhost:3000';
-  const next = destinoSeguro(form.get('next'));
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: `${sitio}/auth/confirmar${next ? `?next=${encodeURIComponent(next)}` : ''}`, shouldCreateUser: true },
+    options: { emailRedirectTo: urlConfirmar('/acceso/contrasena'), shouldCreateUser: true },
   });
-  if (error) return { ok: false, mensaje: error.status === 429 ? 'Has pedido varios enlaces seguidos. Espera un minuto.' : 'No hemos podido enviar el enlace. Inténtalo de nuevo.' };
+  if (error) return { ok: false, mensaje: error.status === 429 ? 'Se han pedido varios correos seguidos. Espera un poco y vuelve a intentarlo.' : 'No hemos podido enviar el enlace. Inténtalo de nuevo.' };
   // Mismo mensaje exista o no la ficha: no se revela quién está dado de alta.
-  return { ok: true, mensaje: `Te hemos enviado un enlace a ${email}. Ábrelo en este dispositivo para entrar.` };
+  return { ok: true, mensaje: `Te hemos enviado un enlace a ${email}. Ábrelo en este mismo navegador para crear tu contraseña.` };
+}
+
+/** He olvidado la contraseña: enlace por email para poner una nueva (la antigua no se puede leer ni enviar). */
+export async function recuperarContrasena(_: unknown, form: FormData): Promise<Respuesta> {
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  if (!EMAIL.test(email)) return { ok: false, mensaje: 'Escribe un email válido.' };
+  const supabase = await supabaseUsuario();
+  if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado. Habla con el club.' };
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: urlConfirmar('/acceso/contrasena') });
+  if (error) return { ok: false, mensaje: error.status === 429 ? 'Se han pedido varios correos seguidos. Espera un poco y vuelve a intentarlo.' : 'No hemos podido enviar el correo. Inténtalo de nuevo.' };
+  return { ok: true, mensaje: `Si ${email} tiene cuenta, le llegará un enlace para poner una contraseña nueva. Ábrelo en este mismo navegador.` };
 }
 
 /** Entra con email y contraseña (cuentas que ya tienen contraseña en Supabase, p. ej. personal del club). */
@@ -116,29 +132,35 @@ export async function entrarConContrasena(_: unknown, form: FormData): Promise<{
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   // Mismo mensaje exista o no la cuenta: no se revela quién está dado de alta.
   if (error) return { ok: false, mensaje: error.status === 429 ? 'Demasiados intentos seguidos. Espera un minuto.' : 'Email o contraseña incorrectos.' };
-  redirect(destinoSeguro(form.get('next')) || '/gestion');
+  redirect(destinoSeguro(form.get('next')) || '/acceso/entrar');
 }
 
-export async function cambiarContrasena(_: unknown, form: FormData): Promise<{ ok: boolean; mensaje: string }> {
+/** Cambia la contraseña. Pide la actual, salvo si acaba de entrar con un enlace de su correo. */
+export async function cambiarContrasena(_: unknown, form: FormData): Promise<Respuesta> {
   if (PGLITE_ACTIVO) return { ok: false, mensaje: 'En el backend local no hay contraseñas.' };
   const actual = String(form.get('actual') ?? '');
   const nueva = String(form.get('nueva') ?? '');
-  const repetir = String(form.get('repetir') ?? '');
-  if (!actual || !nueva) return { ok: false, mensaje: 'Rellena la contraseña actual y la nueva.' };
-  if (nueva.length < 8) return { ok: false, mensaje: 'La nueva contraseña debe tener al menos 8 caracteres.' };
-  if (nueva !== repetir) return { ok: false, mensaje: 'Las dos contraseñas nuevas no coinciden.' };
-  if (nueva === actual) return { ok: false, mensaje: 'La nueva contraseña tiene que ser distinta de la actual.' };
+  const fallo = errorContrasenaNueva(nueva, String(form.get('repetir') ?? ''));
+  if (fallo) return { ok: false, mensaje: fallo };
   const supabase = await supabaseUsuario();
   if (!supabase) return { ok: false, mensaje: 'El acceso todavía no está configurado.' };
   const { data } = await supabase.auth.getUser();
   const email = data.user?.email;
   if (!email) return { ok: false, mensaje: 'Tu sesión ha caducado. Vuelve a entrar.' };
-  // Se comprueba la contraseña actual antes de cambiarla (una sesión abierta no basta).
-  const { error: errorActual } = await supabase.auth.signInWithPassword({ email, password: actual });
-  if (errorActual) return { ok: false, mensaje: errorActual.status === 429 ? 'Demasiados intentos seguidos. Espera un minuto.' : 'La contraseña actual no es correcta.' };
+  const { data: token } = await supabase.auth.getClaims();
+  if (!entroConEnlace(token?.claims?.amr)) {
+    // Se comprueba la contraseña actual antes de cambiarla (una sesión abierta no basta).
+    if (!actual) return { ok: false, mensaje: 'Escribe tu contraseña actual. Si no la recuerdas, pide un enlace a tu correo.' };
+    if (nueva === actual) return { ok: false, mensaje: 'La nueva contraseña tiene que ser distinta de la actual.' };
+    const { error } = await supabase.auth.signInWithPassword({ email, password: actual });
+    if (error) return { ok: false, mensaje: error.status === 429 ? 'Demasiados intentos seguidos. Espera un minuto.' : 'La contraseña actual no es correcta.' };
+  }
   const { error } = await supabase.auth.updateUser({ password: nueva });
-  if (error) return { ok: false, mensaje: error.code === 'weak_password' ? 'Esa contraseña es demasiado débil. Prueba con una más larga.' : 'No se ha podido cambiar la contraseña. Inténtalo de nuevo.' };
-  return { ok: true, mensaje: 'Contraseña cambiada. La próxima vez entra con la nueva.' };
+  if (error) return { ok: false, mensaje: error.code === 'weak_password' ? 'Esa contraseña es demasiado débil. Prueba con una más larga.'
+    : error.code === 'same_password' ? 'Esa ya es tu contraseña. Elige una distinta.' : 'No se ha podido cambiar la contraseña. Inténtalo de nuevo.' };
+  // Quien tuviera la contraseña antigua se queda fuera: se cierran las demás sesiones.
+  const { error: errorSesiones } = await supabase.auth.signOut({ scope: 'others' });
+  return { ok: true, mensaje: `Contraseña guardada. La próxima vez entra con ella.${errorSesiones ? '' : ' Hemos cerrado la sesión en tus otros dispositivos.'}` };
 }
 
 export async function salir(form?: FormData) {

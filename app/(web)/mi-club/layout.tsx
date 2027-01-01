@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LayoutDashboard, LockKeyhole } from 'lucide-react';
+import { KeyRound, LayoutDashboard, LockKeyhole } from 'lucide-react';
 import { VincularAvisos } from '@/components/avisos';
 import { Crest } from '@/components/players';
 import { CampanaNotificaciones } from "@/components/gestion/portal/notificaciones";
@@ -32,6 +32,7 @@ export default async function MiClubLayout({ children }: Readonly<{ children: Re
       <div className={styles.bandaAcciones}>
         <CampanaNotificaciones nuevas={inicio?.notificaciones.filter(n => !n.leida).length ?? 0} />
         {sesion.roles.length > 0 && <Link className={styles.bandaBoton} href="/gestion"><LayoutDashboard size={15} aria-hidden />Panel de gestión</Link>}
+        {!sesion.local && <Link className={styles.bandaBoton} href="/acceso/contrasena" aria-label="Cambiar contraseña" title="Cambiar contraseña"><KeyRound size={15} aria-hidden /></Link>}
         <BotonSalir className={styles.bandaBoton} />
       </div>
       <Subnav pendientes={pendientes} />
