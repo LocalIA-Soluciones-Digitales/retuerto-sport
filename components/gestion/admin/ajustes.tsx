@@ -4,7 +4,10 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { accion } from '@/lib/gestion/acciones';
 import { fechaHora } from '@/lib/gestion/formato';
+import { conColor } from '../color';
+import ls from '../listas.module.css';
 import ui from '../ui.module.css';
+import s from './admin.module.css';
 
 export interface Ajuste { clave: string; valor: unknown; descripcion: string | null; updated_at: string | null }
 
@@ -24,6 +27,8 @@ export const CONOCIDOS: Record<string, Conocido> = {
   'pagos.instrucciones': { etiqueta: 'Instrucciones de pago para las familias', tipo: 'texto', ayuda: 'Aparece en «Mi club» › Pagos, junto a los cargos pendientes.', defecto: '' },
 };
 
+const COLOR = { General: '#b4102f', Fisioterapia: '#0e7f8c', Pagos: '#157a43' } as const;
+const NOTA = { General: 'Vale para todo el panel', Fisioterapia: 'Cómo piden cita las familias', Pagos: 'Lo que leen las familias' } as const;
 const GRUPOS = [['General', ['temporada']], ['Fisioterapia', ['fisio.antelacion_horas', 'fisio.dias_max', 'fisio.horas_cancelacion', 'fisio.confirmacion_automatica', 'fisio.max_citas_activas', 'fisio.faltas_max', 'fisio.faltas_dias']], ['Pagos', ['pagos.instrucciones']]] as const;
 
 export function Ajustes({ ajustes }: { ajustes: Ajuste[] }) {
@@ -31,8 +36,8 @@ export function Ajustes({ ajustes }: { ajustes: Ajuste[] }) {
   const otros = ajustes.filter(a => !(a.clave in CONOCIDOS));
   return <>
     {GRUPOS.map(([grupo, claves]) => <section key={grupo} className={ui.section}>
-      <h2 className={ui.sectionTitle}>{grupo}</h2>
-      <div className={ui.card} style={{ display: 'grid', gap: 20 }}>
+      <div className={ls.grupo} style={conColor(COLOR[grupo])}>
+        <div className={ls.grupoCab}><h3>{grupo}</h3><small>{NOTA[grupo]}</small></div>
         {claves.map(c => <Fila key={c} clave={c} def={CONOCIDOS[c]!} actual={porClave[c]} />)}
       </div>
     </section>)}
@@ -78,17 +83,18 @@ function Fila({ clave, def, actual }: { clave: string; def: Conocido; actual?: A
     });
   };
 
-  return <form onSubmit={guardar} style={{ display: 'grid', gap: 6 }}>
-    <label htmlFor={id} className={ui.label}>{def.etiqueta}</label>
-    <div style={{ display: 'flex', gap: 10, alignItems: def.tipo === 'texto' ? 'flex-start' : 'center', flexWrap: 'wrap' }}>
+  return <form onSubmit={guardar} className={s.ajuste} data-texto={def.tipo === 'texto' || undefined}>
+    <div><label htmlFor={id}>{def.etiqueta}</label>
+      <p>{def.ayuda}</p><small>{actual?.updated_at ? `Último cambio: ${fechaHora(actual.updated_at)}` : actual ? '' : 'Valor por defecto, nunca cambiado'}</small></div>
+    <div className={s.control}>
       {def.tipo === 'si_no' ? <label className={ui.check}><input id={id} type="checkbox" checked={valor === true} onChange={e => setValor(e.target.checked)} /> {valor === true ? 'Activado' : 'Desactivado'}</label>
         : def.tipo === 'texto' ? <textarea id={id} className={ui.textarea} rows={3} style={{ flex: '1 1 320px' }} value={String(valor ?? '')} onChange={e => setValor(e.target.value)} />
         : <><input id={id} className={ui.input} style={{ width: def.tipo === 'entero' ? 110 : 150 }} inputMode={def.tipo === 'entero' ? 'numeric' : 'text'}
           type={def.tipo === 'entero' ? 'number' : 'text'} min={def.min} max={def.max} value={String(valor ?? '')} onChange={e => setValor(e.target.value)} />
           {def.sufijo && <span className={ui.muted}>{def.sufijo}</span>}</>}
-      <button type="submit" className={ui.btnSec} disabled={!cambiado || pendiente}>{pendiente ? 'Guardando…' : 'Guardar'}</button>
-      {msg && <span className={`${ui.small} ${msg.ok ? '' : ui.error}`} role="status">{msg.texto}</span>}
+      {(cambiado || pendiente) && <button type="submit" className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : 'Guardar'}</button>}
+      {msg && !cambiado && <span className={msg.ok ? s.bien : s.mal} role="status">{msg.texto}</span>}
+      {msg && cambiado && !msg.ok && <span className={s.mal} role="alert">{msg.texto}</span>}
     </div>
-    <p className={ui.help} style={{ margin: 0 }}>{def.ayuda}{actual?.updated_at ? ` Último cambio: ${fechaHora(actual.updated_at)}.` : actual ? '' : ' (Valor por defecto, nunca cambiado.)'}</p>
   </form>;
 }

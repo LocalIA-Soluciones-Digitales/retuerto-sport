@@ -1,12 +1,17 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, Search, ShieldCheck, X } from 'lucide-react';
+import { Pencil, Plus, ShieldCheck, X } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
-import { diaMadrid, fechaCorta } from '@/lib/gestion/formato';
+import { diaMadrid, fecha } from '@/lib/gestion/formato';
 import { LISTA_ROLES, ROLES, type Rol } from '@/lib/gestion/roles';
+import { Buscador, conColor, Desplegable, normal, Segmento } from '../listas';
+import ls from '../listas.module.css';
+import { Avatar } from '../recurso';
+import { vigencia } from '../resumenes';
 import ui from '../ui.module.css';
+import s from './admin.module.css';
 
 export interface Usuario {
   id: string; email: string; nombre: string; telefono: string | null; roles: Rol[]; activo: boolean;
@@ -14,8 +19,8 @@ export interface Usuario {
 }
 
 const QUE_HACE: Record<Rol, string> = {
-  admin: 'Todo el panel y los usuarios. No ve los datos clínicos del fisio.',
-  presidencia: 'Contabilidad, cobros, presupuesto y registro de cambios.',
+  admin: 'Todo el panel, los usuarios, las preguntas del chat y el registro de cambios. No ve los datos clínicos del fisio.',
+  presidencia: 'Contabilidad, cobros, presupuesto y la vida del club.',
   tesoreria: 'Apuntes, cuentas, cuotas y cobros a familias.',
   secretaria: 'Jugadores, familias, fichas y documentación.',
   coordinacion: 'Equipos, entrenadores, instalaciones y asistencia.',
@@ -27,44 +32,44 @@ const QUE_HACE: Record<Rol, string> = {
   comunicacion: 'Avisos a familias y equipos.',
 };
 
+const COLOR_ROL: Record<Rol, string> = {
+  admin: '#1b1b22', presidencia: '#b4102f', tesoreria: '#157a43', secretaria: '#1763c6', coordinacion: '#c05a00', entrenador: '#475569', fisio: '#0e7f8c', loteria: '#a16207', tienda: '#7c3aed', eventos: '#be185d', comunicacion: '#4f46e5',
+};
+
 interface Borrador { id?: string; email: string; nombre: string; telefono: string; roles: Rol[]; certificado_caduca: string; activo: boolean }
 const vacio: Borrador = { email: '', nombre: '', telefono: '', roles: [], certificado_caduca: '', activo: true };
 
 export function Usuarios({ usuarios }: { usuarios: Usuario[] }) {
   const [buscar, setBuscar] = useState('');
+  const [rol, setRol] = useState('');
+  const [ver, setVer] = useState<'todos' | 'nuevos' | 'mal' | 'baja'>('todos');
   const [editando, setEditando] = useState<Borrador | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
-  const hoy = diaMadrid();
-  const visibles = useMemo(() => {
-    const q = buscar.trim().toLocaleLowerCase('es');
-    return usuarios.filter(u => !q || `${u.nombre} ${u.email} ${u.roles.map(r => ROLES[r]).join(' ')}`.toLocaleLowerCase('es').includes(q));
-  }, [usuarios, buscar]);
+  const hoy = diaMadrid(), q = normal(buscar.trim());
+  const base = usuarios.filter(u => (!rol || u.roles.includes(rol as Rol)) && (!q || normal(`${u.nombre} ${u.email} ${u.roles.map(r => ROLES[r]).join(' ')}`).includes(q)));
+  const entra = (u: Usuario, v: typeof ver) => v === 'baja' ? !u.activo : u.activo && (v === 'todos' || (v === 'nuevos' ? !u.vinculado : vigencia(u.certificado_caduca, hoy) === 'caducado'));
+  const visibles = base.filter(u => entra(u, ver)), n = (v: typeof ver) => base.filter(u => entra(u, v)).length;
 
   return <section className={ui.section}>
-    <div className={ui.toolbar}>
-      <label className={ui.search}><Search size={16} aria-hidden />
-        <input className={ui.input} type="search" placeholder="Buscar por nombre, correo o rol" aria-label="Buscar usuarios" value={buscar} onChange={e => setBuscar(e.target.value)} /></label>
-      <button type="button" className={ui.btn} style={{ marginLeft: 'auto' }} onClick={() => { setAviso(null); setEditando({ ...vacio }); }}><Plus size={16} aria-hidden /> Añadir persona</button>
+    <div className={ls.barra}>
+      <Buscador valor={buscar} cambiar={setBuscar} placeholder="Nombre, correo o rol…" etiqueta="Buscar usuarios" />
+      <Segmento etiqueta="Cuáles" valor={ver} cambiar={setVer} opciones={[{ valor: 'todos', texto: 'Con acceso', n: n('todos') }, { valor: 'nuevos', texto: 'Aún no han entrado', n: n('nuevos') }, { valor: 'mal', texto: 'Certificado caducado', n: n('mal'), tono: 'critico' }, ...(n('baja') ? [{ valor: 'baja' as const, texto: 'Desactivados', n: n('baja') }] : [])]} />
+      <Desplegable etiqueta="Rol" valor={rol} cambiar={setRol} todos="Todos los roles" opciones={LISTA_ROLES.filter(r => usuarios.some(u => u.roles.includes(r))).map(r => [r, ROLES[r]] as const)} />
+      <div className={ls.fin}><button type="button" className={ui.btn} onClick={() => { setAviso(null); setEditando({ ...vacio }); }}><Plus size={16} aria-hidden /> Añadir persona</button></div>
     </div>
-    {aviso && <p className={`${ui.alert} ${ui.success}`} role="status">{aviso}</p>}
-    {visibles.length === 0 ? <p className={ui.empty}>{usuarios.length ? 'Nadie coincide con la búsqueda.' : 'Todavía no hay nadie con acceso al panel.'}</p> :
-      <div className={ui.tableWrap}><table className={ui.table}>
-        <thead><tr><th scope="col">Persona</th><th scope="col">Roles</th><th scope="col">Acceso</th><th scope="col">Certificado de delitos sexuales</th></tr></thead>
-        <tbody>{visibles.map(u => {
-          const caducado = !!u.certificado_caduca && u.certificado_caduca < hoy;
-          return <tr key={u.id}>
-            <td><button type="button" className={ui.btnGhost} style={{ padding: 0, textAlign: 'left', minHeight: 0 }}
-              onClick={() => { setAviso(null); setEditando({ id: u.id, email: u.email, nombre: u.nombre, telefono: u.telefono ?? '', roles: u.roles, certificado_caduca: u.certificado_caduca ?? '', activo: u.activo }); }}>
-              <span className={ui.strong}>{u.nombre || u.email}</span></button>
-              <br /><span className={ui.muted}>{u.email}</span></td>
-            <td data-label="Roles" className={ui.ancho}>{u.roles.length ? <span className={ui.chips}>{u.roles.map(r => <span key={r} className={`${ui.badge} ${r === 'admin' ? ui.info : ui.neutro}`}>{ROLES[r] ?? r}</span>)}</span> : <span className={ui.muted}>Sin roles</span>}</td>
-            <td className={ui.nowrap} data-label="Acceso">{!u.activo ? <span className={`${ui.badge} ${ui.neutro}`}>Desactivado</span>
-              : u.vinculado ? <span className={`${ui.badge} ${ui.ok}`}>Activo</span>
-              : <span className={`${ui.badge} ${ui.aviso}`} title="Entrará en /acceso con este correo">Pendiente de primer acceso</span>}</td>
-            <td className={ui.nowrap} data-label="Certificado">{u.certificado_caduca ? <span className={caducado ? `${ui.badge} ${ui.error}` : undefined}>{caducado ? 'Caducado ' : 'Hasta '}{fechaCorta(u.certificado_caduca)}</span> : <span className={ui.muted}>—</span>}</td>
-          </tr>;
-        })}</tbody>
-      </table></div>}
+    {aviso && <p className={ui.success} role="status">{aviso}</p>}
+    {visibles.length === 0 ? <p className={ui.empty}>{usuarios.length ? 'Nadie coincide.' : 'Todavía no hay nadie con acceso al panel.'}</p> :
+      <div className={ls.grupo} style={conColor('#1b1b22')}><ul className={ls.filas}>{visibles.map(u => {
+        const c = vigencia(u.certificado_caduca, hoy), nombre = u.nombre || u.email;
+        const abrir = () => { setAviso(null); setEditando({ id: u.id, email: u.email, nombre: u.nombre, telefono: u.telefono ?? '', roles: u.roles, certificado_caduca: u.certificado_caduca ?? '', activo: u.activo }); };
+        return <li key={u.id} className={`${ls.fila} ${s.usuario}`}>
+          <span className={ls.quien}><Avatar nombre={nombre} /><span className={ls.texto}><button type="button" onClick={abrir}>{nombre}</button><small>{u.email}</small></span></span>
+          <span className={s.roles}>{u.roles.map(r => <span key={r} className={ls.pill} style={conColor(COLOR_ROL[r] ?? '#64748b')}>{ROLES[r] ?? r}</span>)}{!u.roles.length && <span className={ui.muted}>Sin roles</span>}</span>
+          <span className={ls.pill} style={conColor(!u.activo ? '#64748b' : u.vinculado ? '#157a43' : '#b87708')}>{!u.activo ? 'Desactivado' : u.vinculado ? 'Ya entra' : 'Aún no ha entrado'}</span>
+          <span className={ls.dato}>{c === 'falta' ? 'Sin certificado apuntado' : <><b style={{ color: c === 'caducado' ? '#c62828' : c === 'pronto' ? '#96600a' : undefined }}>{c === 'caducado' ? 'Certificado caducado' : 'Certificado en vigor'}</b><br />{c === 'caducado' ? 'desde el ' : 'hasta el '}{fecha(u.certificado_caduca)}</>}</span>
+          <button type="button" className={ls.botonIcono} onClick={abrir} aria-label={`Editar a ${nombre}`}><Pencil size={16} aria-hidden /></button>
+        </li>;
+      })}</ul></div>}
     {editando && <Ficha inicial={editando} cerrar={() => setEditando(null)} guardado={m => { setEditando(null); setAviso(m); }} />}
   </section>;
 }
@@ -113,9 +118,9 @@ function Ficha({ inicial, cerrar, guardado }: { inicial: Borrador; cerrar: () =>
             <span className={ui.help}>Obligatorio para quien trabaja con menores.</span></label>
           <fieldset className={ui.fieldWide} style={{ border: 0, padding: 0, margin: 0, display: 'grid', gap: 8 }}>
             <legend className={ui.label} style={{ marginBottom: 8 }}>Roles</legend>
-            {LISTA_ROLES.map(r => <label key={r} className={ui.check} style={{ alignItems: 'flex-start', minHeight: 0 }}>
-              <input type="checkbox" checked={b.roles.includes(r)} onChange={() => alternar(r)} style={{ marginTop: 2 }} />
-              <span>{ROLES[r]}<br /><span className={ui.help} style={{ fontWeight: 400 }}>{QUE_HACE[r]}</span></span>
+            {LISTA_ROLES.map(r => <label key={r} className={s.rol} style={conColor(COLOR_ROL[r])}>
+              <input type="checkbox" checked={b.roles.includes(r)} onChange={() => alternar(r)} />
+              <span><b>{ROLES[r]}</b><small>{QUE_HACE[r]}</small></span>
             </label>)}
           </fieldset>
           <label className={`${ui.check} ${ui.fieldWide}`}><input type="checkbox" checked={b.activo} onChange={e => setB({ ...b, activo: e.target.checked })} /> Acceso activo</label>

@@ -1,0 +1,23 @@
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+.leyenda li { display: flex; align-items: center; gap: 7px; }
+.leyenda i { display: grid; place-items: center; width: 20px; height: 20px; font-style: normal; color: #fff; background: var(--c); }
+.leyenda i[data-vacio] { color: var(--muted); background: none; border: 1px dashed color-mix(in srgb, var(--text) 30%, var(--line)); }
+.resumen { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.cabecera, .filaJ { display: grid; grid-template-columns: minmax(170px, 1fr) repeat(var(--n), minmax(56px, 92px)); gap: 6px; align-items: center; padding: 6px 16px; border-top: 1px solid var(--line); }
+.cabecera { font-size: 12px; font-weight: 800; color: var(--muted); text-align: center; background: color-mix(in srgb, var(--text) 2.5%, var(--surface)); }
+.cabecera > :first-child { text-align: left; }
+.filaJ strong { font-size: 14px; overflow-wrap: anywhere; }
+.celda { display: grid; place-items: center; gap: 1px; width: 100%; min-height: 34px; padding: 0; border: 1px solid transparent; font: inherit; color: color-mix(in srgb, var(--c) 88%, var(--text)); background: color-mix(in srgb, var(--c) 17%, var(--surface)); }
+button.celda { cursor: pointer; transition: background .12s ease; }
+button.celda:hover { background: color-mix(in srgb, var(--c) 32%, var(--surface)); }
+button.celda:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.celda[data-vacio] { border: 1px dashed color-mix(in srgb, var(--text) 18%, var(--line)); background: none; color: color-mix(in srgb, var(--text) 35%, transparent); }
+button.celda[data-vacio]:hover { border-color: var(--text); color: var(--text); background: none; }
+.celda small { display: none; font-size: 11px; font-weight: 700; }
+@media (max-width: 860px) {
+  .cabecera { display: none; }
+  .filaJ { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 12px 12px; }
+  .filaJ strong { grid-column: 1 / -1; }
+  .celda { min-height: 46px; align-content: center; }
+  .celda small { display: block; }
+}

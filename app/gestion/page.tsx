@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Megaphone, TriangleAlert } from 'lucide-react';
+import { AnadirRapido } from '@/components/gestion/anadir';
 import { GraficoMeses, type Mes } from '@/components/gestion/economia/graficos';
 import pn from '@/components/gestion/economia/panel.module.css';
 import { prever } from '@/components/gestion/economia/prevision';
 import { Atencion, Sparkline, type Alerta } from '@/components/gestion/inicio/graficos';
 import styles from '@/components/gestion/inicio/inicio.module.css';
+import { puedeEscribir } from '@/components/gestion/pagina';
 import ui from '@/components/gestion/ui.module.css';
 import { enMadrid, hhmm } from '@/lib/gestion/calendario';
 import { euros, fechaCorta } from '@/lib/gestion/formato';
 import { mensajeError, rpc } from '@/lib/gestion/rpc';
+import { RECURSOS, type ClaveRecurso } from '@/lib/gestion/recursos';
 import { puedeVer } from '@/lib/gestion/roles';
 import { exigirSeccion } from '@/lib/gestion/sesion';
 
@@ -79,6 +82,7 @@ export default async function Inicio({ searchParams }: Props) {
         <h1 className={styles.saludo}>Hola, {nombre}</h1>
         {d && <p className={ui.sub}>{fechaCorta(d.hoy)} · Temporada {d.temporada.replace('-', '/')}</p>}
       </div>
+      <AnadirRapido puede={(Object.keys(RECURSOS) as ClaveRecurso[]).filter(c => puedeEscribir(sesion, c))} />
     </header>
 
     {aviso === 'sin-permiso' && <p className={ui.alert} role="alert"><TriangleAlert size={18} aria-hidden />No tienes acceso a esa sección. Si lo necesitas, pide a administración que te añada el rol.</p>}

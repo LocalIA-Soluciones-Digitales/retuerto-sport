@@ -74,8 +74,8 @@ export const SECCIONES: Seccion[] = [
   { href: '/gestion/voluntarios', label: 'Voluntariado', icono: 'hands', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion', 'eventos'] },
 
   { href: '/gestion/usuarios', label: 'Usuarios y roles', icono: 'shield', grupo: 'admin', roles: [] },
-  { href: '/gestion/auditoria', label: 'Registro de cambios', icono: 'clipboard', grupo: 'admin', roles: ['presidencia'] },
   { href: '/gestion/preguntas', label: 'Preguntas del chat', icono: 'chat', grupo: 'admin', roles: [] },
+  { href: '/gestion/auditoria', label: 'Registro de cambios', icono: 'clipboard', grupo: 'admin', roles: [] },
   { href: '/gestion/ajustes', label: 'Ajustes', icono: 'settings', grupo: 'admin', roles: [] },
 ];
 
