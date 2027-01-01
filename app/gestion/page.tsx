@@ -10,6 +10,7 @@ import ui from '@/components/gestion/ui.module.css';
 import { enMadrid, hhmm } from '@/lib/gestion/calendario';
 import { euros, fechaCorta } from '@/lib/gestion/formato';
 import { mensajeError, rpc } from '@/lib/gestion/rpc';
+import { puedeVer } from '@/lib/gestion/roles';
 import { exigirSeccion } from '@/lib/gestion/sesion';
 
 export const metadata: Metadata = { title: 'Inicio' };
@@ -53,6 +54,10 @@ export default async function Inicio({ searchParams }: Props) {
   const resultado = d?.economia ? d.economia.ingresos_temporada - d.economia.gastos_temporada : 0;
 
   const alertas: Alerta[] = [];
+  if (puedeVer(sesion.roles, '/gestion/accesos')) {
+    const n = (await rpc<number>('retuerto_acceso_pendientes')).data ?? 0;
+    alertas.push({ estado: 'serio', valor: n, cifra: String(n), texto: n === 1 ? 'persona pide acceso a la web' : 'personas piden acceso a la web', detalle: 'Acéptalas o recházalas', href: '/gestion/accesos' });
+  }
   if (d?.economia) alertas.push({ estado: 'critico', valor: d.economia.vencido_centimos, cifra: euros(d.economia.vencido_centimos), texto: 'en cuotas vencidas', detalle: 'Cargos con la fecha de pago pasada', href: '/gestion/cobros?tab=familias' });
   if (d?.secretaria) {
     const s = d.secretaria;

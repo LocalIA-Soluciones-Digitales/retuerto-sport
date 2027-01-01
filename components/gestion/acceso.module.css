@@ -1,14 +1,67 @@
-.titulo { margin: 0 0 4px; font-family: var(--font-display), system-ui, sans-serif; font-size: 28px; font-weight: 800; text-transform: uppercase; line-height: 1; }
+.split { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 820px) { .split { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 44px; } }
+.split .tarjeta { scroll-margin-top: 110px; display: grid; gap: 16px; padding: 28px; border-top: 4px solid var(--brand-action); }
+@media (max-width: 480px) { .split .tarjeta { padding: 20px; } }
+.titulo { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 32px; font-weight: 800; text-transform: uppercase; line-height: 1; outline: none; }
+.formulario { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.formulario input:not([type='radio']) { min-height: 46px; }
+.formulario .principal { min-height: 48px; font-size: 15px; }
 .texto { margin: 0; color: var(--muted); font-size: 14px; }
+.dos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
 .clave { position: relative; }
 .clave input { padding-right: 48px; }
 /* Edge pinta su propio ojo: sobra con el nuestro. */
 .clave input::-ms-reveal { display: none; }
 .ojo { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
 .ojo:hover { color: var(--text); }
-.ojo:focus-visible, .enlace:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.ojo:focus-visible, .enlace:focus-visible, .volver:focus-visible, .camino:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .enlace { justify-self: start; min-height: 32px; padding: 0; border: 0; background: none; color: var(--red); font: inherit; font-size: 14px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.sinCuenta { display: grid; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-.sinCuenta p { margin: 0; font-size: 14px; font-weight: 700; }
-.opciones { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
-.contacto { overflow-wrap: anywhere; }
+.texto .enlace { min-height: 0; }
+.volver { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.volver:hover { color: var(--text); }
+
+/* Columna de al lado: los dos caminos de quien llega nuevo, o los pasos del que ha elegido. */
+.lado { display: grid; gap: 16px; align-content: start; }
+.ladoTitulo { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 26px; font-weight: 800; text-transform: uppercase; line-height: 1; }
+.ladoSub { margin: 10px 0 0; font-size: 14px; font-weight: 700; }
+.caminos { display: grid; gap: 10px; }
+.camino { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.camino:hover { border-color: var(--brand-action); box-shadow: var(--shadow); }
+.camino > i { display: grid; place-items: center; width: 44px; height: 44px; background: var(--tint); color: var(--red); }
+.camino > span { display: grid; gap: 2px; }
+.camino strong { font-size: 16px; }
+.camino small { color: var(--muted); font-size: 14px; line-height: 1.35; }
+.camino > svg { color: var(--muted); transition: transform .15s ease, color .15s ease; }
+.camino:hover > svg { color: var(--red); transform: translateX(3px); }
+.ventajas { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.ventajas li { display: flex; align-items: center; gap: 9px; }
+.ventajas svg { flex: none; color: var(--red); }
+
+.pasos { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.pasos li { counter-increment: paso; position: relative; display: grid; gap: 2px; padding: 4px 0 22px 50px; min-height: 58px; }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-weight: 800; z-index: 1; }
+.pasos li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 34px; bottom: 0; width: 1px; background: var(--line); }
+.pasos li[data-estado='actual']::before { background: var(--brand-action); border-color: var(--brand-action); color: #fff; }
+.pasos li[data-estado='hecho']::before { content: '✓'; background: #1f7a3a; border-color: #1f7a3a; color: #fff; }
+.pasos span { color: var(--muted); font-size: 14px; }
+.ayuda { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; }
+.ayuda p { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; }
+.ayuda svg { color: var(--red); }
+.ayuda a { font-weight: 700; white-space: nowrap; }
+
+.tipos { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border: 0; min-width: 0; }
+.tipos legend { margin-bottom: 8px; }
+@media (max-width: 480px) { .tipos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tipo { position: relative; display: grid; justify-items: center; gap: 6px; padding: 13px 6px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.tipo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tipo svg { color: var(--muted); }
+.tipo:hover { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); }
+.tipo:has(input:checked) { border-color: var(--brand-action); background: var(--tint); color: var(--red); box-shadow: inset 0 0 0 1px var(--brand-action); }
+.tipo:has(input:checked) svg { color: var(--red); }
+.tipo:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.enviado { display: grid; gap: 12px; padding: 8px 0; }
+.enviado > i { display: grid; place-items: center; width: 60px; height: 60px; background: #1f7a3a14; color: #1d6b35; }
+.enviado p { margin: 0; overflow-wrap: anywhere; }
