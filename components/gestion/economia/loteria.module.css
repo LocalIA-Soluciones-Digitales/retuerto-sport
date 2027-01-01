@@ -33,8 +33,6 @@
 .papeletas { display: grid; } .papeletas b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; } .papeletas small, .pagado small { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pagado { display: grid; gap: 5px; min-width: 0; }
 .nota { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.resultado { margin: 0; padding: 12px 14px; font-size: 14px; color: #a02020; background: color-mix(in srgb, #c62828 9%, var(--surface)); } .resultado[data-ok] { color: #12703a; background: color-mix(in srgb, #12803b 10%, var(--surface)); }
-.casilla { display: flex; align-items: center; gap: 9px; min-height: 40px; font-size: 14px; font-weight: 600; cursor: pointer; } .casilla input { width: 18px; height: 18px; accent-color: var(--brand-action); }
 
 /* Sorteos */
 .sorteos { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; margin: 0; padding: 0; }

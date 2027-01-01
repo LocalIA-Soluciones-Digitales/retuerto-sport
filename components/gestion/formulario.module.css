@@ -19,9 +19,24 @@
 .previaTitulo { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .bloques { display: grid; gap: 14px; min-width: 0; }
 .bloque { display: grid; gap: 14px; padding: 16px 18px 18px; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
-.bloque h3 { margin: 0; padding-left: 10px; border-left: 3px solid var(--c); font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+.bloque h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding-left: 10px; border-left: 3px solid var(--c); font-size: 14.5px; font-weight: 800; line-height: 1.2; }
 .pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
 .pie > p { flex: 1 1 100%; margin: 0; }
+
+
+.bloque h3 small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+/* Tarjeta de resumen: lo importante en grande y el detalle en líneas. */
+.tarjeta { min-width: 0; border: 1px solid var(--line); background: var(--surface); }
+.tarjetaCab { display: grid; gap: 4px; padding: 16px 18px; color: #fff; background: linear-gradient(120deg, color-mix(in srgb, var(--c) 78%, #000), var(--c)); }
+.tarjetaCab small { font-size: 13px; font-weight: 700; } .tarjetaCab span { font-size: 14px; overflow-wrap: anywhere; }
+.tarjetaCab b { font-family: var(--font-display), system-ui, sans-serif; font-size: 32px; font-weight: 800; line-height: 1.02; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.tarjeta dl { display: grid; margin: 0; padding: 6px 18px; }
+.tarjeta dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 8px 0; } .tarjeta dl > div + div { border-top: 1px dashed var(--line); }
+.tarjeta dt { flex: none; font-size: 13px; color: var(--muted); } .tarjeta dd { margin: 0; min-width: 0; font-size: 14px; font-weight: 700; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.total { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 18px; font-size: 14px; font-weight: 700; } .total b { font-family: var(--font-display), system-ui, sans-serif; font-size: 26px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.total[data-tono='bien'] { color: #12703a; background: color-mix(in srgb, #12803b 11%, var(--surface)); } .total[data-tono='mal'] { color: #a02020; background: color-mix(in srgb, #c62828 10%, var(--surface)); }
+.tarjetaPie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); }
 
 /* Campos */
 .campos { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -72,6 +87,9 @@
 @media (max-width: 719px) {
   .fondo { padding: 0; }
   .ficha, .ficha[data-previa] { width: 100%; height: 100%; max-height: none; }
+  /* Al rellenar en el móvil, del resumen solo queda lo grande: los campos están justo debajo. */
+  form.ficha .previa .tarjeta dl { display: none; }
+  form.ficha .previa .tarjetaCab { padding: 12px 14px; } form.ficha .previa .tarjetaCab b { font-size: 26px; }
   .cab { padding: 12px 14px; gap: 12px; }
   .cab h2 { font-size: 22px; }
   .cab p { font-size: 12.5px; }

@@ -14,6 +14,7 @@
 .usuario { grid-template-columns: minmax(220px, 1.3fr) minmax(0, 1.3fr) 140px 180px 36px; }
 .usuario > :nth-child(3) { justify-self: start; }
 .roles { display: flex; flex-wrap: wrap; gap: 5px; }
+.rolesElegir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; }
 .rol { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 11px 13px; border: 1px solid var(--line); border-left: 4px solid var(--c); background: var(--surface); cursor: pointer; }
 .rol:has(:checked) { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--surface)); }
 .rol:has(:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
