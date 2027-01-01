@@ -60,3 +60,8 @@
 /* En carriles estrechos manda la hora: «pendiente» ya se ve por el borde y el color. */
 .bloque { container-type: inline-size; }
 @container (max-width: 125px) { .marca { display: none; } }
+/* Texto de un bloqueo: en una línea si no hay alto; si lo hay, en varias. */
+.rotulo { position: absolute; left: 7px; right: 7px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 6px; padding-top: 3px; overflow: hidden; }
+.rotulo .hora { flex: none; line-height: 17px; }
+.rotulo .titulo { max-width: 100%; line-height: 17px; }
+.rotulo .detalle { flex-basis: 100%; }

@@ -6,6 +6,11 @@
 /* El último desplegable de la fila se abre hacia la izquierda para no salirse */
 @media (min-width: 700px) { .bar .alignEnd > [role=group] { left: auto; right: 0; } }
 
+/* Título de los rankings y su filtro, en la misma fila */
+.rankingHead { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 20px; }
+.rankingHead h2 { font-family: var(--font-display), sans-serif; font-size: clamp(26px, 3.2vw, 44px); font-weight: 800; line-height: 1; text-transform: uppercase; }
+@media (min-width: 700px) { .rankingHead [role=group] { left: auto; right: 0; } }
+
 /* Rankings: una tabla corta por estadística */
 .boards { display: grid; gap: 24px 32px; }
 @media (min-width: 700px) { .boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

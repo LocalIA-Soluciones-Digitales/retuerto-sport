@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, type ReactNode } from 'react';
 import styles from './club-page.module.css';
 
@@ -40,7 +41,7 @@ export function ClubTimeline({ items, children }: { items: readonly { year: stri
       // En fila la línea va de borde a borde de la pantalla: se cuenta también el margen.
       const marks = steps.map(step => row ? (box.left + step.offsetLeft) / (box.width + 2 * box.left) : step.offsetTop / box.height);
 
-      list.style.setProperty('--progress', progress.toFixed(4));
+      story.style.setProperty('--progress', progress.toFixed(4));
       let fresh = 0;
       steps.forEach((step, index) => {
         const shown = step.dataset.on !== undefined;
@@ -68,6 +69,7 @@ export function ClubTimeline({ items, children }: { items: readonly { year: stri
   }, []);
 
   return <div ref={storyRef} className={styles.story}>
+    <div className={styles.storyPhoto} aria-hidden><div><Image src="/campo.webp" alt="" fill sizes="(max-width: 900px) 180vw, 100vw" /></div></div>
     <div ref={pinRef} className={styles.storyPin}>
       {children}
       <ol ref={listRef} className={styles.timeline}>{items.map(item => <li key={item.year}>

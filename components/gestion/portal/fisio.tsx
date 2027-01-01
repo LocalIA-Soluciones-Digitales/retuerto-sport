@@ -23,8 +23,12 @@ interface ReservaProps {
   estados?: EstadoJugador[]; maxActivas?: number; faltasMax?: number; demo?: boolean;
 }
 
+export interface Pauta { id: string; jugador: string; texto: string }
+/** Los enlaces que pegue el fisio (vídeos de ejercicios) se pueden pulsar. */
+const conEnlaces = (texto: string) => texto.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)])/).map((t, i) => i % 2 ? <a key={i} href={t} target="_blank" rel="noopener noreferrer">{t}</a> : t);
+
 /** Una misma agenda para el portal privado y su demostración. */
-export function FisioPanel({ citas, horasCancelacion, vistaInicial = 'reservar', ...reserva }: ReservaProps & { citas: Cita[]; horasCancelacion: number; vistaInicial?: 'reservar' | 'citas' }) {
+export function FisioPanel({ citas, pautas = [], horasCancelacion, vistaInicial = 'reservar', ...reserva }: ReservaProps & { citas: Cita[]; pautas?: Pauta[]; horasCancelacion: number; vistaInicial?: 'reservar' | 'citas' }) {
   const [tab, setTab] = useState<'reservar' | 'citas'>(vistaInicial);
   const [canceladasDemo, setCanceladasDemo] = useState<string[]>([]);
   // eslint-disable-next-line react-hooks/purity -- las próximas citas se cuentan según la hora actual
@@ -35,6 +39,10 @@ export function FisioPanel({ citas, horasCancelacion, vistaInicial = 'reservar',
       <div className={styles.iconoCabecera}><HeartPulse size={29} aria-hidden /></div>
       <div><h1>Fisioterapia</h1><p>Reserva, consulta y gestiona las citas de tus jugadores.</p></div>
     </div>
+    {pautas.length > 0 && <section className={styles.pautas} aria-labelledby="para-casa">
+      <h2 id="para-casa">Para casa</h2>
+      {pautas.map(p => <div key={p.id}><h3>{p.jugador}</h3><p>{conEnlaces(p.texto)}</p></div>)}
+    </section>}
     <div className={styles.pestanas} role="group" aria-label="Agenda de fisioterapia">
       <button type="button" aria-pressed={tab === 'reservar'} aria-controls="fisio-reservar" onClick={() => setTab('reservar')}><CalendarCheck size={19} aria-hidden />Reservar cita</button>
       <button type="button" aria-pressed={tab === 'citas'} aria-controls="fisio-citas" onClick={() => setTab('citas')}><CalendarDays size={19} aria-hidden />Mis citas{pendientes > 0 && <span className={styles.contador}>{pendientes}</span>}</button>

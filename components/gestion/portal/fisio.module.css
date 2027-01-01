@@ -4,6 +4,11 @@
 .iconoCabecera { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 15px; background: var(--tint); color: var(--red); }
 .encabezado h1 { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(30px, 5vw, 43px); font-weight: 800; line-height: 1; text-transform: uppercase; }
 .encabezado p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+.pautas { display: grid; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.pautas h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.pautas h3 { margin: 0 0 3px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.pautas p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.pautas a { color: var(--red); text-decoration: underline; }
 .reserva, .misCitas { display: grid; align-content: start; min-width: 0; gap: 16px; }
 .reserva { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
 .reservaHeader, .citasHeader { display: flex; justify-content: space-between; gap: 10px; align-items: center; }

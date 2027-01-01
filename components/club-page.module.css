@@ -53,17 +53,25 @@
   .section > header { grid-template-columns: minmax(0, 1fr) minmax(0, 44ch); align-items: end; justify-content: space-between; }
 }
 
-/* ---------- Historia: la línea se dibuja al llegar ---------- */
+/* ---------- Historia: la línea se dibuja al llegar, sobre una foto que acaba en el negro de Cantera ---------- */
+.section:has(> .story) { padding-block: 0; }
+.story { position: relative; margin-inline: calc(-1 * var(--gutter)); padding: clamp(48px, 6.5vw, 104px) var(--gutter); background: var(--club-ink, #181718); color: #fff; }
+.page .story em { color: #ff8fa3; }
+.storyPin { position: relative; }
+.storyPhoto { position: absolute; inset: 0; }
+.storyPhoto > div { position: sticky; top: 50px; height: calc(100vh - 50px); max-height: 100%; overflow: hidden; }
+.storyPhoto img { object-fit: cover; object-position: 78% 50%; }
+.storyPhoto > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--club-ink, #181718), transparent 34%), linear-gradient(rgb(20 8 12 / .62), rgb(20 8 12 / .62)); }
 .timeline { position: relative; display: grid; gap: 34px; margin-top: 34px; padding-left: 30px; }
-.timeline::before { content: ''; position: absolute; left: 6px; top: 12px; bottom: 0; width: 4px; background: linear-gradient(var(--club), color-mix(in srgb, var(--club) 25%, var(--bg))); transform-origin: top; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 12px; bottom: 0; width: 4px; background: linear-gradient(#e2163f, rgb(226 22 63 / .3)); transform-origin: top; }
 .timeline li { position: relative; }
-.timeline li::before { content: ''; position: absolute; left: -30px; top: 10px; width: 16px; height: 16px; background: var(--club); outline: 5px solid var(--bg); }
-.timeline b { display: block; font-family: var(--display); font-size: clamp(56px, 6.4vw, 108px); font-weight: 800; line-height: .82; color: var(--red); }
+.timeline li::before { content: ''; position: absolute; left: -30px; top: 10px; width: 16px; height: 16px; background: #fff; }
+.timeline b { display: block; font-family: var(--display); font-size: clamp(56px, 6.4vw, 108px); font-weight: 800; line-height: .82; color: #fff; }
 .timeline h3 { margin-top: 14px; }
-.timeline p { margin-top: 6px; max-width: 42ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.timeline p { margin-top: 6px; max-width: 42ch; color: rgb(255 255 255 / .86); font-size: 16px; line-height: 1.55; }
 @media (min-width: 900px) {
   .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 56px; padding: 46px 0 0; }
-  .timeline::before { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); top: 6px; bottom: auto; width: auto; height: 4px; background: var(--club); transform-origin: left; }
+  .timeline::before { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); top: 6px; bottom: auto; width: auto; height: 4px; background: #e2163f; transform-origin: left; }
   .timeline li::before { left: 0; top: -46px; }
 }
 
@@ -128,10 +136,8 @@
 /* ---------- Uniones: cada bloque se funde con el siguiente en vez de cortar en seco ---------- */
 .page { --join: clamp(90px, 11vw, 190px); --venue-end: #0a2f1c; }
 @media (min-width: 900px) { .page { --nav-gap: 136px; } }
-.section:has(+ .dark) { padding-bottom: calc(var(--join) + 24px); }
 .dark, .venue { position: relative; }
-.dark::before, .venue::after { content: ''; position: absolute; inset-inline: 0; height: var(--join); pointer-events: none; }
-.dark::before { bottom: calc(100% - 1px); background: linear-gradient(to top in oklab, var(--club-ink, #181718), color-mix(in oklab, var(--club-ink, #181718) 74%, transparent) 28%, color-mix(in oklab, var(--club-ink, #181718) 26%, transparent) 62%, transparent); }
+.venue::after { content: ''; position: absolute; inset-inline: 0; height: var(--join); pointer-events: none; }
 .venue::after { top: calc(100% - 1px); background: linear-gradient(in oklab, var(--venue-end), color-mix(in oklab, var(--venue-end) 74%, transparent) 28%, color-mix(in oklab, var(--venue-end) 26%, transparent) 62%, transparent); }
 .section:has(> .venue) + .section { padding-top: calc(var(--join) + 24px); scroll-margin-top: calc(var(--nav-gap, 76px) - var(--join)); }
 /* La foto y el verde salen del negro de Cantera y acaban en el mismo verde oscuro. */
@@ -236,8 +242,9 @@
 }
 /* Escritorio: Historia se queda fija bajo el índice mientras el scroll recorre la línea. En pantallas muy bajas no cabría. */
 @media (min-width: 900px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .section:has(> .story) { padding-top: 0; padding-bottom: var(--join); }
-  .story { height: calc(100vh - 112px + 120vh); }
+  .storyPhoto > div { top: 112px; height: calc(100vh - 112px); }
+  .storyPhoto img { object-position: 50% 60%; transform: scale(calc(1.1 - .1 * var(--progress, 0))); transition: transform .4s cubic-bezier(.23, 1, .32, 1); }
+  .story { padding-block: 0; height: calc(100vh - 112px + 120vh); }
   .storyPin { position: sticky; top: 112px; display: flex; flex-direction: column; justify-content: center; height: calc(100vh - 112px); }
 }
 @keyframes settle { from { scale: 1.12; } }

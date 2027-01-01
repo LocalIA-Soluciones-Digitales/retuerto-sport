@@ -2,12 +2,13 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { CalendarCheck, CircleCheck, Search, TriangleAlert, UserX } from 'lucide-react';
+import { CalendarCheck, CircleCheck, HeartPulse, Search, TriangleAlert, UserX } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { diaMadrid, euros, fechaCorta, hora, sumarDias } from '@/lib/gestion/formato';
 import { Avatar } from '../recurso';
 import { bloqueoFisio, type EstadoJugador } from '../portal/fisio';
 import ui from '../ui.module.css';
+import { FASES, TONO_FASE, type Fase } from './tipos';
 import styles from './equipo.module.css';
 
 export interface DatosEquipoFisio {
@@ -24,7 +25,43 @@ interface Hueco { staff_id: string; fisio: string; inicio: string; fin: string }
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const ORIGEN: Record<string, string> = { portal: 'Familia', entrenador: 'Entrenador', panel: 'Fisio' };
 
-export function FisioEquipo({ datos }: { datos: DatosEquipoFisio }) {
+export interface Baja { jugador_id: string; jugador: string; equipo: string | null; estado: Fase; indicaciones: string | null; vuelta: string | null }
+
+/** Quién no está al cien por cien y qué puede hacer. El entrenador no ve la lesión. */
+function Bajas({ bajas, jugadores, variosEquipos }: { bajas: Baja[]; jugadores: DatosEquipoFisio['jugadores']; variosEquipos: boolean }) {
+  const router = useRouter();
+  const [abierto, setAbierto] = useState(false);
+  const [jugador, setJugador] = useState('');
+  const [texto, setTexto] = useState('');
+  const [msg, setMsg] = useState<{ ok: boolean; texto: string } | null>(null);
+  const [pendiente, empezar] = useTransition();
+  const grupos = [...new Set(jugadores.map(j => j.equipo ?? 'Sin equipo'))];
+
+  return <section className={styles.card} aria-labelledby="bajas">
+    <h2 id="bajas" className={styles.cab}><HeartPulse size={16} aria-hidden />Lesionados <small>{bajas.length}</small></h2>
+    {msg && <p className={msg.ok ? ui.success : ui.alert} role={msg.ok ? 'status' : 'alert'}>{msg.texto}</p>}
+    {bajas.length ? <ul className={styles.bajas}>{bajas.map(b => <li key={b.jugador_id}>
+      <p><strong>{b.jugador}</strong><span className={`${ui.badge} ${ui[TONO_FASE[b.estado]]}`}>{FASES[b.estado]}</span></p>
+      {b.indicaciones && <p>{b.indicaciones}</p>}
+      {(variosEquipos || b.vuelta) && <small>{[variosEquipos ? b.equipo : null, b.vuelta ? `vuelta prevista ${fechaCorta(b.vuelta)}` : null].filter(Boolean).join(' · ')}</small>}
+    </li>)}</ul> : <p className={ui.muted}>Todos pueden entrenar.</p>}
+    {abierto ? <form className={styles.paso} onSubmit={e => { e.preventDefault(); empezar(async () => {
+      const r = await accion('retuerto_entrenador_avisar_lesion', { p_jugador_id: jugador, p_descripcion: texto });
+      if (!r.ok) return setMsg({ ok: false, texto: r.error ?? 'No se ha podido avisar.' });
+      setMsg({ ok: true, texto: 'Fisioterapia ya tiene el aviso.' }); setAbierto(false); setJugador(''); setTexto(''); router.refresh();
+    }); }}>
+      <label className={ui.field}><span className={ui.label}>Jugador</span><select className={ui.select} value={jugador} onChange={e => setJugador(e.target.value)} required>
+        <option value="">Elige…</option>
+        {grupos.map(g => <optgroup key={g} label={g}>{jugadores.filter(j => (j.equipo ?? 'Sin equipo') === g).map(j => <option key={j.id} value={j.id}>{j.nombre}</option>)}</optgroup>)}
+      </select></label>
+      <label className={ui.field}><span className={ui.label}>Qué ha pasado</span><input className={ui.input} value={texto} onChange={e => setTexto(e.target.value)} required minLength={3} maxLength={300} placeholder="P. ej. Se ha torcido el tobillo en el partido" /></label>
+      <div className={ui.actions}><button className={`${ui.btn} ${ui.small}`} disabled={pendiente}>{pendiente ? 'Enviando…' : 'Avisar a fisioterapia'}</button>
+        <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={() => setAbierto(false)}>Cancelar</button></div>
+    </form> : <div><button type="button" className={`${ui.btnSec} ${ui.small}`} onClick={() => { setAbierto(true); setMsg(null); }}>Avisar de una lesión</button></div>}
+  </section>;
+}
+
+export function FisioEquipo({ datos, bajas }: { datos: DatosEquipoFisio; bajas: Baja[] }) {
   const router = useRouter();
   const hoy = diaMadrid();
   const dias = useMemo(() => Array.from({ length: Math.min(datos.dias_max, 20) + 1 }, (_, i) => sumarDias(hoy, i)), [hoy, datos.dias_max]);
@@ -153,6 +190,7 @@ export function FisioEquipo({ datos }: { datos: DatosEquipoFisio }) {
     </section>
 
     <div className={styles.lado}>
+      <Bajas bajas={bajas} jugadores={datos.jugadores} variosEquipos={datos.equipos.length > 1} />
       <section className={styles.card} aria-labelledby="proximas">
         <h2 id="proximas" className={styles.cab}>Próximas citas <small>{proximas.length}</small></h2>
         {!porDia.length ? <p className={ui.empty}>Ningún jugador tiene cita.</p> : porDia.map(([d, citas]) => <div key={d} className={styles.diaGrupo}>

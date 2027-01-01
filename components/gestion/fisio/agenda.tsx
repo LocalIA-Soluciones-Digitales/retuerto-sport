@@ -6,7 +6,7 @@ import { Ban, CalendarClock, Check, CheckCheck, ChevronLeft, ChevronRight, Circl
 import { accion, guardarRecurso } from '@/lib/gestion/acciones';
 import { aIso, aMinutos, diaIso, diasSemana, duracion, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
-import { diaMadrid, fechaHora, lunesDe, sumarDias } from '@/lib/gestion/formato';
+import { diaMadrid, fechaCorta, fechaHora, lunesDe, sumarDias } from '@/lib/gestion/formato';
 import { etiquetaMes, rejillaMes, SelectorFecha, sumarMeses, useMovil } from '../calendario/mini-calendario';
 import { Semana, type BloqueCal, type Fondo } from '../calendario/semana';
 import ui from '../ui.module.css';
@@ -405,6 +405,7 @@ function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
   const [minutos, setMinutos] = useState(cita ? duracion(cita.inicio, cita.fin) : tipoDefecto?.minutos ?? 30);
   const [estado, setEstado] = useState<EstadoCita>(cita?.estado ?? 'confirmada');
   const [motivo, setMotivo] = useState(cita?.motivo ?? '');
+  const [repetir, setRepetir] = useState(0);
   const [error, setError] = useState('');
   const [confirmarCancelar, setConfirmarCancelar] = useState(false);
   const [pendiente, empezar] = useTransition();
@@ -425,8 +426,14 @@ function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
         staff_id: staff, jugador_id: jugador || null, titulo: jugador ? null : titulo.trim(), tipo_id: tipo || null,
         inicio, fin, estado, motivo: motivo.trim() || null, ...extra,
       };
-      const r = await guardarRecurso('fisio_citas', cita ? { id: cita.id, ...datosCita } : datosCita);
+      const r = await guardarRecurso<{ id: string }>('fisio_citas', cita ? { id: cita.id, ...datosCita } : datosCita);
       if (!r.ok) return setError(r.error ?? 'No se ha podido guardar.');
+      if (!cita && repetir && r.data) {
+        const s = await accion<{ creadas: number; saltadas: string[] }>('retuerto_fisio_repetir_cita', { p_cita_id: r.data.id, p_semanas: repetir });
+        if (!s.ok || !s.data) return hecho('La primera cita está creada, pero no se ha podido repetir las demás semanas.');
+        const libres = s.data.saltadas.map(d => fechaCorta(d)).join(', ');
+        return hecho(`${s.data.creadas + 1} citas creadas.${libres ? ` Sin hueco: ${libres}.` : ''}`);
+      }
       hecho(texto ?? (cita ? 'Cita guardada.' : 'Cita creada.'));
     });
   };
@@ -512,6 +519,13 @@ function CitaDrawer({ edicion, datos, jugadores, editable, cerrar, hecho }: {
               {[...new Set([...DURACIONES, minutos])].sort((a, b) => a - b).map(m => <option key={m} value={m}>{m} min</option>)}
             </select>
           </label>
+          {!cita && <label className={ui.field}>
+            <span className={ui.label}>Repetir</span>
+            <select className={ui.select} value={repetir} onChange={e => setRepetir(Number(e.target.value))}>
+              <option value={0}>No se repite</option>
+              {[2, 3, 4, 6, 8, 12].map(n => <option key={n} value={n - 1}>{n} semanas seguidas</option>)}
+            </select>
+          </label>}
           <label className={ui.field}>
             <span className={ui.label}>Estado</span>
             <select className={ui.select} value={estado} onChange={e => setEstado(e.target.value as EstadoCita)}>
