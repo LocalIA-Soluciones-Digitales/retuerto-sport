@@ -12,7 +12,8 @@ import type { Fila } from '../campos';
 import pn from '../economia/panel.module.css';
 import { Buscador, Desplegable, normal, Segmento } from '../listas';
 import ls from '../listas.module.css';
-import { Avatar, Formulario } from '../recurso';
+import { Formulario } from '../formulario';
+import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
 import styles from './jugadores.module.css';
 

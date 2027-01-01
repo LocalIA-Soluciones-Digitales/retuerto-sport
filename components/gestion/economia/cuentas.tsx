@@ -9,7 +9,7 @@ import { RECURSOS } from '@/lib/gestion/recursos';
 import { Sparkline } from '../inicio/graficos';
 import { conColor } from '../listas';
 import ls from '../listas.module.css';
-import { Formulario } from '../recurso';
+import { Formulario } from '../formulario';
 import ui from '../ui.module.css';
 import { conSigno, mesCorto, type Apunte } from './apuntes';
 import { cuentaDe } from './iconos';

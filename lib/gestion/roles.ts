@@ -70,12 +70,12 @@ export const SECCIONES: Seccion[] = [
   { href: '/gestion/accesos', label: 'Solicitudes de acceso', icono: 'key', grupo: 'club', roles: ['presidencia', 'secretaria'] },
   { href: '/gestion/documentos', label: 'Documentación', icono: 'file', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion'] },
   { href: '/gestion/avisos', label: 'Tablón de anuncios', icono: 'megaphone', grupo: 'club', roles: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador', 'presidencia'] },
-  { href: '/gestion/preguntas', label: 'Preguntas del chat', icono: 'chat', grupo: 'club', roles: ['presidencia', 'secretaria', 'comunicacion'] },
   { href: '/gestion/eventos', label: 'Eventos y campus', icono: 'party', grupo: 'club', roles: ['presidencia', 'tesoreria', 'secretaria', 'coordinacion', 'eventos', 'comunicacion'] },
   { href: '/gestion/voluntarios', label: 'Voluntariado', icono: 'hands', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion', 'eventos'] },
 
   { href: '/gestion/usuarios', label: 'Usuarios y roles', icono: 'shield', grupo: 'admin', roles: [] },
-  { href: '/gestion/auditoria', label: 'Registro de cambios', icono: 'clipboard', grupo: 'admin', roles: ['presidencia'] },
+  { href: '/gestion/preguntas', label: 'Preguntas del chat', icono: 'chat', grupo: 'admin', roles: [] },
+  { href: '/gestion/auditoria', label: 'Registro de cambios', icono: 'clipboard', grupo: 'admin', roles: [] },
   { href: '/gestion/ajustes', label: 'Ajustes', icono: 'settings', grupo: 'admin', roles: [] },
 ];
 

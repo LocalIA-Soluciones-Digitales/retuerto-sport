@@ -1,0 +1,98 @@
+/* Piezas compartidas por Tienda, Patrocinio, Eventos, Voluntariado…  --c: color propio. */
+.tira { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; }
+.tira > div { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 13px; align-items: center; align-content: start; padding: 14px 16px; border: 1px solid var(--line); border-top: 3px solid var(--c); background: var(--surface); }
+.tiraIcono { grid-row: span 3; align-self: start; display: grid; place-items: center; width: 42px; height: 42px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.tira dt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.tira dd { grid-column: 2; margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 28px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tira [data-alerta] dd:not(.tiraNota) { color: var(--c); }
+.tira .tiraNota { font-family: inherit; font-size: 12.5px; font-weight: 500; line-height: 1.35; color: var(--muted); }
+
+/* Tarjetas */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tarjeta { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--c, var(--line)); background: var(--surface); }
+.tarjeta[data-apagada] { background: color-mix(in srgb, var(--text) 3%, var(--surface)); }
+.tarjeta h3 { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.tarjeta h3 button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.tarjeta h3 button:hover { color: var(--red); }
+.tarjeta h3 button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.tarjeta p { margin: 0; }
+.tarjetaPie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.fin { margin-left: auto; display: flex; gap: 6px; }
+.parrafo { font-size: 13.5px; line-height: 1.5; color: color-mix(in srgb, var(--text) 78%, var(--muted)); white-space: pre-line; overflow-wrap: anywhere; }
+.linea { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.linea svg { flex: none; }
+.linea a { color: var(--text); }
+.datos { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.datos > strong { font-size: 15.5px; overflow-wrap: anywhere; }
+.datos > b { font-family: var(--font-display), system-ui, sans-serif; font-size: 22px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.datos > span:not(.etiqueta) { font-size: 13px; color: var(--muted); }
+.datos > svg { color: #b87708; }
+.nota { font-size: 12.5px; color: var(--muted); }
+.etiqueta { align-self: start; justify-self: start; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; font-size: 12px; font-weight: 800; color: color-mix(in srgb, var(--c) 82%, var(--text)); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.falso { display: grid; place-items: center; min-height: 38px; margin-top: auto; font-size: 13.5px; font-weight: 700; color: #fff; background: var(--brand-action); }
+.falso[data-off] { color: var(--muted); background: color-mix(in srgb, var(--text) 8%, var(--surface)); }
+
+/* Día de un evento o de un turno */
+.hoja { flex: none; display: grid; justify-items: center; align-content: center; gap: 1px; width: 64px; padding: 7px 4px 8px; color: #fff; background: var(--c); text-transform: uppercase; }
+.hoja b { font-family: var(--font-display), system-ui, sans-serif; font-size: 31px; font-weight: 800; line-height: .95; font-variant-numeric: tabular-nums; }
+.hoja small { font-size: 11px; font-weight: 800; letter-spacing: .05em; }
+.eventoCab { display: flex; gap: 14px; min-width: 0; }
+.eventoCab > div { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.eventoCab p { font-size: 13px; color: var(--muted); }
+
+/* Boleto de lotería */
+.boleto { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-left: 6px dashed var(--c); background: linear-gradient(120deg, #fdf0cf, var(--surface) 60%); font-size: 13.5px; }
+.boleto > strong { font-size: 16.5px; font-weight: 800; overflow-wrap: anywhere; }
+.bolas { display: flex; gap: 5px; }
+.bolas i { display: grid; place-items: center; flex: 1; max-width: 50px; height: 58px; font-family: var(--font-display), system-ui, sans-serif; font-style: normal; font-size: 36px; font-weight: 800; color: #fff; background: var(--brand-ink); }
+.bolas i[data-falta] { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.cuentas { margin: 0; display: grid; }
+.cuentas > div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px dashed color-mix(in srgb, var(--text) 20%, transparent); }
+.cuentas dt { color: var(--muted); }
+.cuentas dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cuentas dd[data-mal] { color: #c62828; }
+.ojo { margin: 0; font-weight: 700; color: #c62828; }
+
+/* Producto */
+.foto { display: grid; place-items: center; height: 118px; margin: -16px -16px 0; color: var(--c); background: linear-gradient(140deg, color-mix(in srgb, var(--c) 18%, var(--surface)), color-mix(in srgb, var(--c) 6%, var(--surface))); }
+.tallas { display: flex; flex-wrap: wrap; gap: 5px; }
+.tallas i { min-width: 30px; padding: 4px 7px; border: 1px solid var(--line); font-style: normal; font-size: 12.5px; font-weight: 700; text-align: center; }
+
+/* Logo de patrocinador: siempre sobre blanco, como en la web */
+.logo { display: grid; place-items: center; height: 118px; margin: -16px -16px 0; padding: 16px 22px; border-bottom: 1px solid var(--line); background: #fff; color: color-mix(in srgb, var(--c) 55%, #fff); }
+.logo img { width: auto; height: auto; max-width: 100%; max-height: 84px; object-fit: contain; }
+.logo b { font-family: var(--font-display), system-ui, sans-serif; font-size: 50px; font-weight: 800; line-height: 1; }
+
+/* Encabezado de un grupo de tarjetas */
+.grupoTitulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 17px; font-weight: 800; }
+.grupoTitulo small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.grupoTitulo span { margin-left: auto; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* Elegir qué añadir */
+.cosas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.cosas button { display: grid; justify-items: start; gap: 2px; padding: 14px; border: 1px solid var(--line); border-top: 3px solid var(--c); background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; transition: background .12s ease, border-color .12s ease; }
+.cosas button:hover:not(:disabled) { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
+.cosas button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.cosas button:disabled { opacity: .6; cursor: progress; }
+.cosas button > span { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 8px; color: #fff; background: var(--c); }
+.cosas b { font-size: 14.5px; }
+.cosas small { font-size: 12.5px; color: var(--muted); }
+
+/* Vacío con algo que hacer */
+.vacio { display: grid; justify-items: center; gap: 10px; padding: 40px 20px; border: 1px dashed color-mix(in srgb, var(--text) 25%, var(--line)); background: var(--surface); text-align: center; color: var(--muted); font-size: 14px; }
+.vacio strong { font-size: 16px; color: var(--text); }
+.vacio p { margin: 0; max-width: 52ch; }
+
+@media (max-width: 760px) {
+  .cosas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cosas button { padding: 12px; }
+  .tira { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tira > div { padding: 11px 12px; column-gap: 9px; }
+  .tira > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tiraIcono { width: 30px; height: 30px; }
+  .tiraIcono svg { width: 16px; }
+  .tira dd { font-size: 22px; }
+  .tira dt { font-size: 12px; align-self: center; line-height: 1.2; }
+  .tira dd, .tira .tiraNota { grid-column: 1 / -1; }
+  .tiraIcono { grid-row: auto; }
+}

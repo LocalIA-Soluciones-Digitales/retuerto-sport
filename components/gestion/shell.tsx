@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Box, Building2, CalendarDays, ChartColumn, ClipboardCheck, Clock, ExternalLink, FileText, Handshake, HandHeart, House, KeyRound,
   LogOut, Megaphone, Menu, PartyPopper, Receipt, Settings, Shield, Shirt, ShoppingBag, Stethoscope, Ticket, User, Users, Wallet, X,
@@ -36,6 +36,14 @@ export function Shell({ secciones, nombre, roles, familia, local, salir, childre
   // Al cambiar de página se cierra el menú móvil.
   const [rutaPrevia, setRutaPrevia] = useState(pathname);
   if (rutaPrevia !== pathname) { setRutaPrevia(pathname); setAbierto(false); }
+  // El menú es más alto que la pantalla: se desplaza hasta la sección abierta.
+  const menu = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = menu.current, actual = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !actual) return;
+    const n = nav.getBoundingClientRect(), a = actual.getBoundingClientRect();
+    if (a.bottom > n.bottom || a.top < n.top) nav.scrollTop += a.top - n.top - n.height / 2;
+  }, [pathname, abierto]);
   useEffect(() => {
     if (!abierto) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setAbierto(false);
@@ -57,7 +65,7 @@ export function Shell({ secciones, nombre, roles, familia, local, salir, childre
         <Link href="/gestion" className={styles.marca}><strong>RETUERTO</strong><span>Gestión del club</span></Link>
         <button className={styles.cerrar} onClick={() => setAbierto(false)} aria-label="Cerrar menú"><X size={20} aria-hidden /></button>
       </div>
-      <nav className={styles.nav}>
+      <nav ref={menu} className={styles.nav}>
         {grupos.map(([g, lista]) => <div key={g} className={styles.grupo}>
           {GRUPOS[g] && <p className={styles.grupoTitulo}>{GRUPOS[g]}</p>}
           <ul>{lista.map(s => {

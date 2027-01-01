@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CalendarioInstalaciones, type Reserva } from '@/components/gestion/calendario/instalaciones';
+import { BotonAnadir } from '@/components/gestion/editor';
 import { Cabecera, puedeEscribir, SeccionRecurso } from '@/components/gestion/pagina';
 import ui from '@/components/gestion/ui.module.css';
 import { aIso } from '@/lib/gestion/calendario';
@@ -27,7 +28,9 @@ export default async function Pagina() {
   return <div className={ui.page}>
     <Cabecera titulo="Instalaciones" sub={coordinacion
       ? 'Reparto semanal de campos y salas. Los partidos en casa entran solos desde la federación.'
-      : 'Ocupación semanal de campos y salas, con los partidos en casa de la federación. Para pedir un cambio, habla con coordinación.'} />
+      : 'Ocupación semanal de campos y salas, con los partidos en casa de la federación. Para pedir un cambio, habla con coordinación.'}>
+      {puedeEscribir(sesion, 'espacios') && <BotonAnadir clave="espacios" texto="Añadir campo o sala" opciones={{}} />}
+    </Cabecera>
     {reservas.error && <p className={ui.alert} role="alert">{mensajeError(reservas.error)}</p>}
     <CalendarioInstalaciones espacios={ops.espacios ?? []} equipos={ordenarEquipos(equipos.data ?? [])} partidos={partidos} inicial={reservas.data ?? []}
       lunesInicial={lunes} editable={coordinacion} />

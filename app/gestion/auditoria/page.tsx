@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Eye, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import s from '@/components/gestion/admin/admin.module.css';
+import { conColor } from '@/components/gestion/color';
+import ls from '@/components/gestion/listas.module.css';
 import { Cabecera } from '@/components/gestion/pagina';
+import { plural, porDias } from '@/components/gestion/resumenes';
 import ui from '@/components/gestion/ui.module.css';
-import { fechaHora } from '@/lib/gestion/formato';
+import { diaMadrid, fechaCorta, hora, sumarDias } from '@/lib/gestion/formato';
 import { RECURSOS } from '@/lib/gestion/recursos';
 import { mensajeError, rpc } from '@/lib/gestion/rpc';
 import { exigirSeccion } from '@/lib/gestion/sesion';
@@ -20,14 +25,17 @@ const EXTRA: Record<string, string> = {
   staff_roles: 'Roles', ajustes: 'Ajustes', inscripciones: 'Inscripciones', notificaciones: 'Notificaciones',
 };
 const NOMBRE_TABLA: Record<string, string> = { ...Object.fromEntries(Object.values(RECURSOS).map(r => [r.tabla, r.plural])), ...EXTRA };
-const ACCION = { insert: ['Alta', 'ok'], update: ['Cambio', 'info'], delete: ['Baja', 'error'], ver: ['Consulta', 'neutro'] } as const;
+const ACCION = {
+  insert: { texto: 'Añadido', color: '#157a43', Icono: Plus }, update: { texto: 'Cambiado', color: '#1763c6', Icono: Pencil },
+  delete: { texto: 'Borrado', color: '#c62828', Icono: Trash2 }, ver: { texto: 'Consultado', color: '#64748b', Icono: Eye },
+} as const;
 const IGNORAR = new Set(['id', 'created_at', 'updated_at', 'created_by', 'updated_by']);
 
 const corto = (v: unknown): string => {
   if (v === null || v === undefined || v === '') return '—';
   if (typeof v === 'boolean') return v ? 'sí' : 'no';
-  const s = typeof v === 'object' ? JSON.stringify(v) : String(v);
-  return s.length > 60 ? `${s.slice(0, 57)}…` : s;
+  const t = typeof v === 'object' ? JSON.stringify(v) : String(v);
+  return t.length > 60 ? `${t.slice(0, 57)}…` : t;
 };
 const etiqueta = (tabla: string, campo: string) => {
   const r = Object.values(RECURSOS).find(x => x.tabla === tabla);
@@ -41,7 +49,7 @@ function Cambios({ e }: { e: Entrada }) {
   if (e.accion === 'update' && e.antes && e.despues) {
     const campos = Object.keys(e.despues).filter(k => !IGNORAR.has(k) && JSON.stringify(e.antes![k]) !== JSON.stringify(e.despues![k]));
     if (!campos.length) return <span className={ui.muted}>Sin cambios visibles</span>;
-    return <ul style={{ margin: 0, paddingLeft: 16 }}>{campos.slice(0, 6).map(k => <li key={k}>
+    return <ul>{campos.slice(0, 6).map(k => <li key={k}>
       <span className={ui.strong}>{etiqueta(e.tabla, k)}</span>: <span className={ui.muted}><s>{corto(e.antes![k])}</s></span> → {corto(e.despues![k])}
     </li>)}{campos.length > 6 && <li className={ui.muted}>y {campos.length - 6} más</li>}</ul>;
   }
@@ -64,34 +72,35 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
   const masHref = `?${new URLSearchParams({ ...(tabla ? { tabla } : {}), ...(quien ? { quien: q.quien!.trim() } : {}), ver: String(ver + 50) })}`;
   const tablas = Object.entries(NOMBRE_TABLA).sort((a, b) => a[1].localeCompare(b[1], 'es'));
 
+  const dias = porDias(mostradas, e => diaMadrid(new Date(e.at))), hoy = diaMadrid(), ayer = sumarDias(hoy, -1);
+
   return <div className={ui.page}>
     <Cabecera titulo="Registro de cambios" sub="Quién cambió qué y cuándo en el panel. Los datos de salud no se guardan aquí: solo consta que hubo un cambio." />
-    <form className={ui.toolbar} method="get">
-      <label className="sr-only" htmlFor="f-tabla">Sección</label>
-      <select id="f-tabla" name="tabla" className={ui.select} style={{ width: 'auto', maxWidth: 280 }} defaultValue={tabla}>
+    <form className={ls.barra} method="get">
+      <select name="tabla" aria-label="Sección" className={`${ui.select} ${ls.select}`} defaultValue={tabla}>
         <option value="">Todas las secciones</option>
         {tablas.map(([t, n]) => <option key={t} value={t}>{n}</option>)}
       </select>
-      <label className="sr-only" htmlFor="f-quien">Persona</label>
-      <input id="f-quien" name="quien" className={ui.search} type="search" placeholder="Correo de quien hizo el cambio" defaultValue={q.quien ?? ''} />
+      <label className={ui.search}><Search size={16} aria-hidden /><input name="quien" className={ui.input} type="search" aria-label="Persona" placeholder="Correo de quien hizo el cambio" defaultValue={q.quien ?? ''} /></label>
       <button type="submit" className={ui.btnSec}>Filtrar</button>
+      {(tabla || quien) && <Link className={ui.btnGhost} href="/gestion/auditoria">Quitar filtros</Link>}
+      <span className={`${ls.fin} ${ls.resumen}`}>{filas.length >= 300 ? 'Los 300 más recientes' : plural(filas.length, 'cambio', 'cambios')}</span>
     </form>
-    {error ? <p className={`${ui.alert} ${ui.error}`} role="alert">{mensajeError(error)}</p>
+    {error ? <p className={ui.alert} role="alert">{mensajeError(error)}</p>
       : !filas.length ? <p className={ui.empty}>No hay cambios registrados{tabla || quien ? ' con estos filtros' : ''}.</p>
-      : <div className={ui.tableWrap}><table className={ui.table}>
-        <thead><tr><th scope="col">Cuándo</th><th scope="col">Quién</th><th scope="col">Sección</th><th scope="col">Qué</th><th scope="col">Detalle</th></tr></thead>
-        <tbody>{mostradas.map(e => {
-          const [txt, tono] = ACCION[e.accion] ?? [e.accion, 'neutro'];
-          return <tr key={e.id}>
-            <td className={ui.nowrap}>{fechaHora(e.at)}</td>
-            <td data-label="Quién">{e.email ?? <span className={ui.muted}>Sistema</span>}</td>
-            <td data-label="Sección">{NOMBRE_TABLA[e.tabla] ?? e.tabla}</td>
-            <td data-label="Qué"><span className={`${ui.badge} ${ui[tono]}`}>{txt}</span></td>
-            <td data-label="Detalle" className={ui.ancho} style={{ minWidth: 220 }}><Cambios e={e} /></td>
-          </tr>;
-        })}</tbody>
-      </table></div>}
-    {filas.length > ver && <p className={ui.toolbar}><span className={ui.muted}>Ves {mostradas.length} de {filas.length} cambios.</span><Link className={`${ui.btnSec} ${ui.small}`} href={masHref} scroll={false}>Ver 50 más</Link></p>}
+      : <div className={ls.grupos}>{dias.map(([d, l]) => <section key={d} className={ls.grupo} style={conColor('#1b1b22')}>
+        <div className={ls.grupoCab}><h3>{d === hoy ? 'Hoy' : d === ayer ? 'Ayer' : fechaCorta(d)}</h3><small>{plural(l.length, 'cambio', 'cambios')}</small></div>
+        <ul className={ls.filas}>{l.map(e => {
+          const { texto, color, Icono } = ACCION[e.accion] ?? ACCION.update;
+          return <li key={e.id} className={`${ls.fila} ${s.cambio}`} style={conColor(color)}>
+            <time dateTime={e.at}>{hora(e.at)}</time>
+            <span className={ls.icono}><Icono size={17} aria-hidden /></span>
+            <span className={ls.texto}><strong>{NOMBRE_TABLA[e.tabla] ?? e.tabla}</strong><small>{texto} · {e.email ?? 'el sistema'}</small></span>
+            <div className={s.detalle}><Cambios e={e} /></div>
+          </li>;
+        })}</ul>
+      </section>)}</div>}
+    {filas.length > ver && <p className={ui.toolbar}><span className={ui.muted}>Ves {mostradas.length} de {filas.length} cambios.</span><Link className={ui.btnSec} href={masHref} scroll={false}>Ver 50 más</Link></p>}
     {ver >= 300 && filas.length >= 300 && <p className={ui.help}>Se muestran los 300 cambios más recientes. Filtra por sección para ver más atrás.</p>}
   </div>;
 }

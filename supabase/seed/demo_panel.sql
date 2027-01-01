@@ -365,11 +365,10 @@ select t.id, j.id, (array['presente','presente','presente','presente','presente'
  where t.created_at = now() and j.created_at = now();
 
 -- ---------------------------------------------------------------- Patrocinio, voluntariado y material
-insert into retuerto.patrocinadores (nombre, contacto, importe_centimos, inicio, fin, contraprestaciones, estado) values
-  ('Patrocinador principal (demo)', 'Persona de contacto', 600000, make_date(2026, 7, 1), make_date(2027, 6, 30), 'Logo en la camiseta del primer equipo y valla en Ibarreta', 'activo'),
-  ('Comercio local (demo)', 'Persona de contacto', 120000, make_date(2026, 9, 1), current_date + 20, 'Valla publicitaria', 'activo'),
-  ('Taller mecánico (demo)', 'Persona de contacto', 80000, make_date(2025, 9, 1), make_date(2026, 6, 30), 'Logo en los chándales', 'vencido'),
-  ('Empresa interesada (demo)', 'Persona de contacto', 250000, null, null, 'Propuesta: banner en la web', 'negociando');
+-- Los dos patrocinadores reales (los mismos que content/patrocinadores.json), sin importes ni fechas inventados.
+insert into retuerto.patrocinadores (nombre, estado)
+select v.nombre, 'activo' from (values ('Loizaga Construcciones'), ('Pollito · Cervecería tradicional')) v(nombre)
+ where not exists (select 1 from retuerto.patrocinadores p where p.nombre = v.nombre);
 
 insert into retuerto.voluntarios (nombre, telefono, puestos, certificado_caduca) values
   ('Pedro Arana', '600 200 101', '{cantina,mesa}', current_date + 200),
