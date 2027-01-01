@@ -28,7 +28,7 @@ export const PRESENTACION: Record<string, Presentacion> = {
     ['Qué es', ['titulo', 'tipo', 'descripcion']], ['Cuándo y dónde', ['inicio', 'fin', 'lugar']], ['Plazas y precio', ['precio_centimos', 'plazas', 'equipo_ids']],
     ['Inscripción', ['publicado', 'inscripcion_abierta', 'cierre_inscripcion']]] },
   inscripciones: { Icono: UserPlus, color: NARANJA, nota: 'Apunta a un jugador a un evento.', bloques: [['Quién y a qué', ['evento_id', 'jugador_id', 'familia_id']], ['Plaza', ['estado', 'observaciones']]] },
-  tienda_productos: { Icono: ShoppingBag, color: MORADO, nota: 'Sale en la tienda de «Mi club» si está a la venta.', bloques: [['El producto', ['nombre', 'precio_centimos', 'descripcion']], ['Tallas y existencias', ['tallas', 'stock', 'personalizable']], ['Venta', ['activo', 'orden']]] },
+  tienda_productos: { Icono: ShoppingBag, color: MORADO, nota: 'Sale en la tienda de «Mi club» si está a la venta.', bloques: [['El producto', ['nombre', 'precio_centimos', 'categoria', 'descripcion']], ['Tallas y existencias', ['tallas', 'stock', 'personalizable']], ['Venta', ['activo', 'orden']]] },
   tienda_pedidos: { Icono: ShoppingBag, color: MORADO, bloques: [['El pedido', ['familia_id', 'jugador_id', 'total_centimos', 'created_at']], ['Cómo va', ['estado', 'notas']]] },
   patrocinadores: { Icono: Handshake, color: VERDE, nota: 'El acuerdo con la empresa y lo que se le da a cambio.', bloques: [
     ['La empresa', ['nombre', 'contacto', 'telefono', 'email']], ['El acuerdo', ['estado', 'importe_centimos', 'inicio', 'fin', 'contraprestaciones']]] },

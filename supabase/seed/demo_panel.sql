@@ -275,13 +275,13 @@ select s.id, f.id, f.nombre, null, f.telefono, 2 + f.n % 5,
  where s.created_at = now();
 
 -- ---------------------------------------------------------------- Tienda y eventos
-insert into retuerto.tienda_productos (nombre, descripcion, precio_centimos, tallas, personalizable, stock, orden) values
-  ('Equipación de juego', 'Camiseta, pantalón y medias oficiales.', 4500, '{6,8,10,12,14,S,M,L,XL}', true, null, 1),
-  ('Chándal de paseo', 'Chaqueta y pantalón con escudo bordado.', 3800, '{6,8,10,12,14,S,M,L,XL}', false, null, 2),
-  ('Sudadera del club', 'Sudadera con capucha, granate.', 2500, '{8,10,12,14,S,M,L,XL}', false, 30, 3),
-  ('Anorak de invierno', 'Anorak acolchado con escudo.', 4200, '{8,10,12,14,S,M,L,XL}', false, 12, 4),
-  ('Bufanda Retuerto', 'Bufanda de punto.', 1200, '{}', false, 40, 5),
-  ('Mochila', 'Mochila con compartimento para botas.', 2200, '{}', false, 0, 6);
+insert into retuerto.tienda_productos (nombre, categoria, descripcion, precio_centimos, tallas, personalizable, stock, orden) values
+  ('Equipación de juego', 'equipacion', 'Camiseta, pantalón y medias oficiales.', 4500, '{6,8,10,12,14,S,M,L,XL}', true, null, 1),
+  ('Chándal de paseo', 'paseo', 'Chaqueta y pantalón con escudo bordado.', 3800, '{6,8,10,12,14,S,M,L,XL}', false, null, 2),
+  ('Sudadera del club', 'paseo', 'Sudadera con capucha, granate.', 2500, '{8,10,12,14,S,M,L,XL}', false, 30, 3),
+  ('Anorak de invierno', 'paseo', 'Anorak acolchado con escudo.', 4200, '{8,10,12,14,S,M,L,XL}', false, 12, 4),
+  ('Bufanda Retuerto', 'accesorios', 'Bufanda de punto.', 1200, '{}', false, 40, 5),
+  ('Mochila', 'bolsas', 'Mochila con compartimento para botas.', 2200, '{}', false, 0, 6);
 
 with p as (
   select f.id as familia_id, (select j.id from retuerto.jugadores j where j.familia_id = f.id limit 1) as jugador_id, f.n

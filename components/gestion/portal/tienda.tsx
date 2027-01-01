@@ -6,13 +6,14 @@ import { useEffect, useState, useTransition } from 'react';
 import { Backpack, Check, ChevronRight, Plus, Shirt, ShoppingBag, Trash2, TriangleAlert, X } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { euros } from '@/lib/gestion/formato';
+import { categoriasCon, categoriaTienda } from '@/lib/gestion/tienda';
 import ui from '../ui.module.css';
 import { PagarAhora } from './pagos';
 import styles from './portal.module.css';
 import { Progreso, ResultadoGestion } from './flujo';
 
 export interface Producto {
-  id: string; nombre: string; descripcion: string | null; precio_centimos: number;
+  id: string; nombre: string; categoria?: string; descripcion: string | null; precio_centimos: number;
   tallas: string[]; personalizable: boolean; agotado: boolean;
 }
 interface Linea { clave: string; producto: Producto; talla: string; cantidad: number; personalizacion: string }
@@ -78,6 +79,8 @@ export function Tienda({ productos, jugadores, demo = false }: { productos: Prod
   const [hecho, setHecho] = useState<{ cargo_id: string; total_centimos: number; unidades: number; destinatario: string } | null>(null);
   const [pendiente, empezar] = useTransition();
   const [vista, setVista] = useState<'catalogo' | 'pedido'>('catalogo');
+  const [cat, setCat] = useState('');
+  const categorias = categoriasCon(productos), visibles = productos.filter(p => !cat || categoriaTienda(p.categoria).valor === cat);
   const unidades = carrito.reduce((s, l) => s + l.cantidad, 0);
   const total = carrito.reduce((s, l) => s + l.cantidad * l.producto.precio_centimos, 0);
 
@@ -109,8 +112,11 @@ export function Tienda({ productos, jugadores, demo = false }: { productos: Prod
     </div>
     <Progreso pasos={['Elegir productos', 'Revisar pedido', 'Pedido enviado']} actual={vista === 'catalogo' ? 0 : 1} terminado={!!hecho && vista === 'pedido'} />
     <div className={styles.catalogo} hidden={vista !== 'catalogo'}>
-    {productos.length
-      ? <div className={styles.productos}>{productos.map(p => <TarjetaProducto key={p.id} p={p} alAnadir={anadir(p)} />)}</div>
+    {categorias.length > 1 && <select className={`${ui.select} ${styles.filtroTienda}`} aria-label="Categoría" value={cat} onChange={e => setCat(e.target.value)}>
+      <option value="">Todas las categorías</option>{categorias.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+    </select>}
+    {visibles.length
+      ? <div className={styles.productos}>{visibles.map(p => <TarjetaProducto key={p.id} p={p} alAnadir={anadir(p)} />)}</div>
       : <p className={ui.empty}>La tienda no tiene productos ahora mismo.</p>}
     {carrito.length > 0 && <button className={styles.revisarPedido} type="button" disabled={pendiente} onClick={() => setVista('pedido')}><ShoppingBag size={21} aria-hidden /><span><strong>{unidades} {unidades === 1 ? 'artículo' : 'artículos'} · {euros(total)}</strong><small>Revisar mi pedido</small></span><ChevronRight size={22} aria-hidden /></button>}
     </div>

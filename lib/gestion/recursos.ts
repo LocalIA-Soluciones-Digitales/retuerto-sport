@@ -2,6 +2,7 @@
 // (lista + buscador + formulario). Compartido con el navegador: solo describe
 // la interfaz; qué puede leer o escribir cada rol lo decide Postgres.
 import type { Rol } from './roles';
+import { CATEGORIAS_TIENDA } from './tienda';
 
 export type TipoCampo = 'texto' | 'textarea' | 'email' | 'tel' | 'numero' | 'dinero' | 'fecha' | 'fechahora' | 'hora'
   | 'si_no' | 'opcion' | 'ref' | 'refs' | 'etiquetas' | 'color' | 'roles';
@@ -476,6 +477,7 @@ export const RECURSOS = {
     tabla: 'tienda_productos', singular: 'producto', plural: 'Productos', escribir: ['presidencia', 'tienda'],
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', requerido: true },
+      { clave: 'categoria', etiqueta: 'Categoría', tipo: 'opcion', requerido: true, ancho: true, opciones: CATEGORIAS_TIENDA.map(([c, t]) => [c, t] as const) },
       { clave: 'precio_centimos', etiqueta: 'Precio (€)', tipo: 'dinero', requerido: true },
       { clave: 'tallas', etiqueta: 'Tallas', tipo: 'etiquetas', ancho: true, sugerencias: ['6', '8', '10', '12', '14', '16', 'XS', 'S', 'M', 'L', 'XL', 'XXL'], ayuda: 'Sin tallas = talla única.' },
       { clave: 'stock', etiqueta: 'Stock', tipo: 'numero', ayuda: 'Vacío = bajo pedido.' },
@@ -484,7 +486,7 @@ export const RECURSOS = {
       { clave: 'orden', etiqueta: 'Orden', tipo: 'numero', defecto: 0 },
       { clave: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', ancho: true },
     ],
-    columnas: ['nombre', 'precio_centimos', 'tallas', 'stock', 'activo'], buscar: ['nombre'],
+    columnas: ['nombre', 'categoria', 'precio_centimos', 'tallas', 'stock', 'activo'], buscar: ['nombre'],
   },
   tienda_pedidos: {
     tabla: 'tienda_pedidos', singular: 'pedido', plural: 'Pedidos', escribir: ['tienda'], sinCrear: true,

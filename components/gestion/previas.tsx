@@ -5,6 +5,7 @@ import { IconoProducto } from './icono-producto';
 import { Image as SinLogo, MapPin, Pin } from 'lucide-react';
 import type { Opciones } from '@/lib/gestion/datos';
 import { euros, fecha, madridAIso } from '@/lib/gestion/formato';
+import { categoriaTienda } from '@/lib/gestion/tienda';
 import type { Borrador } from './campos';
 import { conColor } from './color';
 import k from './kit.module.css';
@@ -85,10 +86,11 @@ function PreviaAviso({ b, opciones }: P) {
 }
 
 function PreviaProducto({ b }: P) {
-  const precio = centimos(b.precio_centimos), tallas = b.tallas as string[];
-  return <div className={k.tarjeta} style={conColor('#7c3aed')}>
+  const precio = centimos(b.precio_centimos), tallas = b.tallas as string[], cat = b.categoria ? categoriaTienda(b.categoria) : null;
+  return <div className={k.tarjeta} style={conColor(cat?.color ?? '#7c3aed')}>
     <span className={k.foto}><IconoProducto nombre={txt(b.nombre)} /></span>
     <p className={k.datos}><strong>{txt(b.nombre) || 'Nombre del producto'}</strong><b>{precio === null ? '—' : euros(precio)}</b></p>
+    {cat && <span className={k.etiqueta}>{cat.nombre}</span>}
     {txt(b.descripcion) && <p className={k.parrafo}>{txt(b.descripcion)}</p>}
     <span className={k.tallas}>{tallas.length ? tallas.map(t => <i key={t}>{t}</i>) : <i>Talla única</i>}</span>
     <small className={k.nota}>{txt(b.stock) ? `Quedan ${txt(b.stock)}` : 'Bajo pedido'}{b.personalizable ? ' · con nombre o dorsal' : ''}</small>

@@ -6,6 +6,7 @@ import { IconoProducto } from '../icono-producto';
 import { ArrowRight, Check, ChevronRight, MessageCircle, PackageCheck, Pencil, Plus } from 'lucide-react';
 import type { Opciones } from '@/lib/gestion/datos';
 import { diaMadrid, euros } from '@/lib/gestion/formato';
+import { categoriasCon, categoriaTienda } from '@/lib/gestion/tienda';
 import type { Fila } from '../campos';
 import { useEditor, useGuardar } from '../editor';
 import k from '../kit.module.css';
@@ -101,22 +102,25 @@ export function Preparar({ pedidos, lineas }: { pedidos: PedidoTienda[]; lineas:
 export function Productos({ productos, pedidos, lineas, puedeEscribir }: { productos: Fila[]; pedidos: PedidoTienda[]; lineas: LineaTienda[]; puedeEscribir: boolean }) {
   const [buscar, setBuscar] = useState('');
   const [ver, setVer] = useState('');
+  const [cat, setCat] = useState('');
   const editor = useEditor({}), g = useGuardar(), q = normal(buscar.trim());
   const vivos = new Set(pedidos.filter(p => p.estado !== 'cancelado' && p.estado !== 'pendiente_pago').map(p => p.id));
   const vendidas = (id: unknown) => lineas.filter(l => l.producto_id === id && vivos.has(l.pedido_id)).reduce((a, l) => a + l.cantidad, 0);
-  const visibles = productos.filter(p => (!q || normal(String(p.nombre)).includes(q)) && (!ver || (ver === 'venta' ? p.activo : ver === 'retirados' ? !p.activo : p.stock !== null && Number(p.stock) <= 5)));
+  const visibles = productos.filter(p => (!q || normal(String(p.nombre)).includes(q)) && (!cat || categoriaTienda(p.categoria).valor === cat) && (!ver || (ver === 'venta' ? p.activo : ver === 'retirados' ? !p.activo : p.stock !== null && Number(p.stock) <= 5)));
   return <section className={ui.section} aria-label="Productos">
     <div className={ls.barra}>
       <Buscador valor={buscar} cambiar={setBuscar} placeholder="Buscar producto…" etiqueta="Buscar productos" />
+      <Desplegable etiqueta="Categoría" valor={cat} cambiar={setCat} todos="Todas las categorías" opciones={categoriasCon(productos)} />
       <Desplegable etiqueta="Cuáles" valor={ver} cambiar={setVer} todos="Todos los productos" opciones={[['venta', 'A la venta'], ['retirados', 'Retirados'], ['poco', 'Quedan 5 o menos']]} />
       <div className={ls.fin}><span className={ls.resumen}><b>{productos.filter(p => p.activo).length}</b> a la venta</span></div>
     </div>
     {g.aviso}
     {!visibles.length ? <p className={ui.empty}>{productos.length ? 'Ningún producto coincide.' : 'Todavía no hay productos.'}</p> : <ul className={k.rejilla}>{visibles.map(p => {
-      const tallas = (p.tallas as string[] | null) ?? [], stock = p.stock === null || p.stock === undefined ? null : Number(p.stock), id = String(p.id);
-      return <li key={id} className={k.tarjeta} style={conColor(p.activo ? '#7c3aed' : '#94a3b8')} data-apagada={!p.activo || undefined}>
+      const tallas = (p.tallas as string[] | null) ?? [], stock = p.stock === null || p.stock === undefined ? null : Number(p.stock), id = String(p.id), c = categoriaTienda(p.categoria);
+      return <li key={id} className={k.tarjeta} style={conColor(p.activo ? c.color : '#94a3b8')} data-apagada={!p.activo || undefined}>
         <span className={k.foto}><IconoProducto nombre={String(p.nombre)} /></span>
         <div className={k.datos}><h3><button type="button" onClick={() => editor.abrir('tienda_productos', p, { escribir: puedeEscribir })}>{String(p.nombre)}</button></h3><b>{euros(p.precio_centimos as number)}</b></div>
+        <span className={k.etiqueta}>{c.nombre}</span>
         {p.descripcion ? <p className={k.parrafo}>{String(p.descripcion)}</p> : null}
         <span className={k.tallas}>{tallas.length ? tallas.map(t => <i key={t}>{t}</i>) : <i>Talla única</i>}</span>
         <p className={s.estado}>
@@ -130,7 +134,7 @@ export function Productos({ productos, pedidos, lineas, puedeEscribir }: { produ
         </div>}
       </li>;
     })}
-      {puedeEscribir && !q && !ver && <li><button type="button" className={s.nuevo} onClick={() => editor.abrir('tienda_productos', null)}><Plus size={26} aria-hidden />Añadir producto</button></li>}
+      {puedeEscribir && !q && !ver && !cat && <li><button type="button" className={s.nuevo} onClick={() => editor.abrir('tienda_productos', null)}><Plus size={26} aria-hidden />Añadir producto</button></li>}
     </ul>}
     {editor.dialogo}
   </section>;

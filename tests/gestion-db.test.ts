@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { RECURSOS, type Recurso } from '../lib/gestion/recursos';
+import { CATEGORIAS_TIENDA } from '../lib/gestion/tienda';
 import { crearBd, read, REVERSIONES, type TestDb } from './db-helpers';
 
 let t: TestDb;
@@ -296,14 +297,25 @@ describe('lotería', () => {
 
 describe('tienda y eventos', () => {
   test('pedido de tienda con talla obligatoria y stock', async () => {
-    const tienda = await t.rpc<{ productos: { id: string; nombre: string; tallas: string[]; agotado: boolean }[] }>('familia', 'retuerto_portal_tienda');
+    const tienda = await t.rpc<{ productos: { id: string; nombre: string; categoria: string; tallas: string[]; agotado: boolean }[] }>('familia', 'retuerto_portal_tienda');
     const sudadera = tienda.productos.find(p => p.nombre === 'Sudadera del club')!;
     const mochila = tienda.productos.find(p => p.nombre === 'Mochila')!;
     assert.equal(mochila.agotado, true);
+    assert.deepEqual([sudadera.categoria, mochila.categoria], ['paseo', 'bolsas']);
     await rechaza(t.rpc('familia', 'retuerto_portal_pedir_tienda', { p_jugador_id: null, p_lineas: [{ producto_id: sudadera.id, cantidad: 1 }] }), /talla/);
     await rechaza(t.rpc('familia', 'retuerto_portal_pedir_tienda', { p_jugador_id: null, p_lineas: [{ producto_id: mochila.id, cantidad: 1 }] }), /stock/);
     const ok = await t.rpc<{ total_centimos: number }>('familia', 'retuerto_portal_pedir_tienda', { p_jugador_id: null, p_lineas: [{ producto_id: sudadera.id, talla: 'M', cantidad: 2 }] });
     assert.equal(ok.total_centimos, 5000);
+  });
+
+  test('la base de datos admite las categorías del formulario y ninguna más', async () => {
+    const crear = (categoria: string) => t.rpc<{ id: string; categoria: string }>('presidencia', 'retuerto_admin_guardar', { p_tabla: 'tienda_productos', p_datos: { nombre: 'Prueba', precio_centimos: 100, categoria } });
+    for (const [c] of CATEGORIAS_TIENDA) {
+      const p = await crear(c);
+      assert.equal(p.categoria, c);
+      await t.rpc('presidencia', 'retuerto_admin_borrar', { p_tabla: 'tienda_productos', p_id: p.id });
+    }
+    await rechaza(crear('inventada'), /./);
   });
 
   test('inscripción a un evento con plazas y lista de espera', async () => {

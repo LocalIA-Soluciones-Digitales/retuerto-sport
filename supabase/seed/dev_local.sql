@@ -172,12 +172,12 @@ select s.id, f.id, f.nombre, null, 2 + (row_number() over ()) % 4, case when (ro
   from retuerto.loteria_sorteos s, (select * from retuerto.familias order by nombre offset 2 limit 8) f;
 
 -- Tienda y eventos
-insert into retuerto.tienda_productos (nombre, descripcion, precio_centimos, tallas, personalizable, stock, orden) values
-  ('Equipación de juego', 'Camiseta, pantalón y medias oficiales.', 4500, '{6,8,10,12,14,S,M,L,XL}', true, null, 1),
-  ('Chándal de paseo', 'Chaqueta y pantalón con escudo bordado.', 3800, '{6,8,10,12,14,S,M,L,XL}', false, null, 2),
-  ('Sudadera del club', 'Sudadera con capucha, granate.', 2500, '{8,10,12,14,S,M,L,XL}', false, 30, 3),
-  ('Bufanda Retuerto', 'Bufanda de punto.', 1200, '{}', false, 40, 4),
-  ('Mochila', 'Mochila con compartimento para botas.', 2200, '{}', false, 0, 5);
+insert into retuerto.tienda_productos (nombre, categoria, descripcion, precio_centimos, tallas, personalizable, stock, orden) values
+  ('Equipación de juego', 'equipacion', 'Camiseta, pantalón y medias oficiales.', 4500, '{6,8,10,12,14,S,M,L,XL}', true, null, 1),
+  ('Chándal de paseo', 'paseo', 'Chaqueta y pantalón con escudo bordado.', 3800, '{6,8,10,12,14,S,M,L,XL}', false, null, 2),
+  ('Sudadera del club', 'paseo', 'Sudadera con capucha, granate.', 2500, '{8,10,12,14,S,M,L,XL}', false, 30, 3),
+  ('Bufanda Retuerto', 'accesorios', 'Bufanda de punto.', 1200, '{}', false, 40, 4),
+  ('Mochila', 'bolsas', 'Mochila con compartimento para botas.', 2200, '{}', false, 0, 5);
 
 insert into retuerto.eventos (titulo, descripcion, tipo, inicio, fin, lugar, precio_centimos, plazas, inscripcion_abierta, cierre_inscripcion) values
   ('Campus de Semana Santa 2027', 'Cuatro días de tecnificación para alevines e infantiles, de 9:30 a 13:30. Incluye camiseta y almuerzo.', 'campus',

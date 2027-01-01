@@ -59,9 +59,9 @@ export default async function Demo({ params, searchParams }: { params: Promise<{
   const inscripciones: Inscripcion[] = [{ id: "demo-inscripcion", evento_id: convivencia.id, jugador_id: jugadores[0]!.id, jugador: jugadores[0]!.nombre, estado: "confirmada" }];
   const sorteo: Sorteo = { id: 'demo-loteria', nombre: 'Sorteo de ejemplo', numero: '52814', fecha_sorteo: dia(30), formato: 'participacion', precio_centimos: 500, juega_centimos: 400, max_por_compra: 10, disponibles: 48 };
   const productos: Producto[] = [
-    { id: 'demo-camiseta', nombre: 'Camiseta de entrenamiento', descripcion: 'Equipación de entrenamiento del club.', precio_centimos: 1800, tallas: ['XS','S','M','L','XL'], personalizable: true, agotado: false },
-    { id: 'demo-sudadera', nombre: 'Sudadera', descripcion: 'Ropa deportiva para los días de frío.', precio_centimos: 3200, tallas: ['XS','S','M','L'], personalizable: false, agotado: false },
-    { id: 'demo-bufanda', nombre: 'Bufanda Retuerto', descripcion: 'Lleva los colores del club.', precio_centimos: 1200, tallas: [], personalizable: false, agotado: false },
+    { id: 'demo-camiseta', nombre: 'Camiseta de entrenamiento', categoria: 'entrenamiento', descripcion: 'Equipación de entrenamiento del club.', precio_centimos: 1800, tallas: ['XS','S','M','L','XL'], personalizable: true, agotado: false },
+    { id: 'demo-sudadera', nombre: 'Sudadera', categoria: 'paseo', descripcion: 'Ropa deportiva para los días de frío.', precio_centimos: 3200, tallas: ['XS','S','M','L'], personalizable: false, agotado: false },
+    { id: 'demo-bufanda', nombre: 'Bufanda Retuerto', categoria: 'accesorios', descripcion: 'Lleva los colores del club.', precio_centimos: 1200, tallas: [], personalizable: false, agotado: false },
   ];
   const titulo = (nombre: string, intro: string) => <div><h1 className={styles.titulo}>{nombre}</h1><p className={styles.intro}>{intro}</p></div>;
   switch (seccion[0]) {

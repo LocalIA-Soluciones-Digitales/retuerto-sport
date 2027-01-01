@@ -336,6 +336,7 @@
 .pestanas > button[aria-pressed='true'] .contador { background: white; color: #a70d30; }
 .catalogo, .pedidoPanel { display: grid; gap: 14px; min-width: 0; }
 .catalogo[hidden], .pedidoPanel[hidden] { display: none; }
+.filtroTienda { min-height: 44px; max-width: 320px; }
 .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
 .producto { grid-template-rows: auto 1fr auto; align-content: stretch; gap: 8px; }
 .productoCabecera { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center; }
