@@ -79,6 +79,6 @@ export default async function Section({ params }: Props) {
     {section === 'anuncios' && (data.announcements.length ? <><h2 className="sr-only">Todos los anuncios</h2><NewsIndex items={data.announcements} /></> : <p className="empty">Todavía no hay anuncios publicados.</p>)}
     {section === 'ajustes' && <><PanelAvisos equipos={await equiposParaAvisos()} /><div className="block"><InstallGuide /></div><div className="block"><SettingsPanel teams={data.teams} /></div></>}
     {section === 'club' && <ClubPage photo={heroPhoto?.src ?? '/campo.webp'} groups={teamGroups(data)} rows={teamRows(data)} />}
-    {section === 'contacto' && <ContactPage groups={teamGroups(data)} />}
+    {section === 'contacto' && <ContactPage photo={heroPhoto?.src ?? '/campo.webp'} groups={teamGroups(data)} />}
   </>;
 }

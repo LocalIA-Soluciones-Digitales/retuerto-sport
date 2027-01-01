@@ -1,5 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Bus, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bus, CalendarHeart, Clock, Handshake, IdCard, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { clubContact, mapsUrl } from '../lib/club-info';
 import type { TeamGroup } from '../lib/team-groups';
 import { socials } from './club-bar';
@@ -13,8 +14,15 @@ const ROUTES = [
   { name: 'Waze', href: `https://waze.com/ul?ll=${SPOT}&navigate=yes` },
 ];
 
-/** Página de contacto: dos teléfonos, un correo y cómo llegar a Ibarreta. Nada más, a propósito. */
-export function ContactPage({ groups }: { groups: TeamGroup[] }) {
+const LINKS = [
+  { Icon: IdCard, title: 'Hazte socio', text: 'Cómo pedir el alta y el carnet', href: '/servicios#socios' },
+  { Icon: CalendarHeart, title: 'Cita con el fisio', text: 'Se reserva desde Mi club', href: '/mi-club/fisio' },
+  { Icon: Handshake, title: 'Patrocina al club', text: 'Escríbenos y te contamos', href: `mailto:${clubContact.email}?subject=${encodeURIComponent('Patrocinio SD Retuerto Sport')}` },
+  { Icon: ShieldCheck, title: 'Protección del menor', text: 'Contacto confidencial con el delegado', href: clubContact.form },
+];
+
+/** Página de contacto: dos teléfonos, un correo y cómo llegar a Ibarreta, con las gestiones habituales al final. */
+export function ContactPage({ photo, groups }: { photo: string; groups: TeamGroup[] }) {
   const [escolar, federado] = clubContact.areas;
   // El primer año de los alevines marca el corte entre los dos teléfonos.
   const cut = Number(groups.find(group => group.id === 'alevin')?.born.match(/\d{4}/)?.[0]) || null;
@@ -25,25 +33,30 @@ export function ContactPage({ groups }: { groups: TeamGroup[] }) {
 
   return <div className={styles.page}>
     <header className={styles.intro}>
+      <div className={styles.photo}><Image src={photo} alt="" fill sizes="(min-width: 900px) 65vw, 100vw" loading="eager" fetchPriority="high" /></div>
       <h1>Contacto</h1>
-      <p>Atendemos {clubContact.hours.toLowerCase()}</p>
+      <p>Llama al teléfono de la categoría del jugador o escríbenos.</p>
+      <p className={styles.hours}><Clock size={18} aria-hidden />{clubContact.hours}</p>
     </header>
 
     <div className={styles.ways}>
       {ways.map(way => <section key={way.name} aria-label={way.name}>
-        <h2>{way.name}</h2>
+        <header><i><Phone size={20} aria-hidden /></i><h2>{way.name}</h2></header>
         <a className={styles.main} href={way.href}>{way.label}</a>
-        <p>{way.who}{way.born && <><br />{way.born}</>}</p>
+        <p>{way.born && <b>{way.born}</b>}{way.who}</p>
         <div className={styles.action}>
           <a className={styles.call} href={way.href} aria-label={`Llamar a ${way.name.toLowerCase()}`}><Phone size={17} aria-hidden />Llamar</a>
-          <CopyButton value={way.label} label={`el teléfono de ${way.name.toLowerCase()}`} text="Copiar número" />
+          <CopyButton value={way.label} label={`el teléfono de ${way.name.toLowerCase()}`} />
         </div>
       </section>)}
       <section aria-label="Correo">
-        <h2>Correo</h2>
+        <header><i><Mail size={20} aria-hidden /></i><h2>Correo</h2></header>
         <a className={`${styles.main} ${styles.email}`} href={`mailto:${clubContact.email}`}>{clubContact.email}</a>
-        <p>Inscripciones, cuotas, patrocinio<br />y cualquier otra consulta</p>
-        <div><a className={styles.call} href={`mailto:${clubContact.email}`}><Mail size={17} aria-hidden />Escribir</a></div>
+        <p><b>Para todo lo demás</b>Inscripciones, cuotas y documentación</p>
+        <div className={styles.action}>
+          <a className={styles.call} href={`mailto:${clubContact.email}`}><Mail size={17} aria-hidden />Escribir</a>
+          <CopyButton value={clubContact.email} label="el correo" />
+        </div>
       </section>
     </div>
 
@@ -66,13 +79,13 @@ export function ContactPage({ groups }: { groups: TeamGroup[] }) {
       </div>
     </section>
 
+    <ul className={styles.links} aria-label="Otras gestiones">{LINKS.map(({ Icon, title, text, href }) => {
+      const inside = <><Icon size={22} strokeWidth={1.8} aria-hidden /><span><b>{title}</b>{text}</span><ArrowRight size={17} aria-hidden /></>;
+      return <li key={title}>{href.startsWith('/') ? <Link href={href}>{inside}</Link> : <a href={href}>{inside}</a>}</li>;
+    })}</ul>
+
     <footer className={styles.end}>
-      <ul aria-label="Otros enlaces">
-        <li><Link href="/servicios#socios">Hazte socio</Link></li>
-        <li><Link href="/mi-club/fisio">Cita con el fisio</Link></li>
-        <li><a href={clubContact.form}>Protección del menor</a></li>
-        {socials.map(({ name, url }) => <li key={name}><a href={url}>{name}</a></li>)}
-      </ul>
+      <ul aria-label="Redes sociales">{socials.map(({ name, url, Icon }) => <li key={name}><a href={url}><Icon size={18} aria-hidden />{name}</a></li>)}</ul>
       <p>Inscrita en el <a href="https://www.euskadi.eus/gobierno-vasco/-/entidad/s-d-retuerto-sport/">Registro de Entidades Deportivas de Euskadi</a>, n.º CD0000434</p>
     </footer>
   </div>;

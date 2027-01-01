@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, useTransition } from 'react';
-import { Backpack, Check, ChevronRight, Plus, Shirt, ShoppingBag, Trash2, TriangleAlert, X } from 'lucide-react';
+import { Check, ChevronRight, Plus, Shirt, ShoppingBag, Trash2, TriangleAlert, X } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { euros } from '@/lib/gestion/formato';
 import { categoriasCon, categoriaTienda } from '@/lib/gestion/tienda';
+import { conColor } from '../color';
+import { IconoProducto } from '../icono-producto';
 import ui from '../ui.module.css';
 import { PagarAhora } from './pagos';
 import styles from './portal.module.css';
@@ -33,10 +35,9 @@ function TarjetaProducto({ p, alAnadir }: { p: Producto; alAnadir: (l: Omit<Line
     return () => clearTimeout(t);
   }, [anadido]);
   const id = `p-${p.id.slice(0, 8)}`;
-  const Icono = /mochila|bolsa|macuto/i.test(p.nombre) ? Backpack : /bot[ií]n|bidón/i.test(p.nombre) ? ShoppingBag : Shirt;
   return <article className={styles.producto} data-agotado={p.agotado || undefined}>
     <div className={styles.productoCabecera}>
-      <span className={styles.productoIcono}><Icono size={24} aria-hidden /></span>
+      <span className={styles.productoIcono} style={conColor(categoriaTienda(p.categoria).color)}><IconoProducto nombre={p.nombre} categoria={p.categoria} tam={32} /></span>
       <h3>{p.nombre}</h3>
       <span className={styles.precio}>{euros(p.precio_centimos)}</span>
     </div>

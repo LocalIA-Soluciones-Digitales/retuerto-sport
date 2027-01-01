@@ -347,7 +347,7 @@ a.bandaBoton.bandaBoton { border-radius: 999px !important; }
 .productoCabecera { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center; }
 .productoCabecera h3 { line-height: 1.2; }
 .productoCabecera .precio { color: var(--red); font-size: 18px; white-space: nowrap; }
-.productoIcono { display: grid; place-items: center; width: 46px; height: 46px; background: var(--tint); color: var(--red); }
+.productoIcono { display: grid; place-items: center; width: 52px; height: 52px; background: color-mix(in srgb, var(--c) 12%, var(--surface)); color: var(--c); }
 .producto .productoTexto { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .compra { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
 .opcionesCompra { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; }
