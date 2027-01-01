@@ -23,6 +23,9 @@ export default function Privacidad() {
       <h2>Avisos en el móvil</h2>
       <p>Si activas los avisos, guardamos la dirección de envío que genera tu navegador, los avisos y equipos que eliges y, si has entrado con tu cuenta del club, a qué cuenta pertenece el dispositivo. Los usamos solo para enviarte lo que has pedido, con tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras en <Link href="/ajustes#avisos">Avisos y app</Link>: al desactivarlos borramos esos datos. Los avisos se entregan cifrados a través del servicio de tu navegador (Google, Apple, Mozilla o Microsoft) y no incluyen el nombre del jugador ni datos de salud.</p>
 
+      <h2>Asistente de la web</h2>
+      <p>Si el asistente no entiende una pregunta, guardamos su texto para mejorarlo, sin tu cuenta, tu dirección IP ni tu dispositivo, y quitando los emails, teléfonos y documentos que detectamos. Se borra a los 90 días de la última vez que se hizo. No escribas datos personales en el chat.</p>
+
       <h2>Jugadores y jugadoras</h2>
       <p>La web muestra el calendario, los resultados y las clasificaciones de todos los equipos del club. Solo en los equipos de categoría absoluta (mayores de edad) publicamos además el nombre, el dorsal y las estadísticas deportivas de cada jugador (partidos, minutos y goles). Esos datos se obtienen de las actas públicas de la Federación Vizcaína de Fútbol (art. 14 RGPD).</p>
       <ul>

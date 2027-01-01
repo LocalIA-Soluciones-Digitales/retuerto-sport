@@ -53,7 +53,7 @@ const PERMITIDAS = new Set([
   'retuerto_instalaciones_repetir', 'retuerto_fisio_agenda', 'retuerto_fisio_ficha', 'retuerto_admin_opciones',
   'retuerto_portal_huecos', 'retuerto_entrenador_huecos', 'retuerto_entrenador_reservar_cita', 'retuerto_entrenador_cancelar_cita', 'retuerto_portal_reservar_cita', 'retuerto_portal_cancelar_cita', 'retuerto_portal_comprar_loteria',
   'retuerto_portal_pedir_tienda', 'retuerto_portal_inscribir', 'retuerto_portal_cancelar_inscripcion', 'retuerto_portal_notificaciones_leidas',
-  'retuerto_asistencia_resumen', 'retuerto_fisio_cerrar_cita', 'retuerto_fisio_repetir_cita', 'retuerto_entrenador_avisar_lesion',
+  'retuerto_asistencia_resumen', 'retuerto_fisio_cerrar_cita', 'retuerto_fisio_repetir_cita', 'retuerto_entrenador_avisar_lesion', 'retuerto_asistente_quitar',
 ]);
 
 export async function accion<T = unknown>(fn: string, args: Record<string, unknown> = {}): Promise<Resultado<T>> {
