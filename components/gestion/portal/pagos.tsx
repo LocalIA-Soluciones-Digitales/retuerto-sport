@@ -87,7 +87,7 @@ export function PagosPanel({ cargos, instrucciones, demo = false }: { cargos: Ca
     <div className={styles.carteraFiltros} aria-label="Filtros de pagos">
       <Filter size={19} aria-hidden />
       <label><span>Jugador</span><select className={ui.select} value={persona} disabled={enviando} onChange={e => { setPersona(e.target.value); limpiarAviso(); }}><option value="">Toda la familia</option>{personas.map(p => <option key={p} value={p}>{p}</option>)}{cargos.some(c => !c.jugador) && <option value="__familia">Cargos familiares</option>}</select></label>
-      <label><span>Concepto</span><select className={ui.select} value={tipo} disabled={enviando} onChange={e => { setTipo(e.target.value); limpiarAviso(); }}><option value="">Todos los conceptos</option>{tipos.map(t => <option value={t} key={t}>{ORIGEN[t] ?? t.replace(/_/g,' ')}</option>)}</select></label>
+      <label><span>Concepto</span><select className={ui.select} value={tipo} disabled={enviando} onChange={e => { setTipo(e.target.value); limpiarAviso(); }}><option value="">Todos</option>{tipos.map(t => <option value={t} key={t}>{ORIGEN[t] ?? t.replace(/_/g,' ')}</option>)}</select></label>
       {(persona || tipo) && <button className={styles.enlaceBoton} disabled={enviando} onClick={() => { setPersona(''); setTipo(''); limpiarAviso(); }}>Quitar filtros</button>}
     </div>
     {vista === 'pendientes' ? <section className={styles.carteraLista} aria-labelledby="pendientes-lista">
