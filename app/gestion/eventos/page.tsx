@@ -37,7 +37,7 @@ export default async function Pagina() {
           { texto: 'Sin pagar', valor: n('pendiente_pago'), nota: n('pendiente_pago') ? plural(n('pendiente_pago'), 'plaza por cobrar', 'plazas por cobrar') : 'Todo cobrado', color: '#b87708', Icono: Hourglass, alerta: n('pendiente_pago') > 0 },
         ] : []),
       ]} />
-      <Eventos eventos={eventos} inscripciones={inscripciones} opciones={ops} puedeEscribir={escribir} verCobros={puedeVer(sesion.roles, '/gestion/cobros')} />
+      <Eventos eventos={eventos} inscripciones={inscripciones} opciones={ops} puedeEscribir={escribir} puedeInscribir={puedeEscribir(sesion, 'inscripciones')} verCobros={puedeVer(sesion.roles, '/gestion/cobros')} />
     </>}
   </div>;
 }
