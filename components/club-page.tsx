@@ -47,8 +47,7 @@ export function ClubPage({ photo, groups, rows }: { photo: string; groups: TeamG
     <ClubNav items={SECTIONS} />
 
     <section id="historia" className={styles.section} aria-labelledby="t-historia">
-      <h2 id="t-historia">Del barrio a <em>Tercera División</em></h2>
-      <ClubTimeline items={milestones} />
+      <ClubTimeline items={milestones}><h2 id="t-historia">Del barrio a <em>Tercera División</em></h2></ClubTimeline>
     </section>
 
     <section id="cantera" className={`${styles.section} ${styles.dark}`} aria-labelledby="t-cantera">
