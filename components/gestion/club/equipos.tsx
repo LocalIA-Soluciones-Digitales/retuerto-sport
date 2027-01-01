@@ -2,66 +2,173 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
-import { HeartPulse, Plus, Search, Users } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, House, Pencil, Plane, Plus, UserRoundX, Users, X } from 'lucide-react';
+import { CATEGORIAS, ordenarEquipos, tinte, categoriaDe, type EquipoPanel } from '@/lib/gestion/categorias';
 import type { Opciones } from '@/lib/gestion/datos';
+import type { FichaFederacion, PartidoFicha } from '@/lib/gestion/federacion';
+import { fechaCorta, hora } from '@/lib/gestion/formato';
 import { RECURSOS } from '@/lib/gestion/recursos';
 import type { Fila } from '../campos';
+import pn from '../economia/panel.module.css';
+import { Buscador, normal } from '../listas';
 import { Avatar, Formulario } from '../recurso';
 import ui from '../ui.module.css';
-import styles from './club.module.css';
+import styles from './equipos.module.css';
 
-export interface Plantilla { total: number; noAptos: number }
+/** noAptos: null si el rol no puede ver el estado médico. */
+export interface Plantilla { total: number; noAptos: number | null }
 export interface Tecnico { staff_id: string; nombre: string; funcion: string | null }
 
 const FUNCION: Record<string, string> = { entrenador: 'Entrenador/a', segundo: 'Segundo/a', delegado: 'Delegado/a', preparador: 'Prep. físico' };
+const RACHA = { W: ['V', 'Victoria'], D: ['E', 'Empate'], L: ['D', 'Derrota'] } as const;
+const PUESTO: Record<string, string> = { portero: 'Portero/a', defensa: 'Defensa', medio: 'Medio', delantero: 'Delantero/a' };
 
-/** Equipos en tarjetas, agrupados por categoría: plantilla, no aptos y cuerpo técnico de un vistazo. */
-export function TableroEquipos({ equipos, plantillas, tecnicos, opciones, puedeEscribir }: {
-  equipos: Fila[]; plantillas: Record<string, Plantilla>; tecnicos: Record<string, Tecnico[]>; opciones: Opciones; puedeEscribir: boolean;
+const cuando = (p: PartidoFicha) => p.fecha ? `${fechaCorta(p.fecha)}${p.sinHora ? '' : ` · ${hora(p.fecha)}`}` : 'Sin fecha';
+
+function Escudo({ src, nombre, size = 28 }: { src: string | null; nombre: string; size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element -- escudo ya recortado (webp)
+  return src ? <img src={src} alt="" width={size} height={size} loading="lazy" className={styles.escudo} /> : <span className={styles.sinEscudo} style={{ width: size, height: size }} aria-hidden>{nombre.slice(0, 2).toUpperCase()}</span>;
+}
+
+function Racha({ racha }: { racha: FichaFederacion['racha'] }) {
+  if (!racha.length) return null;
+  return <span className={styles.racha} role="img" aria-label={`Últimos resultados: ${racha.map(r => RACHA[r][1]).join(', ')}`}>
+    {racha.map((r, i) => <i key={i} data-r={r}>{RACHA[r][0]}</i>)}
+  </span>;
+}
+
+function Partido({ p, titulo }: { p: PartidoFicha; titulo: string }) {
+  return <div className={styles.partido}>
+    <Escudo src={p.escudo} nombre={p.rival} />
+    <span className={styles.partidoTexto}><small>{titulo} · {cuando(p)}</small><b>{p.rival}</b></span>
+    {p.marcador ? <span className={styles.marcador} data-r={p.resultado ?? undefined}>{p.marcador}</span>
+      : <span className={styles.lugar}>{p.casa ? <House size={13} aria-hidden /> : <Plane size={13} aria-hidden />}{p.casa ? 'Casa' : 'Fuera'}</span>}
+  </div>;
+}
+
+/** Equipos por categoría con su liga, racha, partidos y cuerpo técnico. Al pulsar uno se abre su ficha. */
+export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, opciones, puedeEscribir }: {
+  equipos: Fila[]; plantillas: Record<string, Plantilla>; tecnicos: Record<string, Tecnico[]>; fichas: Record<string, FichaFederacion>;
+  semana: { casa: number; fuera: number }; opciones: Opciones; puedeEscribir: boolean;
 }) {
   const router = useRouter();
-  const r = RECURSOS.equipos;
   const [buscar, setBuscar] = useState('');
   const [editando, setEditando] = useState<Fila | 'nuevo' | null>(null);
-  const categorias = r.campos.find(c => c.clave === 'categoria')!.opciones!;
-  const q = buscar.trim().toLowerCase();
-  const grupos = useMemo(() => categorias.map(([v, l]) => [l, equipos
-    .filter(e => e.categoria === v && (!q || String(e.nombre).toLowerCase().includes(q) || (tecnicos[String(e.id)] ?? []).some(t => t.nombre.toLowerCase().includes(q))))
-    .sort((a, b) => Number(a.orden ?? 0) - Number(b.orden ?? 0) || String(a.nombre).localeCompare(String(b.nombre)))] as const).filter(([, l]) => l.length),
-  [categorias, equipos, q, tecnicos]);
-  const total = Object.values(plantillas).reduce((s, p) => s + p.total, 0);
-  const sinTecnico = equipos.filter(e => e.activo && !(tecnicos[String(e.id)] ?? []).length).length;
+  const [abierto, setAbierto] = useState<Fila | null>(null);
+  const q = normal(buscar.trim());
+  const grupos = useMemo(() => {
+    const lista = ordenarEquipos(equipos as unknown as (EquipoPanel & Fila)[]).filter(e => !q || normal(e.nombre).includes(q)
+      || normal(categoriaDe(e.categoria).nombre).includes(q) || (tecnicos[e.id] ?? []).some(t => normal(t.nombre).includes(q)));
+    return CATEGORIAS.map(c => ({ c, lista: lista.filter(e => categoriaDe(e.categoria).id === c.id) })).filter(g => g.lista.length);
+  }, [equipos, q, tecnicos]);
+
+  const activos = equipos.filter(e => e.activo);
+  const conFicha = activos.map(e => fichas[String(e.slug)]).filter(Boolean) as FichaFederacion[];
+  const enActas = new Set(conFicha.flatMap(f => f.plantilla.map(j => j.id))).size;
+  const arriba = conFicha.filter(f => f.puesto && f.puesto <= 3).length;
+  const lideres = conFicha.filter(f => f.puesto === 1).length;
+  const victorias = conFicha.reduce((s, f) => s + f.ganados, 0), jugados = conFicha.reduce((s, f) => s + f.jugados, 0);
+  const sinTecnico = activos.filter(e => !(tecnicos[String(e.id)] ?? []).length).length;
+  const fichasPanel = Object.values(plantillas).reduce((s, p) => s + p.total, 0);
 
   return <section className={ui.section}>
+    <div className={pn.panel}><div className={`${pn.kpis} ${styles.kpis}`}>
+      <div className={pn.kpi} data-tono="destacado"><span className={pn.kpiLabel}>Equipos</span><span className={pn.kpiValor}>{activos.length}</span><span className={pn.kpiSub}>en <b>{grupos.length}</b> categorías</span></div>
+      {conFicha.length > 0 && <>
+        <div className={pn.kpi}><span className={pn.kpiLabel}>Entre los tres primeros</span><span className={pn.kpiValor}>{arriba}</span><span className={pn.kpiSub}><b>{lideres}</b> {lideres === 1 ? 'líder' : 'líderes'} de su grupo</span></div>
+        <div className={pn.kpi}><span className={pn.kpiLabel}>Victorias</span><span className={pn.kpiValor}>{victorias}</span><span className={pn.kpiSub}>de <b>{jugados}</b> partidos{jugados ? ` · ${Math.round(victorias / jugados * 100)} %` : ''}</span></div>
+        <div className={pn.kpi}><span className={pn.kpiLabel}>Próximos 7 días</span><span className={pn.kpiValor}>{semana.casa + semana.fuera}</span><span className={pn.kpiSub}><b>{semana.casa}</b> en casa · <b>{semana.fuera}</b> fuera</span></div>
+      </>}
+      <div className={pn.kpi}><span className={pn.kpiLabel}>Jugadores</span><span className={pn.kpiValor}>{enActas || fichasPanel}</span><span className={pn.kpiSub}>{enActas ? <>en actas · <b>{fichasPanel}</b> fichas en el panel</> : 'fichas en el panel'}</span></div>
+      <div className={pn.kpi} data-tono={sinTecnico ? 'critico' : undefined}><span className={pn.kpiLabel}>Sin cuerpo técnico</span><span className={pn.kpiValor}>{sinTecnico}</span><span className={pn.kpiSub}>{sinTecnico ? 'equipos por asignar' : 'todos asignados'}</span></div>
+    </div></div>
+
     <div className={ui.toolbar}>
-      <label className={ui.search}><Search size={16} aria-hidden />
-        <input className={ui.input} type="search" placeholder="Buscar equipo o entrenador…" value={buscar} onChange={e => setBuscar(e.target.value)} aria-label="Buscar equipos" />
-      </label>
-      <span className={ui.count}>{equipos.length} equipos · {total} jugadores{sinTecnico ? ` · ${sinTecnico} sin cuerpo técnico` : ''}</span>
+      <Buscador valor={buscar} cambiar={setBuscar} placeholder="Buscar equipo, categoría o entrenador…" etiqueta="Buscar equipos" />
       {puedeEscribir && <button className={ui.btn} style={{ marginLeft: 'auto' }} onClick={() => setEditando('nuevo')}><Plus size={17} aria-hidden />Añadir equipo</button>}
     </div>
-    {grupos.length === 0 ? <p className={ui.empty}>{equipos.length ? 'Nada coincide con la búsqueda.' : 'Todavía no hay equipos.'}</p> : grupos.map(([cat, lista]) => <div key={cat} className={styles.grupo}>
-      <h2 className={styles.grupoTitulo}>{cat}<small>{lista.length}</small></h2>
+
+    {grupos.length === 0 ? <p className={ui.empty}>{equipos.length ? 'Nada coincide con la búsqueda.' : 'Todavía no hay equipos.'}</p> : grupos.map(({ c, lista }) => <div key={c.id} className={styles.grupo} style={tinte(c.color)}>
+      <h2 className={styles.grupoCab}>{c.nombre}{c.edad && <span>{c.edad}</span>}<small>{lista.length} {lista.length === 1 ? 'equipo' : 'equipos'}</small></h2>
       <ul className={styles.tarjetas}>{lista.map(e => {
-        const id = String(e.id);
-        const p = plantillas[id] ?? { total: 0, noAptos: 0 };
-        const tec = tecnicos[id] ?? [];
-        return <li key={id} className={styles.tarjeta} data-inactivo={!e.activo || undefined}>
-          <button type="button" className={styles.tarjetaCab} onClick={() => setEditando(e)} aria-label={`Editar ${String(e.nombre)}`}>
-            <strong>{String(e.nombre)}</strong>
-            {!e.activo && <span className={`${ui.badge} ${ui.neutro}`}>Inactivo</span>}
-          </button>
-          <div className={styles.cifras}>
-            <Link href={`/gestion/jugadores?equipo=${id}`} className={styles.cifra}><Users size={14} aria-hidden /><b>{p.total}</b> jugadores</Link>
-            <span className={styles.cifra} data-alerta={p.noAptos > 0 || undefined}><HeartPulse size={14} aria-hidden /><b>{p.noAptos}</b> no aptos</span>
+        const f = fichas[e.slug];
+        const tec = tecnicos[e.id] ?? [];
+        const p = plantillas[e.id];
+        return <li key={e.id} className={styles.tarjeta} data-inactivo={!e.activo || undefined} onClick={() => setAbierto(e)}>
+          <div className={styles.cab}>
+            <div><button type="button" onClick={ev => { ev.stopPropagation(); setAbierto(e); }} aria-haspopup="dialog">{e.nombre}</button>
+              <small>{f?.competicion || (e.activo ? 'Sin competición enlazada' : 'Inactivo')}</small></div>
+            {f?.puesto && <p className={styles.puesto}>{f.puesto}<sup>º</sup><small>de {f.equipos}</small></p>}
           </div>
-          {tec.length ? <ul className={styles.tecnicos}>{tec.map(t => <li key={t.staff_id}><Avatar nombre={t.nombre} /><span>{t.nombre}<small>{FUNCION[t.funcion ?? ''] ?? t.funcion ?? ''}</small></span></li>)}</ul>
-            : <p className={styles.sinTecnico}>Sin cuerpo técnico asignado</p>}
+          {f ? <>
+            <div className={styles.numeros}>
+              <p><b>{f.puntos ?? '–'}</b>puntos</p><p><b>{f.jugados}</b>jugados</p>
+              <p><b>{f.ganados}<i>-</i>{f.empatados}<i>-</i>{f.perdidos}</b>V-E-D</p><p><b>{f.gf}<i>:</i>{f.gc}</b>goles</p>
+            </div>
+            <div className={styles.partidos}>
+              {f.proximos[0] ? <Partido p={f.proximos[0]} titulo="Próximo" /> : <p className={styles.nada}>Sin partidos programados</p>}
+              {f.ultimo && <Partido p={f.ultimo} titulo="Último" />}
+            </div>
+          </> : <p className={styles.nada}>La federación no tiene datos de este equipo. Revisa su identificador web.</p>}
+          <div className={styles.pie}>
+            {tec.length ? <span className={styles.tecnico}><Avatar nombre={tec[0]!.nombre} /><span><b>{tec[0]!.nombre}</b><small>{FUNCION[tec[0]!.funcion ?? ''] ?? ''}{tec.length > 1 ? ` y ${tec.length - 1} más` : ''}</small></span></span>
+              : <span className={styles.sinTecnico}><UserRoundX size={15} aria-hidden />Sin cuerpo técnico</span>}
+            {f?.racha.length ? <Racha racha={f.racha} /> : <span className={styles.lugar}><Users size={13} aria-hidden />{p?.total ?? 0}</span>}
+          </div>
         </li>;
       })}</ul>
     </div>)}
-    {editando && <Formulario recurso={r} fila={editando === 'nuevo' ? null : editando} opciones={opciones} puedeEscribir={puedeEscribir}
+
+    {abierto && <Ficha equipo={abierto} ficha={fichas[String(abierto.slug)]} plantilla={plantillas[String(abierto.id)]} tecnicos={tecnicos[String(abierto.id)] ?? []}
+      cerrar={() => setAbierto(null)} editar={puedeEscribir ? () => { setEditando(abierto); setAbierto(null); } : undefined} />}
+    {editando && <Formulario recurso={RECURSOS.equipos} fila={editando === 'nuevo' ? null : editando} opciones={opciones} puedeEscribir={puedeEscribir}
       cerrar={() => setEditando(null)} guardado={() => { setEditando(null); router.refresh(); }} />}
   </section>;
+}
+
+function Ficha({ equipo, ficha: f, plantilla, tecnicos, cerrar, editar }: {
+  equipo: Fila; ficha?: FichaFederacion; plantilla?: Plantilla; tecnicos: Tecnico[]; cerrar: () => void; editar?: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [cerrar]);
+  const maxMin = Math.max(1, ...(f?.plantilla ?? []).map(j => j.minutos));
+  const c = categoriaDe(equipo.categoria);
+  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
+    <div className={`${ui.drawer} ${styles.ficha}`} role="dialog" aria-modal="true" aria-label={String(equipo.nombre)} style={tinte(c.color)}>
+      <div className={styles.fichaCab}>
+        <div><small>{c.nombre}{c.edad ? ` · ${c.edad}` : ''}</small><h2>{String(equipo.nombre)}</h2><p>{f?.competicion}</p></div>
+        <button type="button" onClick={cerrar} aria-label="Cerrar" autoFocus><X size={20} aria-hidden /></button>
+      </div>
+      <div className={ui.drawerBody}>
+        {f && <div className={styles.numeros}>
+          <p><b>{f.puesto ? `${f.puesto}º` : '–'}</b>puesto</p><p><b>{f.puntos ?? '–'}</b>puntos</p>
+          <p><b>{f.ganados}<i>-</i>{f.empatados}<i>-</i>{f.perdidos}</b>V-E-D</p><p><b>{f.gf}<i>:</i>{f.gc}</b>goles</p>
+        </div>}
+        <section className={styles.bloque}><h3>Cuerpo técnico</h3>
+          {tecnicos.length ? <ul className={styles.tecnicos}>{tecnicos.map(t => <li key={t.staff_id} className={styles.tecnico}><Avatar nombre={t.nombre} /><span><b>{t.nombre}</b><small>{FUNCION[t.funcion ?? ''] ?? ''}</small></span></li>)}</ul>
+            : <p className={styles.sinTecnico}><UserRoundX size={15} aria-hidden />Nadie asignado todavía</p>}
+        </section>
+        {f && f.proximos.length > 0 && <section className={styles.bloque}><h3>Próximos partidos</h3><div className={styles.partidos}>{f.proximos.map(p => <Partido key={p.id} p={p} titulo={`Jornada ${p.jornada}`} />)}</div></section>}
+        {f && f.plantilla.length > 0 && <section className={styles.bloque}><h3>Plantilla según las actas<small>{f.plantilla.length} jugadores</small></h3>
+          <ul className={styles.plantilla}>{f.plantilla.map(j => <li key={j.id}>
+            <b className={styles.dorsal}>{j.dorsal ?? '–'}</b>
+            <span className={styles.partidoTexto}><b>{j.nombre}</b><small>{[j.puesto && PUESTO[j.puesto], `${j.partidos} ${j.partidos === 1 ? 'partido' : 'partidos'}`, `${j.titular} de titular`].filter(Boolean).join(' · ')}</small></span>
+            <span className={styles.minutos} title={`${j.minutos} minutos`}><i style={{ width: `${j.minutos / maxMin * 100}%` }} /><small>{j.minutos}′</small></span>
+            <span className={styles.goles} data-cero={!j.goles || undefined}>{j.goles} {j.goles === 1 ? 'gol' : 'goles'}</span>
+          </li>)}</ul></section>}
+        {!f && <p className={ui.notice}>La federación no tiene datos con el identificador «{String(equipo.slug)}».</p>}
+      </div>
+      <div className={ui.drawerFoot}>
+        <Link className={ui.btnSec} href={`/gestion/jugadores?equipo=${equipo.id}`}><Users size={16} aria-hidden />{plantilla?.total ?? 0} fichas{plantilla?.noAptos ? ` · ${plantilla.noAptos} no aptos` : ''}</Link>
+        <span className={ui.actions}>
+          {f && <a className={ui.btnSec} href={`/equipos/${equipo.slug}`} target="_blank" rel="noreferrer">Ver en la web<ArrowUpRight size={15} aria-hidden /></a>}
+          {editar && <button type="button" className={ui.btn} onClick={editar}><Pencil size={15} aria-hidden />Editar</button>}
+        </span>
+      </div>
+    </div>
+  </div>;
 }

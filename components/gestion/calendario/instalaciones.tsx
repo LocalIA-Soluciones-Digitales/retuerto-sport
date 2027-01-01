@@ -1,13 +1,17 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
-import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus, TriangleAlert, X } from 'lucide-react';
 import { accion, borrarRecurso, guardarRecurso, listarRecurso } from '@/lib/gestion/acciones';
 import { aIso, aMinutos, diasSemana, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
 import { diaMadrid, fecha as fmtFecha, lunesDe, sumarDias } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
+import { CATEGORIAS, categoriaDe, tinte, type EquipoPanel } from '@/lib/gestion/categorias';
+import type { PartidoCasa } from '@/lib/gestion/federacion';
 import { SelectorFecha, useMovil } from './mini-calendario';
+import { campoPorConfirmar, carriles, esDelEspacio, partidosDeSemana, tituloReserva, type Tramo } from './ocupacion';
+import { QuienEntrena, type Sesion } from './quien-entrena';
 import { Semana, type BloqueCal } from './semana';
 import styles from './vistas.module.css';
 
@@ -18,18 +22,16 @@ export interface Reserva {
 
 interface Props {
   espacios: Opcion[];
-  equipos: Opcion[];
+  equipos: EquipoPanel[];
+  /** Partidos en casa de la temporada según la federación. */
+  partidos: PartidoCasa[];
   inicial: Reserva[];
   lunesInicial: string;
   editable: boolean;
 }
 
 const FRACCION = { completo: 'Campo entero', mitad_1: 'Mitad A', mitad_2: 'Mitad B' } as const;
-// Colores estables por equipo (paleta con contraste suficiente sobre blanco).
-const PALETA = ['#b4232a', '#1f6feb', '#0f7b52', '#8a4baf', '#b35c00', '#0e7490', '#9d174d', '#4d5b16'];
-const colorDe = (clave: string) => PALETA[[...clave].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETA.length]!;
-
-export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInicial, editable }: Props) {
+export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, lunesInicial, editable }: Props) {
   const [lunes, setLunes] = useState(lunesInicial);
   const [espacio, setEspacio] = useState(espacios[0]?.id ?? '');
   const [reservas, setReservas] = useState(inicial);
@@ -65,15 +67,62 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
     return () => clearTimeout(t);
   }, [aviso]);
 
-  const nombreEquipo = (id: string | null) => equipos.find(e => e.id === id)?.label;
-  const bloques: BloqueCal[] = reservas.filter(r => r.espacio_id === espacio).map(r => ({
-    id: r.id, inicio: r.inicio, fin: r.fin, titulo: r.titulo,
-    detalle: [divisible && r.fraccion !== 'completo' ? FRACCION[r.fraccion] : null, r.equipo_id && nombreEquipo(r.equipo_id) !== r.titulo ? nombreEquipo(r.equipo_id) : null].filter(Boolean).join(' · ') || undefined,
-    color: colorDe(r.equipo_id ?? r.titulo),
-    x: divisible && r.fraccion === 'mitad_2' ? 0.5 : 0,
-    ancho: divisible && r.fraccion !== 'completo' ? 0.5 : 1,
-    movible: editable,
+  const porId = new Map(equipos.map(e => [e.id, e]));
+  const porSlug = new Map(equipos.map(e => [e.slug, e]));
+  const colorDe = (clave: string) => categoriaDe((porId.get(clave) ?? porSlug.get(clave))?.categoria).color;
+  const nombreEspacio = esp?.label ?? '';
+
+  // Partidos en casa de la semana: los de este campo con hora van en la rejilla; el resto (sin hora, sin campo
+  // confirmado o en otro campo), en la fila «Sin hora». Solo en los campos de fútbol, no en vestuarios ni salas.
+  const campos = espacios.filter(e => e.divisible || partidos.some(p => esDelEspacio(p.campo, e.label)));
+  const esCampo = campos.some(e => e.id === espacio);
+  const semana = partidosDeSemana(partidos, dias);
+  const enOtroEspacio = (p: PartidoCasa) => espacios.some(e => e.id !== espacio && esDelEspacio(p.campo, e.label));
+  const enRejilla = esCampo ? semana.filter(p => p.desde !== null && esDelEspacio(p.campo, nombreEspacio)) : [];
+  const sinHora = esCampo ? semana.filter(p => !enRejilla.includes(p) && !enOtroEspacio(p)) : [];
+
+  const aqui = reservas.filter(r => r.espacio_id === espacio);
+  const tramosPartido = enRejilla.map(p => ({ id: `p:${p.id}`, dia: p.dia, desde: p.desde!, hasta: p.desde! + p.minutos }));
+  const tramosReserva = aqui.map(r => ({ r, t: { id: r.id, dia: enMadrid(r.inicio).dia, desde: enMadrid(r.inicio).min, hasta: enMadrid(r.fin).min } }));
+  const pisa = (a: Tramo, b: Tramo) => a.dia === b.dia && a.desde < b.hasta && b.desde < a.hasta;
+  // Solo se reparten en carriles los partidos y las reservas que coinciden con alguno.
+  // Una reserva genérica («Partidos de liga») ya guarda el campo para ellos: queda detrás, sin aviso.
+  const generica = (r: Reserva) => !r.equipo_id && /partido/i.test(r.titulo);
+  const chocan = tramosReserva.filter(({ r, t }) => !generica(r) && tramosPartido.some(p => pisa(t, p)));
+  const carril = carriles([...tramosPartido, ...chocan.map(c => c.t)]);
+
+  const bloques: BloqueCal[] = [...[...aqui].sort((a, b) => Number(generica(b)) - Number(generica(a))).map(r => {
+    const equipo = r.equipo_id ? porId.get(r.equipo_id)?.nombre : undefined;
+    const titulo = tituloReserva(r.titulo, equipo);
+    const c = carril.get(r.id);
+    return {
+      id: r.id, inicio: r.inicio, fin: r.fin, titulo,
+      detalle: [divisible ? FRACCION[r.fraccion] : null, equipo && equipo !== titulo ? equipo : null].filter(Boolean).join(' · ') || undefined,
+      color: r.equipo_id ? colorDe(r.equipo_id) : '#64748b',
+      x: c?.x ?? (divisible && r.fraccion === 'mitad_2' ? 0.5 : 0),
+      ancho: c?.ancho ?? (divisible && r.fraccion !== 'completo' ? 0.5 : 1),
+      movible: editable,
+    };
+  }), ...enRejilla.map(p => ({
+    id: `p:${p.id}`, inicio: aIso(p.dia, p.desde!), fin: aIso(p.dia, p.desde! + p.minutos), titulo: p.equipo, detalle: `contra ${p.rival}`,
+    color: colorDe(p.slug), marca: p.marcador ?? 'Partido', solido: true, ...carril.get(`p:${p.id}`),
+  }))];
+  const hayPartidos = enRejilla.length + sinHora.length > 0;
+  const filasSinHora = Math.max(0, ...diasVista.map(d => sinHora.filter(p => p.dia === d).length));
+  const choques = chocan.filter(({ t }) => diasVista.includes(t.dia));
+
+  // Entrenamientos de la semana: reservas de un equipo en un campo (ni vestuarios ni salas ni partidos).
+  const sesiones: Sesion[] = reservas.filter(r => r.equipo_id && !/partido|amistoso|torneo/i.test(r.titulo)
+    && !/vestuario|sala|fisio/i.test(espacios.find(e => e.id === r.espacio_id)?.label ?? '')).map(r => ({
+    id: r.id, equipo: r.equipo_id!, dia: enMadrid(r.inicio).dia, desde: enMadrid(r.inicio).min, hasta: enMadrid(r.fin).min,
+    lugar: r.fraccion === 'completo' ? 'Campo entero' : FRACCION[r.fraccion],
   }));
+  const categoriasVista = CATEGORIAS.filter(c => [...aqui.map(r => porId.get(r.equipo_id ?? '')), ...enRejilla.map(p => porSlug.get(p.slug))].some(e => e && categoriaDe(e.categoria).id === c.id));
+  const abrir = (id: string) => {
+    if (id.startsWith('p:')) { const p = partidos.find(x => `p:${x.id}` === id); if (p) window.open(p.url, '_blank', 'noopener'); return; }
+    const r = reservas.find(x => x.id === id);
+    if (r) setEdicion(r);
+  };
 
   const mover = async (id: string, inicio: string, fin: string) => {
     const antes = reservas;
@@ -83,7 +132,7 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
     else setAviso({ tipo: 'ok', texto: 'Reserva movida.' });
   };
 
-  const horas = reservas.flatMap(r => [enMadrid(r.inicio).min, enMadrid(r.fin).min]);
+  const horas = [...reservas.flatMap(r => [enMadrid(r.inicio).min, enMadrid(r.fin).min]), ...tramosPartido.flatMap(t => [t.desde, t.hasta])];
   const desdeH = Math.min(9, ...horas.map(m => Math.floor(m / 60)));
   const hastaH = Math.max(22, ...horas.map(m => Math.ceil(m / 60)));
   const primeras = bloques.map(x => enMadrid(x.inicio).min);
@@ -108,7 +157,11 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
       {espacios.map(e => <button key={e.id} className={ui.chip} aria-pressed={e.id === espacio} onClick={() => setEspacio(e.id)}>{e.label}</button>)}
     </div>
 
-    {divisible && <p className={styles.mitades}><span>Mitad A</span><span>Mitad B</span> Las reservas de campo entero ocupan todo el ancho del día.</p>}
+    {(categoriasVista.length > 0 || hayPartidos) && <p className={styles.leyenda}>
+      {categoriasVista.map(c => <span key={c.id} style={tinte(c.color)}><i />{c.nombre}</span>)}
+      {hayPartidos && <span><i data-partido />Partido en casa</span>}
+    </p>}
+    {choques.length > 0 && <p className={ui.alert} role="status"><TriangleAlert size={17} aria-hidden /><span>{choques.length === 1 ? 'Una reserva coincide' : `${choques.length} reservas coinciden`} con un partido en casa: {choques.map(({ r, t }) => `${tituloReserva(r.titulo, porId.get(r.equipo_id ?? '')?.nombre)} (${etiquetaLarga(t.dia)}, ${hhmm(t.desde)})`).join('; ')}.</span></p>}
 
     {movil && <div className={styles.dias} role="group" aria-label="Día de la semana">
       {dias.map(d => <button key={d} aria-pressed={d === dia} onClick={() => setDiaSel(d)}>
@@ -117,17 +170,23 @@ export function CalendarioInstalaciones({ espacios, equipos, inicial, lunesInici
       </button>)}
     </div>}
 
-    <Semana dias={diasVista} desde={desdeH} hasta={hastaH} bloques={bloques} px={0.85} reserva={editable ? 48 : 16}
+    <Semana dias={diasVista} desde={desdeH} hasta={hastaH} bloques={bloques} px={1.1} reserva={editable ? 48 : 16} claro comprimir
+      sinHora={filasSinHora ? { etiqueta: 'Hora por fijar', alto: filasSinHora * 43 + 9, dias: Object.fromEntries(diasVista.map(d => [d, sinHora.filter(p => p.dia === d).map(p =>
+        <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className={styles.porFijar} style={tinte(colorDe(p.slug))} title={`${p.equipo} – ${p.rival}`}>
+          <b>{p.equipo}{p.marcador ? ` · ${p.marcador}` : p.desde !== null ? ` · ${hhmm(p.desde)}` : ''}</b>
+          <small>{p.rival} · {campoPorConfirmar(p.campo) ? 'campo sin confirmar' : p.campo}</small></a>)])) } : undefined}
       onMover={editable ? mover : undefined}
       onCrear={editable ? (dia, min) => setEdicion({ nueva: { dia, min, fraccion: 'completo' } }) : undefined}
-      onAbrir={id => { const r = reservas.find(x => x.id === id); if (r) setEdicion(r); }} enfoque={enfoque}
-      etiquetaVacio={!bloques.length && !cargando ? `${esp?.label ?? 'Este espacio'} está libre ${movil ? 'este día' : 'toda la semana'}.` : undefined} />
+      onAbrir={abrir} enfoque={enfoque}
+      etiquetaVacio={!bloques.length && !filasSinHora && !cargando ? `${esp?.label ?? 'Este espacio'} está libre ${movil ? 'este día' : 'toda la semana'}.` : undefined} />
 
     {editable && <p className={ui.help}>Pulsa un hueco para reservar, arrastra una reserva para moverla o tira de su borde inferior para cambiar la hora de fin.</p>}
 
+    <QuienEntrena equipos={equipos} sesiones={sesiones} partidos={semana} dias={dias} onAbrir={abrir} />
+
     {aviso && <p className={`${styles.toast} ${aviso.tipo === 'error' ? ui.alert : ui.success}`} role={aviso.tipo === 'error' ? 'alert' : 'status'}>{aviso.texto}</p>}
 
-    {edicion && <ReservaDrawer edicion={edicion} espacios={espacios} equipos={equipos} espacioActual={espacio} editable={editable}
+    {edicion && <ReservaDrawer edicion={edicion} espacios={espacios} equipos={equipos.map(e => ({ id: e.id, label: e.nombre }))} espacioActual={espacio} editable={editable}
       cerrar={() => setEdicion(null)}
       hecho={texto => { setEdicion(null); setAviso({ tipo: 'ok', texto }); recargar(lunes); }} />}
   </div>;

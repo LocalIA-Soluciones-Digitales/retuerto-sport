@@ -12,8 +12,15 @@
 .dias button[aria-pressed='true'] { background: var(--brand-action); border-color: var(--brand-action); color: #ffffffcc; }
 .dias button[aria-pressed='true'] strong { color: #fff; }
 
-.mitades { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
-.mitades span { display: inline-block; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--line); font-weight: 700; color: var(--text); }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 13px; font-weight: 600; }
+.leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+.leyenda i { width: 14px; height: 14px; background: color-mix(in srgb, var(--cat) 22%, var(--surface)); box-shadow: inset 4px 0 0 var(--cat); }
+.leyenda i[data-partido] { background: #45404a; box-shadow: none; }
+.porFijar { display: grid; min-width: 0; height: 40px; align-content: center; padding: 2px 8px; color: #fff; text-decoration: none; line-height: 1.25; background: color-mix(in srgb, var(--cat) 84%, #000); }
+.porFijar:hover { background: color-mix(in srgb, var(--cat) 70%, #000); }
+.porFijar:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.porFijar b, .porFijar small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.porFijar b { font-size: 13px; } .porFijar small { font-size: 11.5px; }
 
 .toast { position: fixed; z-index: 70; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: min(520px, calc(100vw - 28px)); box-shadow: 0 12px 30px -12px #23091877; background: var(--surface); animation: subir .2s ease; }
 @keyframes subir { from { transform: translate(-50%, 8px); opacity: 0; } }

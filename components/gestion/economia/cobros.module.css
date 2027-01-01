@@ -1,15 +1,57 @@
-/* En el móvil, cada cargo pendiente es una tarjeta con el botón de cobrar a mano. */
-@media (max-width: 640px) {
-  .tabla thead { display: none; }
-  .tabla, .tabla tbody { display: block; min-width: 0 !important; width: 100%; }
-  .tabla tr {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .tabla td { display: block; padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
-  .tabla td:nth-child(1) { grid-column: 1; }
-  .tabla td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; font-size: 14px; }
-  .tabla td:nth-child(3) { grid-column: 1; grid-row: 3; }
-  .tabla td:nth-child(4) { grid-column: 2; grid-row: 1; align-self: start; }
-  .tabla td:nth-child(5) { grid-column: 1 / -1; grid-row: 4; display: flex; gap: 8px; justify-content: flex-start; margin-top: 6px; text-align: left !important; }
+/* Cobros: pendientes por urgencia, deuda por familia, cuotas y cargos. Color de urgencia, origen o equipo en --c. */
+.total { margin-left: auto; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pendiente { grid-template-columns: minmax(200px, 1.1fr) minmax(200px, 1.2fr) 160px 96px; }
+.pendiente[data-acciones] { grid-template-columns: minmax(200px, 1.1fr) minmax(200px, 1.2fr) 160px 96px auto; }
+.concepto { display: grid; justify-items: start; gap: 4px; min-width: 0; font-size: 13.5px; }
+.vence { display: grid; gap: 1px; font-size: 13px; } .vence b { color: color-mix(in srgb, var(--c) 85%, var(--text)); } .vence small { font-size: 12px; color: var(--muted); }
+
+/* Por familia */
+.familias { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.familia { min-width: 0; border: 1px solid var(--line); border-left: 4px solid var(--c); background: var(--surface); }
+.familiaFila { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(330px, 1.35fr) minmax(190px, .9fr) auto; align-items: center; gap: 8px 20px; padding: 0 16px 0 0; }
+.familiaNombre { display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 66px; padding: 10px 0 10px 14px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.familiaNombre:hover strong { color: var(--red); } .familiaNombre:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+.contacto { display: flex; align-items: center; gap: 18px; min-width: 0; margin: 0; font-size: 13.5px; white-space: nowrap; color: var(--muted); }
+.contacto a { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--text); text-decoration: none; } .contacto a:first-child { flex: none; } .contacto a:hover { color: var(--red); text-decoration: underline; }
+.contacto svg { flex: none; color: var(--muted); } .contacto a span { overflow: hidden; text-overflow: ellipsis; }
+.deuda { display: grid; gap: 6px; } .deuda p { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-variant-numeric: tabular-nums; } .deuda strong { font-size: 17px; font-weight: 800; }
+.deuda small { font-size: 12.5px; font-weight: 600; color: #12703a; white-space: nowrap; } .deuda small[data-vencido] { color: #c62828; }
+.avisar { display: flex; justify-content: flex-end; gap: 6px; min-width: 150px; } .avisar a { text-decoration: none; }
+.whatsapp { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; font-size: 13.5px; font-weight: 700; color: #fff; background: #12703a; } .whatsapp:hover { background: #0d5a2e; } .whatsapp:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.detalle { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--text) 2%, var(--surface)); }
+.detalle li { display: grid; grid-template-columns: minmax(0, 1fr) 170px 96px auto; align-items: center; gap: 4px 16px; padding: 9px 16px 9px 84px; } .detalle li + li { border-top: 1px dashed var(--line); }
+
+/* Cuotas */
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); } .leyenda span { display: inline-flex; align-items: center; gap: 7px; } .leyenda i { width: 11px; height: 11px; }
+.cuotas { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; margin: 0; padding: 0; }
+.cuota { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-top: 4px solid #1763c6; background: var(--surface); } .cuota[data-inactiva] { border-top-color: var(--line); opacity: .7; }
+.cuota > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 16px 18px; } .cuota h3 { margin: 0; font-size: 16.5px; font-weight: 800; } .cuota > header p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.cuota > header > strong { font-family: var(--font-display), sans-serif; font-size: 30px; font-weight: 800; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cuotaCuerpo { display: grid; gap: 12px; padding: 0 18px 16px; } .cuotaCuerpo > span { height: 12px; }
+.cobrado { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 13px; line-height: 1.35; color: var(--muted); } .cobrado b { font-family: var(--font-display), sans-serif; font-size: 40px; font-weight: 800; line-height: 1; color: var(--text); }
+.cuota dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; } .cuota dt { font-size: 12.5px; color: var(--muted); } .cuota dd { margin: 1px 0 0; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cuota summary { display: flex; align-items: center; gap: 6px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 700; cursor: pointer; list-style: none; } .cuota summary::-webkit-details-marker { display: none; } .cuota details[open] summary svg { transform: rotate(90deg); } .cuota summary:focus-visible { outline: 2px solid var(--red); }
+.cuota details ul { list-style: none; display: grid; gap: 8px; margin: 2px 0 0; padding: 0; } .cuota details li { display: grid; grid-template-columns: 128px minmax(0, 1fr) 44px; align-items: center; gap: 10px; padding-left: 9px; border-left: 4px solid var(--c); font-size: 13px; font-weight: 600; } .cuota details small { text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sinEmitir { margin: 0 18px 16px; padding: 14px; font-size: 13.5px; color: var(--muted); background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+.cuota > [role='status'] { margin: 0 18px 14px; }
+.cuota > footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding: 12px 18px; border-top: 1px solid var(--line); }
+
+/* Todos los cargos */
+.cargosCab { display: grid !important; grid-template-columns: 18px auto minmax(0, 1fr) 230px 130px; } .cargosCab > :nth-child(2):not(:has(svg)) { grid-column: 2 / span 2; }
+.grupoNombre { font-size: 15px !important; } .grupoNombre::first-letter { text-transform: uppercase; }
+.cargosBarra { display: grid; gap: 5px; } .cargosBarra small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.cargo { grid-template-columns: minmax(200px, 1.4fr) minmax(0, 1fr) 100px 190px 96px; } .cargo > :nth-child(3) { justify-self: start; } .cargo[data-anulado] { opacity: .6; }
+
+@media (max-width: 1240px) {
+  .familiaFila { grid-template-columns: minmax(0, 1fr) minmax(180px, .6fr) auto; padding-bottom: 10px; } .contacto { grid-row: 2; grid-column: 1 / -1; padding-left: 84px; } .familiaNombre { padding-bottom: 2px; min-height: 58px; }
+  .pendiente, .pendiente[data-acciones] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px auto; } .pendiente .vence { grid-column: 2; grid-row: 2; display: flex; gap: 8px; } .pendiente > :nth-child(1), .pendiente > :nth-child(4), .pendiente > :nth-child(5) { grid-row: 1 / span 2; }
+}
+@media (max-width: 760px) {
+  .pendiente, .pendiente[data-acciones] { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .pendiente > :nth-child(n) { grid-row: auto; grid-column: auto; } .pendiente > :nth-child(1) { grid-row: 1; } .pendiente > :nth-child(4) { grid-row: 1; grid-column: 2; }
+  .pendiente .concepto { grid-row: 2; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .pendiente .vence { grid-row: 3; grid-column: 1; display: grid; gap: 1px; } .pendiente > :nth-child(5) { grid-row: 3; grid-column: 2; }
+  .familiaFila { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 12px 12px; } .familiaNombre { padding-left: 0; } .contacto { grid-row: auto; padding: 0; gap: 14px; font-size: 13px; } .avisar { justify-content: flex-start; } .whatsapp { flex: 1; justify-content: center; min-height: 42px; } .avisar > :last-child:not(.whatsapp) { width: 42px; height: 42px; }
+  .detalle li { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 12px; } .detalle li > :nth-child(2) { grid-row: 2; grid-column: 1; } .detalle li > :nth-child(3) { grid-row: 1; grid-column: 2; } .detalle li > :nth-child(4) { grid-row: 2; grid-column: 2; }
+  .cargosCab { grid-template-columns: 18px minmax(0, 1fr) auto; } .cargosCab > :nth-child(2):has(svg) { display: none; } .cargosCab > :nth-child(2):not(:has(svg)) { grid-column: 2; } .cargosBarra { grid-column: 2 / -1; grid-row: 2; }
+  .cargo { grid-template-columns: minmax(0, 1fr) auto; } .cargo > :nth-child(1) { grid-row: 1; } .cargo > :nth-child(5) { grid-row: 1; grid-column: 2; } .cargo > :nth-child(2) { grid-column: 1 / -1; } .cargo > :nth-child(2):empty { display: none; } .cargo > :nth-child(4) { justify-self: end; }
 }

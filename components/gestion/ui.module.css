@@ -134,9 +134,13 @@
 .success { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-radius: 12px; font-size: 14px; border: 1px solid #1f7a3a40; background: #1f7a3a14; color: #1d6b35; }
 .alert svg, .notice svg, .success svg { flex: none; margin-top: 2px; }
 
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow: auto hidden; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
 .tab { padding: 10px 14px; font-size: 14px; font-weight: 700; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; text-decoration: none; background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
 .tab[aria-current='page'], .tab[aria-selected='true'] { color: var(--red); border-bottom-color: var(--brand-action); }
+
+/* La pestaña con foco lleva el contorno por dentro: por fuera lo recorta el carril. */
+.tab:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
 
 /* Panel lateral (formularios) */
 .overlay { position: fixed; inset: 0; z-index: 60; background: #12060d66; display: flex; justify-content: flex-end; animation: fade .18s ease; }

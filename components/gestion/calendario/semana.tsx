@@ -23,6 +23,8 @@ export interface BloqueCal {
   destacado?: boolean;
   atenuado?: boolean;
   movible?: boolean;
+  /** Fondo del color entero con texto blanco (p. ej. partidos frente a entrenamientos). */
+  solido?: boolean;
 }
 
 export interface Fondo {
@@ -55,6 +57,10 @@ interface Props {
   comprimir?: boolean;
   /** Píxeles que hay que dejar libres debajo: la jornada se ajusta al alto de la pantalla (en escritorio). */
   reserva?: number;
+  /** Texto más grande, en varias líneas y a su alto natural, sin scroll interno (nombres largos). */
+  claro?: boolean;
+  /** Fila bajo la cabecera para lo que no tiene hora, por día; `alto` es lo que ocupa en píxeles. */
+  sinHora?: { etiqueta: string; alto: number; dias: Record<string, React.ReactNode> };
 }
 
 interface Arrastre {
@@ -74,7 +80,7 @@ interface Arrastre {
 const ALTO_CABECERA = 40;
 
 /** Rejilla de calendario por días y horas, con arrastrar, estirar y crear. Siempre en hora de Madrid. */
-export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15, onMover, onCrear, onAbrir, etiquetaVacio, enfoque, anchoDia, px = 1.2, comprimir, reserva }: Props) {
+export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15, onMover, onCrear, onAbrir, etiquetaVacio, enfoque, anchoDia, px = 1.2, comprimir, reserva, claro, sinHora }: Props) {
   const cuerpo = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const marco = useRef<HTMLDivElement>(null);
@@ -95,7 +101,7 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
     || bloques.some(b => { const i = enMadrid(b.inicio); if (!dias.includes(i.dia)) return false; const f = enMadrid(b.fin); const fm = f.dia === i.dia ? f.min : 1440; return i.min < (h + 1) * 60 && fm > h * 60; });
   const factor = horas.map(h => comprimir && !usada(h) ? 0.3 : 1);
   // Densidad para que quepa todo en pantalla; por debajo de 0,6 px/min no se leería y se deja el scroll interno.
-  const altoMax = reserva != null && disponible != null ? Math.max(320, disponible) : null;
+  const altoMax = !claro && reserva != null && disponible != null ? Math.max(320, disponible) : null;
   const PX = altoMax == null ? px : Math.min(1.8, Math.max(0.6, (altoMax - ALTO_CABECERA) / (60 * factor.reduce((a, b) => a + b, 0))));
   const altoHora = factor.map(f => 60 * PX * f);
   const inicioHora = altoHora.reduce<number[]>((a, x) => [...a, a[a.length - 1]! + x], [0]);
@@ -186,15 +192,17 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
     onCrear(dia, Math.min(Math.max(m, min0), min1 - paso));
   };
 
-  return <div ref={marco} className={styles.cal} style={{ ['--dias' as string]: dias.length, ...(anchoDia ? { ['--col-min' as string]: `${anchoDia}px` } : {}) }}>
-    <div ref={scroll} className={styles.scroll} style={altoMax == null ? undefined : { maxHeight: altoMax }}><div className={styles.lienzo}>
+  return <div ref={marco} className={styles.cal} data-claro={claro || undefined} style={{ ['--dias' as string]: dias.length, ...(anchoDia ? { ['--col-min' as string]: `${anchoDia}px` } : {}) }}>
+    <div ref={scroll} className={styles.scroll} style={claro ? { maxHeight: 'none' } : altoMax == null ? undefined : { maxHeight: altoMax }}><div className={styles.lienzo}>
       <div className={styles.cabecera}>
         <span className={styles.esquina} />
         {dias.map(d => <span key={d} className={styles.diaCab} data-hoy={d === hoy || undefined}>{etiquetaDia(d)}</span>)}
+        {sinHora && <><span className={`${styles.esquina} ${styles.sinHoraEtiqueta}`}>{sinHora.etiqueta}</span>
+          {dias.map(d => <div key={`s${d}`} className={styles.sinHora}>{sinHora.dias[d]}</div>)}</>}
       </div>
       <div className={styles.rejilla} style={{ height: alto }}>
         <div className={styles.horas} aria-hidden>
-          {horas.map((h, i) => altoHora[i]! >= 24 || i === 0 ? <span key={h} style={{ top: y(h * 60) }}>{hhmm(h * 60)}</span> : null)}
+          {horas.map((h, i) => altoHora[i]! >= 24 || (i === 0 && altoHora[0]! >= 18) ? <span key={h} style={{ top: y(h * 60) }}>{hhmm(h * 60)}</span> : null)}
         </div>
         <div ref={cuerpo} className={styles.cuerpo} onPointerMove={mover} onPointerUp={soltar} onPointerCancel={() => setArr(null)}>
           {dias.map((d, ci) => <div key={d} className={styles.columna} data-hoy={d === hoy || undefined}
@@ -210,7 +218,7 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
               const h = Math.max(y(fin) - y(ini), 14);
               const arrastrando = arr?.id === b.id;
               const corto = h < 42;
-              return <div key={b.id} className={styles.bloque} data-rayado={b.rayado || undefined} data-destacado={b.destacado || undefined}
+              return <div key={b.id} className={styles.bloque} data-rayado={b.rayado || undefined} data-destacado={b.destacado || undefined} data-solido={b.solido || undefined}
                 data-atenuado={b.atenuado || undefined} data-corto={corto || undefined} data-arrastrando={arrastrando || undefined} data-movible={(b.movible && !!onMover) || undefined}
                 style={{ top, height: h, left: `calc(${(b.x ?? 0) * 100}% + 2px)`, width: `calc(${(b.ancho ?? 1) * 100}% - 4px)`, ['--color' as string]: b.color ?? '#6b7280' }}
                 role={b.rayado ? undefined : 'button'} tabIndex={b.rayado ? undefined : 0}
@@ -221,7 +229,7 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
                 {corto
                   ? <span className={styles.fila}><span className={styles.hora}>{hhmm(ini)}</span><strong className={styles.titulo}>{b.titulo}</strong>{b.marca && <span className={styles.marca}>{b.marca}</span>}</span>
                   : <>
-                    <span className={styles.fila}><span className={styles.hora}>{hhmm(ini)}–{hhmm(fin)}</span>{b.marca && <span className={styles.marca}>{b.marca}</span>}</span>
+                    <span className={styles.fila}><span className={styles.hora}>{hhmm(ini)}<span>–{hhmm(fin)}</span></span>{b.marca && <span className={styles.marca}>{b.marca}</span>}</span>
                     <strong className={styles.titulo}>{b.titulo}</strong>
                     {b.detalle && h >= 54 && <span className={styles.detalle}>{b.detalle}</span>}
                   </>}

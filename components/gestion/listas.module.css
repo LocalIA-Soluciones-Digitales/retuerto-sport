@@ -1,0 +1,75 @@
+/* Listas del panel: grupos con cabecera y filas con icono, texto e importe.
+   --c: color propio de la fila o del grupo. */
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.barra .fin { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.resumen { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.resumen b { color: var(--text); }
+.select { width: auto !important; max-width: 220px; font-weight: 600; }
+.select[data-on] { border-color: var(--red); color: var(--red); }
+
+.segmento { display: inline-flex; max-width: 100%; overflow: auto hidden; scrollbar-width: none; border: 1px solid var(--line); background: var(--surface); }
+.segmento button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 0; border-radius: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; cursor: pointer; }
+.segmento button + button { border-left: 1px solid var(--line); }
+.segmento button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
+.segmento button:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+.segmento button[aria-pressed='true'] { background: var(--brand-ink); color: #fff; }
+.segmento small { font-size: 11.5px; font-weight: 700; opacity: .75; font-variant-numeric: tabular-nums; }
+.segmento button[data-tono='critico']:not([aria-pressed='true']) small { color: #c62828; opacity: 1; }
+
+/* Grupo */
+.grupos { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.grupo { border: 1px solid var(--line); border-left: 4px solid var(--c, var(--line)); background: var(--surface); min-width: 0; }
+.grupoCab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; width: 100%; padding: 12px 16px; background: color-mix(in srgb, var(--c, var(--text)) 6%, var(--surface)); border: 0; font: inherit; color: inherit; text-align: left; }
+button.grupoCab { cursor: pointer; }
+button.grupoCab:hover { background: color-mix(in srgb, var(--c, var(--text)) 11%, var(--surface)); }
+button.grupoCab:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.grupoCab h3, .grupoCab strong { margin: 0; font-size: 15px; font-weight: 800; }
+.grupoCab > small { font-size: 12.5px; color: var(--muted); }
+.grupoCab .total { margin-left: auto; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grupoCab .total small { font-weight: 600; font-size: 12.5px; color: var(--muted); }
+.giro { flex: none; color: var(--muted); transition: transform .18s ease; }
+[aria-expanded='true'] > .giro, [aria-expanded='true'] .giro { transform: rotate(90deg); }
+
+/* Filas */
+.filas { list-style: none; margin: 0; padding: 0; }
+.fila { display: grid; align-items: center; gap: 4px 16px; padding: 10px 16px; border-top: 1px solid var(--line); min-width: 0; transition: background .12s ease; }
+.grupo > .filas > li:first-child.fila { border-top-color: color-mix(in srgb, var(--c, var(--line)) 25%, var(--line)); }
+.fila[data-click] { cursor: pointer; }
+.fila[data-click]:hover { background: color-mix(in srgb, var(--text) 3%, var(--surface)); }
+.icono { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: color-mix(in srgb, var(--c, var(--muted)) 85%, var(--text)); background: color-mix(in srgb, var(--c, var(--muted)) 13%, var(--surface)); }
+.quien { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.texto { display: grid; gap: 1px; min-width: 0; }
+.texto > strong, .texto > button { font-size: 14px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+.texto > button { padding: 0; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; line-height: 1.35; }
+.texto > button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.texto > small { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.dato { font-size: 13px; color: var(--muted); min-width: 0; }
+.dato b { color: var(--text); }
+.importe { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.mas { color: #12803b; } .menos { color: #c62828; }
+.importe small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+.acciones { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; color: color-mix(in srgb, var(--c, var(--muted)) 72%, var(--text)); background: color-mix(in srgb, var(--c, var(--muted)) 12%, var(--surface)); }
+.pill svg { flex: none; }
+button.pill { border: 0; font-family: inherit; cursor: pointer; }
+button.pill:hover { background: color-mix(in srgb, var(--c, var(--muted)) 22%, var(--surface)); }
+
+/* Barras de progreso */
+.pista { position: relative; display: flex; height: 8px; min-width: 60px; background: color-mix(in srgb, var(--text) 9%, transparent); overflow: hidden; }
+.pista i { display: block; height: 100%; }
+.pista .marca { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); opacity: .55; }
+
+.botonIcono { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.botonIcono:hover { border-color: var(--text); }
+.botonIcono:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.mostrar { display: block; width: 100%; padding: 10px; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--red); cursor: pointer; }
+.mostrar:hover { background: color-mix(in srgb, var(--red) 5%, var(--surface)); }
+
+@media (max-width: 760px) {
+  .barra > label { flex: 1 1 100%; max-width: none; }
+  .barra .fin { margin-left: 0; }
+  .fila, .grupoCab { padding-left: 12px; padding-right: 12px; }
+  .select { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .giro, .fila { transition: none; } }

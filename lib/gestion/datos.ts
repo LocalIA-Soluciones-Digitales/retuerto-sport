@@ -17,9 +17,9 @@ export async function opciones(tablas: readonly TablaOpciones[]): Promise<Opcion
 }
 
 /** Filas de una tabla + opciones de sus referencias, para el editor genérico. */
-export async function cargarRecurso(r: Recurso, filtros: Record<string, unknown> = {}) {
+export async function cargarRecurso(r: Recurso, filtros: Record<string, unknown> = {}, limite = 5000) {
   const [filas, ops] = await Promise.all([
-    rpc<Record<string, unknown>[]>('retuerto_admin_listar', { p_tabla: r.tabla, p_filtros: filtros }),
+    rpc<Record<string, unknown>[]>('retuerto_admin_listar', { p_tabla: r.tabla, p_filtros: filtros, p_limite: limite }),
     opciones(refsDe(r)),
   ]);
   return { filas: filas.data ?? [], opciones: ops, error: filas.error ? mensajeError(filas.error) : null };

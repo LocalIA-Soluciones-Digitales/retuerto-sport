@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CircleCheck, Clock, Download, Landmark, TrendingDown, TrendingUp, TriangleAlert } from 'lucide-react';
+import { CircleCheck, Clock, Landmark, TrendingDown, TrendingUp, TriangleAlert } from 'lucide-react';
+import { conSigno, diasEntre, mesesTemporada, sumar, type Apunte } from '@/components/gestion/economia/apuntes';
+import { Cuentas } from '@/components/gestion/economia/cuentas';
 import { GraficoMeses, type Categoria, type Mes } from '@/components/gestion/economia/graficos';
+import { Movimientos, type CategoriaFila, type CuentaFila } from '@/components/gestion/economia/movimientos';
 import pn from '@/components/gestion/economia/panel.module.css';
+import { Presupuesto, type Partida } from '@/components/gestion/economia/presupuesto';
 import { prever } from '@/components/gestion/economia/prevision';
 import { Sparkline } from '@/components/gestion/inicio/graficos';
 import { Pestanas, pestana } from '@/components/gestion/economia/pestanas';
 import { rangoTemporada, temporadaValida, temporadasRecientes } from '@/components/gestion/economia/temporadas';
-import { Cabecera, SeccionRecurso } from '@/components/gestion/pagina';
+import { Cabecera, puedeEscribir } from '@/components/gestion/pagina';
 import ui from '@/components/gestion/ui.module.css';
+import { opciones } from '@/lib/gestion/datos';
 import { diaMadrid, euros } from '@/lib/gestion/formato';
 import { mensajeError, rpc } from '@/lib/gestion/rpc';
 import { exigirSeccion, type Sesion } from '@/lib/gestion/sesion';
@@ -29,42 +34,73 @@ interface Resumen {
   pendiente_cobro: { centimos: number; cargos: number; vencido_centimos: number };
 }
 
-export default async function Pagina({ searchParams }: { searchParams: Promise<{ tab?: string; t?: string }> }) {
+export default async function Pagina({ searchParams }: { searchParams: Promise<{ tab?: string; t?: string; cuenta?: string }> }) {
   const sesion = await exigirSeccion('/gestion/contabilidad');
   const q = await searchParams;
   const tab = pestana(q.tab, PESTANAS);
   const temporada = temporadaValida(q.t);
-  const conTemporada = (tab === 'resumen' || tab === 'movimientos' || tab === 'presupuesto');
 
   return <div className={ui.page}>
     <Cabecera titulo="Contabilidad" sub="Cuentas, ingresos y gastos del club por temporada (de julio a junio).">
-      {conTemporada && <nav className={ui.chips} aria-label="Temporada">
+      <nav className={ui.chips} aria-label="Temporada">
         {temporadasRecientes().map(t => <Link key={t} className={ui.chip} href={`/gestion/contabilidad?tab=${tab}&t=${t}`}
           aria-current={t === temporada ? 'true' : undefined} data-on={t === temporada || undefined}>{t}</Link>)}
-      </nav>}
+      </nav>
     </Cabecera>
     <Pestanas base="/gestion/contabilidad" actual={tab} items={PESTANAS} extra={`&t=${temporada}`} />
     {tab === 'resumen' && <ResumenTemporada temporada={temporada} />}
-    {tab === 'movimientos' && <Movimientos sesion={sesion} temporada={temporada} />}
-    {tab === 'presupuesto' && <>
-      <SeccionRecurso clave="presupuestos" sesion={sesion} filtros={{ temporada }} fijos={{ temporada }} titulo={`Presupuesto ${temporada}`}
-        vacio="Todavía no hay partidas para esta temporada. Añade una por categoría con el importe previsto." />
-      <SeccionRecurso clave="categorias_contables" sesion={sesion} titulo="Categorías" />
-    </>}
-    {tab === 'cuentas' && <SeccionRecurso clave="cuentas" sesion={sesion} titulo="Cuentas y cajas" />}
+    {tab === 'movimientos' && <TabMovimientos sesion={sesion} temporada={temporada} cuenta={q.cuenta ?? ''} />}
+    {tab === 'presupuesto' && <TabPresupuesto sesion={sesion} temporada={temporada} />}
+    {tab === 'cuentas' && <TabCuentas sesion={sesion} temporada={temporada} />}
   </div>;
 }
 
-async function Movimientos({ sesion, temporada }: { sesion: Sesion; temporada: string }) {
+const listar = <T,>(tabla: string, filtros: Record<string, unknown> = {}) => rpc<T[]>('retuerto_admin_listar', { p_tabla: tabla, p_filtros: filtros, p_limite: 5000 });
+const apuntesDe = (temporada: string) => { const { desde, hasta } = rangoTemporada(temporada); return listar<Apunte>('movimientos', { fecha__gte: desde, fecha__lte: hasta }); };
+const Fallo = ({ error }: { error: Parameters<typeof mensajeError>[0] }) => <p className={`${ui.alert} ${ui.error}`} role="alert">{mensajeError(error)}</p>;
+
+async function TabMovimientos({ sesion, temporada, cuenta }: { sesion: Sesion; temporada: string; cuenta: string }) {
+  const [apuntes, categorias, cuentas, ops] = await Promise.all([apuntesDe(temporada), listar<CategoriaFila>('categorias_contables'), listar<CuentaFila>('cuentas'), opciones(['categorias_contables', 'cuentas'])]);
+  if (apuntes.error) return <Fallo error={apuntes.error} />;
+  const lista = cuentas.data ?? [];
+  return <Movimientos key={`${temporada}${cuenta}`} apuntes={apuntes.data ?? []} categorias={categorias.data ?? []} cuentas={lista} opciones={ops}
+    puedeEscribir={puedeEscribir(sesion, 'movimientos')} temporada={temporada} cuentaInicial={lista.some(c => c.id === cuenta) ? cuenta : ''} />;
+}
+
+async function TabPresupuesto({ sesion, temporada }: { sesion: Sesion; temporada: string }) {
+  const [partidas, categorias, resumen, ops] = await Promise.all([
+    listar<Partida>('presupuestos', { temporada }), listar<CategoriaFila>('categorias_contables'),
+    rpc<Resumen>('retuerto_contabilidad_resumen', { p_temporada: temporada }), opciones(['categorias_contables']),
+  ]);
+  const error = partidas.error ?? resumen.error;
+  if (error) return <Fallo error={error} />;
   const { desde, hasta } = rangoTemporada(temporada);
-  return <>
-    <div className={ui.toolbar} style={{ justifyContent: 'space-between' }}>
-      <p className={ui.small} style={{ margin: 0 }}>Apuntes del {desde.split('-').reverse().join('/')} al {hasta.split('-').reverse().join('/')}.</p>
-      <a className={ui.btnSec} href={`/gestion/contabilidad/exportar?t=${temporada}`} download><Download size={16} aria-hidden /> Exportar CSV</a>
-    </div>
-    <SeccionRecurso clave="movimientos" sesion={sesion} filtros={{ fecha__gte: desde, fecha__lte: hasta }} titulo={`Movimientos ${temporada}`}
-      vacio="No hay apuntes en esta temporada." />
-  </>;
+  return <Presupuesto partidas={partidas.data ?? []} categorias={categorias.data ?? []} reales={Object.fromEntries((resumen.data?.categorias ?? []).map(c => [c.id, Number(c.real_centimos)]))} opciones={ops}
+    puedeEscribir={puedeEscribir(sesion, 'presupuestos')} puedeCategorias={puedeEscribir(sesion, 'categorias_contables')} temporada={temporada}
+    transcurrido={Math.min(1, Math.max(0, diasEntre(desde, diaMadrid()) / diasEntre(desde, hasta)))} />;
+}
+
+async function TabCuentas({ sesion, temporada }: { sesion: Sesion; temporada: string }) {
+  const [cuentas, apuntes, resumen] = await Promise.all([listar<CuentaFila>('cuentas'), apuntesDe(temporada), rpc<Resumen>('retuerto_contabilidad_resumen', { p_temporada: temporada })]);
+  const error = cuentas.error ?? apuntes.error ?? resumen.error;
+  if (error) return <Fallo error={error} />;
+  const hoy = diaMadrid();
+  const saldos = new Map((resumen.data?.cuentas ?? []).map(c => [c.id, Number(c.saldo_centimos)]));
+  const meses = mesesTemporada(temporada).filter(m => m <= hoy.slice(0, 7));
+  const filas = (cuentas.data ?? []).map(fila => {
+    const suyos = (apuntes.data ?? []).filter(a => a.cuenta_id === fila.id).sort((a, b) => b.fecha.localeCompare(a.fecha));
+    const saldo = saldos.get(fila.id) ?? null;
+    // Saldo al cierre de cada mes, hacia atrás desde el de hoy.
+    const tendencia: number[] = [];
+    if (saldo !== null && suyos.length) {
+      let v = saldo;
+      for (const m of [...meses].reverse()) { tendencia.unshift(v); v -= suyos.filter(a => a.fecha.startsWith(m)).reduce((t, a) => t + conSigno(a), 0); }
+      tendencia.unshift(v);
+    }
+    return { fila, saldo, tendencia, apuntes: suyos.length, ultimos: suyos.slice(0, 4), sinConciliar: suyos.filter(a => !a.conciliado).length,
+      entra: sumar(suyos.filter(a => a.tipo === 'ingreso')), sale: sumar(suyos.filter(a => a.tipo === 'gasto')) };
+  }).sort((a, b) => Number(b.fila.activa) - Number(a.fila.activa));
+  return <Cuentas cuentas={filas} puedeEscribir={puedeEscribir(sesion, 'cuentas')} temporada={temporada} />;
 }
 
 async function ResumenTemporada({ temporada }: { temporada: string }) {
@@ -104,7 +140,7 @@ async function ResumenTemporada({ temporada }: { temporada: string }) {
     else if (enCurso && uso < 1 && uso > transcurrido + 0.2) alertas.push({ tono: 'aviso', titulo: `${c.nombre}: gasto adelantado`, texto: `Lleva el ${Math.round(uso * 100)} % del presupuesto con el ${Math.round(transcurrido * 100)} % de la temporada` });
   }
   if (data.pendiente_cobro.vencido_centimos > 0) alertas.push({ tono: 'critico', titulo: `${euros(data.pendiente_cobro.vencido_centimos)} en cuotas vencidas`, texto: 'Reclámalas desde Cobros y cuotas' });
-  if (sinCat > 0) alertas.push({ tono: 'aviso', titulo: `${sinCat} ${sinCat === 1 ? 'apunte' : 'apuntes'} sin categoría`, texto: 'No cuentan en el presupuesto por categoría' });
+  if (sinCat > 0) alertas.push({ tono: 'aviso', titulo: `${euros(sinCat)} sin categoría`, texto: 'No cuentan en el presupuesto por categoría' });
   if (!alertas.length) alertas.push({ tono: 'bien', titulo: 'Todo dentro de lo previsto', texto: 'Ninguna categoría supera ni va camino de superar su presupuesto' });
 
   const maxCuenta = Math.max(1, ...data.cuentas.map(c => Math.abs(c.saldo_centimos)));

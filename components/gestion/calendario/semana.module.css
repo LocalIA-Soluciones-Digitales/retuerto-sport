@@ -60,3 +60,30 @@
 /* En carriles estrechos manda la hora: «pendiente» ya se ve por el borde y el color. */
 .bloque { container-type: inline-size; }
 @container (max-width: 125px) { .marca { display: none; } }
+
+/* Lo que no tiene hora (p. ej. partidos con el horario por confirmar). */
+.sinHora { display: grid; align-content: start; gap: 3px; min-width: 0; padding: 4px 3px; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+.sinHoraEtiqueta { z-index: 1; padding: 6px 4px; border-top: 1px solid var(--line); font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--muted); }
+
+/* Bloque a color entero */
+.bloque[data-solido] { color: #fff; background: color-mix(in srgb, var(--color) 84%, #000); border-color: color-mix(in srgb, var(--color) 60%, #000); }
+.bloque[data-solido] .hora, .bloque[data-solido] .detalle { color: rgb(255 255 255 / .92); }
+.bloque[data-solido] .marca { color: var(--text); background: #fff; border-color: #fff; }
+
+/* Versión clara: nombres enteros, en varias líneas. */
+.cal[data-claro] .diaCab { padding: 9px 6px; font-size: 14px; color: var(--text); }
+.cal[data-claro] .diaCab[data-hoy] { color: #fff; background: var(--brand-action); }
+.cal[data-claro] .bloque { padding: 6px 8px; gap: 2px; font-size: 13px; }
+.cal[data-claro] .hora { font-size: 12.5px; font-weight: 700; color: var(--text); overflow: visible; }
+.cal[data-claro] .titulo { font-size: 14.5px; font-weight: 800; line-height: 1.18; white-space: normal; overflow-wrap: anywhere; }
+.cal[data-claro] .detalle { font-size: 12.5px; white-space: normal; line-height: 1.2; }
+.cal[data-claro] .bloque[data-solido] .hora { color: #fff; }
+.cal[data-claro] .bloque[data-corto] .titulo { font-size: 12.5px; white-space: nowrap; }
+.cal[data-claro] .horas span { font-size: 12px; }
+/* Medio campo: solo la hora de inicio (la altura ya dice cuánto dura) y el nombre entero. */
+@container (max-width: 110px) {
+  .cal[data-claro] .hora > span { display: none; }
+  .cal[data-claro] .titulo { margin-right: -5px; font-size: 12px; letter-spacing: -.025em; overflow-wrap: break-word; }
+  .cal[data-claro] .detalle { font-size: 11.5px; }
+}
+.cal[data-claro] .bloque { padding: 6px 5px 4px 7px; }
