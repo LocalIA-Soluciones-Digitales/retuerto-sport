@@ -5,3 +5,8 @@ next-env.d.ts
 .env*
 !.env.example
 .vercel/
+# Lector de albaranes: se copian de node_modules (scripts/copiar-ocr.mjs)
+public/ocr/*.wasm
+public/ocr/*.mjs
+# Albaranes reales para afinar el lector: llevan datos de terceros y el repositorio es público
+/albaranes/

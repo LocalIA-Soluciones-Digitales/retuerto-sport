@@ -8,9 +8,9 @@ const isDev = process.env.NODE_ENV !== 'production';
  * de ahí 'unsafe-inline'. La web no carga nada de otros dominios.
  * Al conectar Supabase o Stripe hay que añadir sus orígenes en connect-src / form-action.
  */
-const contentSecurityPolicy = [
+const csp = (script = '') => [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}${script}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
@@ -23,6 +23,7 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   ...(isDev ? [] : ['upgrade-insecure-requests']),
 ].join('; ');
+const contentSecurityPolicy = csp();
 
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: contentSecurityPolicy },
@@ -55,9 +56,15 @@ const config: NextConfig = {
       { source: '/servicios/:slug', destination: '/servicios#:slug', permanent: true },
     ];
   },
+  // El lector de albaranes solo usa el motor WASM, sin las variantes WebGPU.
+  turbopack: { resolveAlias: { 'onnxruntime-web': 'onnxruntime-web/wasm' } },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // El worker del lector de albaranes ejecuta WASM y se rige por la política de su propio fichero, no por la de la página.
+      { source: '/_next/static/:path*', headers: [{ key: 'Content-Security-Policy', value: csp(" 'wasm-unsafe-eval'") }] },
+      // Modelos y motor: llevan la versión en la URL.
+      { source: '/ocr/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       // Fichas de jugadores y comparador: fuera de los buscadores (también por metadatos).
       { source: '/jugadores/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/comparar', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
