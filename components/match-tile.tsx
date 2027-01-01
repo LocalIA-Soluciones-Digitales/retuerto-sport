@@ -10,16 +10,20 @@ import { matchUrl } from '../lib/match-detail';
 import { Crest } from './players';
 import styles from './match-tile.module.css';
 
+const hourOf = (match: Match) => match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : null;
+
 /** Lo que va en el centro de la fila: marcador, hora o el motivo por el que no hay ninguno. */
 function Center({ match }: { match: Match }) {
   const result = resultFor(match);
-  if (match.score && result) return <span className={`${styles.score} ${styles[`r${result}`]}`} title={formLabel[result]}>
+  const hour = hourOf(match);
+  const playedAt = hour && <small className={styles.playedAt}>{hour}</small>;
+  if (match.score && result) return <><span className={`${styles.score} ${styles[`r${result}`]}`} title={formLabel[result]}>
     {match.score.home}<i>-</i>{match.score.away}
-  </span>;
+  </span>{playedAt}</>;
   if (match.status === 'postponed') return <span className={styles.flag}>Aplazado</span>;
-  if (match.status === 'pending' && match.date) return <span className={styles.flag} title="La federación todavía no ha publicado el resultado">Sin resultado</span>;
-  if (!match.date || match.timeTbd) return <span className={styles.tbd}>Hora por<br />confirmar</span>;
-  return <span className={styles.time}>{dateLabel(match.date, { hour: '2-digit', minute: '2-digit' })}</span>;
+  if (match.status === 'pending' && match.date) return <><span className={styles.flag} title="La federación todavía no ha publicado el resultado">Sin resultado</span>{playedAt}</>;
+  if (!hour) return <span className={styles.tbd}>Hora por<br />confirmar</span>;
+  return <span className={styles.time}>{hour}</span>;
 }
 
 /** Una fila de partido: equipo y jornada, local, marcador u hora, visitante y campo. */
@@ -29,13 +33,14 @@ export function MatchRow({ match, team }: { match: Match; team?: Team }) {
       <Crest name={name} club={own} size={30} />
       <span className={styles.name}>{name}</span>
     </span>;
+  const hour = hourOf(match);
   return <li className={styles.row} data-side={match.clubSide}>
     <span className={styles.team}>
       {team ? <Link href={`/equipos/${team.id}`}>{team.name}</Link> : <span>Retuerto</span>}
       <small>Jornada {match.round}</small>
     </span>
     {side(match.home, match.clubSide === 'home', true)}
-    <Link href={matchUrl(match)} className={styles.center} aria-label={`Ficha del partido ${match.home} - ${match.away}`}><Center match={match} /></Link>
+    <Link href={matchUrl(match)} className={styles.center} aria-label={`Ficha del partido ${match.home} - ${match.away}${hour ? `, ${hour}` : ''}`}><Center match={match} /></Link>
     {side(match.away, match.clubSide === 'away', false)}
     <span className={styles.where}>
       <span className={styles.locationBadge}>

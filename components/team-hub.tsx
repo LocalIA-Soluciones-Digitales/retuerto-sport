@@ -123,7 +123,7 @@ export function MatchRow({ match }: { match: Match }) {
           {side(match.away, false)}
         </span>
       </Link>
-      <small>Jornada {match.round} · {match.clubSide === 'home' ? 'En casa' : 'Fuera'}{match.venue ? ` · ${match.venue}` : ''}</small>
+      <small>Jornada {match.round}{hour && (match.score || match.status === 'pending') ? ` · ${hour}` : ''} · {match.clubSide === 'home' ? 'En casa' : 'Fuera'}{match.venue ? ` · ${match.venue}` : ''}</small>
     </div>
   </li>;
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowDown, ArrowUp, CalendarDays, MapPin, Trophy } from 'lucide-react';
+import { ArrowDown, ArrowUp, CalendarDays, Clock, MapPin, Trophy } from 'lucide-react';
 import { Crest } from './players';
 import styles from './match-detail.module.css';
 import { formation, type Man, type Side, type TimelineEvent } from '../lib/match-detail';
@@ -63,6 +63,7 @@ export function MatchHero({ match, teamName, teamId, competition, events }: { ma
     </div>
     <div className={styles.heroFoot}>
       <span><CalendarDays size={14} aria-hidden /> {match.date ? dateLabel(match.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Fecha por confirmar'}</span>
+      {match.score && match.date && !match.timeTbd && <span><Clock size={14} aria-hidden /> {dateLabel(match.date, { hour: '2-digit', minute: '2-digit' })}</span>}
       {match.venue && <span><MapPin size={14} aria-hidden /> {match.venue}</span>}
     </div>
   </header>;

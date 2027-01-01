@@ -46,6 +46,7 @@
 
 .center { grid-area: center; display: grid; place-items: center; text-align: center; }
 .time { font-family: var(--font-display), sans-serif; font-size: 26px; font-weight: 800; line-height: 1; color: var(--text); }
+.playedAt { margin-top: 5px; font-size: 12px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--muted); }
 .tbd { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; color: var(--muted); }
 .flag { padding: 5px 8px; border-radius: 4px !important; background: #ecebee; color: #4a4450; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .score { display: inline-flex; align-items: center; gap: 6px; min-width: 76px; justify-content: center; padding: 6px 10px; border-radius: 4px !important; background: var(--club-deep); color: #fff; font-family: var(--font-display), sans-serif; font-size: 24px; font-weight: 800; line-height: 1; }
