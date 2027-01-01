@@ -88,7 +88,7 @@ function PreviaAviso({ b, opciones }: P) {
 function PreviaProducto({ b }: P) {
   const precio = centimos(b.precio_centimos), tallas = b.tallas as string[], cat = b.categoria ? categoriaTienda(b.categoria) : null;
   return <div className={k.tarjeta} style={conColor(cat?.color ?? '#7c3aed')}>
-    <span className={k.foto}><IconoProducto nombre={txt(b.nombre)} /></span>
+    <span className={k.foto}><IconoProducto nombre={txt(b.nombre)} categoria={b.categoria} /></span>
     <p className={k.datos}><strong>{txt(b.nombre) || 'Nombre del producto'}</strong><b>{precio === null ? '—' : euros(precio)}</b></p>
     {cat && <span className={k.etiqueta}>{cat.nombre}</span>}
     {txt(b.descripcion) && <p className={k.parrafo}>{txt(b.descripcion)}</p>}

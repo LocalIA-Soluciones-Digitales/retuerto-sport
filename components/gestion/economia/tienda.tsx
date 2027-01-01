@@ -118,7 +118,7 @@ export function Productos({ productos, pedidos, lineas, puedeEscribir }: { produ
     {!visibles.length ? <p className={ui.empty}>{productos.length ? 'Ningún producto coincide.' : 'Todavía no hay productos.'}</p> : <ul className={k.rejilla}>{visibles.map(p => {
       const tallas = (p.tallas as string[] | null) ?? [], stock = p.stock === null || p.stock === undefined ? null : Number(p.stock), id = String(p.id), c = categoriaTienda(p.categoria);
       return <li key={id} className={k.tarjeta} style={conColor(p.activo ? c.color : '#94a3b8')} data-apagada={!p.activo || undefined}>
-        <span className={k.foto}><IconoProducto nombre={String(p.nombre)} /></span>
+        <span className={k.foto}><IconoProducto nombre={String(p.nombre)} categoria={p.categoria} /></span>
         <div className={k.datos}><h3><button type="button" onClick={() => editor.abrir('tienda_productos', p, { escribir: puedeEscribir })}>{String(p.nombre)}</button></h3><b>{euros(p.precio_centimos as number)}</b></div>
         <span className={k.etiqueta}>{c.nombre}</span>
         {p.descripcion ? <p className={k.parrafo}>{String(p.descripcion)}</p> : null}
