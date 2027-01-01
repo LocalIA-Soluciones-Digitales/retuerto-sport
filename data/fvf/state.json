@@ -52250,9 +52250,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2026-12-31T21:24:51.888Z",
+ "updatedAt": "2027-01-01T06:05:43.747Z",
  "health": {
-  "lastOk": "2026-12-31T21:24:51.888Z",
+  "lastOk": "2027-01-01T06:05:43.747Z",
   "failures": 0
  },
  "leagueMatches": {
@@ -66079,6 +66079,132 @@
    "resultText": "",
    "groupCode": "24187373"
   },
+  "10061618": {
+   "actaId": "10061618",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "GAZTELUETA \"A\"",
+   "away": "ASTI-LEKU \"A\"",
+   "venue": "GAZTELUETA",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061619": {
+   "actaId": "10061619",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "GALEA \"A\"",
+   "away": "PORTUGALETE \"B\"",
+   "venue": "AZKORRI",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061620": {
+   "actaId": "10061620",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "UNION SPORT \"A\"",
+   "away": "ERANDIO \"A\"",
+   "venue": "SAN VICENTE C.D.M.",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061621": {
+   "actaId": "10061621",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "SESTAO RIVER \"A\"",
+   "away": "RETUERTO \"B\"",
+   "venue": "GALINDO 2",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061622": {
+   "actaId": "10061622",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "BARAKALDO \"B\"",
+   "away": "ASTRABUDUAKO \"B\"",
+   "venue": "P.M. LASESARRE",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061623": {
+   "actaId": "10061623",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "SPORTING DE LUTXANA \"A\"",
+   "away": "BALMASEDA \"A\"",
+   "venue": "SERRALTA",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061624": {
+   "actaId": "10061624",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "ITZUBALTZETA",
+   "away": "ZAZPI LANDA",
+   "venue": "GOBELA",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061625": {
+   "actaId": "10061625",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "TRAPAGARAN \"A\"",
+   "away": "URDULIZ \"A\"",
+   "venue": "ERROTARTE",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
+  "10061626": {
+   "actaId": "10061626",
+   "date": "10-01-2027",
+   "competition": "PREFERENTE PC / LEHENTASUNEZKO MAILA",
+   "group": "GRUPO 1",
+   "home": "LA SALLE \"A\"",
+   "away": "IBAIONDO NERBIOI \"A\"",
+   "venue": "ETXEZURI",
+   "time": "",
+   "round": 16,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24187373"
+  },
   "10062095": {
    "actaId": "10062095",
    "date": "04-10-2026",
@@ -69853,6 +69979,76 @@
     "away": 3
    },
    "resultText": "3 - 3",
+   "groupCode": "24948164"
+  },
+  "10091028": {
+   "actaId": "10091028",
+   "date": "09-01-2027",
+   "competition": "TXIKI / TXIKI",
+   "group": "GRUPO 1",
+   "home": "PORTUGALETE",
+   "away": "TRAPAGARAN",
+   "venue": "PARQUE RIVAS",
+   "time": "",
+   "round": 9,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24948164"
+  },
+  "10091029": {
+   "actaId": "10091029",
+   "date": "09-01-2027",
+   "competition": "TXIKI / TXIKI",
+   "group": "GRUPO 1",
+   "home": "GARELLA-NO F.K.",
+   "away": "LAGUN ARTEA A.D.",
+   "venue": "IPARRALDE",
+   "time": "",
+   "round": 9,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24948164"
+  },
+  "10091030": {
+   "actaId": "10091030",
+   "date": "09-01-2027",
+   "competition": "TXIKI / TXIKI",
+   "group": "GRUPO 1",
+   "home": "BARAKALDO",
+   "away": "RETUERTO",
+   "venue": "P.M. LASESARRE",
+   "time": "",
+   "round": 9,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24948164"
+  },
+  "10091032": {
+   "actaId": "10091032",
+   "date": "09-01-2027",
+   "competition": "TXIKI / TXIKI",
+   "group": "GRUPO 1",
+   "home": "SOLOKOETXE",
+   "away": "SESTAO RIVER C.",
+   "venue": "MAIONA B",
+   "time": "",
+   "round": 9,
+   "score": null,
+   "resultText": "",
+   "groupCode": "24948164"
+  },
+  "10091033": {
+   "actaId": "10091033",
+   "date": "09-01-2027",
+   "competition": "TXIKI / TXIKI",
+   "group": "GRUPO 1",
+   "home": "GAZTELUETA",
+   "away": "BALMASEDA",
+   "venue": "GAZTELUETA",
+   "time": "",
+   "round": 9,
+   "score": null,
+   "resultText": "",
    "groupCode": "24948164"
   },
   "10094833": {
@@ -90677,6 +90873,8 @@
   "24058486|2027-01-04": "2026-12-31T21:05:52.828Z",
   "24058484|2027-01-04": "2026-12-31T21:05:52.828Z",
   "24058468|2027-01-04": "2026-12-31T21:24:51.888Z",
-  "24058478|2027-01-04": "2026-12-31T21:24:51.888Z"
+  "24058478|2027-01-04": "2026-12-31T21:24:51.888Z",
+  "24441743|2027-01-04": "2027-01-01T06:05:43.747Z",
+  "24058485|2027-01-04": "2027-01-01T06:05:43.747Z"
  }
 }
