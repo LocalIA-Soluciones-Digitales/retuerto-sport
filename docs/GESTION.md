@@ -4,7 +4,7 @@ Además de la web pública, el proyecto incluye:
 
 - **`/gestion`**: panel interno del club, con un menú distinto para cada perfil.
 - **`/mi-club`**: portal de las familias (citas con fisio, lotería, pagos, tienda, eventos, avisos).
-- **`/acceso`**: entrada para los dos, con email y contraseña. La primera vez se pide un enlace por email («Crear mi contraseña») que lleva a `/acceso/contrasena`; «He olvidado la contraseña» manda otro. «Solicitar acceso» prepara un correo a secretaría (no guarda nada). Sin la contraseña actual solo se puede cambiar durante los 30 minutos siguientes a entrar con un enlace.
+- **`/acceso`**: entrada para los dos, con email y contraseña. La primera vez se pide un enlace por email («Es mi primera vez») que lleva a `/acceso/contrasena`; «He olvidado la contraseña» manda otro. «No estoy dado de alta» guarda una solicitud que la junta o secretaría resuelve en `/gestion/accesos` (crea la ficha y manda el enlace). Necesita `SUPABASE_SERVICE_ROLE_KEY`. Los enlaces vuelven a `/acceso/bienvenida` y se pueden abrir en otro dispositivo. Sin la contraseña actual solo se puede cambiar durante los 30 minutos siguientes a entrar con un enlace.
 
 ## Perfiles
 
@@ -17,8 +17,8 @@ Una persona puede tener **varios roles** (por ejemplo, entrenador y lotería).
 | Tesorería | Contabilidad, cobros y cuotas, domiciliaciones SEPA, lotería |
 | Secretaría | Familias y tutores, jugadores, documentación, avisos, voluntariado |
 | Coordinación deportiva | Equipos y cuerpo técnico, instalaciones, material, asistencia |
-| Entrenador/a | Solo **sus** equipos: plantilla (con «apto/lesionado»), asistencia, avisos a su equipo |
-| Fisioterapia | Agenda visual, horario, bloqueos, tipos de cita, lesiones y notas clínicas |
+| Entrenador/a | Solo **sus** equipos: plantilla (con «apto/lesionado»), lesionados (fase, qué pueden hacer y vuelta), aviso de lesión a fisio, asistencia, avisos a su equipo |
+| Fisioterapia | Jornada de hoy, agenda visual (con citas semanales en serie), horario, bloqueos, tipos de cita, fichas clínicas con lesiones por fases |
 | Lotería | Sorteos, talonarios entregados, ventas |
 | Tienda | Productos y pedidos de equipaciones |
 | Eventos y campus | Eventos, inscripciones, voluntariado y turnos |
@@ -29,8 +29,9 @@ Las familias no tienen rol: entran con el email de un **tutor** (dado de alta po
 ### Datos de salud (RGPD)
 
 Lesiones, notas clínicas y el motivo de las citas son **solo de fisioterapia**: ni Administración ni Presidencia
-los ven, y el registro de cambios no guarda su contenido. El cuerpo técnico solo ve el estado del jugador
-(apto, en recuperación o lesionado), que se actualiza solo con las lesiones.
+los ven, y el registro de cambios no guarda su contenido, aunque sí quién abre cada ficha y cuándo.
+El entrenador ve la fase (no entrena, entrena aparte, con el grupo con límites), la vuelta prevista y lo que fisio
+escriba en «Para el entrenador». La familia lee lo que fisio escriba en «Para casa». Ni uno ni otra ven la lesión.
 
 ## Cómo está hecho
 
@@ -69,7 +70,7 @@ npm test                 # incluye tests/gestion-db.test.ts: permisos por rol, d
    Después, revisar los *advisors* de seguridad de Supabase.
 2. **Supabase Auth**:
    - *Confirm email* activado (viene así por defecto): la vinculación de cuentas confía en el email.
-   - *URL Configuration → Redirect URLs*: añadir `https://<dominio>/auth/confirmar`.
+   - *URL Configuration → Redirect URLs*: añadir `https://<dominio>/auth/confirmar` y `https://<dominio>/acceso/bienvenida`.
    - Opcional: personalizar en castellano los emails *Confirm signup*, *Magic link* y *Reset password*.
    - *SMTP propio*: sin él, el correo de serie de Supabase solo llega a miembros de la organización y con un cupo mínimo.
 3. **Primer administrador**: insertar su ficha a mano una vez (luego se gestionan desde *Usuarios y roles*):

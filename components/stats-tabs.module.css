@@ -1,0 +1,37 @@
+/* Cabecera compacta de Estadísticas: título y cifras en una fila y las pestañas pegadas al borde de abajo */
+.hero.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'copy facts' 'tabs tabs'; align-items: end;
+  gap: 0 40px; margin-bottom: 0; padding-top: 28px; padding-bottom: 0;
+}
+.hero.hero::after { display: none; }
+.copy { grid-area: copy; min-width: 0; }
+.hero.hero h1 { font-size: clamp(52px, 5vw, 72px); line-height: .9; }
+.hero.hero p { max-width: 60ch; margin-top: 10px; font-size: 16px; line-height: 1.4; }
+
+.facts { grid-area: facts; display: flex; margin: 0; }
+.facts > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 0 24px; border-left: 1px solid rgb(255 255 255 / .35); }
+.facts > div:last-child { padding-right: 0; }
+.facts dt { font-size: 13px; color: #fff; }
+.hero .facts dd { margin: 0; color: #fff; font: 800 36px/1 var(--font-display), 'Arial Narrow', sans-serif; white-space: nowrap; }
+
+.tabs { grid-area: tabs; display: flex; gap: 32px; margin-top: 14px; }
+.tabs button {
+  min-height: 50px; padding-top: 4px; border-bottom: 4px solid transparent; background: none;
+  color: rgb(255 255 255 / .88); font-size: 16px; font-weight: 700; cursor: pointer; transition: color .2s, border-color .2s;
+}
+.tabs button:hover { color: #fff; border-color: rgb(255 255 255 / .4); }
+.tabs button[aria-selected=true] { color: #fff; border-color: #fff; }
+.tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+.panel.panel { margin-top: 24px; }
+
+@media (max-width: 899px) { .facts { display: none; } .hero.hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'tabs'; } }
+@media (max-width: 699px) {
+  .hero.hero { padding-top: 18px; }
+  .hero.hero h1 { font-size: 44px; }
+  .hero.hero p { margin-top: 6px; font-size: 14px; }
+  .tabs { gap: 26px; margin-top: 4px; }
+  .tabs button { min-height: 48px; }
+  .panel.panel { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .tabs button { transition: none; } }

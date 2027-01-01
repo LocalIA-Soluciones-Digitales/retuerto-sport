@@ -26,8 +26,17 @@ export async function supabaseUsuario() {
 }
 
 /**
- * Cliente service_role (salta RLS). SOLO lo usan el webhook de Stripe y los
- * avisos al móvil (lib/avisos). null si falta la variable: ambos quedan desactivados.
+ * Cliente sin sesión para pedir correos de acceso. Con el flujo «implicit» el enlace se puede abrir
+ * en otro móvil u ordenador (con PKCE solo vale en el navegador que lo pidió). Vuelve a /acceso/bienvenida.
+ */
+export function supabaseCorreo(): SupabaseClient | null {
+  if (!supabaseConfigurado()) return null;
+  return createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+}
+
+/**
+ * Cliente service_role (salta RLS). SOLO lo usan el webhook de Stripe, los
+ * avisos al móvil (lib/avisos) y las solicitudes de acceso. null si falta la variable: ambos quedan desactivados.
  */
 export function supabaseServicio(): SupabaseClient | null {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

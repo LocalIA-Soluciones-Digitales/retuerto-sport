@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { leerFecha, responder } from '../lib/asistente';
+import { AYUDA, completar } from '../lib/asistente-ayuda';
 import type { ClubData, Match, PlayerStat, Team } from '../lib/models';
 
 // Jueves 7 de enero de 2027.
@@ -56,7 +57,7 @@ test('un apellido que también es una palabra corriente («Cuesta») sigue siend
 test('no inventa: jugador desconocido, benjamines sin goleadores y preguntas ajenas', () => {
   assert.match(di('goles de Messi').texto, /No encuentro a nadie/);
   assert.match(di('cuántos goles lleva Hugo Sanz').texto, /no publica quién marca/);
-  assert.match(di('capital de Francia').texto, /No he entendido/);
+  assert.match(di('capital de Francia').texto, /Eso no lo sé/);
 });
 test('el equipo favorito se usa cuando no se dice ninguno', () => {
   assert.match(di('¿cuándo es el próximo partido?', { favorito: 'cadete-b' }).texto, /Cadete B juega/);
@@ -127,6 +128,51 @@ test('formas de preguntar', () => {
   assert.match(di('contra quien juega el cadete a').texto, /contra Zuazo/);
   assert.match(di('contra quien juega ahora?', { contexto: { tema: 'resultado', equipo: 'cadete-a' } }).texto, /Cadete A juega/);
   assert.match(di('va primero el cadete a?').texto, /va 2\.º/);
-  assert.match(di('cuando juega mi equipo').texto, /Cuál es tu equipo/);
+  assert.match(di('cuando juega mi equipo').texto, /En qué categoría/);
   assert.match(di('q tal quedo el cadete b').texto, /Loiu/);
+});
+
+test('frases vagas: pregunta con botones en vez de fallar', () => {
+  const r = di('a que hora juega mi hijo');
+  assert.match(r.texto, /categoría/);
+  assert.match(di(r.sugerencias!.find(s => s.label === 'Cadetes')!.pregunta).texto, /próximos partidos/);
+  assert.match(di('el b').texto, /Cadete B juega/);
+  assert.match(di('el partido del cadete b donde es').texto, /^Cadete B juega/);
+  assert.match(di('y el b?', { contexto: { tema: 'resultado', equipo: 'cadete-a' } }).texto, /0 - 2 Loiu/);
+  assert.match(di('mi hijo tiene 10 años, en que equipo juega').texto, /alevines/);
+});
+test('palabras corrientes que se parecen a un apellido no son un jugador', () => {
+  const conRamos = { ...datos, players: [...datos.players, stat('9', 'Andoni Ramos Menor', 'cadete-a', 1)] };
+  const p = (q: string) => responder(q, conRamos, { ahora });
+  assert.match(p('como vamos').texto, /clasificación/);
+  assert.doesNotMatch(p('mejor jugador').texto, /^Andoni/);
+  assert.match(p('goles de ramso').texto, /Andoni Ramos/);
+});
+test('gestiones dichas de cualquier manera', () => {
+  const casos: [string, RegExp][] = [
+    ['se me ha olvidado la clave', /He olvidado/], ['no me llegan las notificaciones', /Avisos y app/], ['me duele la rodilla', /cita con el fisio/],
+    ['quien entrena al cadete a', /no publica qué entrenador/], ['quiero cancelar la cita', /Mis citas/], ['mi hija quiere jugar al futbol', /plazas/],
+    ['eres tonto', /persona del club/], ['quien es el presidente', /Pascual/], ['esta aplazado el partido del cadete a', /No consta/],
+  ];
+  for (const [q, regla] of casos) assert.match(di(q).texto, regla, q);
+  assert.equal(di('como lo pongo en el movil').instalar, true);
+  assert.match(di('noiz jokatzen du kadete a').texto, /Cadete A juega/);
+});
+test('si falla dos veces seguidas ofrece el teléfono, y al entender se olvida', () => {
+  const uno = di('capital de Francia');
+  const dos = di('receta de paella', { contexto: uno.contexto });
+  assert.ok(dos.enlaces?.some(e => e.href.startsWith('tel:')));
+  assert.equal(di('resultado del cadete a', { contexto: dos.contexto }).contexto?.fallos, undefined);
+});
+test('propone preguntas mientras se escribe y todas tienen respuesta', () => {
+  const equipos = datos.teams.map(t => t.name);
+  assert.match(completar('cadete b', equipos)[0].label, /Cadete B/);
+  assert.match(completar('notif', equipos)[0].label, /avisos/);
+  assert.deepEqual(completar('el', equipos), []);
+  for (const { label } of AYUDA) { const r = di(label); assert.ok(r.fisio || r.instalar || !/no lo sé|No estoy seguro/.test(r.texto), label); }
+});
+test('un jugador apellidado Plaza no se confunde con las plazas de inscripción', () => {
+  const con = { ...datos, players: [...datos.players, stat('8', 'Aritz Plaza Gil', 'cadete-a', 3)] };
+  assert.match(responder('cuantos goles lleva Aritz Plaza', con, { ahora }).texto, /lleva 3 goles/);
+  assert.match(responder('quedan plazas?', con, { ahora }).texto, /inscripción/);
 });

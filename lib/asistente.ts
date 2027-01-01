@@ -1,3 +1,5 @@
+import { parecidas } from './asistente-ayuda';
+import { CONTACTO, FAQ, FIJAS } from './asistente-faq';
 import { PREGUNTAS_INICIALES, type Contexto, type Enlace, type Respuesta, type Tema } from './asistente-tipos';
 import { dateLabel } from './dates';
 import { diaMadrid, sumarDias } from './gestion/formato';
@@ -5,7 +7,6 @@ import type { ClubData, Match, PlayerStat, Team } from './models';
 import { squadUrl } from './navigation-links';
 import { clubPlayers, playerUrl, type ClubPlayer } from './players';
 import { awaitingResult, byDate, isFinished, isUpcoming } from './schedule';
-import { SERVICIOS } from './servicios';
 import { compareTeams } from './team-order';
 
 /**
@@ -41,7 +42,8 @@ const VOCABULARIO = ['partido', 'partidos', 'resultado', 'resultados', 'proximo'
   'instalo', 'descargar', 'aplicacion', 'fisioterapeuta', 'fisioterapia', 'telefono', 'contacto', 'inscripcion', 'loteria', 'calendario', 'cadete', 'cadetes', 'juvenil', 'juveniles',
   'infantil', 'infantiles', 'alevin', 'alevines', 'benjamin', 'benjamines', 'aficionado', 'aficionados', 'primer', 'equipo', 'manana', 'sabado', 'domingo',
   'viernes', 'jueves', 'miercoles', 'martes', 'lunes', 'horario', 'entrenamiento', 'entrenamientos', 'equipacion', 'tarjetas', 'minutos',
-  'jugador', 'jugadores', 'plantilla', 'alineacion', 'estadisticas', 'quedo', 'quedaron', 'juega', 'juegan', 'cuando', 'cuantos', 'goles', 'ultimo', 'contra', 'semana', 'jornada', 'victorias', 'derrotas'];
+  'jugador', 'jugadores', 'plantilla', 'alineacion', 'estadisticas', 'quedo', 'quedaron', 'juega', 'juegan', 'cuando', 'cuantos', 'goles', 'ultimo', 'contra', 'semana', 'jornada', 'victorias', 'derrotas',
+  'notificaciones', 'avisos', 'entrenador', 'contrasena', 'camiseta', 'sudadera', 'presidente', 'direccion', 'aplazado', 'suspendido', 'inscribir', 'apuntar', 'cancelar', 'patrocinador'];
 
 /** Palabras corrientes de una pregunta: nunca son el nombre de un jugador. */
 const COMUNES = new Set([...VOCABULARIO, ...`ahora luego despues vuelve vuelven primero segundo tercero quiero saber ver tal hizo hicieron jornada viene proxima semanas mio mia contigo cual ganamos perdimos empatamos abre abrir llevame llevar ensename plantilla alineacion titulares once convocatoria convocados encajado encajados encaja tenido ranking datos a al ante con contra cual cuales cuando cuanta cuantas cuanto cuantos de del desde dia dias dime donde e el ella en entre era eres es esa ese eso esta estan
@@ -51,6 +53,7 @@ const COMUNES = new Set([...VOCABULARIO, ...`ahora luego despues vuelve vuelven 
   mayor mas menos juega juegan jugar jugado jugara jugo jugamos jugador jugadores jugadora ganado gano ganaron perdio perdido perdieron empato empatado quedo quedaron quedado quedar quedamos partido puesto puntos tabla
   tarjeta amarillas rojas amarilla roja titular convocado estadisticas ficha minuto fisio hueco huecos libre libres disponible reservar pedir honor txiki regional senior filial chaval chico chica hijo hija
   todos todas toda todo tan muy bien mal algo alguien siguiente proximos proximas enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre app movil sabes
+  perdidos perdida perdidas perdiendo ganando empatando primeros primeras primera segundos segunda terceros tercera ultimos queda quedan falta faltan vamos estamos estais somos sois peques pequenos ninos ninas nino nina jugando fotos foto mejor peor edad anos nacido nacidos acta actas otro otra otros dia haciendo sacado oye buen muchas necesito queria querria podeis madre padre hermano sobrino nieto abuelo abuela esto sirve sobre pasa pasado toca tocan ido acabo acabaron termino fuimos hacemos empieza empiezan empezamos acaba navidad vacaciones verano
   pregunta puedas decir decirme cosas equipos categoria b c veces casa fuera campo rival`.split(/\s+/)]);
 
 /** Corrige una errata si no hay duda; nunca toca una palabra corriente ni un nombre de jugador o rival. */
@@ -77,13 +80,21 @@ function mesDe(palabra: string): string | null {
 }
 
 const EDADES: Record<string, string> = { 19: 'juvenil', 18: 'juvenil', 17: 'juvenil', 16: 'cadete', 15: 'cadete', 14: 'infantil', 13: 'infantil', 12: 'alevin', 11: 'alevin', 10: 'benjamin', 9: 'benjamin' };
+/** Lo más corriente en euskera, pasado a la palabra que usan las reglas. */
+const EUSKERA: [RegExp, string][] = [
+  [/\bnoiz\b/g, 'cuando'], [/\bnon\b/g, 'donde'], [/\bpartid(ua|uak|uan|u|ak)\b/g, 'partido'], [/\bemaitz(a|ak)\b/g, 'resultados'], [/\bordutegi(a|ak)?\b/g, 'horario'],
+  [/\bsailkapen(a|ak)?\b/g, 'clasificacion'], [/\bjoka(tu|tzen|tuko)( (du|dute))?\b/g, 'juega'], [/\bgaur\b/g, 'hoy'], [/\bbihar\b/g, 'manana'], [/\batzo\b/g, 'ayer'],
+  [/\blarunbat(a|ean)?\b/g, 'sabado'], [/\bigande(a|an)?\b/g, 'domingo'], [/\basteburu(a|an|honetan)?\b/g, 'finde'], [/\bgol(ak|ik)\b/g, 'goles'], [/\b(nire )?talde(a|ak)\b/g, 'mi equipo'],
+  [/\bkadete(a|ak|ek)?\b/g, 'cadete'], [/\bjubenil(a|ak|ek)?\b/g, 'juvenil'], [/\binfantil(a|ak|ek)\b/g, 'infantil'], [/\balebin(a|ak|ek)?\b/g, 'alevin'], [/\bbenjamin(a|ak|ek)\b/g, 'benjamin'],
+  [/\bloteri(a|ak)\b/g, 'loteria'], [/\bharreman(a|etan|etarako)?\b/g, 'contacto'], [/\bbazkide(a|ak)?\b/g, 'socio'], [/\beskerrik asko\b/g, 'gracias'], [/\blaguntza\b/g, 'ayuda'],
+];
 /** Pregunta en minúsculas, sin tildes y con abreviaturas y erratas corregidas. */
 export function preparar(pregunta: string, nombres = new Set<string>()): string {
-  const base = normalizar(pregunta)
+  const base = EUSKERA.reduce((texto, [regla, palabra]) => texto.replace(regla, palabra), normalizar(pregunta))
     .replace(/\b(juvenil|cadete|infantil|alevin|benjamin|20\d{2})([abc])\b/g, '$1 $2')
     .replace(/\bsub ?(\d{1,2})\b/g, (todo, n: string) => EDADES[n] ?? todo)
     .replace(/\b(1|1er|1o|primero) equipo\b/g, 'primer equipo')
-    .replace(/\b(q|k|ke|qe)\b/g, 'que').replace(/\b(kuando|cuand|cdo)\b/g, 'cuando').replace(/\bprox\b/g, 'proximo')
+    .replace(/\b(q|k|ke|qe)\b/g, 'que').replace(/\b(kuando|cuand|cdo)\b/g, 'cuando').replace(/\bprox\b/g, 'proximo').replace(/\bvs\b/g, 'contra')
     .replace(/\b(\d{1,2}) (?:(?:d|e|de|del|dle|dl|ed) )?([a-z]{3,})\b/g, (todo, dia: string, palabra: string) => {
       const mes = Number(dia) <= 31 && !nombres.has(palabra) ? mesDe(palabra) : null;
       return mes ? `${dia} de ${mes}` : todo;
@@ -177,6 +188,7 @@ export function buscarEquipos(q: string, equipos: Team[]): Team[] {
   if (/\bprimer equipo\b/.test(q)) return equipos.filter(t => t.id === 'primer-equipo');
   if (/\bfilial\b/.test(q)) return equipos.filter(t => t.id === 'aficionado-b');
   const categoria = CATEGORIAS.find(([, regla]) => regla.test(q))?.[0];
+  if (!categoria && /\b(peques?|pequenos?|pequenines|escolar(es)?)\b/.test(q)) return equipos.filter(t => t.categoryId === 'alevin' || t.categoryId === 'benjamin');
   const ano = q.match(/\b20\d{2}\b/)?.[0];
   const conAno = ano ? equipos.filter(t => t.name.includes(ano)) : [];
   const especial = /\btxiki\b/.test(q) ? 'Txiki' : /\bhonor\b/.test(q) ? 'Honor' : null;
@@ -185,13 +197,16 @@ export function buscarEquipos(q: string, equipos: Team[]): Team[] {
   if (categoria) lista = lista.filter(t => t.categoryId === categoria);
   if (especial) lista = lista.filter(t => t.name.includes(especial));
   // La letra solo cuenta pegada a la categoría o al año: «a qué hora juega el cadete» no es el cadete A.
-  const letra = q.match(/\b(?:juvenil|cadete|infantil|alevin|benjamin|aficionado|regional|senior|20\d{2}) ([abc])\b(?! (?:que|las|la|los|quien|donde|cuando))/)?.[1];
+  const letra = q.match(/\b(?:juvenil|cadete|infantil|alevin|benjamin|aficionado|regional|senior|20\d{2}) ([bc]\b|a\b(?! (?:que|las|la|los|quien|donde|cuando)))/)?.[1];
   if (letra) lista = lista.filter(t => t.name.endsWith(` ${letra.toUpperCase()}`) || (letra === 'a' && t.id === 'primer-equipo'));
   return lista;
 }
 
+/** Cuántas palabras de la pregunta no son corrientes: con dos o más suele ser un nombre y apellido. */
+const desconocidas = (palabras: string[]) => palabras.filter(p => p.length >= 5 && !COMUNES.has(p)).length;
+
 /** Jugadores cuyo nombre coincide con más palabras de la pregunta. `sueltas`: palabras que no se reconocen. */
-export function buscarJugadores(palabras: string[], jugadores: ClubPlayer[]) {
+export function buscarJugadores(palabras: string[], jugadores: ClubPlayer[], deJugador = true) {
   const sueltas = palabras.filter(p => p.length >= 3 && !COMUNES.has(p) && !/^\d|\//.test(p));
   if (!sueltas.length) return { encontrados: [], sueltas };
   const nombres = jugadores.map(jugador => ({ jugador, partes: normalizar(jugador.name).split(' ') }));
@@ -202,6 +217,8 @@ export function buscarJugadores(palabras: string[], jugadores: ClubPlayer[]) {
   };
   const exactos = mejores((a, b) => a === b);
   if (exactos.max === sueltas.length) return { encontrados: exactos.lista, sueltas };
+  // «Mejor» no es Menor ni «vamos» es Ramos: con erratas, solo si se pregunta por alguien o ya coincide otra palabra.
+  if (!deJugador && !exactos.max && palabras.length > sueltas.length) return { encontrados: [], sueltas };
   const aproximados = mejores((a, b) => a === b || parecida(a, b));
   return { encontrados: aproximados.max > exactos.max ? aproximados.lista : exactos.lista, sueltas };
 }
@@ -234,6 +251,14 @@ function rangoTexto(r: Rango) {
 }
 const MAX = 20;
 
+/** «de Cadete A», «de los alevines», «del club». */
+function deQuien(datos: Datos, equipos: Team[]) {
+  if (!equipos.length) return 'del club';
+  if (equipos.length === 1) return `de ${equipos[0].name}`;
+  const categorias = [...new Set(equipos.map(t => t.categoryId))].map(id => datos.categories.find(c => c.id === id)?.name.toLowerCase());
+  return `de los ${categorias.join(' y ')}`;
+}
+
 /**
  * No hay partidos en la fecha preguntada: se buscan los de esos mismos días (tres antes y tres después),
  * que es lo que casi siempre se quería saber («el 5 de diciembre» y se jugó el domingo 6).
@@ -242,9 +267,8 @@ function mismaSemana(datos: Datos, equipos: Team[], partidos: Match[], rango: Ra
   const cerca = { desde: sumarDias(rango.desde, -3), hasta: sumarDias(rango.hasta, 3) };
   const lista = partidos.filter(m => m.status !== 'postponed' && enRango(m, cerca)).sort(byDate);
   if (!lista.length || dias(rango) > 7) return null;
-  const futuro = rango.desde > diaMadrid(new Date(ahora));
-  const quien = equipos.length === 1 ? equipos[0].name : 'El club';
-  const no = `${quien} no ${futuro ? 'juega' : 'jugó'} ${rangoTexto(rango)}`;
+  const hoy = diaMadrid(new Date(ahora)), futuro = rango.hasta >= hoy;
+  const no = equipos.length === 1 ? `${equipos[0].name} no ${futuro ? 'juega' : 'jugó'} ${rangoTexto(rango)}` : `No ${futuro ? 'hay' : 'hubo'} partidos ${deQuien(datos, equipos)} ${rangoTexto(rango)}`;
   if (equipos.length === 1 && lista.length === 1) {
     const m = lista[0], jugado = !isUpcoming(m, ahora);
     return {
@@ -252,7 +276,7 @@ function mismaSemana(datos: Datos, equipos: Team[], partidos: Match[], rango: Ra
       enlaces: [verPartido(m), verEquipo(equipos[0])], contexto: { partido: m.id }, ...(m.score ? { sugerencias: QUIEN_MARCO } : {}),
     };
   }
-  return { texto: `${no}, pero sí esos días:`, lineas: lista.slice(0, MAX).map(m => linea(datos, m, ahora)), enlaces: equipos.length === 1 ? [verEquipo(equipos[0])] : [{ label: 'Ver todos los partidos', href: '/partidos' }] };
+  return { texto: `${no}, pero sí en días cercanos:`, lineas: lista.slice(0, MAX).map(m => linea(datos, m, ahora)), enlaces: equipos.length === 1 ? [verEquipo(equipos[0])] : [{ label: 'Ver todos los partidos', href: '/partidos' }] };
 }
 const QUIEN_MARCO = [{ label: '¿Quién marcó?', pregunta: '¿Quién marcó en ese partido?' }];
 /** Un partido en una lista: equipo y día, y el marcador o la hora. */
@@ -275,7 +299,7 @@ function proximos(datos: Datos, equipos: Team[], partidos: Match[], rango: Rango
   const futuros = partidos.filter(m => isUpcoming(m, ahora)).sort(byDate);
   if (rango) {
     const lista = partidos.filter(m => m.status !== 'postponed' && enRango(m, rango)).sort(byDate);
-    const quien = equipos.length === 1 ? `de ${equipos[0].name}` : 'del club';
+    const quien = deQuien(datos, equipos);
     if (!lista.length) {
       const semana = mismaSemana(datos, equipos, partidos, rango, ahora);
       if (semana) return semana;
@@ -297,9 +321,9 @@ function proximos(datos: Datos, equipos: Team[], partidos: Match[], rango: Rango
   const lista = equipos.length ? equipos.map(t => ({ t, m: futuros.find(m => m.teamId === t.id) })) : futuros.slice(0, 8).map(m => ({ t: datos.teams.find(t => t.id === m.teamId), m }));
   if (!lista.some(({ m }) => m)) return { texto: 'Ahora mismo no hay partidos con fecha publicada.', enlaces: [{ label: 'Ver partidos', href: '/partidos' }] };
   return {
-    texto: equipos.length ? 'Estos son sus próximos partidos:' : 'Estos son los próximos partidos del club. Dime un equipo si quieres uno concreto.',
+    texto: equipos.length ? 'Estos son sus próximos partidos:' : 'Estos son los próximos partidos del club:',
     lineas: lista.map(({ t, m }) => ({ titulo: t?.name ?? 'Retuerto', detalle: m ? `${encuentro(m)} · ${cuando(m)}${campo(m)}` : 'Sin partidos con fecha', href: m ? urlPartido(m) : undefined })),
-    enlaces: [{ label: 'Ver todos los partidos', href: '/partidos' }],
+    enlaces: [{ label: 'Ver todos los partidos', href: '/partidos' }], ...(equipos.length ? {} : { sugerencias: MI_EQUIPO }),
   };
 }
 
@@ -323,7 +347,7 @@ function resultados(datos: Datos, equipos: Team[], partidos: Match[], rango: Ran
         };
       }
       const ultimo = jugados[0];
-      return { texto: `No hubo partidos ${equipos.length === 1 ? `de ${equipos[0].name}` : 'del club'} ${rangoTexto(rango)}.${ultimo ? ` El último resultado es ${marcador(ultimo)} (${nombreDe(datos, ultimo.teamId)}${ultimo.date ? `, ${fechaLarga(ultimo.date)}` : ''}).` : ''}`, enlaces };
+      return { texto: `No hubo partidos ${deQuien(datos, equipos)} ${rangoTexto(rango)}.${ultimo ? ` El último resultado es ${marcador(ultimo)} (${nombreDe(datos, ultimo.teamId)}${ultimo.date ? `, ${fechaLarga(ultimo.date)}` : ''}).` : ''}`, enlaces };
     }
     if (lista.length === 1 && lista[0].score) {
       const m = lista[0];
@@ -432,64 +456,98 @@ function delPartido(datos: Datos, m: Match, que: 'goles' | 'alineacion'): Respue
   };
 }
 
-const deServicio = (slug: string): Respuesta => {
-  const s = SERVICIOS.find(x => x.slug === slug)!;
-  return { texto: s.intro + (s.nota ? ` ${s.nota}` : ''), enlaces: [s.cta, ...(s.otra ? [s.otra] : [])] };
-};
-const CONTACTO: Enlace[] = [
-  { label: 'Fútbol federado: 665 71 05 82', href: 'tel:+34665710582' },
-  { label: 'Fútbol escolar: 688 61 71 90', href: 'tel:+34688617190' },
-  { label: 'Escribir un correo', href: 'mailto:retuertosport@hotmail.com' },
-];
-
-/** Preguntas frecuentes de respuesta fija. Gana la primera que encaje. */
-const FAQ: { regla: RegExp; respuesta: () => Respuesta }[] = [
-  { regla: /\b(entren\w*)\b/, respuesta: () => ({ texto: 'Los horarios de entrenamiento no están publicados en la web. Pregunta en el club, de lunes a viernes de 18:00 a 20:00.', enlaces: CONTACTO }) },
-  { regla: /\b(loteria|participaciones|decimos?)\b/, respuesta: () => deServicio('loteria') },
-  { regla: /\b(soci[oa]s?|carnet|abonad\w*)\b/, respuesta: () => deServicio('socios') },
-  { regla: /\b(tienda|equipacion\w*|camisetas?|chandal|ropa|tallas?)\b/, respuesta: () => deServicio('tienda') },
-  { regla: /\b(campus|torneos?|eventos?|actividades)\b/, respuesta: () => deServicio('eventos') },
-  { regla: /\b(inscrib\w*|inscripcion\w*|apuntar\w*|apunto|plazas?|matricul\w*|fichar)\b|\bjugar en el (retuerto|club)\b/, respuesta: () => deServicio('jugar') },
-  { regla: /\b(pagar|pagos?|cuotas?|recibos?|precio|cuanto (cuesta|vale))\b/, respuesta: () => ({ texto: 'Los recibos y cuotas de tu familia están en «Mi club» → Pagos. Si quieres saber el importe de una cuota, pregunta en el club.', enlaces: [{ label: 'Ver mis pagos', href: '/mi-club/pagos' }, ...CONTACTO] }) },
-  { regla: /\b(mi club|contrasena|iniciar sesion|acceder|acceso|entrar|cuenta|registr\w*)\b/, respuesta: () => ({ texto: '«Mi club» es la zona de las familias: citas de fisio, pagos, lotería, tienda y actividades. Entra con tu email y tu contraseña. Si es tu primera vez, pulsa «Crear mi contraseña»; si no la recuerdas, «He olvidado la contraseña». Si el club no tiene tu email, pulsa «Solicitar acceso».', enlaces: [{ label: 'Entrar en Mi club', href: '/acceso' }, CONTACTO[2]] }) },
-  { regla: /\b(favorit\w*|estrella)\b/, respuesta: () => ({ texto: 'Pulsa la estrella junto a un equipo en «Equipos» o en su ficha. La portada te enseñará su próximo partido, su último resultado y su puesto. Solo puede haber uno.', enlaces: [{ label: 'Elegir equipo', href: '/equipos' }] }) },
-  { regla: /\b(calendario)\b/, respuesta: () => ({ texto: 'Puedes guardar en el calendario del móvil todos los partidos de un equipo: entra en la guía para familias y pulsa «Añadir al calendario» en el tuyo.', enlaces: [{ label: 'Guía para familias', href: '/club#familias' }, { label: 'Ver partidos', href: '/partidos' }] }) },
-  { regla: /\b(ibarreta|direccion|como llegar|como se llega|donde esta (el campo|el club)|donde (jugais|jugamos))\b/, respuesta: () => ({ texto: 'Los partidos en casa se juegan en el campo de Ibarreta (hierba artificial): Jose Vara Kalea, 2, 48903 Barakaldo.', enlaces: [{ label: 'Cómo llegar', href: 'https://www.google.com/maps/search/?api=1&query=Campo+de+f%C3%BAtbol+de+Ibarreta+Jose+Vara+Kalea+2+Barakaldo' }] }) },
-  { regla: /\b(directiva|president\w*|coordinador\w*|organigrama)\b/, respuesta: () => ({ texto: 'La directiva y la coordinación del club están en la página del club.', enlaces: [{ label: 'Quién es quién', href: '/club#directiva' }] }) },
-  { regla: /\b(historia|fundacion|fundo|fundado)\b/, respuesta: () => ({ texto: 'La SD Retuerto Sport se fundó en 1923 en el barrio de Retuerto, en Barakaldo. Ha jugado dos etapas en Tercera División, tras los ascensos de 2009 y 2013.', enlaces: [{ label: 'Historia del club', href: '/club' }] }) },
-  { regla: /\b(noticias?|anuncios?|novedades)\b/, respuesta: () => ({ texto: 'Las novedades del club se publican en Anuncios.', enlaces: [{ label: 'Ver anuncios', href: '/anuncios' }] }) },
-  { regla: /\b(contact\w*|telefonos?|llamar|llamo|correo|email|mail|escribir|whatsapp|horario de atencion|oficina|hablar con)\b/, respuesta: () => ({ texto: 'El club atiende de lunes a viernes, de 18:00 a 20:00. Fútbol federado es de infantiles a aficionados; fútbol escolar, benjamines y alevines.', enlaces: CONTACTO }) },
-];
-
 /** Temas con datos. El orden decide si encajan varios. */
 const TEMAS: [Tema, RegExp][] = [
-  ['instalar', /\b(instal\w*|descarg\w*|bajar\w*|pantalla de inicio|app|aplicacion|play store|app store)\b/],
-  ['fisio', /\b(fisio\w*|lesion\w*)\b/],
-  ['clasificacion', /\bcuant[oa]s (partidos |veces )?(ha |han |lleva )?(gan|perd|empat)|\bcuant[oa]s (victorias|derrotas|empates)|\bva(n|mos)? (de )?(primer|segund|tercer|ultim)[oa]s?\b|\bencaj\w*|\b(clasificacion|puestos?|posicion|tabla|puntos|lider|como van?|ascens\w*|descens\w*)\b/],
-  ['goles', /\b(gol|goles|golead\w*|goleo|pichichi|marcado|metido|metio|mete|anotado|marco)\b/],
+  ['instalar', /\b(instal\w*|descarg\w*|bajar\w*|(pon(er|go|erlo|erla)|ten(er|erlo|erla)|guard\w*|met(er|erlo)) .*(movil|telefono|iphone|android|pantalla)|pantalla de inicio|app|aplicacion|play store|app store)\b/],
+  ['fisio', /\b(fisio\w*|(pedir|coger|reservar) (hora|cita|una hora|una cita))\b/],
+  ['clasificacion', /\bcuant[oa]s (partidos |veces )?(ha |han |lleva )?(gan|perd|empat)|\bcuant[oa]s (victorias|derrotas|empates)|\b(va(n|mos)?|somos|estamos) (de |los )?(primer|segund|tercer|ultim)[oa]s?\b|\bencaj\w*|\b(clasificacion|puestos?|posicion|tabla|puntos|lider|a cuant[oa]s (puntos )?(estamos|esta|estan)|como (van?|vamos)|ascen[sd]\w*|descen[sd]\w*)\b/],
+  ['goles', /\b(gol|goles|mejor(es)? jugador(es)?|golead\w*|goleo|pichichi|marcado|metido|metio|mete|anotado|marco)\b/],
   ['jugador', /\b(minutos|tarjetas?|amarillas?|rojas?|estadisticas|ficha|titular|partidos (ha jugado|lleva))\b/],
-  ['resultado', /\b(resultados?|hizo|hicieron|ganamos|perdimos|empatamos|victorias?|derrotas?|qued(o|aron|ado|amos)|gan(o|aron|ado|amos)|perd(io|ieron|ido|imos)|empat\w*|marcador|ultimos? partidos?|jugo|jugaron)\b/],
+  ['resultado', /\b(resultados?|hizo|hicieron|ganamos|perdimos|empatamos|victorias?|derrotas?|qued(o|aron|ado|amos)|gan(o|aron|ado|amos)|perd(io|ieron|ido|imos)|empat\w*|marcador|ultimos? partidos?|jugo|jugaron|que tal|como (le |les |nos )?(ha |han |hemos )?(ido|fue|fueron|acab\w+|termin\w+)|cuanto (van?|quedaron|quedo|acab\w+)|paso|goleada|paliza)\b/],
   ['proximo', /\b(jornada|proxim[oa]s?|siguientes?|jueg(a|an|o)|jugamos|jugar(a|an)?|partidos?|a que hora|cuando|donde|hoy|manana|finde|fin de semana)\b/],
 ];
 
-const NO_ENTIENDO: Respuesta = {
-  texto: 'No he entendido la pregunta. Puedo ayudarte con partidos, resultados, clasificación, goles de un jugador, citas de fisio, cómo instalar la app o cómo contactar con el club.',
-  sugerencias: PREGUNTAS_INICIALES,
-};
+/** Sin respuesta: se ofrece lo más parecido y, si falla dos veces seguidas, una persona. */
+function noEntendido(q: string, contexto: Contexto): Respuesta {
+  const cerca = parecidas(q);
+  const fallos = (contexto.fallos ?? 0) + 1;
+  if (fallos >= 2) return {
+    texto: 'Esto no sé contestarlo, y prefiero no marearte. En el club te lo resuelven: de lunes a viernes, de 18:00 a 20:00.',
+    enlaces: CONTACTO, sugerencias: cerca.length ? cerca : PREGUNTAS_INICIALES, contexto: { ...contexto, fallos },
+  };
+  return cerca.length
+    ? { texto: 'No estoy seguro de haberte entendido. ¿Es algo de esto?', sugerencias: cerca, contexto: { ...contexto, fallos } }
+    : { texto: 'Eso no lo sé. Puedo decirte partidos, resultados, clasificación, goles de un jugador, huecos del fisio y cómo hacer gestiones del club.', sugerencias: PREGUNTAS_INICIALES, contexto: { ...contexto, fallos } };
+}
 
-export function responder(pregunta: string, datosClub: Datos, { ahora = Date.now(), contexto = {}, favorito, jugador }: Opciones = {}): Respuesta {
+/** Categoría que corresponde a un año de nacimiento en la temporada que empezó en `inicio`. */
+function categoriaDeAno(nacido: number, inicio: number) {
+  const edad = inicio - nacido;
+  return edad >= 8 && edad <= 9 ? 'benjamin' : edad >= 10 && edad <= 11 ? 'alevin' : edad >= 12 && edad <= 13 ? 'infantil' : edad >= 14 && edad <= 15 ? 'cadete' : edad >= 16 && edad <= 18 ? 'juvenil' : null;
+}
+
+/** «¿Cuál es tu equipo?»: botones por categoría que repiten la misma pregunta. */
+function elegirCategoria(datos: Datos, tema: Tema, rango: Rango | null, texto: string): Respuesta {
+  const dia = rango ? ` ${rangoTexto(rango)}` : '';
+  const pregunta = (n: string) => tema === 'resultado' ? `¿Cómo quedaron los ${n}${dia}?` : tema === 'clasificacion' ? `Clasificación de los ${n}` : tema === 'goles' ? `Goleadores de los ${n}` : `¿Cuándo juegan los ${n}${dia}?`;
+  return {
+    texto,
+    sugerencias: datos.categories.filter(c => datos.teams.some(t => t.categoryId === c.id)).map(c => ({ label: c.name, pregunta: pregunta(c.name.toLowerCase()) })),
+  };
+}
+const elegirEquipo = (equipos: Team[], texto: string, pregunta: (t: Team) => string): Respuesta => ({ texto, sugerencias: equipos.map(t => ({ label: t.name, pregunta: pregunta(t) })) });
+const MI_EQUIPO = [{ label: 'Ver solo mi equipo', pregunta: '¿Cuándo juega mi equipo?' }];
+
+export function responder(pregunta: string, datosClub: Datos, opciones: Opciones = {}): Respuesta {
+  const r = contestar(pregunta, datosClub, opciones);
+  // Al entender una pregunta se olvida que la anterior falló.
+  return r.contexto?.fallos && r.contexto.fallos === opciones.contexto?.fallos ? { ...r, contexto: { ...r.contexto, fallos: undefined } } : r;
+}
+
+function contestar(pregunta: string, datosClub: Datos, { ahora = Date.now(), contexto = {}, favorito, jugador }: Opciones = {}): Respuesta {
   const datos: Datos = { ...datosClub, teams: [...datosClub.teams].sort(compareTeams(datosClub.categories)) };
   const jugadores = clubPlayers(datos);
   const nombres = new Set([...jugadores.map(p => p.name), ...datos.matches.map(rivalDe)].flatMap(n => normalizar(n).split(' ')));
-  const q = preparar(pregunta, nombres);
+  let q = preparar(pregunta, nombres);
   const palabras = q.split(' ').filter(Boolean);
-  if (!q) return NO_ENTIENDO;
+  if (!q) return noEntendido(q, contexto);
   if (/^((muchas )?gracias|genial|perfecto|vale|ok|agur)\b/.test(q) && palabras.length <= 4) return { texto: '¡A ti! Aúpa Retuerto.', contexto };
-  if (/^(hola|buenas|buenos dias|kaixo|aupa|egun on|que sabes hacer|que puedes hacer|ayuda)( (buenas|tardes|noches|dias))*$/.test(q)) return { texto: '¡Aúpa! Pregúntame por un equipo, un jugador, el fisio o la app.', sugerencias: PREGUNTAS_INICIALES };
+  if (/^(adios|agur|hasta (luego|manana|pronto)|chao)\b/.test(q) && palabras.length <= 4) return { texto: '¡Hasta pronto! Aúpa Retuerto.', contexto };
+  if (/\b(feliz (ano|navidad|dia)|felices fiestas|urte berri on|zorionak)\b/.test(q)) return { texto: '¡Igualmente! Aúpa Retuerto.', contexto };
+  if (/^(hola|buenas|buenos dias|kaixo|aupa|egun on|que sabes hacer|que puedes hacer|ayuda|hi|hello|(que|como) (te )?puedo preguntar(te)?|(para )?que (sirve|sirves|es)( esto)?|como (funciona|funcionas)( esto)?)( (buenas|tardes|noches|dias))*$/.test(q)) return { texto: '¡Aúpa! Pregúntame por un equipo, un jugador, el fisio o la app.', sugerencias: PREGUNTAS_INICIALES };
+
+  // Con nombre y apellido se habla de un jugador, aunque el apellido sea una palabra corriente («Aritz Plaza»).
+  const conNombre = Boolean(jugador) || jugadores.some(p => new Set(normalizar(p.name).split(' ').filter(x => x.length >= 3 && palabras.includes(x))).size >= 2);
+  if (!conNombre) { const fija = FIJAS.find(({ regla }) => regla.test(q)); if (fija) return fija.respuesta(q); }
+  const gente = jugadores.length;
+  if (/\bcuant[oa]s (equipos|jugadores)\b.*\b(hay|tiene|teneis|tenemos|club|retuerto|son)\b/.test(q) && !buscarEquipos(q, datos.teams).length) return {
+    texto: `Esta temporada hay ${plural(datos.teams.length, 'equipo', 'equipos')} con calendario en la web y ${plural(gente, 'jugador', 'jugadores')} en las actas publicadas.`, enlaces: [{ label: 'Ver equipos', href: '/equipos' }],
+  };
+
+  // «Tiene 12 años», «nació en 2012»: la categoría que le toca por edad.
+  const hoyDia = diaMadrid(new Date(ahora)), [anoHoy, mesHoy] = hoyDia.split('-').map(Number), inicioTemporada = mesHoy >= 7 ? anoHoy : anoHoy - 1;
+  const edad = Number(q.match(/\b(\d{1,2}) anos\b/)?.[1]), nacido = Number(q.match(/\b(?:del?|en|nacid[oa]s?|nacio|los) (?:el |ano )*(20[01]\d)\b/)?.[1]);
+  const porEdad = CATEGORIAS.some(([, regla]) => regla.test(q)) || (nacido && datos.teams.some(t => t.name.includes(String(nacido)))) ? null
+    : edad ? categoriaDeAno(mesHoy >= 7 ? anoHoy - edad : anoHoy - edad - 1, inicioTemporada) : nacido ? categoriaDeAno(nacido, inicioTemporada) : null;
+  if (porEdad) {
+    const suyos = datos.teams.filter(t => t.categoryId === porEdad), nombre = datos.categories.find(c => c.id === porEdad)?.name.toLowerCase() ?? porEdad;
+    return elegirEquipo(suyos, `Por edad le toca jugar con los ${nombre}. ¿Cuál es su equipo?`, t => `¿Cuándo juega el ${t.name}?`);
+  }
+
+  // «El B», «el Retuerto C»: falta la categoría. Si se venía hablando de una, es esa.
+  const suelta = !CATEGORIAS.some(([, regla]) => regla.test(q)) && !/\b20\d{2}\b/.test(q) ? q.match(/\b(?:(?:el|del|al|equipo|retuerto) ([bc])|(?:el|del|equipo|retuerto) (a)$)\b/)?.slice(1).find(Boolean) : undefined;
+  if (suelta) {
+    const letra = suelta.toUpperCase(), con = datos.teams.filter(t => t.name.endsWith(` ${letra}`));
+    const mismos = con.filter(t => t.categoryId === datos.teams.find(x => x.id === contexto.equipo)?.categoryId);
+    const frase = (t: Team) => q.replace(new RegExp(`\\b(?:equipo |retuerto )?${suelta}\\b`), t.name);
+    const unico = mismos.length === 1 ? mismos[0] : con.length === 1 ? con[0] : undefined;
+    if (unico) q = preparar(frase(unico), nombres);
+    else if (con.length) return { ...elegirEquipo(mismos.length ? mismos : con, `¿Qué equipo ${letra}?`, frase), contexto };
+  }
 
   const equipos = buscarEquipos(q, datos.teams);
   // «Infantil A» no existe: se dice y se ofrecen los que hay, con la misma pregunta.
-  const dicho = q.match(/\b(?:juvenil|cadete|infantil|alevin|benjamin|aficionado|senior|regional)(?:es|s)?\b(?: (?:de )?20\d{2})?(?: (?:honor|txiki|[abc])\b(?! (?:que|las|la|los|quien|donde|cuando)))?/)?.[0];
+  const dicho = q.match(/\b(?:juvenil|cadete|infantil|alevin|benjamin|aficionado|senior|regional)(?:es|s)?\b(?: (?:de )?20\d{2})?(?: (?:honor|txiki|[bc]|a(?! (?:que|las|la|los|quien|donde|cuando)))\b)?/)?.[0];
   if (!equipos.length && dicho) {
     const categoria = CATEGORIAS.find(([, regla]) => regla.test(dicho))?.[0];
     const hay = datos.teams.filter(t => t.categoryId === categoria);
@@ -497,6 +555,12 @@ export function responder(pregunta: string, datosClub: Datos, { ahora = Date.now
       texto: `Esta temporada no hay ningún equipo «${dicho.replace(/^./, c => c.toUpperCase()).replace(/ ([abc])$/, (_, l: string) => ` ${l.toUpperCase()}`)}». ¿Cuál de estos es?`,
       sugerencias: hay.map(t => ({ label: t.name, pregunta: q.replace(dicho, t.name) })),
     };
+  }
+  // «¿Cómo se va a Maiona?»: un campo de los que salen en el calendario.
+  if (!equipos.length && /\b(donde|como)\b/.test(q)) {
+    const campos = [...new Set(datos.matches.map(m => m.venue))].filter(v => v && v !== 'Por confirmar' && !/ibarreta/i.test(v));
+    const visto = campos.find(v => normalizar(v).split(' ').some(p => p.length >= 5 && !COMUNES.has(p) && palabras.includes(p)));
+    if (visto) return { texto: `${visto.replace(/\.$/, '')} es uno de los campos donde juegan nuestros equipos. Te lo busco en el mapa; comprueba que es el que sale en la ficha del partido.`, enlaces: [{ label: 'Buscar en el mapa', href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Campo de fútbol ${visto} Bizkaia`)}` }, { label: 'Ver partidos', href: '/partidos' }] };
   }
   const temaClaro = TEMAS.find(([, regla]) => regla.test(q))?.[0];
 
@@ -509,17 +573,17 @@ export function responder(pregunta: string, datosClub: Datos, { ahora = Date.now
     };
   }
   // «¿Cuánto cuesta…?», «hacerse socio»… van antes que los partidos, salvo que se hable de un equipo («calendario del cadete A»).
-  if (!jugador && temaClaro !== 'goles' && temaClaro !== 'jugador' && (!equipos.length || /\b(entren\w*|cuotas?|inscrib\w*|inscripcion\w*|apuntar\w*)\b/.test(q))) {
+  if (!conNombre && temaClaro !== 'goles' && temaClaro !== 'jugador' && (!equipos.length || /\b(entren\w*|cuotas?|inscrib\w*|inscripcion\w*|apuntar\w*)\b/.test(q))) {
     const partidosAhi = /\b(partidos?|jueg\w*|quien)\b/.test(q) && /\bibarreta\b/.test(q);
     const faq = partidosAhi ? undefined : FAQ.find(({ regla }) => regla.test(q));
-    if (faq) return faq.respuesta();
+    if (faq) return faq.respuesta(q);
   }
 
-  const alineacion = /\b(alineacion|titulares|once|convocad\w*|convocatoria)\b/.test(q);
+  const alineacion = /\b(actas?|alineacion|titulares|once|convocad\w*|convocatoria)\b/.test(q);
   const pasado = temaClaro === 'resultado' || temaClaro === 'goles' || alineacion || (!temaClaro && (contexto.tema === 'resultado' || contexto.tema === 'goles'));
   const rango = leerFecha(q, ahora, pasado);
   const rival = contraRival(q, datos.matches);
-  const { encontrados: porNombre, sueltas } = rival ? { encontrados: [], sueltas: [] } : buscarJugadores(palabras, jugadores);
+  const { encontrados: porNombre, sueltas } = rival ? { encontrados: [], sueltas: [] } : buscarJugadores(palabras, jugadores, temaClaro === 'goles' || temaClaro === 'jugador' || desconocidas(palabras) >= 2);
   const elegido = jugadores.find(p => p.id === jugador);
   let encontrados = elegido ? [elegido] : porNombre;
   if (encontrados.length > 1 && equipos.length) {
@@ -561,7 +625,8 @@ export function responder(pregunta: string, datosClub: Datos, { ahora = Date.now
   // La fecha manda: «partido del 5 de diciembre» ya jugado es un resultado, y uno que está por jugar, un próximo partido.
   if (rango && tema === 'proximo' && rango.hasta < hoy) tema = 'resultado';
   if (rango && tema === 'resultado' && rango.desde > hoy) tema = 'proximo';
-  if (!tema) return NO_ENTIENDO;
+  if (!tema && alineacion) tema = 'resultado';
+  if (!tema) return noEntendido(q, contexto);
 
   // Sin equipo en la pregunta: el último del que se habló o, si no hay, el favorito.
   const deTodos = /\b(todos|todas|equipos|partidos|resultados|club|goleadores|maximo)\b/.test(q) || (/\bquien\b/.test(q) && tema !== 'proximo') || /\bque (juegan|jugaron)\b/.test(q);
@@ -572,12 +637,19 @@ export function responder(pregunta: string, datosClub: Datos, { ahora = Date.now
   const ids = new Set(elegidos.map(t => t.id));
   let partidos = ids.size ? datos.matches.filter(m => ids.has(m.teamId)) : datos.matches;
 
+  const suyo = /\bmi (equipo|hij[oa]s?|niet[oa]s?|sobrin[oa]s?|herman[oa]s?|nin[oa]s?|chic[oa])\b/.test(q);
+  if (suyo && !equipos.length && (tema === 'goles' || tema === 'jugador') && !/\bequipo\b/.test(q)) return { texto: 'Dime su nombre y un apellido y te digo sus partidos, goles y minutos.', enlaces: [{ label: 'Buscar jugadores', href: '/estadisticas?vista=jugadores' }], contexto: { tema } };
+  if (suyo && !elegidos.length) return { ...elegirCategoria(datos, tema, rango, '¿En qué categoría juega?'), contexto: nuevo };
+  if (/\b(aplaz\w*|suspend\w*|cancelad\w*)\b/.test(q)) {
+    const aplazados = partidos.filter(m => m.status === 'postponed' && (!rango || enRango(m, rango))).sort(byDate);
+    const de = elegidos.length ? ` ${deQuien(datos, elegidos)}` : '';
+    return aplazados.length
+      ? { texto: `Partidos aplazados${de}:`, lineas: aplazados.slice(0, MAX).map(m => ({ titulo: nombreDe(datos, m.teamId), detalle: `${encuentro(m)} · jornada ${m.round}`, href: urlPartido(m) })), contexto: nuevo }
+      : { texto: `No consta ningún partido aplazado${de}. Si es para hoy o mañana, confírmalo con tu entrenador o con el club: la federación puede tardar en publicarlo.`, enlaces: [{ label: 'Ver partidos', href: '/partidos' }, ...CONTACTO.slice(0, 2)], contexto: nuevo };
+  }
+
   if (/\b(en casa|en ibarreta)\b/.test(q)) partidos = partidos.filter(m => m.clubSide === 'home' && (!/ibarreta/.test(q) || /ibarreta/i.test(m.venue)));
   else if (/\b(fuera|de visitante)\b/.test(q)) partidos = partidos.filter(m => m.clubSide === 'away');
-  if (/\bmi (equipo|hijo|hija)\b/.test(q) && !elegidos.length) return {
-    texto: '¿Cuál es tu equipo? Dímelo por su nombre, por ejemplo «cadete A». Si lo marcas como favorito con la estrella, lo recordaré.',
-    enlaces: [{ label: 'Elegir equipo favorito', href: '/equipos' }], contexto: nuevo,
-  };
   const jornada = Number(q.match(/\bjornada (\d{1,2})\b/)?.[1] ?? q.match(/\b(\d{1,2})(?: a)? jornada\b/)?.[1]);
   if (jornada && elegidos.length) {
     const lista = partidos.filter(m => m.round === jornada);
@@ -597,12 +669,16 @@ export function responder(pregunta: string, datosClub: Datos, { ahora = Date.now
     }
   }
   // Un partido concreto: el del día o el rival que se diga, el último o el que se acaba de enseñar.
-  if ((tema === 'goles' || alineacion) && !/\b(maxim\w*|mas|temporada|goleador\w*|pichichi|lleva\w*|total|club)\b/.test(q)) {
+  if ((tema === 'goles' || alineacion) && !/\b(maxim\w*|mejor(es)?|mas|temporada|goleador\w*|pichichi|lleva\w*|total|club)\b/.test(q)) {
     const dePartido = /\b(ese|este|el|ultimo) (ultimo )?partido\b/.test(q);
     const jugados = partidos.filter(m => m.score && (!rango || enRango(m, rango))).sort((a, b) => byDate(b, a));
     const mostrado = !equipos.length && !rango && !rival && !/\bultimo\b/.test(q) ? datos.matches.find(m => m.id === contexto.partido) : undefined;
     const m = mostrado ? mostrado : elegidos.length === 1 && (rango || rival || dePartido || alineacion) ? jugados[0] : undefined;
     if (m) { const r = delPartido(datos, m, alineacion ? 'alineacion' : 'goles'); return { ...r, contexto: { tema, equipo: m.teamId, ...r.contexto } }; }
+    const elDe = (t: Team) => alineacion ? `Alineación del ${t.name}` : `¿Quién marcó en el último partido del ${t.name}?`;
+    if (!rango && !rival && elegidos.length > 1 && (dePartido || alineacion)) return { ...elegirEquipo(elegidos, '¿De qué equipo?', elDe), contexto: nuevo };
+    if (!elegidos.length && !rango && !rival && alineacion) return { texto: 'Dime de qué equipo es el partido, por ejemplo «acta del cadete A». Las actas están en la ficha de cada partido jugado.', enlaces: [{ label: 'Ver partidos jugados', href: '/partidos' }], contexto: nuevo };
+    if (rango && elegidos.length !== 1) return { ...resultados(datos, elegidos, partidos, rango, ahora), contexto: nuevo };
     if (elegidos.length === 1 && rango) return { ...resultados(datos, elegidos, partidos, rango, ahora), contexto: nuevo };
   }
   if (/\b(plantilla|jugadores)\b/.test(q) && elegidos.length === 1) {

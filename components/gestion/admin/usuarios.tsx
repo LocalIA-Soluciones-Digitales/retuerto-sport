@@ -91,7 +91,7 @@ function Ficha({ inicial, cerrar, guardado }: { inicial: Borrador; cerrar: () =>
       } });
       if (!res.ok) { setError(res.error ?? 'No se pudo guardar.'); return; }
       router.refresh();
-      guardado(b.id ? `Guardados los cambios de ${b.nombre || b.email}.` : `${b.nombre || b.email} ya puede entrar en /acceso: la primera vez, con «Crear mi contraseña».`);
+      guardado(b.id ? `Guardados los cambios de ${b.nombre || b.email}.` : `${b.nombre || b.email} ya puede entrar en /acceso: la primera vez, con «Es mi primera vez».`);
     });
   };
   const titulo = b.id ? 'Editar persona' : 'Añadir persona';
@@ -104,7 +104,7 @@ function Ficha({ inicial, cerrar, guardado }: { inicial: Borrador; cerrar: () =>
             <input className={ui.input} required value={b.nombre} onChange={e => setB({ ...b, nombre: e.target.value })} autoComplete="off" /></label>
           <label className={ui.field}><span className={ui.label}>Correo <em>*</em></span>
             <input className={ui.input} type="email" required value={b.email} onChange={e => setB({ ...b, email: e.target.value })} autoComplete="off" />
-            <span className={ui.help}>Con este correo entra en /acceso (la primera vez pulsa «Crear mi contraseña»).</span></label>
+            <span className={ui.help}>Con este correo entra en /acceso (la primera vez pulsa «Es mi primera vez»).</span></label>
           <label className={ui.field}><span className={ui.label}>Teléfono</span>
             <input className={ui.input} type="tel" value={b.telefono} onChange={e => setB({ ...b, telefono: e.target.value })} autoComplete="off" /></label>
           <label className={ui.field}><span className={ui.label}>Certificado de delitos sexuales: caduca</span>

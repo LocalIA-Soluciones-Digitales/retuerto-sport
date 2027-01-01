@@ -1,0 +1,9 @@
+.lista { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; max-width: 860px; }
+.ficha { display: grid; gap: 14px; }
+.cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cabecera h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.cabecera p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.datos { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; color: var(--muted); font-size: 14px; }
+.datos a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); overflow-wrap: anywhere; }
+.resultado { display: grid; gap: 10px; }
+.resultado p { margin: 0; }

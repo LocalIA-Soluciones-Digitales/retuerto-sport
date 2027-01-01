@@ -36,6 +36,9 @@ export default function Privacidad() {
       <h2>Contacto con el club</h2>
       <p>Si nos escribes o nos llamas, usamos tus datos solo para responderte. Los conservamos el tiempo necesario para atender tu consulta.</p>
 
+      <h2>Solicitudes de acceso</h2>
+      <p>Si pides acceso a Mi club o al panel, guardamos tu nombre, tu email, tu relación con el club y, si lo das, tu teléfono. Solo los ven la junta y secretaría, que los usan para comprobar quién eres y crear tu cuenta. Puedes pedir que los borremos en cualquier momento.</p>
+
       <h2>Fotografías</h2>
       <p>Solo publicamos imágenes en las que aparezcan menores reconocibles con la autorización de sus padres o tutores. Para pedir la retirada de una foto, escríbenos a <a href={`mailto:${CLUB_EMAIL}`}>{CLUB_EMAIL}</a>.</p>
 

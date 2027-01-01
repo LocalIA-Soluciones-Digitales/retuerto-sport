@@ -1,71 +1,52 @@
-'use client';
-
 import Link from 'next/link';
-import type { StatTeam } from '../lib/club-stats';
-import { useWidth } from './stats-forecast';
+import type { StatTeam, Tally } from '../lib/club-stats';
+import { num, vars } from './stats-format';
 import styles from './stats-strength.module.css';
 
-interface Spot { team: StatTeam; attack: number; defence: number }
-interface Box { left: number; top: number; right: number; bottom: number }
+interface Spot { team: StatTeam; total: Tally; /** % de goles frente a la media de su grupo. */ attack: number; conceded: number }
 
-/** «38 % más que la media»: redondeado, porque la estimación no da para más precisión. */
-const versus = (value: number) => Math.abs(value) < .5 ? 'como la media' : `${Math.round(Math.abs(value))} % ${value > 0 ? 'más' : 'menos'}`;
-const hits = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+/** «38 % más»: redondeado, porque la estimación no da para más precisión. */
+const versus = (value: number) => Math.abs(value) < .5 ? 'Como la media' : `${Math.round(Math.abs(value))} % ${value > 0 ? 'más' : 'menos'}`;
 
-/** Mapa de ataque y defensa. Comparar con la media del grupo permite juntar un juvenil y un benjamín. */
-export function StrengthMap({ teams, selected, onSelect }: { teams: StatTeam[]; selected: string; onSelect: (id: string) => void }) {
-  const [ref, width] = useWidth<HTMLDivElement>(900);
-  // El elegido va el último para pintarse encima, y su etiqueta se coloca la primera.
-  const spots: Spot[] = [...teams].sort((a, b) => Number(a.id === selected) - Number(b.id === selected)).filter(team => team.strength).map(team => ({ team, attack: (team.strength!.attack - 1) * 100, defence: (1 - team.strength!.defence) * 100 }));
+/** Barra que sale de la media del grupo: a la derecha (verde), mejor; a la izquierda (rojo), peor. */
+function Versus({ value, better, max, goals }: { value: number; better: boolean; max: number; goals: number }) {
+  const level = Math.abs(value) < .5;
+  return <td>
+    <span className={styles.value}><b>{versus(value)}</b><small>{num(goals, 1)} por partido</small></span>
+    <span className={styles.bar} aria-hidden>{!level && <i data-r={better ? 'W' : 'L'} style={vars({ '--v': Math.abs(value) / max })} />}</span>
+  </td>;
+}
+
+/** Ataque y defensa de cada equipo, por categorías. Comparar con la media del grupo permite juntar un juvenil y un benjamín. */
+export function StrengthTable({ rows, categories }: { rows: { team: StatTeam; total: Tally }[]; categories: { id: string; name: string }[] }) {
+  const spots = rows.flatMap(({ team, total }): Spot[] => team.strength && total.played
+    ? [{ team, total, attack: (team.strength.attack - 1) * 100, conceded: (team.strength.defence - 1) * 100 }] : []);
   if (!spots.length) return <p className="empty">Hacen falta más jornadas para medir la fuerza de los equipos.</p>;
-  const compact = width < 560, height = compact ? 420 : 520, pad = compact ? 22 : 40;
-  // La media (0) siempre se ve, con algo de aire a cada lado; el resto del espacio es para los equipos.
-  const domain = (values: number[]) => [Math.min(-30, ...values) - 8, Math.max(30, ...values) + 8];
-  const [minX, maxX] = domain(spots.map(spot => spot.attack)), [minY, maxY] = domain(spots.map(spot => spot.defence));
-  const x = (value: number) => pad + ((value - minX) / (maxX - minX)) * (width - 2 * pad);
-  const y = (value: number) => height - pad - ((value - minY) / (maxY - minY)) * (height - 2 * pad);
-  // Etiquetas: se prueba a la derecha, izquierda, arriba y abajo; la que choque se queda en el globo.
-  const dots = spots.map((spot): Box => ({ left: x(spot.attack) - 8, right: x(spot.attack) + 8, top: y(spot.defence) - 8, bottom: y(spot.defence) + 8 }));
-  const corners: Box[] = [{ left: 0, right: compact ? 130 : 210, top: 0, bottom: 40 }, { left: width - (compact ? 130 : 210), right: width, top: 0, bottom: 40 }, { left: 0, right: compact ? 130 : 210, top: height - 40, bottom: height }, { left: width - (compact ? 130 : 210), right: width, top: height - 40, bottom: height }];
-  const placed: Box[] = [];
-  const labels = spots.map((_, position) => {
-    const index = spots.length - 1 - position, spot = spots[index];
-    const w = spot.team.name.length * 7.1 + 4, h = 16, cx = x(spot.attack), cy = y(spot.defence);
-    const options: { box: Box; anchor: 'start' | 'end' | 'middle'; tx: number; ty: number }[] = [
-      { box: { left: cx + 11, right: cx + 11 + w, top: cy - h / 2, bottom: cy + h / 2 }, anchor: 'start', tx: cx + 12, ty: cy + 4 },
-      { box: { left: cx - 11 - w, right: cx - 11, top: cy - h / 2, bottom: cy + h / 2 }, anchor: 'end', tx: cx - 12, ty: cy + 4 },
-      { box: { left: cx - w / 2, right: cx + w / 2, top: cy - 27, bottom: cy - 11 }, anchor: 'middle', tx: cx, ty: cy - 14 },
-      { box: { left: cx - w / 2, right: cx + w / 2, top: cy + 11, bottom: cy + 27 }, anchor: 'middle', tx: cx, ty: cy + 23 },
-    ];
-    const fits = options.find(({ box }) => box.left > 2 && box.right < width - 2 && box.top > 2 && box.bottom < height - 2
-      && !placed.some(other => hits(box, other)) && !corners.some(other => hits(box, other)) && !dots.some((dot, other) => other !== index && hits(box, dot)));
-    // La del elegido se pone siempre, aunque roce otro punto.
-    const label = fits ?? (spot.team.id === selected ? options[2] : undefined);
-    if (label) placed.push(label.box);
-    return label;
-  }).reverse();
-  const top = (value: (spot: Spot) => number) => [...spots].filter(spot => value(spot) >= .5).sort((a, b) => value(b) - value(a)).slice(0, 3);
-  const quadrant = (words: [string, string], tx: number, ty: number, anchor: 'start' | 'end') => <text className={styles.corner} x={tx} y={ty} textAnchor={anchor}>{compact ? words[0] : words.join(' ')}</text>;
-  return <div className={styles.layout}>
-    <div ref={ref} className={styles.map}>
-      <svg width={width} height={height} role="group" aria-label="Ataque y defensa de cada equipo frente a la media de su grupo">
-        <rect className={styles.good} x={x(0)} y={0} width={width - x(0)} height={y(0)} />
-        <line className={styles.axis} x1={0} x2={width} y1={y(0)} y2={y(0)} /><line className={styles.axis} x1={x(0)} x2={x(0)} y1={0} y2={height} />
-        {quadrant(['Defiende bien', 'y marca poco'], 12, 24, 'start')}{quadrant(['Domina', 'en las dos áreas'], width - 12, 24, 'end')}
-        {quadrant(['Por mejorar', 'en las dos áreas'], 12, height - 14, 'start')}{quadrant(['Marca mucho', 'y encaja mucho'], width - 12, height - 14, 'end')}
-        {!compact && <><text className={styles.mean} x={width - 12} y={y(0) - 8} textAnchor="end">marca más →</text><text className={styles.mean} x={x(0) - 8} y={62} textAnchor="end">encaja menos ↑</text></>}
-        {spots.map((spot, index) => <g key={spot.team.id} className={styles.spot} role="button" tabIndex={0} aria-pressed={selected === spot.team.id}
-          aria-label={`${spot.team.name}: marca ${versus(spot.attack)} y encaja ${versus(-spot.defence)}`}
-          data-tip={`${spot.team.name}\nMarca: ${versus(spot.attack)}\nEncaja: ${versus(-spot.defence)}`}
-          onClick={() => onSelect(spot.team.id)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(spot.team.id); } }}>
-          <circle cx={x(spot.attack)} cy={y(spot.defence)} r={15} fill="transparent" /><circle className={styles.dot} cx={x(spot.attack)} cy={y(spot.defence)} r={7} />
-          {labels[index] && <text x={labels[index]!.tx} y={labels[index]!.ty} textAnchor={labels[index]!.anchor}>{spot.team.name}</text>}
-        </g>)}
-      </svg>
-    </div>
-    <div className={styles.tops}>
-      {[{ title: 'Mejores ataques', note: 'goles marcados', list: top(spot => spot.attack), value: (spot: Spot) => spot.attack }, { title: 'Mejores defensas', note: 'goles encajados', list: top(spot => spot.defence), value: (spot: Spot) => -spot.defence }].map(({ title, note, list, value }) =>
-        list.length > 0 && <section key={title}><h3>{title}</h3><ol>{list.map(spot => <li key={spot.team.id}><Link href={`/equipos/${spot.team.id}`}>{spot.team.name}</Link><b>{versus(value(spot))}</b><small>{note}</small></li>)}</ol></section>)}
-    </div>
+  const max = Math.max(30, ...spots.flatMap(spot => [Math.abs(spot.attack), Math.abs(spot.conceded)]));
+  const groups = categories.map(category => ({ ...category, spots: spots.filter(spot => spot.team.categoryId === category.id) })).filter(group => group.spots.length);
+  const tops = [
+    { title: 'Los que más marcan', list: spots.filter(spot => spot.attack >= .5).sort((a, b) => b.attack - a.attack), value: (spot: Spot) => spot.attack },
+    { title: 'Los que menos encajan', list: spots.filter(spot => spot.conceded <= -.5).sort((a, b) => a.conceded - b.conceded), value: (spot: Spot) => spot.conceded },
+  ].filter(item => item.list.length);
+  // Con una sola categoría la tabla ya se lee de un vistazo: la lista de los mejores sobra.
+  const ranked = groups.length > 1 && tops.length > 0;
+  return <div className={styles.layout} data-ranked={ranked || undefined}>
+    <div className={styles.panel}><table>
+      <caption className="sr-only">Goles marcados y encajados por cada equipo frente a la media de su grupo</caption>
+      <thead><tr><th scope="col">Equipo</th>{['Goles que marca', 'Goles que encaja'].map(label => <th key={label} scope="col">{label}
+        <span className={styles.scale} aria-hidden><span>peor</span><span>media</span><span>mejor</span></span></th>)}</tr></thead>
+      {groups.map(group => <tbody key={group.id} style={vars({ '--cat': group.spots[0].team.color })}>
+        {groups.length > 1 && <tr className={styles.group}><th scope="rowgroup" colSpan={3}>{group.name}</th></tr>}
+        {group.spots.map(({ team, total, attack, conceded }) => <tr key={team.id}>
+          <th scope="row"><Link href={`/equipos/${team.id}`}>{team.name}</Link></th>
+          <Versus value={attack} better={attack > 0} max={max} goals={total.goalsFor / total.played} />
+          <Versus value={conceded} better={conceded < 0} max={max} goals={total.goalsAgainst / total.played} />
+        </tr>)}
+      </tbody>)}
+    </table></div>
+    {ranked && <div className={styles.tops}>{tops.map(({ title, list, value }) => <section key={title}><h3>{title}</h3>
+      <ol>{list.slice(0, 5).map(spot => <li key={spot.team.id} style={vars({ '--cat': spot.team.color })}>
+        <Link href={`/equipos/${spot.team.id}`}><span className="cat-dot" />{spot.team.name}</Link><b>{versus(value(spot))}</b></li>)}</ol>
+    </section>)}</div>}
   </div>;
 }

@@ -12,7 +12,7 @@ import { formLabel, formShort } from '../lib/stats';
 import { useFavorites } from './preferences';
 import { ForecastExplorer, ModelCheck, Upcoming } from './stats-forecast';
 import { count, dayMonth, month, num, share, signed, vars } from './stats-format';
-import { StrengthMap } from './stats-strength';
+import { StrengthTable } from './stats-strength';
 import styles from './stats-dashboard.module.css';
 
 const RESULTS: FormResult[] = ['W', 'D', 'L'];
@@ -111,7 +111,7 @@ function Season({ rows, columns }: { rows: Row[]; columns: string[] }) {
             </td>)}</tr>
           <tr className={styles.weekDates}><th scope="col"><span className="sr-only">Equipo</span></th>{columns.map(week => <th scope="col" key={week}>{dayMonth(week)}</th>)}</tr>
         </thead>
-        <tbody>{visible.map(({ team, matches }) => <tr key={team.id}>
+        <tbody>{visible.map(({ team, matches }) => <tr key={team.id} className={styles.catRow} style={vars({ '--cat': team.color })}>
           <th scope="row"><TeamLink team={team} /></th>
           {columns.map(week => <td key={week}>{matches.filter(match => weekendOf(match.date) === week).map(match =>
             <Link key={match.id} href={match.href} prefetch={false} className={styles.cell} data-r={match.result} data-tip={matchTip(match)}
@@ -221,7 +221,7 @@ function TeamTable({ rows, season }: { rows: Row[]; season: string }) {
         <button type="button" title={item.title} onClick={() => setSort({ key: item.key, ascending: active ? !sort.ascending : Boolean(item.ascending) })}>{item.label}{active && <Arrow size={12} aria-hidden />}</button>
       </th>;
     })}<th scope="col">Últimos 5</th></tr></thead>
-    <tbody>{sorted.map(row => <tr key={row.team.id}>
+    <tbody>{sorted.map(row => <tr key={row.team.id} className={styles.catRow} style={vars({ '--cat': row.team.color })}>
       <th scope="row"><TeamLink team={row.team} /></th>
       {COLUMNS.map(item => <td key={item.key} data-sorted={sort?.key === item.key || undefined}>{item.show ? item.show(row) : num(item.value(row))}</td>)}
       <td><span className={styles.form}>{row.matches.slice(-5).map(match => <i key={match.id} data-r={match.result} data-tip={matchTip(match)}>{formShort[match.result]}</i>)}</span></td>
@@ -285,7 +285,7 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
   return <div className={styles.dashboard} onPointerOver={showTip} onPointerLeave={() => setTip(null)} onFocus={showTip} onBlur={() => setTip(null)}>
     <div className={styles.filter}>
       <div className="chips" role="group" aria-label="Categoría">
-        {[{ id: '', name: 'Todo el club' }, ...data.categories].map(item => <button key={item.id || 'all'} type="button" aria-pressed={category === item.id} onClick={() => { setTip(null); setCategory(item.id); }}>{item.name}</button>)}
+        {[{ id: '', name: 'Todo el club' }, ...data.categories].map(item => <button key={item.id || 'all'} type="button" aria-pressed={category === item.id} onClick={() => { setTip(null); setCategory(item.id); }}>{item.id && <span className="cat-dot" style={vars({ '--cat': data.teams.find(team => team.categoryId === item.id)!.color })} />}{item.name}</button>)}
       </div>
       <nav aria-label="Secciones de estadísticas">{SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{id === 'pronostico' && !predicts ? 'Equipos' : label}</a>)}</nav>
     </div>
@@ -298,8 +298,8 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
         {predicts && <div className={styles.duo}><Upcoming teams={teams} /><ModelCheck check={data.check} /></div>}
       </Block>}
 
-      <Block id="fuerza" title="Ataque y defensa" lead="Cada equipo, comparado con la media de su propio grupo y teniendo en cuenta contra quién ha jugado. Arriba a la derecha están los mejores.">
-        <StrengthMap teams={teams} selected={selected?.id ?? ''} onSelect={setChosen} />
+      <Block id="fuerza" title="Ataque y defensa" lead="Si cada equipo marca y encaja más o menos que un equipo normal de su grupo, teniendo en cuenta contra quién ha jugado. Barra verde, mejor que la media; roja, peor.">
+        <StrengthTable rows={rows} categories={data.categories} />
       </Block>
 
       <Block id="temporada" title="La temporada, fin de semana a fin de semana" lead="Pulsa un resultado para abrir el partido. El primer número es siempre el del Retuerto.">

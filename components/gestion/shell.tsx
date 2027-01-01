@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
-  Box, Building2, CalendarDays, ChartColumn, ClipboardCheck, Clock, ExternalLink, FileText, Handshake, HandHeart, House,
+  Box, Building2, CalendarDays, ChartColumn, ClipboardCheck, Clock, ExternalLink, FileText, Handshake, HandHeart, House, KeyRound,
   LogOut, Megaphone, Menu, PartyPopper, Receipt, Settings, Shield, Shirt, ShoppingBag, Stethoscope, Ticket, User, Users, Wallet, X,
   type LucideIcon,
 } from 'lucide-react';
@@ -16,7 +16,7 @@ const ICONOS: Record<Icono, LucideIcon> = {
   home: House, users: Users, user: User, shirt: Shirt, calendar: CalendarDays, clipboard: ClipboardCheck, stethoscope: Stethoscope,
   heart: HandHeart, clock: Clock, wallet: Wallet, receipt: Receipt, chart: ChartColumn, ticket: Ticket, bag: ShoppingBag,
   party: PartyPopper, megaphone: Megaphone, handshake: Handshake, hands: HandHeart, box: Box, building: Building2, file: FileText,
-  shield: Shield, settings: Settings,
+  shield: Shield, settings: Settings, key: KeyRound,
 };
 
 interface Props {
@@ -43,7 +43,7 @@ export function Shell({ secciones, nombre, roles, familia, local, salir, childre
   }, [abierto]);
 
   // La sección activa es la de href más largo que encaje.
-  const activa = [...secciones].sort((a, b) => b.href.length - a.href.length).find(s => pathname === s.href || pathname.startsWith(`${s.href}/`))?.href;
+  const activa = secciones.find(s => s.incluye && pathname.startsWith(`${s.incluye}/`))?.href ?? [...secciones].sort((a, b) => b.href.length - a.href.length).find(s => pathname === s.href || pathname.startsWith(`${s.href}/`))?.href;
   const grupos = (Object.keys(GRUPOS) as Grupo[]).map(g => [g, secciones.filter(s => s.grupo === g)] as const).filter(([, l]) => l.length);
 
   return <div className={styles.shell}>

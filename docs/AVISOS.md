@@ -7,7 +7,7 @@ Notificaciones web estándar (Web Push), sin servicios de pago. Cada dispositivo
 |---|---|
 | Cualquiera | Horario confirmado, cambiado o aplazado · recordatorio la tarde anterior · resultado |
 | Familias | Citas del fisio · recordatorio de cita · pagos registrados · anuncios |
-| Fisio | Citas nuevas, cambiadas y canceladas · resumen de mañana · anuncios |
+| Fisio | Citas nuevas, cambiadas y canceladas · lesión avisada por un entrenador · resumen de mañana · anuncios |
 
 Equipos: «Mi equipo» (el favorito, más los de los hijos o los que entrena), «Elegir equipos» o «Todos».
 Con tres o más avisos de partidos del mismo tipo a la vez, llega uno solo.

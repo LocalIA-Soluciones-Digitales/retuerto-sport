@@ -30,7 +30,7 @@ export const GRUPOS: Record<Grupo, string> = {
 };
 
 export type Icono = 'home' | 'users' | 'user' | 'shirt' | 'calendar' | 'clipboard' | 'stethoscope' | 'heart' | 'clock' | 'wallet'
-  | 'receipt' | 'chart' | 'ticket' | 'bag' | 'party' | 'megaphone' | 'handshake' | 'hands' | 'box' | 'building' | 'file' | 'shield' | 'settings';
+  | 'receipt' | 'chart' | 'ticket' | 'bag' | 'party' | 'megaphone' | 'handshake' | 'hands' | 'box' | 'building' | 'file' | 'shield' | 'settings' | 'key';
 
 export interface Seccion {
   href: string;
@@ -41,6 +41,8 @@ export interface Seccion {
   roles: readonly Rol[];
   /** true = admin NO la ve por defecto (datos de salud). */
   estricta?: boolean;
+  /** Otra ruta que también la marca como activa en el menú. */
+  incluye?: string;
 }
 
 export const SECCIONES: Seccion[] = [
@@ -52,8 +54,9 @@ export const SECCIONES: Seccion[] = [
   { href: '/gestion/instalaciones', label: 'Instalaciones', icono: 'building', grupo: 'deportivo', roles: ['presidencia', 'secretaria', 'coordinacion', 'entrenador', 'eventos'] },
   { href: '/gestion/material', label: 'Material', icono: 'box', grupo: 'deportivo', roles: ['coordinacion', 'entrenador'] },
 
+  { href: '/gestion/fisio/hoy', label: 'Hoy', icono: 'clipboard', grupo: 'fisio', roles: ['fisio'], estricta: true },
   { href: '/gestion/fisio', label: 'Agenda', icono: 'calendar', grupo: 'fisio', roles: ['fisio', 'coordinacion'] },
-  { href: '/gestion/fisio/lesiones', label: 'Lesiones y fichas', icono: 'stethoscope', grupo: 'fisio', roles: ['fisio'], estricta: true },
+  { href: '/gestion/fisio/lesiones', label: 'Lesiones y fichas', icono: 'stethoscope', grupo: 'fisio', roles: ['fisio'], estricta: true, incluye: '/gestion/fisio/jugador' },
   { href: '/gestion/fisio/disponibilidad', label: 'Horario y tipos', icono: 'clock', grupo: 'fisio', roles: ['fisio'] },
   { href: '/gestion/fisio/equipo', label: 'Fisio de mi equipo', icono: 'heart', grupo: 'fisio', roles: ['entrenador', 'coordinacion'] },
 
@@ -64,6 +67,7 @@ export const SECCIONES: Seccion[] = [
   { href: '/gestion/patrocinio', label: 'Patrocinio', icono: 'handshake', grupo: 'economia', roles: ['presidencia', 'tesoreria'] },
 
   { href: '/gestion/familias', label: 'Familias y socios', icono: 'user', grupo: 'club', roles: ['presidencia', 'tesoreria', 'secretaria'] },
+  { href: '/gestion/accesos', label: 'Solicitudes de acceso', icono: 'key', grupo: 'club', roles: ['presidencia', 'secretaria'] },
   { href: '/gestion/documentos', label: 'Documentación', icono: 'file', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion'] },
   { href: '/gestion/avisos', label: 'Tablón de anuncios', icono: 'megaphone', grupo: 'club', roles: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador', 'presidencia'] },
   { href: '/gestion/eventos', label: 'Eventos y campus', icono: 'party', grupo: 'club', roles: ['presidencia', 'tesoreria', 'secretaria', 'coordinacion', 'eventos', 'comunicacion'] },

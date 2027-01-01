@@ -79,6 +79,20 @@ interface Arrastre {
 /** Cabecera de los días (35 px) y bordes. */
 const ALTO_CABECERA = 40;
 
+/** ¿Comparten carril (ancho) dentro del día? */
+const solapan = (a: BloqueCal, b: BloqueCal) => (a.x ?? 0) < (b.x ?? 0) + (b.ancho ?? 1) - 0.001 && (b.x ?? 0) < (a.x ?? 0) + (a.ancho ?? 1) - 0.001;
+
+/** Tramo más alto entre `desde` y `hasta` que no tapa ninguna cita. */
+function huecoLibre(desde: number, hasta: number, citas: number[][]): { desde: number; alto: number } {
+  let cursor = desde;
+  let mejor = { desde, alto: 0 };
+  for (const [a, b] of [...citas.filter(c => c[1]! > desde && c[0]! < hasta).sort((p, q) => p[0]! - q[0]!), [hasta, hasta]]) {
+    if (a! - cursor > mejor.alto) mejor = { desde: cursor, alto: a! - cursor };
+    cursor = Math.max(cursor, b!);
+  }
+  return mejor;
+}
+
 /** Rejilla de calendario por días y horas, con arrastrar, estirar y crear. Siempre en hora de Madrid. */
 export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15, onMover, onCrear, onAbrir, etiquetaVacio, enfoque, anchoDia, px = 1.2, comprimir, reserva, claro, sinHora }: Props) {
   const cuerpo = useRef<HTMLDivElement>(null);
@@ -218,15 +232,21 @@ export function Semana({ dias, desde = 8, hasta = 22, bloques, fondos, paso = 15
               const h = Math.max(y(fin) - y(ini), 14);
               const arrastrando = arr?.id === b.id;
               const corto = h < 42;
+              // Un bloqueo con citas encima escribe su texto en el hueco libre más alto, para que no lo tapen.
+              const hueco = b.rayado ? huecoLibre(top, top + h, colocados.filter(x => x.col === ci && !x.b.rayado && solapan(x.b, b)).map(x => [y(x.ini), y(x.fin)])) : null;
               return <div key={b.id} className={styles.bloque} data-rayado={b.rayado || undefined} data-destacado={b.destacado || undefined} data-solido={b.solido || undefined}
-                data-atenuado={b.atenuado || undefined} data-corto={corto || undefined} data-arrastrando={arrastrando || undefined} data-movible={(b.movible && !!onMover) || undefined}
+                data-atenuado={b.atenuado || undefined} data-corto={corto || undefined} title={b.rayado ? `${b.titulo} · ${hhmm(ini)}–${hhmm(fin)}` : undefined} data-arrastrando={arrastrando || undefined} data-movible={(b.movible && !!onMover) || undefined}
                 style={{ top, height: h, left: `calc(${(b.x ?? 0) * 100}% + 2px)`, width: `calc(${(b.ancho ?? 1) * 100}% - 4px)`, ['--color' as string]: b.color ?? '#6b7280' }}
                 role={b.rayado ? undefined : 'button'} tabIndex={b.rayado ? undefined : 0}
                 aria-label={`${b.titulo}, ${hhmm(ini)} a ${hhmm(fin)}${b.detalle ? `, ${b.detalle}` : ''}${b.marca ? `, ${b.marca}` : ''}`}
                 onPointerDown={e => b.rayado ? undefined : empezar(e, b, 'mover')}
                 onClick={e => { e.stopPropagation(); if (!b.rayado && !(b.movible && onMover)) onAbrir?.(b.id); }}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onAbrir?.(b.id); } }}>
-                {corto
+                {hueco ? <span className={styles.rotulo} style={{ top: hueco.desde - top, height: hueco.alto }}>
+                  {hueco.alto >= 40 && <span className={styles.hora}>{hhmm(ini)}–{hhmm(fin)}</span>}<strong className={styles.titulo}>{b.titulo}</strong>
+                  {b.detalle && hueco.alto >= 54 && <span className={styles.detalle}>{b.detalle}</span>}
+                </span>
+                  : corto
                   ? <span className={styles.fila}><span className={styles.hora}>{hhmm(ini)}</span><strong className={styles.titulo}>{b.titulo}</strong>{b.marca && <span className={styles.marca}>{b.marca}</span>}</span>
                   : <>
                     <span className={styles.fila}><span className={styles.hora}>{hhmm(ini)}<span>–{hhmm(fin)}</span></span>{b.marca && <span className={styles.marca}>{b.marca}</span>}</span>
