@@ -73,7 +73,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
         {tablas.map(([t, n]) => <option key={t} value={t}>{n}</option>)}
       </select>
       <label className="sr-only" htmlFor="f-quien">Persona</label>
-      <input id="f-quien" name="quien" className={ui.search} type="search" placeholder="Correo de quien hizo el cambio" defaultValue={q.quien ?? ''} />
+      <input id="f-quien" name="quien" className={ui.input} style={{ flex: '1 1 220px', width: 'auto', maxWidth: 360 }} type="search" placeholder="Correo de quien hizo el cambio" defaultValue={q.quien ?? ''} />
       <button type="submit" className={ui.btnSec}>Filtrar</button>
     </form>
     {error ? <p className={`${ui.alert} ${ui.error}`} role="alert">{mensajeError(error)}</p>

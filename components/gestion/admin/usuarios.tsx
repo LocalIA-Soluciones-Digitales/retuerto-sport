@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, ShieldCheck, X } from 'lucide-react';
+import { Plus, Search, ShieldCheck, X } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { diaMadrid, fechaCorta } from '@/lib/gestion/formato';
 import { LISTA_ROLES, ROLES, type Rol } from '@/lib/gestion/roles';
@@ -42,7 +42,8 @@ export function Usuarios({ usuarios }: { usuarios: Usuario[] }) {
 
   return <section className={ui.section}>
     <div className={ui.toolbar}>
-      <input className={ui.search} type="search" placeholder="Buscar por nombre, correo o rol" aria-label="Buscar usuarios" value={buscar} onChange={e => setBuscar(e.target.value)} />
+      <label className={ui.search}><Search size={16} aria-hidden />
+        <input className={ui.input} type="search" placeholder="Buscar por nombre, correo o rol" aria-label="Buscar usuarios" value={buscar} onChange={e => setBuscar(e.target.value)} /></label>
       <button type="button" className={ui.btn} style={{ marginLeft: 'auto' }} onClick={() => { setAviso(null); setEditando({ ...vacio }); }}><Plus size={16} aria-hidden /> Añadir persona</button>
     </div>
     {aviso && <p className={`${ui.alert} ${ui.success}`} role="status">{aviso}</p>}
