@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CalendarHeart, CreditCard, FlaskConical, IdCard, KeyRound, LayoutDashboard, Ticket, TriangleAlert } from 'lucide-react';
+import { FlaskConical, KeyRound, TriangleAlert } from 'lucide-react';
 import { AccesoForm } from '@/components/gestion/acceso-form';
 import { BotonSalir, RecordarSesion } from '@/components/gestion/portal/sesion';
 import ui from '@/components/gestion/ui.module.css';
@@ -14,16 +14,17 @@ export const metadata: Metadata = { title: 'Acceso', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 const ERRORES: Record<string, string> = {
-  enlace: 'El enlace ha caducado o ya se usó. Pide uno nuevo.',
+  enlace: 'El enlace ha caducado o ya se usó. Pide uno nuevo con «Es mi primera vez» o «He olvidado la contraseña».',
   configuracion: 'El acceso todavía no está configurado.',
-  'sin-acceso': 'Tu email no está dado de alta en el club. Pide a secretaría que te añada como familia o como staff.',
+  'sin-acceso': 'Tu email no está dado de alta en el club. Pulsa «No estoy dado de alta» para pedir el acceso.',
   'sin-familia': 'Tu email no está vinculado a ninguna familia. Pide a secretaría que lo añada como tutor.',
 };
 
-type Props = { searchParams: Promise<{ next?: string; error?: string }> };
+type Props = { searchParams: Promise<{ next?: string; error?: string; modo?: string }> };
 
 export default async function Acceso({ searchParams }: Props) {
-  const { next = '', error } = await searchParams;
+  const { next = '', error, modo } = await searchParams;
+  const inicial = modo === 'primera' || modo === 'solicitar' || modo === 'olvidada' ? modo : 'entrar';
   const sesion = await obtenerSesion();
   return <>
     <div className="page-intro"><div><h1>Acceso</h1><p>Entra en Mi club o en el panel de gestión del club.</p></div></div>
@@ -53,28 +54,9 @@ export default async function Acceso({ searchParams }: Props) {
           <button className={`${ui.cardFlat} ${styles.perfil}`}><strong>{p.nombre}</strong><span>{p.detalle}</span></button>
         </form>)}
       </div>
-    </section> : gestionDisponible() ? <div className={styles.split}>
-      <section className={`${ui.card} ${styles.form}`} aria-label="Entrar">
-                <AccesoForm next={next} contacto={clubContact} />
-      </section>
-      <aside className={styles.info} aria-label="Qué puedes hacer">
-        <div>
-          <p className={styles.infoTitle}>Familias y socios</p>
-          <ul className={styles.infoList}>
-            <li><CalendarHeart size={18} aria-hidden />Citas con el fisio</li>
-            <li><Ticket size={18} aria-hidden />Reservas de lotería</li>
-            <li><IdCard size={18} aria-hidden />Carnet de socio</li>
-            <li><CreditCard size={18} aria-hidden />Pagos e inscripciones</li>
-          </ul>
-        </div>
-        <div>
-          <p className={styles.infoTitle}>Personal del club</p>
-          <ul className={styles.infoList}>
-            <li><LayoutDashboard size={18} aria-hidden />Panel de gestión según tu función</li>
-          </ul>
-        </div>
-      </aside>
-    </div> : <p className={ui.notice}><TriangleAlert size={18} aria-hidden />El acceso de familias y staff estará disponible muy pronto.</p>}
+      <AccesoForm next={next} inicial={inicial} contacto={clubContact} />
+    </section> : gestionDisponible() ? <AccesoForm next={next} inicial={inicial} contacto={clubContact} />
+    : <p className={ui.notice}><TriangleAlert size={18} aria-hidden />El acceso de familias y staff estará disponible muy pronto.</p>}
     </div>
   </>;
 }

@@ -23,7 +23,7 @@ export function CambiarContrasena({ email, sinActual = false }: { email: string;
       {estado && !enviando && <p className={ui.alert} role="alert">{estado.mensaje}</p>}
       <button className={ui.btn} disabled={enviando} style={{ justifySelf: 'start' }}><KeyRound size={17} aria-hidden />{enviando ? 'Guardando…' : 'Guardar contraseña'}</button>
     </form>
-    {!sinActual && (correo?.ok ? <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />{correo.mensaje}</p> : <form action={recuperar} className={ui.section}>
+    {!sinActual && (correo?.ok ? <p className={ui.success} role="status"><CircleCheck size={18} aria-hidden />Te hemos enviado un enlace a {correo.mensaje}. Ábrelo para poner una nueva.</p> : <form action={recuperar} className={ui.section}>
       <input type="hidden" name="email" value={email} />
       <button className={styles.enlace} disabled={recuperando}>{recuperando ? 'Enviando…' : 'No la recuerdo: enviar un enlace a mi correo'}</button>
       {correo && !recuperando && <p className={ui.alert} role="alert">{correo.mensaje}</p>}
