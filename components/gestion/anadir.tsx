@@ -21,6 +21,7 @@ const COSAS = [
   ['turnos', 'Turno de voluntariado', 'Cantina, mesa, taquilla…', '/gestion/voluntarios'],
   ['tienda_productos', 'Producto de la tienda', 'Precio, tallas y existencias', '/gestion/tienda?tab=productos'],
   ['patrocinadores', 'Patrocinador', 'Empresa y acuerdo', '/gestion/patrocinio'],
+  ['equipos', 'Equipo', 'Nombre, categoría y temporada', '/gestion/equipos'],
   ['jugadores', 'Jugador', 'Ficha, equipo y familia', '/gestion/jugadores'],
   ['familias', 'Familia', 'Contacto y socios', '/gestion/familias'],
   ['espacios', 'Campo o sala', 'Para reservar por horas', '/gestion/instalaciones'],

@@ -23,17 +23,17 @@ export default async function Pagina() {
     rpc<EquipoPanel[]>('retuerto_admin_listar', { p_tabla: 'equipos', p_filtros: {} }),
     partidosEnCasa(),
   ]);
-  const coordinacion = tieneRol(sesion.roles, ['coordinacion']);
+  const reserva = tieneRol(sesion.roles, ['presidencia', 'coordinacion']);
 
   return <div className={ui.page}>
-    <Cabecera titulo="Instalaciones" sub={coordinacion
+    <Cabecera titulo="Instalaciones" sub={reserva
       ? 'Reparto semanal de campos y salas. Los partidos en casa entran solos desde la federación.'
       : 'Ocupación semanal de campos y salas, con los partidos en casa de la federación. Para pedir un cambio, habla con coordinación.'}>
       {puedeEscribir(sesion, 'espacios') && <BotonAnadir clave="espacios" texto="Añadir campo o sala" opciones={{}} />}
     </Cabecera>
     {reservas.error && <p className={ui.alert} role="alert">{mensajeError(reservas.error)}</p>}
     <CalendarioInstalaciones espacios={ops.espacios ?? []} equipos={ordenarEquipos(equipos.data ?? [])} partidos={partidos} inicial={reservas.data ?? []}
-      lunesInicial={lunes} editable={coordinacion} />
+      lunesInicial={lunes} editable={reserva} />
     {puedeEscribir(sesion, 'espacios') && <SeccionRecurso clave="espacios" sesion={sesion} titulo="Espacios" />}
   </div>;
 }

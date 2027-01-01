@@ -50,13 +50,14 @@ function Partido({ p, titulo }: { p: PartidoFicha; titulo: string }) {
 }
 
 /** Equipos por categoría con su liga, racha, partidos y cuerpo técnico. Al pulsar uno se abre su ficha. */
-export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, opciones, puedeEscribir }: {
+export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, opciones, puedeEscribir, puedeAsignar }: {
   equipos: Fila[]; plantillas: Record<string, Plantilla>; tecnicos: Record<string, Tecnico[]>; fichas: Record<string, FichaFederacion>;
-  semana: { casa: number; fuera: number }; opciones: Opciones; puedeEscribir: boolean;
+  semana: { casa: number; fuera: number }; opciones: Opciones; puedeEscribir: boolean; puedeAsignar: boolean;
 }) {
   const router = useRouter();
   const [buscar, setBuscar] = useState('');
   const [editando, setEditando] = useState<Fila | 'nuevo' | null>(null);
+  const [asignando, setAsignando] = useState<string | null>(null);
   const [abierto, setAbierto] = useState<Fila | null>(null);
   const q = normal(buscar.trim());
   const grupos = useMemo(() => {
@@ -123,14 +124,17 @@ export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, 
     </div>)}
 
     {abierto && <Ficha equipo={abierto} ficha={fichas[String(abierto.slug)]} plantilla={plantillas[String(abierto.id)]} tecnicos={tecnicos[String(abierto.id)] ?? []}
-      cerrar={() => setAbierto(null)} editar={puedeEscribir ? () => { setEditando(abierto); setAbierto(null); } : undefined} />}
+      cerrar={() => setAbierto(null)} editar={puedeEscribir ? () => { setEditando(abierto); setAbierto(null); } : undefined}
+      asignar={puedeAsignar ? () => { setAsignando(String(abierto.id)); setAbierto(null); } : undefined} />}
+    {asignando && <Formulario recurso={RECURSOS.equipo_staff} fila={null} fijos={{ equipo_id: asignando }} titulo="Asignar cuerpo técnico" opciones={opciones} puedeEscribir
+      cerrar={() => setAsignando(null)} guardado={() => { setAsignando(null); router.refresh(); }} />}
     {editando && <Formulario recurso={RECURSOS.equipos} fila={editando === 'nuevo' ? null : editando} opciones={opciones} puedeEscribir={puedeEscribir}
       cerrar={() => setEditando(null)} guardado={() => { setEditando(null); router.refresh(); }} />}
   </section>;
 }
 
-function Ficha({ equipo, ficha: f, plantilla, tecnicos, cerrar, editar }: {
-  equipo: Fila; ficha?: FichaFederacion; plantilla?: Plantilla; tecnicos: Tecnico[]; cerrar: () => void; editar?: () => void;
+function Ficha({ equipo, ficha: f, plantilla, tecnicos, cerrar, editar, asignar }: {
+  equipo: Fila; ficha?: FichaFederacion; plantilla?: Plantilla; tecnicos: Tecnico[]; cerrar: () => void; editar?: () => void; asignar?: () => void;
 }) {
   const maxMin = Math.max(1, ...(f?.plantilla ?? []).map(j => j.minutos));
   const c = categoriaDe(equipo.categoria);
@@ -141,6 +145,7 @@ function Ficha({ equipo, ficha: f, plantilla, tecnicos, cerrar, editar }: {
       <Bloque titulo="Cuerpo técnico">
         {tecnicos.length ? <ul className={styles.tecnicos}>{tecnicos.map(t => <li key={t.staff_id} className={styles.tecnico}><Avatar nombre={t.nombre} /><span><b>{t.nombre}</b><small>{FUNCION[t.funcion ?? ''] ?? ''}</small></span></li>)}</ul>
           : <p className={styles.sinTecnico}><UserRoundX size={15} aria-hidden />Nadie asignado todavía</p>}
+        {asignar && <button type="button" className={`${ui.btnSec} ${ui.small}`} onClick={asignar}><Plus size={15} aria-hidden />Asignar persona</button>}
       </Bloque>
     </>}
     izquierda={<Link className={ui.btnSec} href={`/gestion/jugadores?equipo=${equipo.id}`}><Users size={16} aria-hidden />{plantilla?.total ?? 0} fichas{plantilla?.noAptos ? ` · ${plantilla.noAptos} no aptos` : ''}</Link>}

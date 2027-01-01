@@ -54,6 +54,7 @@ export function Formulario({ recurso: r, fila, fijos = {}, titulo: tituloNuevo, 
       : <button type="button" className={ui.btnDanger} onClick={() => setConfirmar(true)}><Trash2 size={16} aria-hidden />Borrar</button> : undefined}
     acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>{puedeEscribir ? 'Cancelar' : 'Cerrar'}</button>
       {puedeEscribir && <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : creando ? p.boton ?? 'Guardar' : 'Guardar'}</button>}</>}>
+    {confirmar && r.alBorrar && <p className={ui.alert} role="alert"><b>Borrar no se puede deshacer.</b> {r.alBorrar}</p>}
     {bloques.filter(([, l]) => l.length).map(([t, l]) => <Bloque key={t} titulo={t}>
       <div className={ui.form}>{l.map(c => <CampoInput key={c.clave} c={c} valor={b[c.clave]!} ops={opciones}
         desactivado={!puedeEscribir || c.soloLectura || (c.soloAlCrear && !creando)} cambiar={v => setB(prev => ({ ...prev, [c.clave]: v }))} />)}</div>
