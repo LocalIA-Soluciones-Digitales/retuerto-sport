@@ -48,13 +48,6 @@
 .racha i { display: grid; place-items: center; width: 21px; height: 21px; font-size: 11px; font-weight: 800; font-style: normal; color: #fff; background: #6b6570; }
 
 /* Ficha lateral */
-.ficha { width: min(640px, 100%); }
-.fichaCab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px; color: #fff; background: linear-gradient(105deg, color-mix(in srgb, var(--cat) 62%, #000), color-mix(in srgb, var(--cat) 88%, #000)); }
-.fichaCab small { font-size: 13px; font-weight: 700; }
-.fichaCab h2 { margin: 4px 0; font-family: var(--font-display), sans-serif; font-size: 36px; font-weight: 800; line-height: 1; text-transform: uppercase; color: #fff; }
-.fichaCab p { margin: 0; font-size: 13.5px; color: rgb(255 255 255 / .88); }
-.fichaCab button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; color: #fff; background: rgb(0 0 0 / .2); cursor: pointer; }
-.ficha .numeros { border: 1px solid var(--line); background: var(--surface); }
 .bloque { border: 1px solid var(--line); background: var(--surface); }
 .bloque h3 { display: flex; align-items: baseline; justify-content: space-between; margin: 0; padding: 12px 16px; font-size: 14.5px; font-weight: 800; border-bottom: 1px solid var(--line); }
 .bloque h3 small { font-size: 12.5px; font-weight: 600; color: var(--muted); }

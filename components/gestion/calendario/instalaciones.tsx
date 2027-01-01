@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
-import { ChevronLeft, ChevronRight, Plus, TriangleAlert, X } from 'lucide-react';
+import { CalendarClock, ChevronLeft, ChevronRight, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { accion, borrarRecurso, guardarRecurso, listarRecurso } from '@/lib/gestion/acciones';
 import { aIso, aMinutos, diasSemana, enMadrid, etiquetaLarga, etiquetaRango, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
 import { diaMadrid, fecha as fmtFecha, lunesDe, sumarDias } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
+import { Bloque, Botones, Tarjeta, Ventana } from '../ventana';
 import { CATEGORIAS, categoriaDe, tinte, type EquipoPanel } from '@/lib/gestion/categorias';
 import type { PartidoCasa } from '@/lib/gestion/federacion';
 import { SelectorFecha, useMovil } from './mini-calendario';
@@ -186,13 +187,13 @@ export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, 
 
     {aviso && <p className={`${styles.toast} ${aviso.tipo === 'error' ? ui.alert : ui.success}`} role={aviso.tipo === 'error' ? 'alert' : 'status'}>{aviso.texto}</p>}
 
-    {edicion && <ReservaDrawer edicion={edicion} espacios={espacios} equipos={equipos.map(e => ({ id: e.id, label: e.nombre }))} espacioActual={espacio} editable={editable}
+    {edicion && <VentanaReserva edicion={edicion} espacios={espacios} equipos={equipos.map(e => ({ id: e.id, label: e.nombre }))} espacioActual={espacio} editable={editable}
       cerrar={() => setEdicion(null)}
       hecho={texto => { setEdicion(null); setAviso({ tipo: 'ok', texto }); recargar(lunes); }} />}
   </div>;
 }
 
-function ReservaDrawer({ edicion, espacios, equipos, espacioActual, editable, cerrar, hecho }: {
+function VentanaReserva({ edicion, espacios, equipos, espacioActual, editable, cerrar, hecho }: {
   edicion: Reserva | { nueva: { dia: string; min: number; fraccion: Reserva['fraccion'] } };
   espacios: Opcion[]; equipos: Opcion[]; espacioActual: string; editable: boolean;
   cerrar: () => void; hecho: (texto: string) => void;
@@ -214,12 +215,6 @@ function ReservaDrawer({ edicion, espacios, equipos, espacioActual, editable, ce
   const [borrar, setBorrar] = useState(false);
   const [pendiente, empezar] = useTransition();
   const divisible = Boolean(espacios.find(e => e.id === espacio)?.divisible);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [cerrar]);
 
   const guardar = () => {
     const tit = titulo.trim() || equipos.find(e => e.id === equipo)?.label || '';
@@ -248,77 +243,51 @@ function ReservaDrawer({ edicion, espacios, equipos, espacioActual, editable, ce
     hecho('Reserva borrada.');
   });
 
-  const titDrawer = reserva ? (editable ? 'Reserva' : reserva.titulo) : 'Nueva reserva';
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <form className={ui.drawer} role="dialog" aria-modal="true" aria-label={titDrawer} onSubmit={e => { e.preventDefault(); guardar(); }}>
-      <div className={ui.drawerHead}>
-        <h2>{titDrawer}</h2>
-        <button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button>
-      </div>
-      <div className={ui.drawerBody}>
-        {!editable && reserva && <dl className={styles.ficha}>
-          <dt>Espacio</dt><dd>{espacios.find(e => e.id === reserva.espacio_id)?.label}{reserva.fraccion !== 'completo' && ` · ${FRACCION[reserva.fraccion]}`}</dd>
-          <dt>Cuándo</dt><dd>{fmtFecha(reserva.inicio)}, {hhmm(enMadrid(reserva.inicio).min)}–{hhmm(enMadrid(reserva.fin).min)}</dd>
-          {reserva.equipo_id && <><dt>Equipo</dt><dd>{equipos.find(e => e.id === reserva.equipo_id)?.label}</dd></>}
-          {reserva.notas && <><dt>Notas</dt><dd>{reserva.notas}</dd></>}
-        </dl>}
-        {!editable && <p className={ui.help}>Solo coordinación puede cambiar las reservas.</p>}
-        {editable && <div className={ui.form}>
-          <label className={ui.field}>
-            <span className={ui.label}>Espacio</span>
-            <select className={ui.select} value={espacio} onChange={e => setEspacio(e.target.value)}>
-              {espacios.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
-            </select>
-          </label>
-          {divisible && <label className={ui.field}>
-            <span className={ui.label}>Parte</span>
-            <select className={ui.select} value={fraccion} onChange={e => setFraccion(e.target.value as Reserva['fraccion'])}>
-              {Object.entries(FRACCION).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </label>}
-          <label className={ui.field}>
-            <span className={ui.label}>Equipo</span>
-            <select className={ui.select} value={equipo} onChange={e => setEquipo(e.target.value)}>
-              <option value="">Ninguno</option>
-              {equipos.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
-            </select>
-          </label>
-          <label className={ui.field}>
-            <span className={ui.label}>Título</span>
-            <input className={ui.input} value={titulo} onChange={e => setTitulo(e.target.value)} placeholder={equipos.find(e => e.id === equipo)?.label ?? 'P. ej. Partido amistoso'} />
-          </label>
-          <label className={ui.field}>
-            <span className={ui.label}>Día</span>
-            <input className={ui.input} type="date" value={dia} onChange={e => setDia(e.target.value)} required />
-          </label>
-          <div className={styles.dosCampos}>
-            <label className={ui.field}><span className={ui.label}>Desde</span>
-              <input className={ui.input} type="time" step={300} value={desde} onChange={e => setDesde(e.target.value)} required /></label>
-            <label className={ui.field}><span className={ui.label}>Hasta</span>
-              <input className={ui.input} type="time" step={300} value={hasta} onChange={e => setHasta(e.target.value)} required /></label>
-          </div>
-          <label className={`${ui.field} ${ui.fieldWide}`}>
-            <span className={ui.label}>Notas</span>
-            <textarea className={ui.textarea} value={notas} onChange={e => setNotas(e.target.value)} rows={2} />
-          </label>
-          <label className={`${ui.field} ${ui.fieldWide}`}>
-            <span className={ui.label}>Repetir cada semana hasta</span>
-            <input className={ui.input} type="date" value={repetir} min={sumarDias(dia, 7)} max={sumarDias(dia, 366)} onChange={e => setRepetir(e.target.value)} />
-            <span className={ui.help}>Opcional. Crea la misma reserva cada semana; las semanas en las que el espacio esté ocupado se saltan.</span>
-          </label>
-        </div>}
-        {error && <p className={ui.alert} role="alert">{error}</p>}
-      </div>
-      <div className={ui.drawerFoot}>
-        <span>{editable && reserva && (borrar
-          ? <span className={ui.actions}><button type="button" className={`${ui.btnDanger} ${ui.small}`} disabled={pendiente} onClick={eliminar}>Sí, borrar</button>
-            <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={() => setBorrar(false)}>No</button></span>
-          : <button type="button" className={`${ui.btnDanger} ${ui.small}`} onClick={() => setBorrar(true)}>Borrar</button>)}</span>
-        <span className={ui.actions}>
-          <button type="button" className={ui.btnSec} onClick={cerrar}>Cerrar</button>
-          {editable && <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : reserva ? 'Guardar' : 'Reservar'}</button>}
-        </span>
-      </div>
-    </form>
-  </div>;
+  const titVentana = reserva ? (editable ? 'Editar reserva' : 'Reserva') : 'Nueva reserva';
+  const nombreEquipo = equipos.find(e => e.id === equipo)?.label;
+  const dura = /^\d{2}:\d{2}$/.test(desde) && /^\d{2}:\d{2}$/.test(hasta) ? aMinutos(hasta) - aMinutos(desde) : 0;
+  const semanas = repetir && dia ? Math.floor((Date.parse(repetir) - Date.parse(dia)) / (7 * 864e5)) : 0;
+  const tarjeta = <Tarjeta arriba={dia ? etiquetaLarga(dia) : 'Sin día'} grande={`${desde || '—'} – ${hasta || '—'}`} abajo={titulo.trim() || nombreEquipo || 'Sin título'}
+    lineas={[['Espacio', espacios.find(e => e.id === espacio)?.label], ['Parte', divisible && FRACCION[fraccion]], ['Equipo', nombreEquipo], ['Dura', dura > 0 && `${dura} min`],
+      ['Se repite', semanas > 0 && `${semanas} ${semanas === 1 ? 'semana' : 'semanas'} más`], ['Notas', notas.trim()]]} />;
+  return <Ventana titulo={titVentana} nota={editable ? reserva ? undefined : 'Un equipo, un partido o cualquier otro uso del espacio.' : 'Solo coordinación puede cambiar las reservas.'} Icono={CalendarClock} color="#157a43"
+    cerrar={cerrar} enviar={editable ? guardar : undefined} error={error} tituloLado="Así quedará" lado={editable ? tarjeta : undefined}
+    izquierda={editable && reserva ? borrar
+      ? <span className={ui.actions}><button type="button" className={ui.btnDanger} disabled={pendiente} onClick={eliminar}>Sí, borrar</button>
+        <button type="button" className={ui.btnGhost} onClick={() => setBorrar(false)}>No</button></span>
+      : <button type="button" className={ui.btnDanger} onClick={() => setBorrar(true)}><Trash2 size={16} aria-hidden />Borrar</button> : undefined}
+    acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>{editable ? 'Cancelar' : 'Cerrar'}</button>
+      {editable && <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : reserva ? 'Guardar' : 'Reservar'}</button>}</>}>
+    {!editable ? tarjeta : <>
+      <Bloque titulo="Dónde"><div className={ui.form}>
+        <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Espacio</span>
+          <select className={ui.select} value={espacio} onChange={e => setEspacio(e.target.value)}>
+            {espacios.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
+          </select></label>
+        {divisible && <Botones etiqueta="Parte del campo" valor={fraccion} cambiar={setFraccion} opciones={Object.entries(FRACCION) as [Reserva['fraccion'], string][]} />}
+      </div></Bloque>
+      <Bloque titulo="Cuándo"><div className={ui.form}>
+        <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Día</span>
+          <input className={ui.input} type="date" value={dia} onChange={e => setDia(e.target.value)} required /></label>
+        <label className={ui.field}><span className={ui.label}>Desde</span>
+          <input className={ui.input} type="time" step={300} value={desde} onChange={e => setDesde(e.target.value)} required /></label>
+        <label className={ui.field}><span className={ui.label}>Hasta</span>
+          <input className={ui.input} type="time" step={300} value={hasta} onChange={e => setHasta(e.target.value)} required /></label>
+        <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Repetir cada semana hasta</span>
+          <input className={ui.input} type="date" value={repetir} min={dia ? sumarDias(dia, 7) : undefined} max={dia ? sumarDias(dia, 366) : undefined} onChange={e => setRepetir(e.target.value)} />
+          <span className={ui.help}>Opcional. Las semanas en las que el espacio esté ocupado se saltan.</span></label>
+      </div></Bloque>
+      <Bloque titulo="Para quién"><div className={ui.form}>
+        <label className={ui.field}><span className={ui.label}>Equipo</span>
+          <select className={ui.select} value={equipo} onChange={e => setEquipo(e.target.value)}>
+            <option value="">Ninguno</option>
+            {equipos.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
+          </select></label>
+        <label className={ui.field}><span className={ui.label}>Título</span>
+          <input className={ui.input} value={titulo} onChange={e => setTitulo(e.target.value)} placeholder={nombreEquipo ?? 'P. ej. Partido amistoso'} /></label>
+        <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Notas</span>
+          <textarea className={ui.textarea} value={notas} onChange={e => setNotas(e.target.value)} rows={2} /></label>
+      </div></Bloque>
+    </>}
+  </Ventana>;
 }

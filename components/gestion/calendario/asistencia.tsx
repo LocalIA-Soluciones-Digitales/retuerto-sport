@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useState, useTransition } from 'react';
-import { Check, Plus, X } from 'lucide-react';
+import { Check, Dumbbell, Plus } from 'lucide-react';
 import { accion, guardarRecurso, listarRecurso } from '@/lib/gestion/acciones';
-import { aIso, aMinutos } from '@/lib/gestion/calendario';
+import { aIso, aMinutos, etiquetaLarga, hhmm } from '@/lib/gestion/calendario';
 import type { Opcion } from '@/lib/gestion/datos';
 import { diaMadrid, fechaCorta, hora } from '@/lib/gestion/formato';
 import ui from '../ui.module.css';
+import { Bloque, Botones, Tarjeta, Ventana } from '../ventana';
 import styles from './vistas.module.css';
 
 type Marca = 'presente' | 'falta' | 'justificada' | 'lesion' | 'tarde';
@@ -147,12 +148,12 @@ export function Asistencia({ equipos, espacios }: { equipos: Opcion[]; espacios:
 
     {aviso && <p className={`${styles.toast} ${aviso.tipo === 'error' ? ui.alert : ui.success}`} role={aviso.tipo === 'error' ? 'alert' : 'status'}>{aviso.texto}</p>}
 
-    {nueva && <NuevoEntrenamiento equipo={equipo} espacios={espacios} cerrar={() => setNueva(false)}
+    {nueva && <NuevoEntrenamiento equipo={equipo} nombreEquipo={equipos.find(e => e.id === equipo)?.label} espacios={espacios} cerrar={() => setNueva(false)}
       hecho={id => { setNueva(false); setAviso({ tipo: 'ok', texto: 'Entrenamiento creado.' }); cargarEquipo(equipo, id); }} />}
   </div>;
 }
 
-function NuevoEntrenamiento({ equipo, espacios, cerrar, hecho }: { equipo: string; espacios: Opcion[]; cerrar: () => void; hecho: (id?: string) => void }) {
+function NuevoEntrenamiento({ equipo, nombreEquipo, espacios, cerrar, hecho }: { equipo: string; nombreEquipo?: string; espacios: Opcion[]; cerrar: () => void; hecho: (id?: string) => void }) {
   const [dia, setDia] = useState(diaMadrid());
   const [hh, setHh] = useState('18:00');
   const [minutos, setMinutos] = useState(90);
@@ -161,54 +162,34 @@ function NuevoEntrenamiento({ equipo, espacios, cerrar, hecho }: { equipo: strin
   const [error, setError] = useState('');
   const [pendiente, empezar] = useTransition();
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [cerrar]);
-
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <form className={ui.drawer} role="dialog" aria-modal="true" aria-label="Nuevo entrenamiento" onSubmit={e => {
-      e.preventDefault();
-      empezar(async () => {
-        const r = await guardarRecurso<{ id: string }>('entrenamientos', {
-          equipo_id: equipo, inicio: aIso(dia, aMinutos(hh)), minutos, espacio_id: espacio || null, notas: notas.trim() || null,
-        });
-        if (!r.ok) return setError(r.error ?? 'No se ha podido crear.');
-        hecho(r.data?.id);
-      });
-    }}>
-      <div className={ui.drawerHead}>
-        <h2>Nuevo entrenamiento</h2>
-        <button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button>
-      </div>
-      <div className={ui.drawerBody}>
-        <div className={ui.form}>
-          <label className={ui.field}><span className={ui.label}>Día</span>
-            <input className={ui.input} type="date" value={dia} onChange={e => setDia(e.target.value)} required /></label>
-          <label className={ui.field}><span className={ui.label}>Hora</span>
-            <input className={ui.input} type="time" step={300} value={hh} onChange={e => setHh(e.target.value)} required /></label>
-          <label className={ui.field}><span className={ui.label}>Duración</span>
-            <select className={ui.select} value={minutos} onChange={e => setMinutos(Number(e.target.value))}>
-              {[45, 60, 75, 90, 105, 120].map(m => <option key={m} value={m}>{m} min</option>)}
-            </select></label>
-          <label className={ui.field}><span className={ui.label}>Espacio</span>
-            <select className={ui.select} value={espacio} onChange={e => setEspacio(e.target.value)}>
-              <option value="">Sin indicar</option>
-              {espacios.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
-            </select></label>
-          <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Notas</span>
-            <textarea className={ui.textarea} value={notas} onChange={e => setNotas(e.target.value)} rows={2} placeholder="Contenido de la sesión, material…" /></label>
-        </div>
-        {error && <p className={ui.alert} role="alert">{error}</p>}
-      </div>
-      <div className={ui.drawerFoot}>
-        <span />
-        <span className={ui.actions}>
-          <button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button>
-          <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Creando…' : 'Crear'}</button>
-        </span>
-      </div>
-    </form>
-  </div>;
+  const crear = () => empezar(async () => {
+    const r = await guardarRecurso<{ id: string }>('entrenamientos', {
+      equipo_id: equipo, inicio: aIso(dia, aMinutos(hh)), minutos, espacio_id: espacio || null, notas: notas.trim() || null,
+    });
+    if (!r.ok) return setError(r.error ?? 'No se ha podido crear.');
+    hecho(r.data?.id);
+  });
+  const empieza = /^\d{2}:\d{2}$/.test(hh) ? aMinutos(hh) : null;
+  return <Ventana titulo="Nuevo entrenamiento" nota="Después podrás pasar lista desde aquí." Icono={Dumbbell} color="#157a43" cerrar={cerrar} enviar={crear} error={error}
+    tituloLado="Así quedará" lado={<Tarjeta arriba={dia ? etiquetaLarga(dia) : 'Sin día'} grande={empieza === null ? '—' : `${hhmm(empieza)} – ${hhmm((empieza + minutos) % 1440)}`} abajo={nombreEquipo}
+      lineas={[['Duración', `${minutos} min`], ['Espacio', espacios.find(e => e.id === espacio)?.label ?? 'Sin indicar'], ['Notas', notas.trim()]]} />}
+    acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button>
+      <button className={ui.btn} disabled={pendiente}>{pendiente ? 'Creando…' : 'Crear entrenamiento'}</button></>}>
+    <Bloque titulo="Cuándo"><div className={ui.form}>
+      <label className={ui.field}><span className={ui.label}>Día</span>
+        <input className={ui.input} type="date" value={dia} onChange={e => setDia(e.target.value)} required /></label>
+      <label className={ui.field}><span className={ui.label}>Hora</span>
+        <input className={ui.input} type="time" step={300} value={hh} onChange={e => setHh(e.target.value)} required /></label>
+      <Botones etiqueta="Duración" valor={minutos} cambiar={setMinutos} opciones={[45, 60, 75, 90, 105, 120].map(m => [m, `${m} min`] as const)} />
+    </div></Bloque>
+    <Bloque titulo="Dónde y qué se hace"><div className={ui.form}>
+      <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Espacio</span>
+        <select className={ui.select} value={espacio} onChange={e => setEspacio(e.target.value)}>
+          <option value="">Sin indicar</option>
+          {espacios.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
+        </select></label>
+      <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Notas</span>
+        <textarea className={ui.textarea} value={notas} onChange={e => setNotas(e.target.value)} rows={3} placeholder="Contenido de la sesión, material…" /></label>
+    </div></Bloque>
+  </Ventana>;
 }

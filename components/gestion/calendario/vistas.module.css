@@ -25,10 +25,6 @@
 .toast { position: fixed; z-index: 70; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: min(520px, calc(100vw - 28px)); box-shadow: 0 12px 30px -12px #23091877; background: var(--surface); animation: subir .2s ease; }
 @keyframes subir { from { transform: translate(-50%, 8px); opacity: 0; } }
 
-.ficha { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
-.ficha dt { font-weight: 700; color: var(--muted); }
-.ficha dd { margin: 0; }
-.dosCampos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* Asistencia */
 .sesiones { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
