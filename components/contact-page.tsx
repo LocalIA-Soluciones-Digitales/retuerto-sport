@@ -25,6 +25,9 @@ const FEATURED = [
   { Icon: Handshake, title: 'Patrocinar al club', text: 'Tu marca en Ibarreta cada fin de semana y en esta web.', label: 'Hablar de patrocinio', href: mail('Patrocinio SD Retuerto Sport'), photo: '/fotos/celebracion.webp' },
 ];
 
+/** Asuntos habituales del correo. */
+const TOPICS = ['Inscripciones', 'Cuotas y pagos', 'Documentación', 'Equipación', 'Otra consulta'];
+
 const SPOT = '43.28498,-2.99959';
 const ROUTES = [
   { name: 'Google Maps', href: `https://www.google.com/maps/dir/?api=1&destination=${SPOT}` },
@@ -54,34 +57,48 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
       <WeekHours />
     </header>
 
-    <ContactPhones areas={areas} />
-
-    <section className={styles.mail} aria-labelledby="t-correo">
-      <div><h2 id="t-correo">¿Prefieres escribir?</h2><a href={`mailto:${clubContact.email}`}>{clubContact.email}</a></div>
-      <div className={styles.actions}>
-        <a className={styles.call} href={`mailto:${clubContact.email}`}><Mail size={18} aria-hidden />Escribir</a>
-        <CopyButton value={clubContact.email} label="el correo" />
-        <a className={styles.copy} href="/contacto.vcf" download="retuerto-sport.vcf"><UserPlus size={18} aria-hidden />Guardar contacto</a>
-      </div>
-    </section>
+    <div className={styles.stage}>
+      <ContactPhones areas={areas} />
+      <section className={styles.mail} aria-labelledby="t-correo">
+        <div className={styles.write}>
+          <span className={styles.badge}><Mail size={24} strokeWidth={1.8} aria-hidden /></span>
+          <div>
+            <h2 id="t-correo">¿Prefieres escribir?</h2>
+            <p className={styles.address}><a href={`mailto:${clubContact.email}`}>{clubContact.email}</a><CopyButton value={clubContact.email} label="el correo" /></p>
+            <p>Elige el tema y el correo se abre con el asunto puesto.</p>
+            <ul>{TOPICS.map(topic => <li key={topic}><a href={mail(topic)}>{topic}<ArrowUpRight size={15} aria-hidden /></a></li>)}</ul>
+          </div>
+        </div>
+        <div className={styles.save}>
+          <span className={styles.badge}><UserPlus size={24} strokeWidth={1.8} aria-hidden /></span>
+          <div>
+            <h2>El club, en tu agenda</h2>
+            <p>Guarda de una vez los dos teléfonos, el correo, la dirección y el horario.</p>
+            <a className={styles.call} href="/contacto.vcf" download="retuerto-sport.vcf">Guardar contacto</a>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section className={styles.needs} aria-labelledby="t-necesitas">
-      <h2 id="t-necesitas">¿Qué <em>necesitas?</em></h2>
+      <header><h2 id="t-necesitas">¿Qué <em>necesitas?</em></h2><p>Gestiones habituales, sin tener que llamar.</p></header>
       <div className={styles.featured}>{FEATURED.map(({ Icon, title, text, label, href, photo }) => <a key={title} href={href} data-reveal>
         <div className={styles.shot}><Image src={photo} alt="" fill sizes="(min-width: 700px) 50vw, 100vw" /></div>
-        <Icon size={34} strokeWidth={1.6} aria-hidden />
+        <i className={styles.badge}><Icon size={22} strokeWidth={1.8} aria-hidden /></i>
         <h3>{title}</h3><p>{text}</p><span>{label} <ArrowUpRight size={18} aria-hidden /></span>
       </a>)}</div>
       <ul>{NEEDS.map(({ Icon, title, text, href }) => {
-        const inside = <><Icon size={30} strokeWidth={1.7} aria-hidden /><span><b>{title}</b><small>{text}</small></span>{href.startsWith('/') ? <ArrowRight size={20} aria-hidden /> : <ArrowUpRight size={20} aria-hidden />}</>;
+        const inside = <><i className={styles.badge}><Icon size={22} strokeWidth={1.8} aria-hidden /></i><span><b>{title}</b><small>{text}</small></span>{href.startsWith('/') ? <ArrowRight size={20} aria-hidden /> : <ArrowUpRight size={20} aria-hidden />}</>;
         return <li key={title} data-reveal>{href.startsWith('/') ? <Link href={href}>{inside}</Link> : <a href={href}>{inside}</a>}</li>;
       })}</ul>
     </section>
 
     <section id="mapa" className={styles.map} aria-labelledby="t-mapa">
       <div className={styles.plan}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- plano SVG propio, con el campo en el centro */}
-        <img src="/plano-ibarreta.svg" alt="Plano de Retuerto con el campo de Ibarreta entre la calle Retuerto y el río Castaños" width={1400} height={820} loading="lazy" decoding="async" />
+        <div className={styles.sheet}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- plano SVG propio, con el campo en el centro */}
+          <img src="/plano-ibarreta.svg" alt="Plano de Retuerto con el campo de Ibarreta entre la calle Retuerto y el río Castaños" width={1400} height={820} loading="lazy" decoding="async" />
+        </div>
         <a className={styles.pin} href={mapsUrl} aria-label="Abrir Ibarreta en Google Maps"><MapPin size={26} aria-hidden /></a>
         <small>Datos del plano © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
       </div>

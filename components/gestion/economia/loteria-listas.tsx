@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Check, ChevronRight, MessageCircle, PackageCheck, Pencil, Plus, Trophy, X } from 'lucide-react';
+import { Check, ChevronRight, HandCoins, MessageCircle, PackageCheck, Pencil, Plus, TicketCheck, Trophy } from 'lucide-react';
 import { guardarRecurso } from '@/lib/gestion/acciones';
 import type { Opciones } from '@/lib/gestion/datos';
 import { diaMadrid, euros, fecha, fechaCorta } from '@/lib/gestion/formato';
@@ -10,8 +10,10 @@ import { RECURSOS } from '@/lib/gestion/recursos';
 import { Buscador, conColor, Desplegable, normal, Segmento } from '../listas';
 import ls from '../listas.module.css';
 import { Formulario } from '../formulario';
+import fm from '../formulario.module.css';
 import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
+import { Bloque, Botones, Interruptor, Tarjeta, Ventana } from '../ventana';
 import { diasEntre, telefonoWhatsapp } from './apuntes';
 import { cuentaTalonario, haceDias, otroNumero, situacionDe, unidad, type EstadoPedido, type Pedido, type ResumenSorteo, type Situacion, type Talonario } from './loteria';
 import s from './loteria.module.css';
@@ -35,23 +37,6 @@ export function AnadirSorteo() {
     {abierto && <Formulario recurso={RECURSOS.loteria_sorteos} fila={null} opciones={{}} puedeEscribir cerrar={() => setAbierto(false)}
       guardado={f => { setAbierto(false); router.push(`/gestion/loteria?tab=sorteos${f ? `&sorteo=${f.id}` : ''}`); router.refresh(); }} />}
   </>;
-}
-
-function Cajon({ titulo, cerrar, enviar, boton, pendiente, error, children }: {
-  titulo: string; cerrar: () => void; enviar: () => void; boton: string; pendiente: boolean; error: string | null; children: React.ReactNode;
-}) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [cerrar]);
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <form className={ui.drawer} role="dialog" aria-modal="true" aria-label={titulo} onSubmit={e => { e.preventDefault(); enviar(); }}>
-      <div className={ui.drawerHead}><h2>{titulo}</h2><button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button></div>
-      <div className={ui.drawerBody}>{children}{error && <p className={ui.alert} role="alert">{error}</p>}</div>
-      <div className={ui.drawerFoot}><button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button><button type="submit" className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : boton}</button></div>
-    </form>
-  </div>;
 }
 
 /* ------------------------------------------------------------------ Talonarios */
@@ -149,16 +134,22 @@ function DialogoLiquidar({ t, x, cerrar, hecho }: { t: Talonario; x: ResumenSort
       hecho(cierra ? `Liquidado el talonario de ${t.responsable}.` : `Apuntados ${euros(ahora)} de ${t.responsable}. Faltan ${euros(queda.debe)}.`);
     });
   };
-  return <Cajon titulo="Liquidar talonario" cerrar={cerrar} enviar={guardar} boton={cierra ? 'Guardar y liquidar' : 'Guardar sin cerrar'} pendiente={pendiente} error={error}>
-    <div className={ui.cardFlat}><p className={ui.strong} style={{ margin: 0 }}>{t.responsable}</p>
-      <p className={ui.muted} style={{ margin: '4px 0 0' }}>{t.unidades} {unidad(x.formato, t.unidades)} a {euros(x.precio_centimos)} · ya ha entregado {euros(t.cobrado_centimos)}</p></div>
-    <label className={ui.field}><span className={ui.label}>Papeletas devueltas sin vender</span>
-      <input className={ui.input} type="number" inputMode="numeric" min={0} max={t.unidades} value={devueltas} onChange={e => setDevueltas(e.target.value)} /><span className={ui.help}>En total, contando las que ya devolvió.</span></label>
-    <label className={ui.field}><span className={ui.label}>Dinero que entrega ahora (€)</span>
-      <input className={ui.input} inputMode="decimal" value={escrito} onChange={e => setDinero(e.target.value)} /><span className={ui.help}>Con {valida ? t.unidades - dev : '—'} vendidas faltaban {euros(antes.debe)}.</span></label>
-    <p className={s.resultado} data-ok={queda.debe === 0 || undefined}>{queda.debe ? <>Seguirá debiendo <b>{euros(queda.debe)}</b></> : queda.sobra ? <>Cuadra y sobran <b>{euros(queda.sobra)}</b></> : <b>Cuadra: se cierra el talonario</b>}</p>
-    {queda.debe > 0 && <label className={s.casilla}><input type="checkbox" checked={aunque} onChange={e => setAunque(e.target.checked)} /> Cerrarlo aunque falte dinero</label>}
-  </Cajon>;
+  const vendidas = t.unidades - (valida ? dev : t.devueltas);
+  return <Ventana titulo="Liquidar talonario" nota={`${t.responsable} · ${x.nombre}`} Icono={TicketCheck} color="#b4102f" cerrar={cerrar} enviar={guardar} error={error}
+    tituloLado="La cuenta" lado={<Tarjeta arriba={`${n(vendidas, 'vendida', 'vendidas')} a ${euros(x.precio_centimos)}`} grande={euros(vendidas * x.precio_centimos)} abajo={t.responsable}
+      lineas={[['Se llevó', n(t.unidades, unidad(x.formato, 1), unidad(x.formato))], ['Devuelve', valida ? dev : '—'], ['Ya había entregado', euros(t.cobrado_centimos)], ['Entrega ahora', importeOk ? euros(ahora) : '—']]}
+      total={queda.debe ? { texto: 'Seguirá debiendo', valor: euros(queda.debe), tono: 'mal' } : queda.sobra ? { texto: 'Cuadra y sobran', valor: euros(queda.sobra), tono: 'bien' } : { texto: 'Cuadra', valor: 'Se cierra', tono: 'bien' }} />}
+    acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button><button type="submit" className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : cierra ? 'Guardar y liquidar' : 'Guardar sin cerrar'}</button></>}>
+    <Bloque titulo="Papeletas que devuelve">
+      <label className={ui.field}><span className={ui.label}>Devueltas sin vender</span>
+        <input className={ui.input} type="number" inputMode="numeric" min={0} max={t.unidades} value={devueltas} onChange={e => setDevueltas(e.target.value)} /><span className={ui.help}>En total, contando las que ya devolvió.</span></label>
+    </Bloque>
+    <Bloque titulo="Dinero que entrega">
+      <label className={ui.field}><span className={ui.label}>Entrega ahora</span>
+        <span className={fm.euros}><input className={ui.input} inputMode="decimal" value={escrito} onChange={e => setDinero(e.target.value)} /><i aria-hidden>€</i></span><span className={ui.help}>Con {valida ? vendidas : '—'} vendidas faltaban {euros(antes.debe)}.</span></label>
+      {queda.debe > 0 && <Interruptor titulo="Cerrarlo aunque falte dinero" ayuda="Deja de salir en la lista de pendientes." valor={aunque} cambiar={setAunque} />}
+    </Bloque>
+  </Ventana>;
 }
 
 /* ------------------------------------------------------------------ Ventas */
@@ -264,15 +255,15 @@ function DialogoCobrar({ p, x, cargo, cerrar, hecho }: { p: Pedido; x: ResumenSo
     }
     hecho(`Cobrado a ${p.nombre}: ${euros(p.importe_centimos)}.${cargo ? ' Se ha apuntado en contabilidad.' : ''}`);
   }); };
-  return <Cajon titulo="Cobrar reserva" cerrar={cerrar} enviar={guardar} boton="Marcar como cobrada" pendiente={pendiente} error={error}>
-    <div className={ui.cardFlat}><p className={ui.strong} style={{ margin: 0 }}>{p.nombre}</p>
-      <p className={ui.muted} style={{ margin: '4px 0 0' }}>{n(p.unidades, unidad(x.formato, 1), unidad(x.formato))} de {x.nombre}</p><p className={ui.kpiValue} style={{ margin: '8px 0 0' }}>{euros(p.importe_centimos)}</p></div>
-    {cargo ? <fieldset className={ui.field} style={{ border: 0, padding: 0, margin: 0 }}><legend className={ui.label}>Forma de pago</legend>
-      <div className={ui.chips} role="radiogroup">{METODOS.map(([v, l]) => <label key={v} className={ui.chip} data-on={metodo === v || undefined}><input type="radio" name="metodo" value={v} checked={metodo === v} onChange={() => setMetodo(v)} className="sr-only" />{l}</label>)}</div>
-      <p className={ui.help}>También se cierra el cargo de la familia y se apunta en contabilidad.</p></fieldset>
-      : <p className={ui.help}>Esta venta no tiene cargo de familia: el ingreso no se apunta solo en contabilidad.</p>}
-    <label className={s.casilla}><input type="checkbox" checked={entregada} onChange={e => setEntregada(e.target.checked)} /> Ya se lleva las papeletas</label>
-  </Cajon>;
+  return <Ventana titulo="Cobrar reserva" nota={cargo ? 'Se cierra el cargo de la familia y se apunta en contabilidad.' : undefined} Icono={HandCoins} color="#157a43" cerrar={cerrar} enviar={guardar} error={error}
+    acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button><button type="submit" className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : 'Marcar como cobrada'}</button></>}>
+    <Tarjeta arriba={p.nombre} grande={euros(p.importe_centimos)} abajo={`${n(p.unidades, unidad(x.formato, 1), unidad(x.formato))} de ${x.nombre} · nº ${x.numero}`} />
+    <Bloque titulo="El pago y las papeletas">
+      {cargo ? <Botones etiqueta="Forma de pago" valor={metodo} cambiar={setMetodo} opciones={METODOS} />
+        : <p className={ui.help} style={{ margin: 0 }}>Esta venta no tiene cargo de familia: el ingreso no se apunta solo en contabilidad.</p>}
+      <Interruptor titulo="Ya se lleva las papeletas" valor={entregada} cambiar={setEntregada} />
+    </Bloque>
+  </Ventana>;
 }
 
 /* ------------------------------------------------------------------ Sorteos */

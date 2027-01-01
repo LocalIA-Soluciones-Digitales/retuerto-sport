@@ -119,7 +119,7 @@ function Etiquetas({ c, clase, etiqueta, ayuda, valor, cambiar, desactivado }: {
 const plano = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 /** Elegir de una lista larga (jugadores, familias…) escribiendo parte del nombre. */
-function Elegir({ id, lista, valor, cambiar, desactivado, nombre }: { id: string; lista: Opcion[]; valor: string; cambiar: (v: string) => void; desactivado?: boolean; nombre: string }) {
+export function Elegir({ id, lista, valor, cambiar, desactivado, nombre }: { id: string; lista: Opcion[]; valor: string; cambiar: (v: string) => void; desactivado?: boolean; nombre: string }) {
   const [texto, setTexto] = useState('');
   const [abierto, setAbierto] = useState(false);
   const [foco, setFoco] = useState(0);

@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Pencil, Plus, ShieldCheck, X } from 'lucide-react';
+import { Pencil, Plus, ShieldCheck, UserCog, UserPlus } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import { diaMadrid, fecha } from '@/lib/gestion/formato';
 import { LISTA_ROLES, ROLES, type Rol } from '@/lib/gestion/roles';
@@ -11,6 +11,7 @@ import ls from '../listas.module.css';
 import { Avatar } from '../recurso';
 import { vigencia } from '../resumenes';
 import ui from '../ui.module.css';
+import { Bloque, Interruptor, Tarjeta, Ventana } from '../ventana';
 import s from './admin.module.css';
 
 export interface Usuario {
@@ -79,15 +80,9 @@ function Ficha({ inicial, cerrar, guardado }: { inicial: Borrador; cerrar: () =>
   const [b, setB] = useState(inicial);
   const [error, setError] = useState<string | null>(null);
   const [pendiente, iniciar] = useTransition();
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [cerrar]);
   const alternar = (r: Rol) => setB(x => ({ ...x, roles: x.roles.includes(r) ? x.roles.filter(y => y !== r) : [...x.roles, r] }));
 
-  const guardar = (e: React.FormEvent) => {
-    e.preventDefault();
+  const guardar = () => {
     setError(null);
     if (!b.roles.length && b.activo) { setError('Elige al menos un rol, o desactiva el acceso.'); return; }
     iniciar(async () => {
@@ -101,38 +96,36 @@ function Ficha({ inicial, cerrar, guardado }: { inicial: Borrador; cerrar: () =>
     });
   };
   const titulo = b.id ? 'Editar persona' : 'Añadir persona';
-  return <div className={ui.overlay} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(); }}>
-    <form className={ui.drawer} role="dialog" aria-modal="true" aria-label={titulo} onSubmit={guardar}>
-      <div className={ui.drawerHead}><h2>{titulo}</h2><button type="button" className={ui.btnGhost} onClick={cerrar} aria-label="Cerrar"><X size={20} aria-hidden /></button></div>
-      <div className={ui.drawerBody}>
-        <div className={ui.form}>
-          <label className={ui.field}><span className={ui.label}>Nombre <em>*</em></span>
-            <input className={ui.input} required value={b.nombre} onChange={e => setB({ ...b, nombre: e.target.value })} autoComplete="off" /></label>
-          <label className={ui.field}><span className={ui.label}>Correo <em>*</em></span>
-            <input className={ui.input} type="email" required value={b.email} onChange={e => setB({ ...b, email: e.target.value })} autoComplete="off" />
-            <span className={ui.help}>Con este correo entra en /acceso (la primera vez pulsa «Es mi primera vez»).</span></label>
-          <label className={ui.field}><span className={ui.label}>Teléfono</span>
-            <input className={ui.input} type="tel" value={b.telefono} onChange={e => setB({ ...b, telefono: e.target.value })} autoComplete="off" /></label>
-          <label className={ui.field}><span className={ui.label}>Certificado de delitos sexuales: caduca</span>
-            <input className={ui.input} type="date" value={b.certificado_caduca} onChange={e => setB({ ...b, certificado_caduca: e.target.value })} />
-            <span className={ui.help}>Obligatorio para quien trabaja con menores.</span></label>
-          <fieldset className={ui.fieldWide} style={{ border: 0, padding: 0, margin: 0, display: 'grid', gap: 8 }}>
-            <legend className={ui.label} style={{ marginBottom: 8 }}>Roles</legend>
-            {LISTA_ROLES.map(r => <label key={r} className={s.rol} style={conColor(COLOR_ROL[r])}>
-              <input type="checkbox" checked={b.roles.includes(r)} onChange={() => alternar(r)} />
-              <span><b>{ROLES[r]}</b><small>{QUE_HACE[r]}</small></span>
-            </label>)}
-          </fieldset>
-          <label className={`${ui.check} ${ui.fieldWide}`}><input type="checkbox" checked={b.activo} onChange={e => setB({ ...b, activo: e.target.checked })} /> Acceso activo</label>
-        </div>
-        <p className={`${ui.alert} ${ui.info}`} style={{ display: 'flex', gap: 8 }}><ShieldCheck size={18} aria-hidden style={{ flex: 'none' }} />
-          <span>Las lesiones y fichas clínicas solo las ve el rol Fisioterapia. Ni Administración ni Presidencia pueden abrirlas: son datos de salud (RGPD).</span></p>
-        {error && <p className={ui.alert} role="alert">{error}</p>}
-      </div>
-      <div className={ui.drawerFoot}>
-        <button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button>
-        <button type="submit" className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : 'Guardar'}</button>
-      </div>
-    </form>
-  </div>;
+  const nombre = b.nombre.trim() || 'Nombre de la persona', cert = vigencia(b.certificado_caduca || null, diaMadrid());
+  return <Ventana titulo={titulo} nota={b.id ? b.email : 'Podrá entrar en el panel con su correo.'} Icono={b.id ? UserCog : UserPlus} color="#1763c6" cerrar={cerrar} enviar={guardar} enfocar={!b.id} error={error}
+    tituloLado="Lo que podrá hacer" lado={<Tarjeta arriba={b.activo ? 'Acceso activo' : 'Acceso desactivado'} grande={nombre} abajo={b.email.trim() || 'Sin correo todavía'}
+      lineas={[['Certificado', cert === 'falta' ? 'Sin apuntar' : `${cert === 'caducado' ? 'Caducado el' : 'Hasta el'} ${fecha(b.certificado_caduca)}`]]}>
+      {b.roles.length ? b.roles.map(r => <span key={r} className={ls.pill} style={conColor(COLOR_ROL[r] ?? '#64748b')}>{ROLES[r]}</span>) : <span className={ui.muted}>Elige al menos un rol</span>}
+    </Tarjeta>}
+    acciones={<><button type="button" className={ui.btnSec} onClick={cerrar}>Cancelar</button>
+      <button type="submit" className={ui.btn} disabled={pendiente}>{pendiente ? 'Guardando…' : b.id ? 'Guardar' : 'Dar acceso'}</button></>}>
+    <Bloque titulo="Quién es"><div className={ui.form}>
+      <label className={ui.field}><span className={ui.label}>Nombre <em>*</em></span>
+        <input className={ui.input} type="text" required value={b.nombre} onChange={e => setB({ ...b, nombre: e.target.value })} autoComplete="off" /></label>
+      <label className={ui.field}><span className={ui.label}>Teléfono</span>
+        <input className={ui.input} type="tel" value={b.telefono} onChange={e => setB({ ...b, telefono: e.target.value })} autoComplete="off" /></label>
+      <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Correo <em>*</em></span>
+        <input className={ui.input} type="email" required value={b.email} onChange={e => setB({ ...b, email: e.target.value })} autoComplete="off" />
+        <span className={ui.help}>Con este correo entra en /acceso (la primera vez pulsa «Es mi primera vez»).</span></label>
+    </div></Bloque>
+    <Bloque titulo="Sus roles" extra={`${b.roles.length} de ${LISTA_ROLES.length}`}>
+      <div className={s.rolesElegir}>{LISTA_ROLES.map(r => <label key={r} className={s.rol} style={conColor(COLOR_ROL[r])}>
+        <input type="checkbox" checked={b.roles.includes(r)} onChange={() => alternar(r)} />
+        <span><b>{ROLES[r]}</b><small>{QUE_HACE[r]}</small></span>
+      </label>)}</div>
+      <p className={`${ui.alert} ${ui.info}`} style={{ display: 'flex', gap: 8, margin: 0 }}><ShieldCheck size={18} aria-hidden style={{ flex: 'none' }} />
+        <span>Las lesiones y fichas clínicas solo las ve el rol Fisioterapia. Ni Administración ni Presidencia pueden abrirlas: son datos de salud (RGPD).</span></p>
+    </Bloque>
+    <Bloque titulo="Certificado y acceso"><div className={ui.form}>
+      <label className={`${ui.field} ${ui.fieldWide}`}><span className={ui.label}>Certificado de delitos sexuales: caduca</span>
+        <input className={ui.input} type="date" value={b.certificado_caduca} onChange={e => setB({ ...b, certificado_caduca: e.target.value })} />
+        <span className={ui.help}>Obligatorio para quien trabaja con menores.</span></label>
+      <Interruptor titulo="Acceso activo" ayuda="Si lo quitas, deja de poder entrar sin borrar su ficha." valor={b.activo} cambiar={v => setB({ ...b, activo: v })} />
+    </div></Bloque>
+  </Ventana>;
 }
