@@ -27,7 +27,7 @@ export const SERVICIOS: Servicio[] = [
     resumen: 'Pide cita para tu jugador con el fisio del club',
     intro: 'El club tiene servicio de fisioterapia para sus jugadores y jugadoras. Desde «Mi club» ves los huecos libres y reservas la cita en un momento; el fisio organiza su agenda y te avisa si hay algún cambio.',
     pasos: [
-      ['Entra en Mi club', 'Con el email que diste al club. Te llega un enlace para entrar, sin contraseñas.'],
+      ['Entra en Mi club', 'Con tu email y tu contraseña. La primera vez, créala con el email que diste al club.'],
       ['Elige jugador, tipo y hora', 'Solo aparecen los huecos que el fisio tiene libres.'],
       ['El fisio la confirma', 'La ves en «Mi club». Si hay que moverla o cancelarla, te avisamos ahí.'],
     ],

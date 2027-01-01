@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CalendarHeart, CreditCard, FlaskConical, IdCard, LayoutDashboard, Ticket, TriangleAlert } from 'lucide-react';
+import { CalendarHeart, CreditCard, FlaskConical, IdCard, KeyRound, LayoutDashboard, Ticket, TriangleAlert } from 'lucide-react';
 import { AccesoForm } from '@/components/gestion/acceso-form';
 import { BotonSalir, RecordarSesion } from '@/components/gestion/portal/sesion';
 import ui from '@/components/gestion/ui.module.css';
+import { clubContact } from '@/lib/club-info';
 import { entrarLocal } from '@/lib/gestion/acciones';
 import { PERFILES_LOCALES, PGLITE_ACTIVO } from '@/lib/gestion/dev-pglite';
 import { gestionDisponible, obtenerSesion } from '@/lib/gestion/sesion';
@@ -40,6 +41,7 @@ export default async function Acceso({ searchParams }: Props) {
       <div className={ui.actions} style={{ marginTop: 12 }}>
         {sesion.roles.length > 0 && <Link className={ui.btn} href="/gestion">Ir al panel de gestión</Link>}
         {sesion.familia && <Link className={sesion.roles.length ? ui.btnSec : ui.btn} href="/mi-club">Ir a Mi club</Link>}
+        {!sesion.local && <Link className={ui.btnGhost} href="/acceso/contrasena"><KeyRound size={16} aria-hidden />Cambiar contraseña</Link>}
         <BotonSalir className={ui.btnGhost} />
       </div>
     </section> : PGLITE_ACTIVO ? <section className={ui.section}>
@@ -52,9 +54,8 @@ export default async function Acceso({ searchParams }: Props) {
         </form>)}
       </div>
     </section> : gestionDisponible() ? <div className={styles.split}>
-      <section className={`${ui.card} ${styles.form}`} aria-labelledby="entrar">
-        <h2 id="entrar" className={styles.formTitle}>Entrar</h2>
-        <AccesoForm next={next} />
+      <section className={`${ui.card} ${styles.form}`} aria-label="Entrar">
+                <AccesoForm next={next} contacto={clubContact} />
       </section>
       <aside className={styles.info} aria-label="Qué puedes hacer">
         <div>
@@ -72,7 +73,6 @@ export default async function Acceso({ searchParams }: Props) {
             <li><LayoutDashboard size={18} aria-hidden />Panel de gestión según tu función</li>
           </ul>
         </div>
-        <p className={styles.infoNote}>¿Tu email no está dado de alta? Pide a secretaría que te añada.</p>
       </aside>
     </div> : <p className={ui.notice}><TriangleAlert size={18} aria-hidden />El acceso de familias y staff estará disponible muy pronto.</p>}
     </div>

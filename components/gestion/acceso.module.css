@@ -1,0 +1,14 @@
+.titulo { margin: 0 0 4px; font-family: var(--font-display), system-ui, sans-serif; font-size: 28px; font-weight: 800; text-transform: uppercase; line-height: 1; }
+.texto { margin: 0; color: var(--muted); font-size: 14px; }
+.clave { position: relative; }
+.clave input { padding-right: 48px; }
+/* Edge pinta su propio ojo: sobra con el nuestro. */
+.clave input::-ms-reveal { display: none; }
+.ojo { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.ojo:hover { color: var(--text); }
+.ojo:focus-visible, .enlace:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.enlace { justify-self: start; min-height: 32px; padding: 0; border: 0; background: none; color: var(--red); font: inherit; font-size: 14px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sinCuenta { display: grid; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sinCuenta p { margin: 0; font-size: 14px; font-weight: 700; }
+.opciones { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.contacto { overflow-wrap: anywhere; }

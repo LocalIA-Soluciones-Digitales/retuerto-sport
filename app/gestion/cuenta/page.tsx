@@ -20,7 +20,7 @@ export default async function Pagina() {
       <h2 className={ui.sectionTitle} style={{ marginBottom: 12 }}>Cambiar la contraseña</h2>
       {sesion.local
         ? <p className={ui.notice}>En el backend local se entra eligiendo un perfil; no hay contraseñas.</p>
-        : <CambiarContrasena />}
+        : <CambiarContrasena email={sesion.email} />}
     </section>
   </div>;
 }

@@ -4,7 +4,7 @@ Además de la web pública, el proyecto incluye:
 
 - **`/gestion`**: panel interno del club, con un menú distinto para cada perfil.
 - **`/mi-club`**: portal de las familias (citas con fisio, lotería, pagos, tienda, eventos, avisos).
-- **`/acceso`**: entrada para los dos, con un enlace que llega por email. Las cuentas que ya tienen contraseña en Supabase (p. ej. `admin@developers.local`) pueden entrar con ella.
+- **`/acceso`**: entrada para los dos, con email y contraseña. La primera vez se pide un enlace por email («Crear mi contraseña») que lleva a `/acceso/contrasena`; «He olvidado la contraseña» manda otro. «Solicitar acceso» prepara un correo a secretaría (no guarda nada). Sin la contraseña actual solo se puede cambiar durante los 30 minutos siguientes a entrar con un enlace.
 
 ## Perfiles
 
@@ -70,7 +70,8 @@ npm test                 # incluye tests/gestion-db.test.ts: permisos por rol, d
 2. **Supabase Auth**:
    - *Confirm email* activado (viene así por defecto): la vinculación de cuentas confía en el email.
    - *URL Configuration → Redirect URLs*: añadir `https://<dominio>/auth/confirmar`.
-   - Opcional: personalizar el email del enlace mágico en castellano.
+   - Opcional: personalizar en castellano los emails *Confirm signup*, *Magic link* y *Reset password*.
+   - *SMTP propio*: sin él, el correo de serie de Supabase solo llega a miembros de la organización y con un cupo mínimo.
 3. **Primer administrador**: insertar su ficha a mano una vez (luego se gestionan desde *Usuarios y roles*):
    ```sql
    insert into retuerto.staff (email, nombre, roles) values ('persona@club.es', 'Nombre', '{admin}');
