@@ -47,7 +47,7 @@ escriba en «Para el entrenador». La familia lee lo que fisio escriba en «Para
   deshace, el apunte desaparece.
 - **Pagos online** con Stripe Checkout: el importe sale de la base de datos y el pago solo se confirma por el
   webhook (`/api/pagos/webhook`). Sin Stripe configurado, las familias ven las instrucciones para pagar en el club.
-- **Preguntas del chat** (`/gestion/preguntas`): lo que el asistente de la web no ha entendido, sin datos de quién lo escribió. Necesita `SUPABASE_SERVICE_ROLE_KEY`; sin ella el chat funciona igual, pero no se apunta nada.
+- **Preguntas del chat** (`/gestion/preguntas`, solo administración): lo que el asistente de la web no ha entendido, sin datos de quién lo escribió. Necesita `SUPABASE_SERVICE_ROLE_KEY`; sin ella el chat funciona igual, pero no se apunta nada.
 - **Registro de cambios**: contabilidad, cobros, lotería, familias, jugadores, usuarios y citas quedan auditados.
 
 ## Probar en local (sin Supabase)
