@@ -17,7 +17,7 @@
 .deuda { display: grid; gap: 6px; } .deuda p { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-variant-numeric: tabular-nums; } .deuda strong { font-size: 17px; font-weight: 800; }
 .deuda small { font-size: 12.5px; font-weight: 600; color: #12703a; white-space: nowrap; } .deuda small[data-vencido] { color: #c62828; }
 .avisar { display: flex; justify-content: flex-end; gap: 6px; min-width: 150px; } .avisar a { text-decoration: none; }
-.whatsapp { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; font-size: 13.5px; font-weight: 700; color: #fff; background: #12703a; } .whatsapp:hover { background: #0d5a2e; } .whatsapp:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.whatsapp { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; font-size: 13.5px; font-weight: 700; color: #fff; background: #12703a; } a.whatsapp.whatsapp { border-radius: 10px !important; } .whatsapp:hover { background: #0d5a2e; } .whatsapp:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .detalle { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--text) 2%, var(--surface)); }
 .detalle li { display: grid; grid-template-columns: minmax(0, 1fr) 170px 96px auto; align-items: center; gap: 4px 16px; padding: 9px 16px 9px 84px; } .detalle li + li { border-top: 1px dashed var(--line); }
 
@@ -47,9 +47,10 @@
   .pendiente, .pendiente[data-acciones] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px auto; } .pendiente .vence { grid-column: 2; grid-row: 2; display: flex; gap: 8px; } .pendiente > :nth-child(1), .pendiente > :nth-child(4), .pendiente > :nth-child(5) { grid-row: 1 / span 2; }
 }
 @media (max-width: 760px) {
-  .pendiente, .pendiente[data-acciones] { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
-  .pendiente > :nth-child(n) { grid-row: auto; grid-column: auto; } .pendiente > :nth-child(1) { grid-row: 1; } .pendiente > :nth-child(4) { grid-row: 1; grid-column: 2; }
-  .pendiente .concepto { grid-row: 2; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .pendiente .vence { grid-row: 3; grid-column: 1; display: grid; gap: 1px; } .pendiente > :nth-child(5) { grid-row: 3; grid-column: 2; }
+  /* Tres columnas: el botón de cobrar ocupa dos, así no le quita sitio al nombre de arriba. */
+  .pendiente, .pendiente[data-acciones] { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 12px; }
+  .pendiente > :nth-child(n) { grid-row: auto; grid-column: auto; } .pendiente > :nth-child(1) { grid-row: 1; grid-column: 1 / 3; } .pendiente > :nth-child(4) { grid-row: 1; grid-column: 3; }
+  .pendiente .concepto { grid-row: 2; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .pendiente .vence { grid-row: 3; grid-column: 1; display: grid; gap: 1px; } .pendiente > :nth-child(5) { grid-row: 3; grid-column: 2 / 4; }
   .familiaFila { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 12px 12px; } .familiaNombre { padding-left: 0; } .contacto { grid-row: auto; padding: 0; gap: 14px; font-size: 13px; } .avisar { justify-content: flex-start; } .whatsapp { flex: 1; justify-content: center; min-height: 42px; } .avisar > :last-child:not(.whatsapp) { width: 42px; height: 42px; }
   .detalle li { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 12px; } .detalle li > :nth-child(2) { grid-row: 2; grid-column: 1; } .detalle li > :nth-child(3) { grid-row: 1; grid-column: 2; } .detalle li > :nth-child(4) { grid-row: 2; grid-column: 2; }
   .cargosCab { grid-template-columns: 18px minmax(0, 1fr) auto; } .cargosCab > :nth-child(2):has(svg) { display: none; } .cargosCab > :nth-child(2):not(:has(svg)) { grid-column: 2; } .cargosBarra { grid-column: 2 / -1; grid-row: 2; }

@@ -118,7 +118,7 @@ export function Tienda({ productos, jugadores, demo = false }: { productos: Prod
     {visibles.length
       ? <div className={styles.productos}>{visibles.map(p => <TarjetaProducto key={p.id} p={p} alAnadir={anadir(p)} />)}</div>
       : <p className={ui.empty}>La tienda no tiene productos ahora mismo.</p>}
-    {carrito.length > 0 && <button className={styles.revisarPedido} type="button" disabled={pendiente} onClick={() => setVista('pedido')}><ShoppingBag size={21} aria-hidden /><span><strong>{unidades} {unidades === 1 ? 'artículo' : 'artículos'} · {euros(total)}</strong><small>Revisar mi pedido</small></span><ChevronRight size={22} aria-hidden /></button>}
+    {carrito.length > 0 && <button className={styles.revisarPedido} data-barra-fija type="button" disabled={pendiente} onClick={() => setVista('pedido')}><ShoppingBag size={21} aria-hidden /><span><strong>{unidades} {unidades === 1 ? 'artículo' : 'artículos'} · {euros(total)}</strong><small>Revisar mi pedido</small></span><ChevronRight size={22} aria-hidden /></button>}
     </div>
     <div className={styles.pedidoPanel} hidden={vista !== 'pedido'}>
     {hecho && <ResultadoGestion titulo={demo ? '¡Pedido simulado!' : '¡Pedido enviado!'} detalle={demo ? 'No se ha enviado ningún pedido al club.' : 'Te avisaremos cuando esté listo para recoger.'} datos={[{ etiqueta: 'Para', valor: hecho.destinatario }, { etiqueta: 'Artículos', valor: hecho.unidades }, { etiqueta: 'Importe', valor: euros(hecho.total_centimos) }]}>

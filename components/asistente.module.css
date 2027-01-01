@@ -9,6 +9,9 @@
 /* El aviso de instalación ocupa la misma esquina: mientras está, el chat espera. */
 :global(body:has(.install-banner)) .abrir { visibility: hidden; }
 
+/* En Mi club, la barra de pagar o de revisar el pedido va pegada abajo: el chat se sube para no taparla. */
+@media (max-width: 899px) { :global(body:has([data-barra-fija])) .abrir { bottom: calc(168px + env(safe-area-inset-bottom)); } }
+
 .panel {
   position: fixed; z-index: 40; left: 10px; right: 10px;
   /* Ventana sobre la página, pegada abajo; --alto y --arriba descuentan el teclado. */

@@ -51,7 +51,7 @@ export function Eventos({ eventos, inscripciones, opciones, puedeEscribir, puede
         <div className={s.datos}>
           <p className={s.etiquetas}><span className={k.etiqueta}>{nombreTipo}</span><span className={ls.pill} style={conColor(estado[1])}>{!e.publicado && <EyeOff size={13} aria-hidden />}{estado[0]}</span></p>
           <h3><button type="button" onClick={() => editor.abrir('eventos', e as Fila, { escribir: puedeEscribir })}>{e.titulo}</button></h3>
-          <p className={k.linea}>{cuandoEs(e.inicio, e.fin)}{e.lugar && <><MapPin size={15} aria-hidden />{e.lugar}</>}</p>
+          <p className={`${k.linea} ${s.cuando}`}>{cuandoEs(e.inicio, e.fin)}{e.lugar && <span><MapPin size={15} aria-hidden />{e.lugar}</span>}</p>
           {e.descripcion && <p className={k.parrafo}>{e.descripcion}</p>}
           <p className={k.nota}>{e.equipo_ids?.length ? `Solo ${e.equipo_ids.map(x => equipo[x]).filter(Boolean).join(', ')}` : 'Para todos los equipos'}{!cerrada && !pasado && e.cierre_inscripcion && ` · se cierra el ${fechaCorta(e.cierre_inscripcion)}`}</p>
         </div>
@@ -62,7 +62,7 @@ export function Eventos({ eventos, inscripciones, opciones, puedeEscribir, puede
             {(porPagar > 0 || espera > 0) && <small>{[porPagar && `${porPagar} sin pagar`, espera && `${espera} en espera`].filter(Boolean).join(' · ')}</small>}</>}
         </div>
       </div>
-      <div className={k.tarjetaPie}>
+      <div className={`${k.tarjetaPie} ${s.pie}`}>
         {inscripciones && <button type="button" className={ui.btnSec} aria-expanded={on} onClick={() => setAbierto(on ? null : e.id)}><Users size={16} aria-hidden />{suyas.length ? `Ver ${plural(suyas.length, 'inscripción', 'inscripciones')}` : 'Inscripciones'}<ChevronRight size={16} className={ls.giro} aria-hidden /></button>}
         <span className={k.fin}>
           {puedeEscribir && !pasado && e.publicado && <button type="button" className={ui.btnSec} disabled={g.enCurso === e.id}

@@ -86,8 +86,8 @@ export function PagosPanel({ cargos, instrucciones, demo = false }: { cargos: Ca
     </div>
     <div className={styles.carteraFiltros} aria-label="Filtros de pagos">
       <Filter size={19} aria-hidden />
-      <label><span>Jugador</span><select value={persona} disabled={enviando} onChange={e => { setPersona(e.target.value); limpiarAviso(); }}><option value="">Toda la familia</option>{personas.map(p => <option key={p} value={p}>{p}</option>)}{cargos.some(c => !c.jugador) && <option value="__familia">Cargos familiares</option>}</select></label>
-      <label><span>Concepto</span><select value={tipo} disabled={enviando} onChange={e => { setTipo(e.target.value); limpiarAviso(); }}><option value="">Todos los conceptos</option>{tipos.map(t => <option value={t} key={t}>{ORIGEN[t] ?? t.replace(/_/g,' ')}</option>)}</select></label>
+      <label><span>Jugador</span><select className={ui.select} value={persona} disabled={enviando} onChange={e => { setPersona(e.target.value); limpiarAviso(); }}><option value="">Toda la familia</option>{personas.map(p => <option key={p} value={p}>{p}</option>)}{cargos.some(c => !c.jugador) && <option value="__familia">Cargos familiares</option>}</select></label>
+      <label><span>Concepto</span><select className={ui.select} value={tipo} disabled={enviando} onChange={e => { setTipo(e.target.value); limpiarAviso(); }}><option value="">Todos los conceptos</option>{tipos.map(t => <option value={t} key={t}>{ORIGEN[t] ?? t.replace(/_/g,' ')}</option>)}</select></label>
       {(persona || tipo) && <button className={styles.enlaceBoton} disabled={enviando} onClick={() => { setPersona(''); setTipo(''); limpiarAviso(); }}>Quitar filtros</button>}
     </div>
     {vista === 'pendientes' ? <section className={styles.carteraLista} aria-labelledby="pendientes-lista">
@@ -104,7 +104,7 @@ export function PagosPanel({ cargos, instrucciones, demo = false }: { cargos: Ca
         <span className={styles.carteraConcepto}><small>{origen(c)} · {c.jugador ?? 'Familia'}</small><strong>{c.concepto}</strong><span>{c.vence ? `${c.vence < hoy ? 'Venció' : 'Vence'} el ${fecha(c.vence)}` : 'Sin fecha límite'}</span></span>
         <strong className={styles.carteraImporte}>{euros(c.importe_centimos)}</strong>
       </label>)}</div>
-      <div className={styles.carteraCheckout}>
+      <div className={styles.carteraCheckout} data-barra-fija>
         <div><small>{seleccionados.length} {seleccionados.length === 1 ? 'pago seleccionado' : 'pagos seleccionados'}{(persona || tipo) && ' de esta vista'}</small><strong>{euros(total)}</strong></div>
         <button className={ui.btn} onClick={() => { setError(''); setRevisar(true); }} disabled={!seleccionados.length || enviando}><CreditCard size={19} aria-hidden />Revisar pago</button>
       </div>

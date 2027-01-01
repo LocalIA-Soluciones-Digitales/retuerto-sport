@@ -64,7 +64,7 @@
 .euros input { padding-right: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .euros i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 700; color: var(--muted); pointer-events: none; }
 .cifras { font-family: var(--font-display), system-ui, sans-serif; font-size: 24px !important; font-weight: 800; letter-spacing: .22em; padding-top: 2px; padding-bottom: 2px; }
-.otra { width: 92px; min-height: 32px; padding: 4px 10px; border: 1px dashed color-mix(in srgb, var(--text) 30%, var(--line)); background: none; color: var(--text); font: inherit; font-size: 16px; }
+.otra { width: 92px; min-height: 40px; padding: 4px 10px; border: 1px dashed color-mix(in srgb, var(--text) 30%, var(--line)); background: none; color: var(--text); font: inherit; font-size: 16px; }
 .otra:focus { outline: 2px solid color-mix(in srgb, var(--red) 55%, transparent); border-color: transparent; }
 
 .elegida { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 6px 11px; border: 1px solid var(--line); background: color-mix(in srgb, var(--c, var(--text)) 6%, var(--surface)); font-size: 14px; }
@@ -81,7 +81,7 @@
 
 @media (min-width: 720px) { .otra { font-size: 13px; } }
 @media (max-width: 860px) {
-  .ficha[data-previa] .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ficha[data-previa] .cuerpo { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; }
   .ficha[data-previa] .previa { order: 0; position: static; }
 }
 @media (max-width: 719px) {
@@ -97,6 +97,9 @@
   .cuerpo { padding: 14px 12px 20px; }
   .bloque { padding: 14px; }
   .pie { padding-left: 12px; padding-right: 12px; }
+  .pie > span:empty { display: none; }
+  /* Si los botones no caben en una línea, cada fila llega de borde a borde. */
+  .pie > :is(a, button, div, span:not(:empty)), .pie > :is(div, span) > :is(a, button) { flex: 1 1 auto; }
 }
 @keyframes aparece { from { opacity: 0; } }
 @keyframes sube { from { transform: translateY(14px); opacity: .5; } }

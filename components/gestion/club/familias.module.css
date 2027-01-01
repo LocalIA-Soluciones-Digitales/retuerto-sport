@@ -26,5 +26,7 @@
   .familia { row-gap: 8px; }
   .detalle { padding-left: 16px; }
   .mandato { grid-template-columns: minmax(0, 1fr) auto; }
+  .mandato > :last-child { grid-row: 1; grid-column: 2; }
   .mandato .iban { grid-column: 1 / -1; grid-row: 2; }
+  .mandato > :nth-child(3) { grid-column: 1 / -1; grid-row: 3; }
 }

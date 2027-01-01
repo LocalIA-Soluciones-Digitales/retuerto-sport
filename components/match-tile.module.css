@@ -85,3 +85,5 @@
   .where { flex-direction: column; align-items: flex-end; gap: 4px; }
   .venueName { display: block; max-width: 100%; font-size: 11px; }
 }
+/* En el móvil el resumen baja de línea: empieza a la izquierda, debajo del título. */
+@media (max-width: 559px) { .weekMeta { flex: 1 1 100%; margin-left: 0; } }

@@ -16,7 +16,7 @@
 .cab button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .cab > div > small { font-size: 12.5px; line-height: 1.3; color: rgb(255 255 255 / .86); }
 .puesto { flex: none; margin: 0; display: grid; grid-template-columns: auto auto; align-items: start; font-family: var(--font-display), sans-serif; font-size: 44px; font-weight: 800; line-height: .85; }
-.puesto sup { font-size: 20px; line-height: 1; }
+.puesto sup { margin: 9px 0 0 2px; font-size: 24px; line-height: 1; vertical-align: baseline; }
 .puesto small { grid-column: 1 / -1; justify-self: end; margin-top: 5px; font-family: var(--font-sans), sans-serif; font-size: 11.5px; font-weight: 600; line-height: 1; color: rgb(255 255 255 / .86); }
 
 .numeros { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
@@ -68,3 +68,5 @@
 /* Seis cifras en una fila (o tres y tres). */
 @media (min-width: 1200px) { .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (min-width: 761px) and (max-width: 1199px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.anadir { margin-left: auto; }
+@media (max-width: 719px) { .anadir { flex: 1 1 100%; } }

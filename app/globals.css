@@ -766,7 +766,7 @@ html { --page: var(--bg); --page-text: var(--text); --page-muted: var(--muted); 
 body { font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; overflow-x: clip; }
 
 /* Sin esquinas redondeadas (salvo escudos de respaldo y puntos) */
-*:not(.crest, .cat-dot, .dot, .marquee-dot, .rounded, .arrow-link, .button, button, select, input, .matchday, .countdown span, .status, .form-dot, .rank, .dorsal, .install-banner, .install-banner img, .chips button, .star), *::before, *::after { border-radius: 0 !important; }
+*:not(.crest, .cat-dot, .dot, .marquee-dot, .rounded, .arrow-link, .button, button, select, input, textarea, .matchday, .countdown span, .status, .form-dot, .rank, .dorsal, .install-banner, .install-banner img, .chips button, .star), *::before, *::after { border-radius: 0 !important; }
 
 /* Tipografía editorial */
 .band-title, .page-intro h1, .hero-full h1, .section-heading h2, .panel h2, .player-hero h1, .article h1, .footer-title, .big-number, .figures dd, .stat-tiles dd, .leader-value, .cromo-name, .fact-value, .excerpt {
@@ -1252,5 +1252,5 @@ body:has(#intro:not([data-skip])) { --intro: 1.55s; }
   .header-inner { gap: 8px; }
   .header .brand { min-width: 0; flex-shrink: 1; gap: 8px; }
   .header .brand strong { font-size: clamp(16px, 4.7vw, 22px); }
-  .header .brand small { font-size: 8px; }
+  .header .brand small { font-size: 9px; letter-spacing: .1em; }
 }

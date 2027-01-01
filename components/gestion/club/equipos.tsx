@@ -88,8 +88,8 @@ export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, 
     </div></div>
 
     <div className={ui.toolbar}>
-      <Buscador valor={buscar} cambiar={setBuscar} placeholder="Buscar equipo, categoría o entrenador…" etiqueta="Buscar equipos" />
-      {puedeEscribir && <button className={ui.btn} style={{ marginLeft: 'auto' }} onClick={() => setEditando('nuevo')}><Plus size={17} aria-hidden />Añadir equipo</button>}
+      <Buscador valor={buscar} cambiar={setBuscar} placeholder="Equipo, categoría o técnico…" etiqueta="Buscar equipos" />
+      {puedeEscribir && <button className={`${ui.btn} ${styles.anadir}`} onClick={() => setEditando('nuevo')}><Plus size={17} aria-hidden />Añadir equipo</button>}
     </div>
 
     {grupos.length === 0 ? <p className={ui.empty}>{equipos.length ? 'Nada coincide con la búsqueda.' : 'Todavía no hay equipos.'}</p> : grupos.map(({ c, lista }) => <div key={c.id} className={styles.grupo} style={tinte(c.color)}>

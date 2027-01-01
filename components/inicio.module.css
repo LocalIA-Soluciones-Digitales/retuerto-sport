@@ -392,7 +392,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(20 19 19 /
   .when strong { padding: 6px 12px; font-size: 21px; }
   .countdown { order: 2; grid-column: 1 / -1; max-width: none; padding-top: 12px; border-top: 1px solid var(--line); }
   .countdown :global(.countdown b) { font-size: 30px; }
-  .countdown :global(.countdown small) { font-size: 9px; letter-spacing: .12em; }
+  .countdown :global(.countdown small) { font-size: 10px; letter-spacing: .08em; }
   .countdown :global(.countdown span + span)::before { font-size: 24px; top: 1px; left: -5px; }
   .venue { order: 3; justify-self: start; min-width: 0; font-size: 12.5px; text-align: left; }
   .nextLink { order: 4; justify-self: end; font-size: 12px; white-space: nowrap; }

@@ -70,7 +70,7 @@
 
 /* Elegir qué añadir */
 .cosas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.cosas button { display: grid; justify-items: start; gap: 2px; padding: 14px; border: 1px solid var(--line); border-top: 3px solid var(--c); background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; transition: background .12s ease, border-color .12s ease; }
+.cosas button { display: grid; justify-items: start; align-content: start; gap: 2px; padding: 14px; border: 1px solid var(--line); border-top: 3px solid var(--c); background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; transition: background .12s ease, border-color .12s ease; }
 .cosas button:hover:not(:disabled) { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
 .cosas button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .cosas button:disabled { opacity: .6; cursor: progress; }
@@ -93,6 +93,8 @@
   .tiraIcono svg { width: 16px; }
   .tira dd { font-size: 22px; }
   .tira dt { font-size: 12px; align-self: center; line-height: 1.2; }
+  .tira dd { margin-top: 7px; }
   .tira dd, .tira .tiraNota { grid-column: 1 / -1; }
+  .tira .tiraNota { margin-top: 2px; }
   .tiraIcono { grid-row: auto; }
 }

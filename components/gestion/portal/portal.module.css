@@ -2,6 +2,8 @@
 
 .portal { display: grid; gap: 0; }
 .contenido { display: grid; gap: 18px; padding-top: 20px; }
+/* La base de la web quita la negrita a los títulos: aquí se repone para todos los apartados. */
+.contenido h2, .contenido h3 { font-weight: 800; }
 
 /* Franja de Mi club: oscura, con el nombre de la familia, para que se vea que es la zona privada. */
 .banda {
@@ -16,6 +18,7 @@
 .bandaAcciones { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .bandaAcciones form { margin: 0; }
 .bandaBoton { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .3); background: transparent; color: #fff; font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+a.bandaBoton.bandaBoton { border-radius: 999px !important; }
 .bandaBoton:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
 @media (min-width: 900px) { .banda { margin-inline: 0; padding-inline: 24px; border-radius: 0 0 18px 18px; } }
 
@@ -79,6 +82,7 @@
 .metaIconos > span { display: inline-flex; align-items: center; gap: 5px; }
 .docs { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .docs li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.docs li > div > span { font-size: 15px; font-weight: 600; }
 .docs li > div { display: grid; gap: 1px; min-width: 0; }
 .docs small { color: var(--muted); font-size: 13px; }
 .filaEntre { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -311,7 +315,7 @@
 .eventoPrecio { margin: 0; padding: 12px; background: var(--bg); border-radius: 8px; }
 .plazas { height: 6px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
 .plazas span { display: block; height: 100%; background: var(--brand-action); }
-.subseccion { margin: 0; font-size: 15px; border-top: 1px solid var(--line); padding-top: 13px; }
+.subseccion { margin: 0; font-size: 15px; font-weight: 800; border-top: 1px solid var(--line); padding-top: 13px; }
 .inscripcionJugador { display: grid; gap: 9px; border: 1px solid var(--line); padding: 11px; border-radius: 8px; }
 .inscripcionJugador button { min-height: 42px; }
 .nombreInscrito { display: flex; align-items: center; gap: 6px; }
@@ -319,7 +323,7 @@
 /* Lotería: información del boleto separada de la reserva */
 .billete { display: grid; gap: 14px; padding: 16px; background: #30202a; color: white; border-radius: 9px; border-bottom: 2px dashed #b78a9c; }
 .billete h3 { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0; }
-.billete .numero { color: white; text-align: center; letter-spacing: .12em; font-size: clamp(40px, 9vw, 55px); }
+.billete .numero { color: white; text-align: left; letter-spacing: .12em; font-size: clamp(40px, 9vw, 55px); }
 .billete .datos { border-top: 1px solid #6f4a58; padding-top: 10px; }
 .billete .datos dt, .billete .filaEntre > span { color: #e7cbd6; }
 .billete .datos dd { color: #fff; }
@@ -337,6 +341,7 @@
 .catalogo, .pedidoPanel { display: grid; gap: 14px; min-width: 0; }
 .catalogo[hidden], .pedidoPanel[hidden] { display: none; }
 .filtroTienda { min-height: 44px; max-width: 320px; }
+@media (max-width: 540px) { .filtroTienda { max-width: none; } }
 .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
 .producto { grid-template-rows: auto 1fr auto; align-content: stretch; gap: 8px; }
 .productoCabecera { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center; }
@@ -603,7 +608,8 @@
 .carteraFiltros > svg { align-self: center; flex: none; color: var(--muted); }
 .carteraFiltros label { display: grid; gap: 4px; flex: 1 1 120px; min-width: 0; }
 .carteraFiltros label span { font-size: 12px; color: var(--muted); font-weight: 700; }
-.carteraFiltros select { min-width: 0; width: 100%; min-height: 44px; padding: 8px; font: inherit; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.carteraFiltros select { min-width: 0; width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; font-size: 14px; font-weight: 500; text-overflow: ellipsis; color: var(--text); background-color: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding-right: 32px; }
+@media (max-width: 540px) { .carteraFiltros label { flex-basis: 100%; } }
 .carteraFiltros button { min-height: 44px; }
 .carteraLista { display: grid; gap: 12px; min-width: 0; }
 .carteraLista .listaCabecera h2 { margin: 0; font-size: 17px; }
@@ -647,3 +653,5 @@
   .contenido button { transition: none; }
   .contenido button:active { transform: none; }
 }
+/* Pestañas del móvil: el enlace activo con las mismas esquinas que el botón «Más». */
+.subnav.subnav a { border-radius: 6px !important; }

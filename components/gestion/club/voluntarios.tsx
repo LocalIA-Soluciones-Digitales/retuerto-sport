@@ -60,7 +60,7 @@ export function Turnos({ turnos, voluntarios, opciones, puedeEscribir }: { turno
                 href={`https://wa.me/${wa}?text=${encodeURIComponent(`Hola, ${v!.nombre.split(' ')[0]}: te recordamos tu turno en el Retuerto Sport: ${t.titulo}, ${fechaCorta(t.inicio)} de ${hora(t.inicio)} a ${hora(t.fin)}. ¡Gracias por ayudar!`)}`}><MessageCircle size={16} aria-hidden /></a>}</span>
               : puedeEscribir && ver !== 'pasados' ? <select className={`${ui.select} ${s.asignar}`} aria-label={`Quién cubre ${t.titulo}`} value="" disabled={g.enCurso === t.id}
                   onChange={e => { const x = persona[e.target.value]; if (x) g.guardar('turnos', { id: t.id, voluntario_id: x.id }, `${x.nombre} cubre «${t.titulo}».`); }}>
-                  <option value="">Sin cubrir: elegir persona…</option>
+                  <option value="">Sin cubrir: elegir…</option>
                   {saben.length > 0 && <optgroup label={`Ayudan en ${nombre.toLowerCase()}`}>{saben.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>)}</optgroup>}
                   {otros.length > 0 && <optgroup label="Los demás">{otros.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>)}</optgroup>}
                 </select>

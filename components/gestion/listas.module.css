@@ -8,7 +8,16 @@
 .select[data-on] { border-color: var(--red); color: var(--red); }
 
 .segmento { display: inline-flex; max-width: 100%; overflow: auto hidden; scrollbar-width: none; border: 1px solid var(--line); background: var(--surface); }
-.segmento button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 0; border-radius: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; cursor: pointer; }
+/* Mismo aviso que en las pestañas: el borde se difumina mientras queden opciones por ver. */
+@supports (animation-timeline: scroll(self inline)) {
+  .segmento { animation: quedaMas linear both; animation-timeline: scroll(self inline); }
+  @keyframes quedaMas {
+    from { mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+    99% { mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+    to { mask-image: none; }
+  }
+}
+.segmento button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 0; border-radius: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; cursor: pointer; }
 .segmento button + button { border-left: 1px solid var(--line); }
 .segmento button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
 .segmento button:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
@@ -67,8 +76,13 @@ button.pill:hover { background: color-mix(in srgb, var(--c, var(--muted)) 22%, v
 .mostrar:hover { background: color-mix(in srgb, var(--red) 5%, var(--surface)); }
 
 @media (max-width: 760px) {
+  /* Filtros: el buscador a lo ancho y los desplegables juntos si caben enteros, siempre hasta el borde. */
   .barra > label { flex: 1 1 100%; max-width: none; }
-  .barra .fin { margin-left: 0; }
+  .barra > .select, .barra > select { flex: 1 1 auto; min-width: 0; }
+  .barra > .segmento { flex: 0 1 auto; }
+  .barra .fin { flex: 1 1 100%; margin-left: 0; }
+  .barra .fin > :is(a, button, select) { flex: 1 1 auto; }
+  .barra > button { flex: 1 1 auto; }
   .fila, .grupoCab { padding-left: 12px; padding-right: 12px; }
   .select { max-width: 100%; }
 }

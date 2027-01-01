@@ -33,3 +33,6 @@
   .root .menu { right: auto; width: 100%; min-width: 280px; max-height: min(58dvh, 600px); }
 }
 @media (prefers-reduced-motion: reduce) { .menu { animation: none; } .trigger, .chevron { transition: none; } }
+/* Móvil estrecho: sin el icono de delante cabe la palabra entera */
+@media (max-width: 379px) { .trigger { gap: 4px; padding: 0 12px; } .trigger > svg:first-child:not(:only-child) { display: none; } }
+@media (max-width: 339px) { .trigger { padding: 0 10px; font-size: 13.5px; } }

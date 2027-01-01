@@ -128,7 +128,10 @@
 
 @media (max-width: 760px) {
   .nav { flex-basis: 100%; }
-  .acciones { width: 100%; justify-content: space-between; }
+  .acciones { width: 100%; }
+  .acciones > button { flex: 1 1 auto; }
+  .segmento { flex: 1 1 100%; }
+  .segmento button { flex: 1; min-height: 36px; }
   .largo { display: none; }
   .corto { display: inline; }
   .mesCab > span { text-align: center; padding: 7px 0; }
@@ -175,7 +178,7 @@
 .franja { display: flex; flex-wrap: wrap; align-items: stretch; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .franja > div { flex: 1 1 160px; display: grid; align-content: center; gap: 2px; padding: 8px 14px; min-width: 0; }
 .franja > div + div { border-left: 1px solid var(--line); }
-.franjaValor { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-display), system-ui, sans-serif; font-size: 22px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.franjaValor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; white-space: nowrap; font-family: var(--font-display), system-ui, sans-serif; font-size: 22px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .franjaValor small { font-family: var(--font-sans), system-ui, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
 .franja .medidor { margin: 3px 0 0; height: 5px; }
 .franja .apilada { margin: 3px 0 0; height: 6px; }

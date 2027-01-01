@@ -9,7 +9,7 @@
 .vistas button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
 .vistas button[aria-pressed='true'] { background: var(--surface); color: var(--red); box-shadow: 0 1px 3px rgb(0 0 0 / .16); }
 .filtro { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
-.filtro select { min-height: 40px; min-width: 0; flex: 0 1 280px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; }
+.filtro select { min-height: 40px; min-width: 0; flex: 1 1 auto; max-width: 320px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; }
 .reintentar { border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
 .ayuda { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .nota { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font-size: 12px; }
@@ -78,3 +78,4 @@
   .semanaHoras > div { padding: 3px 2px; }
   .semana .hora { min-height: 38px; font-size: 11.5px; letter-spacing: -.02em; }
 }
+@media (max-width: 540px) { .filtro select { max-width: none; } }

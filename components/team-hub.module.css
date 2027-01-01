@@ -56,6 +56,7 @@
 }
 .cardHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .eyebrow { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--club); }
+@media (max-width: 480px) { .eyebrow { letter-spacing: .06em; } }
 .eyebrowMuted { margin: 12px 0 0; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .cardTitle {
   margin: 0; font-family: var(--font-display), "Arial Narrow", sans-serif; font-size: 26px;
@@ -211,7 +212,8 @@
   .rowHome { grid-area: home; flex-direction: row; text-align: left; }
   .rowAway { grid-area: away; }
   .rowCenter { grid-area: center; }
-  .rowSide :global(.crest), .rowSide :global(.crest-img) { width: 20px; height: 20px; }
+  /* El escudo de iniciales lleva el tamaño en línea: sin !important se quedaba más ancho y descolocaba el nombre. */
+  .rowSide :global(.crest), .rowSide :global(.crest-img) { width: 20px !important; height: 20px !important; }
 }
 .rounds { margin-inline: -18px; padding-inline: 18px; }
 

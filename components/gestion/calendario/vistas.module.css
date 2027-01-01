@@ -1,5 +1,10 @@
 .vista { display: grid; gap: 14px; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+@media (max-width: 719px) {
+  .barra > * { flex: 1 1 100%; }
+  .barra > div { flex-wrap: nowrap; }
+  .barra > button { min-height: 38px; }
+}
 .rango { margin: 0 0 0 6px; font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; }
 .rango::first-letter { text-transform: uppercase; }
 .cargando { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--brand-action); animation: girar .8s linear infinite; }

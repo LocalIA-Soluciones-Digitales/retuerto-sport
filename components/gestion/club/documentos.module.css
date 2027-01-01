@@ -16,7 +16,7 @@ button.celda[data-vacio]:hover { border-color: var(--text); color: var(--text); 
 .celda small { display: none; font-size: 11px; font-weight: 700; }
 @media (max-width: 860px) {
   .cabecera { display: none; }
-  .filaJ { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 12px 12px; }
+  .filaJ { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 12px 12px; }
   .filaJ strong { grid-column: 1 / -1; }
   .celda { min-height: 46px; align-content: center; }
   .celda small { display: block; }
