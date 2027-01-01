@@ -1,10 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Bus, CalendarHeart, Footprints, Handshake, IdCard, Mail, MapPin, ShieldCheck, UserPlus, Trophy, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bus, CalendarHeart, Mail, MapPin, Phone, ShieldCheck, UserPlus } from 'lucide-react';
 import { clubContact, mapsUrl } from '../lib/club-info';
 import type { TeamGroup } from '../lib/team-groups';
 import { socials } from './club-bar';
-import { ContactPhones } from './contact-phones';
 import { CopyButton, WeekHours } from './contact-tools';
 import styles from './contact-page.module.css';
 
@@ -12,21 +11,8 @@ import styles from './contact-page.module.css';
 const SCHOOL = ['alevin', 'benjamin'];
 const mail = (subject: string) => `mailto:${clubContact.email}?subject=${encodeURIComponent(subject)}`;
 
-const NEEDS: { Icon: LucideIcon; title: string; text: string; href: string }[] = [
-  { Icon: IdCard, title: 'Hacerte socio', text: 'Cómo pedir el alta y el carnet', href: '/servicios#socios' },
-  { Icon: CalendarHeart, title: 'Cita con el fisio', text: 'Resérvala desde Mi club', href: '/mi-club/fisio' },
-  { Icon: Trophy, title: 'Saber cuándo juega', text: 'Próximo partido de tu equipo', href: '/club#familias' },
-  { Icon: ShieldCheck, title: 'Protección del menor', text: 'Habla con el delegado de forma confidencial', href: clubContact.form },
-];
-
-/** Las dos peticiones que más le importan al club, con foto. */
-const FEATURED = [
-  { Icon: Footprints, title: 'Jugar en el Retuerto', text: 'Cuéntanos el año de nacimiento y te decimos plazas y categoría.', label: 'Preguntar por plazas', href: mail('Quiero jugar en el Retuerto'), photo: '/fotos/regate.webp' },
-  { Icon: Handshake, title: 'Patrocinar al club', text: 'Tu marca en Ibarreta cada fin de semana y en esta web.', label: 'Hablar de patrocinio', href: mail('Patrocinio SD Retuerto Sport'), photo: '/fotos/celebracion.webp' },
-];
-
 /** Asuntos habituales del correo. */
-const TOPICS = ['Inscripciones', 'Cuotas y pagos', 'Documentación', 'Equipación', 'Otra consulta'];
+const TOPICS = ['Inscripciones', 'Cuotas y pagos', 'Documentación', 'Otra consulta'];
 
 const SPOT = '43.28498,-2.99959';
 const ROUTES = [
@@ -35,85 +21,83 @@ const ROUTES = [
   { name: 'Waze', href: `https://waze.com/ul?ll=${SPOT}&navigate=yes` },
 ];
 
-/** Página de contacto: a quién llamar según la categoría, qué se puede resolver y cómo llegar a Ibarreta. */
-export function ContactPage({ photo, groups }: { photo: string; groups: TeamGroup[] }) {
+const TILES = [
+  { tag: 'Cantera', title: 'Jugar en el Retuerto', label: 'Preguntar por plazas', href: mail('Quiero jugar en el Retuerto'), photo: 'regate' },
+  { tag: 'Club', title: 'Hazte socio', label: 'Cómo pedirlo', href: '/servicios#socios', photo: 'dorsal-17' },
+  { tag: 'Familias', title: '¿Cuándo juega?', label: 'Ver su próximo partido', href: '/club#familias', photo: 'duelo' },
+  { tag: 'Empresas', title: 'Patrocina al club', label: 'Escribir al club', href: mail('Patrocinio SD Retuerto Sport'), photo: 'celebracion' },
+];
+
+/** Página de contacto, con el mismo lenguaje que Partidos y Equipos: cabecera roja y tarjetas claras. */
+export function ContactPage({ groups }: { groups: TeamGroup[] }) {
   const [escolar, federado] = clubContact.areas;
-  const category = ({ category, born }: TeamGroup) => {
-    const years = born.match(/\d{4}/g)?.map(Number) ?? [];
-    return { name: category, born, from: years[0], to: years[1] };
-  };
+  const row = ({ id, category, born, color }: TeamGroup) => ({ id, category, born, color });
   const areas = [
-    { ...federado, photo: '/fotos/dorsal-17.webp', list: groups.filter(group => !SCHOOL.includes(group.id)).map(category) },
-    { ...escolar, photo: '/fotos/jugadores.webp', list: [...groups.filter(group => SCHOOL.includes(group.id)).map(category), { name: 'Prebenjamines', born: 'Los más pequeños' }] },
+    { ...federado, list: groups.filter(group => !SCHOOL.includes(group.id)).map(row) },
+    { ...escolar, list: [...groups.filter(group => SCHOOL.includes(group.id)).map(row), { id: 'prebenjamin', category: 'Prebenjamines', born: 'Los más pequeños', color: '#b7791f' }] },
   ];
 
   return <div className={styles.page}>
-    <header className={styles.hero}>
-      <Image src={photo} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" />
-      <div className={styles.heroText}>
-        <h1>Habla <em>con el club</em></h1>
-        <p>Dos teléfonos, un correo y una casa: Ibarreta.</p>
-      </div>
+    <header className={styles.intro}>
+      <div><h1>Contacto</h1><p>Busca la categoría del jugador y llama a su teléfono. Para lo demás, escríbenos.</p></div>
       <WeekHours />
     </header>
 
-    <div className={styles.stage}>
-      <ContactPhones areas={areas} />
-      <section className={styles.mail} aria-labelledby="t-correo">
-        <div className={styles.write}>
-          <span className={styles.badge}><Mail size={24} strokeWidth={1.8} aria-hidden /></span>
-          <div>
-            <h2 id="t-correo">¿Prefieres escribir?</h2>
-            <p className={styles.address}><a href={`mailto:${clubContact.email}`}>{clubContact.email}</a><CopyButton value={clubContact.email} label="el correo" /></p>
-            <p>Elige el tema y el correo se abre con el asunto puesto.</p>
-            <ul>{TOPICS.map(topic => <li key={topic}><a href={mail(topic)}>{topic}<ArrowUpRight size={15} aria-hidden /></a></li>)}</ul>
-          </div>
+    <div className={styles.cards}>
+      {areas.map(area => <section key={area.name} className={styles.card} aria-label={area.name}>
+        <header><h2>{area.name}</h2><a href={area.href}>{area.label}</a></header>
+        <div className={styles.actions}>
+          <a className={styles.btn} href={area.href} aria-label={`Llamar a ${area.name.toLowerCase()}`}><Phone size={17} aria-hidden />Llamar</a>
+          <CopyButton value={area.label} label={`el teléfono de ${area.name.toLowerCase()}`} />
         </div>
-        <div className={styles.save}>
-          <span className={styles.badge}><UserPlus size={24} strokeWidth={1.8} aria-hidden /></span>
-          <div>
-            <h2>El club, en tu agenda</h2>
-            <p>Guarda de una vez los dos teléfonos, el correo, la dirección y el horario.</p>
-            <a className={styles.call} href="/contacto.vcf" download="retuerto-sport.vcf">Guardar contacto</a>
-          </div>
+        <ul>{area.list.map(item => <li key={item.id} style={{ '--cat': item.color } as React.CSSProperties}><b>{item.category}</b><span>{item.born}</span></li>)}</ul>
+      </section>)}
+      <section className={`${styles.card} ${styles.mail}`} aria-label="Correo">
+        <header><h2>Correo</h2><a href={`mailto:${clubContact.email}`}>{clubContact.email}</a></header>
+        <div className={styles.actions}>
+          <a className={styles.btn} href={`mailto:${clubContact.email}`}><Mail size={17} aria-hidden />Escribir</a>
+          <CopyButton value={clubContact.email} label="el correo" />
         </div>
+        <ul>{TOPICS.map(topic => <li key={topic}><a href={mail(topic)}><b>{topic}</b><ArrowUpRight size={16} aria-hidden /></a></li>)}</ul>
       </section>
     </div>
 
-    <section className={styles.needs} aria-labelledby="t-necesitas">
-      <header><h2 id="t-necesitas">¿Qué <em>necesitas?</em></h2><p>Gestiones habituales, sin tener que llamar.</p></header>
-      <div className={styles.featured}>{FEATURED.map(({ Icon, title, text, label, href, photo }) => <a key={title} href={href} data-reveal>
-        <div className={styles.shot}><Image src={photo} alt="" fill sizes="(min-width: 700px) 50vw, 100vw" /></div>
-        <i className={styles.badge}><Icon size={22} strokeWidth={1.8} aria-hidden /></i>
-        <h3>{title}</h3><p>{text}</p><span>{label} <ArrowUpRight size={18} aria-hidden /></span>
-      </a>)}</div>
-      <ul>{NEEDS.map(({ Icon, title, text, href }) => {
-        const inside = <><i className={styles.badge}><Icon size={22} strokeWidth={1.8} aria-hidden /></i><span><b>{title}</b><small>{text}</small></span>{href.startsWith('/') ? <ArrowRight size={20} aria-hidden /> : <ArrowUpRight size={20} aria-hidden />}</>;
-        return <li key={title} data-reveal>{href.startsWith('/') ? <Link href={href}>{inside}</Link> : <a href={href}>{inside}</a>}</li>;
-      })}</ul>
+    <p className={styles.save}><UserPlus size={19} aria-hidden /><span>¿Nos llamas a menudo? <a href="/contacto.vcf" download="retuerto-sport.vcf">Guarda el contacto del club en tu móvil</a>, con los dos teléfonos, el correo y la dirección.</span></p>
+
+    <section id="mapa" className={styles.block} aria-labelledby="t-mapa">
+      <header className={styles.heading}><h2 id="t-mapa">Cómo llegar</h2><p>Campo de Ibarreta</p></header>
+      <div className={styles.map}>
+        <div className={styles.plan}>
+          <div className={styles.sheet}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- plano SVG propio, con el campo en el centro */}
+            <img src="/plano-ibarreta.svg" alt="Plano de Retuerto con el campo de Ibarreta entre la calle Retuerto y el río Castaños" width={1400} height={820} loading="lazy" decoding="async" />
+            <a className={styles.pin} href={mapsUrl} aria-label="Abrir Ibarreta en Google Maps"><MapPin size={22} aria-hidden /></a>
+          </div>
+          <small>Datos del plano © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
+        </div>
+        <div className={styles.place}>
+          <address><b>Jose Vara Kalea, 2</b>48903 Barakaldo, Bizkaia</address>
+          <p><Bus size={18} aria-hidden />Parada de autobús Retuerto 28, a unos 200 metros</p>
+          <ul aria-label="Abrir la ruta en">{ROUTES.map(route => <li key={route.name}><a href={route.href}>{route.name}<ArrowUpRight size={16} aria-hidden /></a></li>)}</ul>
+          <CopyButton value="Campo de Ibarreta, Jose Vara Kalea 2, 48903 Barakaldo" label="la dirección" text="Copiar dirección" />
+        </div>
+      </div>
     </section>
 
-    <section id="mapa" className={styles.map} aria-labelledby="t-mapa">
-      <div className={styles.plan}>
-        <div className={styles.sheet}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- plano SVG propio, con el campo en el centro */}
-          <img src="/plano-ibarreta.svg" alt="Plano de Retuerto con el campo de Ibarreta entre la calle Retuerto y el río Castaños" width={1400} height={820} loading="lazy" decoding="async" />
-        </div>
-        <a className={styles.pin} href={mapsUrl} aria-label="Abrir Ibarreta en Google Maps"><MapPin size={26} aria-hidden /></a>
-        <small>Datos del plano © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
-      </div>
-      <div className={styles.place}>
-        <h2 id="t-mapa">Campo de <em>Ibarreta</em></h2>
-        <address>Jose Vara Kalea, 2<br />48903 Barakaldo, Bizkaia</address>
-        <p><Bus size={20} aria-hidden />Parada de autobús Retuerto 28, a unos 200 metros</p>
-        <div className={styles.routes}><h3>Cómo llegar con</h3>
-          <ul>{ROUTES.map(route => <li key={route.name}><a href={route.href}>{route.name}<ArrowUpRight size={16} aria-hidden /></a></li>)}</ul></div>
-        <CopyButton value="Campo de Ibarreta, Jose Vara Kalea 2, 48903 Barakaldo" label="la dirección" text="Copiar dirección" />
-      </div>
+    <section className={styles.block} aria-labelledby="t-gestiones">
+      <header className={styles.heading}><h2 id="t-gestiones">Otras gestiones</h2><p>Sin tener que llamar</p></header>
+      <ul className={styles.tiles}>{TILES.map(({ tag, title, label, href, photo }) => {
+        const inside = <><Image src={`/fotos/${photo}.webp`} alt="" fill sizes="(min-width: 1000px) 24vw, 50vw" /><i>{tag}</i><b>{title}</b><span>{label}<ArrowRight size={15} aria-hidden /></span></>;
+        return <li key={title} data-reveal>{href.startsWith('/') ? <Link href={href}>{inside}</Link> : <a href={href}>{inside}</a>}</li>;
+      })}</ul>
+      <ul className={styles.rows}>
+        <li><Link href="/mi-club/fisio"><CalendarHeart size={22} aria-hidden /><span><b>Cita con el fisio</b>Se reserva desde Mi club</span><ArrowRight size={18} aria-hidden /></Link></li>
+        <li><a href={clubContact.form}><ShieldCheck size={22} aria-hidden /><span><b>Protección del menor</b>Habla con el delegado de forma confidencial</span><ArrowUpRight size={18} aria-hidden /></a></li>
+      </ul>
     </section>
 
     <footer className={styles.end}>
-      <ul aria-label="Redes sociales">{socials.map(({ name, url, Icon }) => <li key={name}><a href={url}><Icon size={20} aria-hidden />{name}</a></li>)}</ul>
+      <ul aria-label="Redes sociales">{socials.map(({ name, url, Icon }) => <li key={name}><a href={url}><Icon size={19} aria-hidden />{name}</a></li>)}</ul>
       <p>Entidad inscrita en el <a href="https://www.euskadi.eus/gobierno-vasco/-/entidad/s-d-retuerto-sport/">Registro de Entidades Deportivas de Euskadi</a> con el número CD0000434.</p>
     </footer>
   </div>;

@@ -27,7 +27,7 @@ const today = () => ORDER.indexOf(new Intl.DateTimeFormat('en-US', { weekday: 's
 export function WeekHours() {
   const now = useSyncExternalStore(noSubscribe, today, () => -1);
   return <div className={styles.week}>
-    <p><b>18:00 – 20:00</b><span>De lunes a viernes</span></p>
+    <p><span>Horario de atención</span><b>18:00 – 20:00</b></p>
     <ol aria-label="Días de atención">{DAYS.map(([short, name], index) =>
       <li key={name} data-open={index < 5 || undefined} aria-current={index === now ? 'date' : undefined}>
         <span aria-hidden>{short}</span>
