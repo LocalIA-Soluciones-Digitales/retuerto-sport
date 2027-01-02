@@ -29,7 +29,7 @@
 
 /* ---------- Índice fijo ---------- */
 .nav {
-  position: sticky; top: 0; z-index: 8; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  position: sticky; top: env(safe-area-inset-top); z-index: 8; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   margin-inline: calc(-1 * var(--gutter)); padding-inline: max(0px, calc(var(--gutter) - 14px)); background: var(--surface); border-bottom: 1px solid var(--line);
 }
 .nav a { position: relative; display: grid; place-items: center; min-height: 50px; font-size: 13px; font-weight: 700; color: var(--muted); transition: color .2s; }
