@@ -131,10 +131,10 @@ export function pointsBlocks(line: TimelinePoint[]): PointsBlock[] {
 }
 
 /** Racha actual en palabras: «4 partidos sin perder», «3 victorias seguidas», «2 partidos sin ganar». */
-export function currentRun(line: TimelinePoint[]) {
+export function currentRun(line: Pick<TimelinePoint, 'result'>[]) {
   if (!line.length) return null;
   const last = [...line].reverse();
-  const count = (test: (point: TimelinePoint) => boolean) => { let n = 0; for (const point of last) { if (!test(point)) break; n++; } return n; };
+  const count = (test: (point: Pick<TimelinePoint, 'result'>) => boolean) => { let n = 0; for (const point of last) { if (!test(point)) break; n++; } return n; };
   const wins = count(point => point.result === 'W');
   const unbeaten = count(point => point.result !== 'L');
   const winless = count(point => point.result !== 'W');
