@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Asistencia } from '@/components/gestion/calendario/asistencia';
 import { Cabecera } from '@/components/gestion/pagina';
 import ui from '@/components/gestion/ui.module.css';
+import { ordenarEquipos, type EquipoPanel } from '@/lib/gestion/categorias';
 import { opciones } from '@/lib/gestion/datos';
 import { tieneRol } from '@/lib/gestion/roles';
 import { rpc } from '@/lib/gestion/rpc';
@@ -11,8 +12,11 @@ export const metadata: Metadata = { title: 'Asistencia' };
 
 export default async function Pagina() {
   const sesion = await exigirSeccion('/gestion/asistencia');
-  const ops = await opciones(['equipos', 'espacios']);
-  let equipos = ops.equipos ?? [];
+  const [ops, todos] = await Promise.all([
+    opciones(['espacios']),
+    rpc<EquipoPanel[]>('retuerto_admin_listar', { p_tabla: 'equipos', p_filtros: { activo: true } }),
+  ]);
+  let equipos = ordenarEquipos(todos.data ?? []);
   // El entrenador solo pasa lista en los equipos en los que figura en el cuerpo técnico.
   if (!tieneRol(sesion.roles, ['coordinacion'])) {
     const asignados = sesion.staff
@@ -24,6 +28,7 @@ export default async function Pagina() {
 
   return <div className={ui.page}>
     <Cabecera titulo="Asistencia" sub="Pasa lista en cada entrenamiento y consulta el porcentaje de asistencia de la temporada." />
-    <Asistencia equipos={equipos} espacios={ops.espacios ?? []} />
+    {todos.error ? <p className={ui.alert} role="alert">No se han podido cargar los equipos. Vuelve a intentarlo.</p>
+      : <Asistencia equipos={equipos} espacios={ops.espacios ?? []} />}
   </div>;
 }
