@@ -1222,8 +1222,11 @@
    "venue": "IBARRETA",
    "time": "12:45",
    "round": 15,
-   "score": null,
-   "resultText": ""
+   "score": {
+    "home": 6,
+    "away": 2
+   },
+   "resultText": "6 - 2"
   },
   "10058113": {
    "actaId": "10058113",
@@ -5369,7 +5372,10 @@
      "away": "GURUTZETA \"A\"",
      "date": "02-01-2027",
      "time": "12:45",
-     "score": null
+     "score": {
+      "home": 6,
+      "away": 2
+     }
     },
     {
      "round": 16,
@@ -8265,6 +8271,25 @@
    },
    {
     "position": 2,
+    "name": "ASKARTZA \"A\"",
+    "teamCode": "14393",
+    "points": 27,
+    "played": 14,
+    "won": 8,
+    "drawn": 3,
+    "lost": 3,
+    "for": 43,
+    "against": 31,
+    "form": [
+     "L",
+     "D",
+     "L",
+     "D",
+     "W"
+    ]
+   },
+   {
+    "position": 3,
     "name": "UGERAGA \"A\"",
     "teamCode": "14189",
     "points": 26,
@@ -8283,7 +8308,7 @@
     ]
    },
    {
-    "position": 3,
+    "position": 4,
     "name": "BASURTO \"A\"",
     "teamCode": "13047",
     "points": 25,
@@ -8302,41 +8327,22 @@
     ]
    },
    {
-    "position": 4,
+    "position": 5,
     "name": "TRAPAGARAN \"A\"",
     "teamCode": "14093",
     "points": 24,
-    "played": 13,
+    "played": 14,
     "won": 7,
     "drawn": 3,
-    "lost": 3,
+    "lost": 4,
     "for": 28,
-    "against": 12,
+    "against": 14,
     "form": [
-     "L",
      "D",
      "W",
      "L",
-     "D"
-    ]
-   },
-   {
-    "position": 5,
-    "name": "ASKARTZA \"A\"",
-    "teamCode": "14393",
-    "points": 24,
-    "played": 13,
-    "won": 7,
-    "drawn": 3,
-    "lost": 3,
-    "for": 41,
-    "against": 31,
-    "form": [
      "D",
-     "L",
-     "D",
-     "L",
-     "D"
+     "L"
     ]
    },
    {
@@ -8362,36 +8368,36 @@
     "position": 7,
     "name": "ASTRABUDUAKO \"B\"",
     "teamCode": "14794",
-    "points": 21,
-    "played": 13,
-    "won": 6,
+    "points": 24,
+    "played": 14,
+    "won": 7,
     "drawn": 3,
     "lost": 4,
-    "for": 22,
+    "for": 23,
     "against": 20,
     "form": [
      "L",
      "L",
-     "L",
      "W",
-     "D"
+     "D",
+     "W"
     ]
    },
    {
     "position": 8,
     "name": "RETUERTO \"B\"",
     "teamCode": "13699",
-    "points": 20,
-    "played": 13,
-    "won": 6,
+    "points": 23,
+    "played": 14,
+    "won": 7,
     "drawn": 2,
     "lost": 5,
-    "for": 44,
-    "against": 30,
+    "for": 50,
+    "against": 32,
     "form": [
      "W",
-     "W",
      "L",
+     "W",
      "W",
      "W"
     ]
@@ -8420,17 +8426,17 @@
     "name": "URDULIZ \"A\"",
     "teamCode": "15111",
     "points": 18,
-    "played": 13,
+    "played": 14,
     "won": 5,
     "drawn": 3,
-    "lost": 5,
+    "lost": 6,
     "for": 40,
-    "against": 29,
+    "against": 30,
     "form": [
-     "L",
      "W",
      "W",
      "D",
+     "L",
      "L"
     ]
    },
@@ -8496,14 +8502,14 @@
     "name": "GURUTZETA \"A\"",
     "teamCode": "14119",
     "points": 12,
-    "played": 14,
+    "played": 15,
     "won": 3,
     "drawn": 3,
-    "lost": 8,
-    "for": 18,
-    "against": 28,
+    "lost": 9,
+    "for": 20,
+    "against": 34,
     "form": [
-     "D",
+     "L",
      "L",
      "L",
      "L",
@@ -11790,6 +11796,112 @@
    {
     "name": "MIRANDA GARCIA, ANDER",
     "club": "RETUERTO A",
+    "group": "GRUPO 1",
+    "played": 14,
+    "goals": 1,
+    "penalties": 0
+   }
+  ],
+  "24153433": [
+   {
+    "name": "SOTO INCLAN, URKO",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 11,
+    "goals": 11,
+    "penalties": 0
+   },
+   {
+    "name": "VICENTE ESTEBANEZ, IBAI",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 13,
+    "goals": 8,
+    "penalties": 0
+   },
+   {
+    "name": "BOUKHOLKHAL MEFLAHI, SIRAGE NOURDIN",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 7,
+    "goals": 7,
+    "penalties": 0
+   },
+   {
+    "name": "FOKAM FOUHA, ROLLS ALEJANDRO",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 5,
+    "goals": 4,
+    "penalties": 0
+   },
+   {
+    "name": "RUBIO AGUILERA, IKER",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 12,
+    "goals": 4,
+    "penalties": 1
+   },
+   {
+    "name": "GUTIERREZ RUANO, MARKEL",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 12,
+    "goals": 4,
+    "penalties": 0
+   },
+   {
+    "name": "ARREGUI GODINO, URKO",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 13,
+    "goals": 3,
+    "penalties": 1
+   },
+   {
+    "name": "GONZALEZ CASAL, IBAI",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 14,
+    "goals": 3,
+    "penalties": 0
+   },
+   {
+    "name": "TARRIO ESPIÑO, OIER",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 1,
+    "goals": 1,
+    "penalties": 0
+   },
+   {
+    "name": "ROYANO URKIAGA, GAIZKA",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 8,
+    "goals": 1,
+    "penalties": 0
+   },
+   {
+    "name": "VALLEJO RANERO, AITOR",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 13,
+    "goals": 1,
+    "penalties": 0
+   },
+   {
+    "name": "SANZ AYALA, ENDIKA",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 13,
+    "goals": 1,
+    "penalties": 0
+   },
+   {
+    "name": "DELGADO LARBURU, HAIMAR",
+    "club": "RETUERTO B",
     "group": "GRUPO 1",
     "played": 14,
     "goals": 1,
@@ -27899,6 +28011,297 @@
      },
      {
       "minute": null,
+      "type": "normal"
+     }
+    ]
+   }
+  },
+  "10058103": {
+   "actaId": "10058103",
+   "teamCode": "13699",
+   "players": [
+    {
+     "id": "67525",
+     "number": 1,
+     "name": "SANCHEZ SANTISTEBAN, ALEJANDRO",
+     "starter": true
+    },
+    {
+     "id": "41039",
+     "number": 2,
+     "name": "DELGADO LARBURU, HAIMAR",
+     "starter": true
+    },
+    {
+     "id": "63012",
+     "number": 4,
+     "name": "FERRERO BEOBIDE, OIER",
+     "starter": true
+    },
+    {
+     "id": "72813",
+     "number": 5,
+     "name": "GUTIERREZ RUANO, MARKEL",
+     "starter": true
+    },
+    {
+     "id": "276800",
+     "number": 6,
+     "name": "MORENO PEON, ALEX",
+     "starter": true
+    },
+    {
+     "id": "63243",
+     "number": 7,
+     "name": "VICENTE ESTEBANEZ, IBAI",
+     "starter": true
+    },
+    {
+     "id": "62193",
+     "number": 9,
+     "name": "ARREGUI GODINO, URKO",
+     "starter": true
+    },
+    {
+     "id": "76926",
+     "number": 10,
+     "name": "BOUKHOLKHAL MEFLAHI, SIRAGE NOURDIN",
+     "starter": true
+    },
+    {
+     "id": "272535",
+     "number": 14,
+     "name": "FERNÁNDEZ IZAGUIRRE, AIMAR",
+     "starter": true
+    },
+    {
+     "id": "275006",
+     "number": 15,
+     "name": "GONZALEZ CASAL, IBAI",
+     "starter": true
+    },
+    {
+     "id": "72718",
+     "number": 18,
+     "name": "NOVOA ALONSO, ENEKO",
+     "starter": true
+    },
+    {
+     "id": "62895",
+     "number": 3,
+     "name": "FERNANDEZ BIDAURRAZAGA, XABIER",
+     "starter": false
+    },
+    {
+     "id": "63210",
+     "number": 11,
+     "name": "URUÑUELA GALAN, ALEX",
+     "starter": false
+    },
+    {
+     "id": "67760",
+     "number": 13,
+     "name": "ALONSO MURUAGA, JON",
+     "starter": false
+    },
+    {
+     "id": "272547",
+     "number": 16,
+     "name": "RODRIGUEZ MELENDO, JON",
+     "starter": false
+    },
+    {
+     "id": "70562",
+     "number": 19,
+     "name": "RUBIO AGUILERA, IKER",
+     "starter": false
+    },
+    {
+     "id": "73153",
+     "number": 20,
+     "name": "SOTO INCLAN, URKO",
+     "starter": false
+    },
+    {
+     "id": "41638",
+     "number": 23,
+     "name": "VALLEJO RANERO, AITOR",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "FERNANDEZ BIDAURRAZAGA, XABIER",
+     "outName": "DELGADO LARBURU, HAIMAR",
+     "minute": 45
+    },
+    {
+     "inName": "RODRIGUEZ MELENDO, JON",
+     "outName": "MORENO PEON, ALEX",
+     "minute": 45
+    },
+    {
+     "inName": "RUBIO AGUILERA, IKER",
+     "outName": "GUTIERREZ RUANO, MARKEL",
+     "minute": 70
+    },
+    {
+     "inName": "SOTO INCLAN, URKO",
+     "outName": "BOUKHOLKHAL MEFLAHI, SIRAGE NOURDIN",
+     "minute": 75
+    },
+    {
+     "inName": "VALLEJO RANERO, AITOR",
+     "outName": "ARREGUI GODINO, URKO",
+     "minute": 82
+    }
+   ],
+   "cards": [],
+   "goals": [
+    {
+     "name": "BOUKHOLKHAL MEFLAHI, SIRAGE NOURDIN",
+     "minute": 12,
+     "type": "normal"
+    },
+    {
+     "name": "BOUKHOLKHAL MEFLAHI, SIRAGE NOURDIN",
+     "minute": 15,
+     "type": "normal"
+    },
+    {
+     "name": "BOUKHOLKHAL MEFLAHI, SIRAGE NOURDIN",
+     "minute": 20,
+     "type": "normal"
+    },
+    {
+     "name": "GUTIERREZ RUANO, MARKEL",
+     "minute": 22,
+     "type": "normal"
+    },
+    {
+     "name": "VICENTE ESTEBANEZ, IBAI",
+     "minute": 63,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 1,
+      "starter": true
+     },
+     {
+      "number": 2,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 18,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 21,
+      "starter": true
+     },
+     {
+      "number": 24,
+      "starter": true
+     },
+     {
+      "number": 13,
+      "starter": false
+     },
+     {
+      "number": 4,
+      "starter": false
+     },
+     {
+      "number": 6,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 17,
+      "starter": false
+     },
+     {
+      "number": 19,
+      "starter": false
+     },
+     {
+      "number": 23,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 11,
+      "outNumber": 14,
+      "minute": 34
+     },
+     {
+      "inNumber": 19,
+      "outNumber": 24,
+      "minute": 65
+     },
+     {
+      "inNumber": 6,
+      "outNumber": 9,
+      "minute": 72
+     }
+    ],
+    "cards": [
+     {
+      "number": 7,
+      "minute": 70,
+      "color": "yellow"
+     },
+     {
+      "number": 11,
+      "minute": 73,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 20,
+      "minute": 23,
+      "type": "normal"
+     },
+     {
+      "number": 9,
+      "minute": 60,
+      "type": "normal"
+     },
+     {
+      "number": 3,
+      "minute": 71,
       "type": "normal"
      }
     ]
@@ -52411,7 +52814,7 @@
   "13690": "2026-12-26T18:14:32.844Z",
   "13692": "2026-12-26T18:14:32.844Z",
   "13696": "2027-01-02T12:06:20.584Z",
-  "13699": "2026-12-26T19:22:11.159Z",
+  "13699": "2027-01-02T15:06:21.547Z",
   "1807894": "2026-12-26T19:22:11.159Z",
   "24986412": "2026-12-26T20:09:00.005Z",
   "25039088": "2026-12-26T20:09:00.005Z",
@@ -52629,11 +53032,10 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2027-01-02T13:06:27.066Z",
+ "updatedAt": "2027-01-02T15:06:21.547Z",
  "health": {
-  "lastOk": "2027-01-02T13:06:27.066Z",
-  "failures": 2,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2027-01-02T15:06:21.547Z",
+  "failures": 0
  },
  "leagueMatches": {
   "10056023": {
@@ -54967,13 +55369,13 @@
   },
   "10056166": {
    "actaId": "10056166",
-   "date": "10-01-2027",
+   "date": "09-01-2027",
    "competition": "PRIMERA DIVISIÓN 1A / LEHENENGO MAILA",
    "group": "GRUPO 1",
    "home": "GALLARTA",
    "away": "LOIU",
    "venue": "SAN MIGUEL-GALLARTA",
-   "time": "",
+   "time": "18:30",
    "round": 16,
    "score": null,
    "resultText": "",
@@ -69368,7 +69770,7 @@
    "home": "INDAUTXU \"C\"",
    "away": "DEUSTO \"B\"",
    "venue": "IPARRALDE",
-   "time": "",
+   "time": "15:30",
    "round": 14,
    "score": null,
    "resultText": "",
@@ -93193,8 +93595,8 @@
   "24058485|2026-12-28": "2027-01-02T12:06:20.584Z",
   "24058479|2026-12-28": "2027-01-02T13:06:27.066Z",
   "24058476|2026-12-28": "2027-01-02T13:06:27.066Z",
-  "24058475|2027-01-04": "2026-12-31T18:05:52.906Z",
-  "24058486|2027-01-04": "2026-12-31T21:05:52.828Z",
+  "24058475|2027-01-04": "2027-01-02T15:06:21.547Z",
+  "24058486|2027-01-04": "2027-01-02T15:06:21.547Z",
   "24058484|2027-01-04": "2026-12-31T21:05:52.828Z",
   "24058468|2027-01-04": "2026-12-31T21:24:51.888Z",
   "24058478|2027-01-04": "2026-12-31T21:24:51.888Z",
