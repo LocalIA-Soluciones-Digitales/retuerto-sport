@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { ClubStats, NextMatch, StatTeam } from '../lib/club-stats';
 import { zoneLabels, type StandingZone } from '../lib/standing-zones';
@@ -43,12 +43,12 @@ export function useWidth<T extends HTMLElement>(initial: number) {
 }
 
 /** Camino en la tabla hasta hoy y abanico de puestos en los que puede acabar. */
-function PathChart({ team }: { team: StatTeam }) {
+function PathChart({ team, tall = false }: { team: StatTeam; tall?: boolean }) {
   const [ref, width] = useWidth<HTMLDivElement>(640);
   const { path, league, forecast } = team;
   if (!league || path.length < 2) return <div ref={ref}><p className="empty">Todavía no hay jornadas suficientes para dibujar su camino en la tabla.</p></div>;
   const size = league.size, compact = width < 480;
-  const left = 30, bars = forecast ? compact ? 74 : 130 : 14, top = 12, bottom = 30, height = Math.max(250, Math.min(380, size * 20 + 42));
+  const left = 30, bars = forecast ? compact ? 74 : 130 : 14, top = 12, bottom = 30, height = Math.max(tall && !compact ? 390 : 250, Math.min(tall ? 402 : 380, size * 20 + 42));
   const right = width - bars, rounds = Math.max(team.rounds, path.at(-1)!.round);
   const x = (round: number) => left + ((round - 1) / Math.max(1, rounds - 1)) * (right - left - 10);
   const step = (height - top - bottom) / size, y = (position: number) => top + (position - .5) * step;
@@ -103,7 +103,21 @@ function MatchRow({ match, team }: { match: NextMatch; team?: StatTeam }) {
   </Link></li>;
 }
 
-export function ForecastExplorer({ teams, selected, onSelect }: { teams: StatTeam[]; selected: StatTeam; onSelect: (id: string) => void }) {
+/** Dureza de lo que queda: puntos por partido de los rivales pendientes frente a los ya jugados. */
+function Schedule({ schedule }: { schedule: NonNullable<StatTeam['schedule']> }) {
+  const change = schedule.left - schedule.faced;
+  const bar = (label: string, value: number, own = false) => <div><dt>{label}</dt><dd style={vars({ '--v': `${(value / 3) * 100}%` })}><i data-own={own || undefined} />{num(value, 2)}</dd></div>;
+  return <div className={styles.schedule}>
+    <h4>{Math.abs(change) < .1 ? 'Le queda un calendario parecido' : change > 0 ? 'Le queda lo más difícil' : 'Le queda un calendario más fácil'}</h4>
+    <p className={styles.sub}>Puntos por partido que llevan sus rivales, de media. Faltan {count(schedule.games, 'partido', 'partidos')}.</p>
+    <dl className={styles.versus}>{bar('Rivales ya jugados', schedule.faced)}{bar('Rivales que quedan', schedule.left, true)}</dl>
+  </div>;
+}
+
+/** Con `solo`, un único equipo: sin lista, el camino a la izquierda y lo que viene a la derecha. `children` completa la lista corta. */
+export function ForecastExplorer({ teams, selected, onSelect, onFilter, solo = false, children }: {
+  teams: StatTeam[]; selected: StatTeam; onSelect: (id: string) => void; onFilter: (id: string) => void; solo?: boolean; children?: ReactNode;
+}) {
   const detail = useRef<HTMLDivElement>(null);
   const predicts = teams.some(team => team.forecast);
   const { league, forecast } = selected;
@@ -117,8 +131,11 @@ export function ForecastExplorer({ teams, selected, onSelect }: { teams: StatTea
     ...(selected.zones.relegation?.length ? [{ label: zoneLabels.relegation, value: chance(inZone(selected, 'relegation')) }] : []),
     { label: 'Puntos al final', value: num(forecast.points.mid), detail: `entre ${forecast.points.low} y ${forecast.points.high}` },
   ] : [];
-  return <div className={styles.explorer}>
-    <div className={styles.list}>
+  const upcoming = selected.next.slice(0, solo ? 5 : 3);
+  const coming = upcoming.length > 0 && <><ul className={styles.matches}>{upcoming.map(match => <MatchRow key={match.id} match={match} />)}</ul>{upcoming.some(match => match.chance) && <ChanceKey />}</>;
+  const aside = solo && (coming || selected.schedule);
+  return <div className={styles.explorer} data-solo={solo ? aside ? 'two' : 'one' : undefined}>
+    {!solo && <div className={styles.side}><div className={styles.list}>
       <p className={styles.listHead} aria-hidden><span>Equipo</span><span>Del primero al último</span><span>Hoy</span><span>{predicts && 'Se juega'}</span></p>
       <ul>{teams.map(team => {
         const place = team.league, option = stake(team), max = Math.max(...(team.forecast?.positions ?? [1]));
@@ -134,16 +151,20 @@ export function ForecastExplorer({ teams, selected, onSelect }: { teams: StatTea
         </button></li>;
       })}</ul>
       <p className={styles.key}><span><i className={styles.keyNow} />Puesto de hoy</span>{predicts && <span><i className={styles.keyOdds} />Dónde puede acabar: más intenso, más probable</span>}</p>
-    </div>
+    </div>{children}</div>}
     <div ref={detail} className={styles.detail} aria-live="polite">
-      <header><div><h3>{selected.name}</h3><p>{league?.name}</p></div>
-        <Link href={`/equipos/${selected.id}`} className={styles.more}>Ver equipo <ArrowRight size={15} aria-hidden /></Link></header>
+      <header><div><h3>{solo ? 'Su camino en la tabla' : selected.name}</h3><p>{solo ? 'Puesto tras cada jornada y dónde puede terminar.' : league?.name}</p></div>
+        {!solo && <span className={styles.links}><button type="button" className={styles.more} onClick={() => onFilter(selected.id)}>Todas sus estadísticas <ArrowRight size={15} aria-hidden /></button>
+          <Link href={`/equipos/${selected.id}`} className={styles.more}>Ver equipo <ArrowRight size={15} aria-hidden /></Link></span>}</header>
       {facts.length > 0 && <dl className={styles.facts}>{facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd>{'detail' in fact && <dd>{fact.detail}</dd>}</div>)}</dl>}
-      <PathChart key={selected.id} team={selected} />
+      <PathChart key={selected.id} team={selected} tall={solo} />
       {!forecast && <p className={styles.note}>Ahora mismo no hay pronóstico: faltan resultados para calcularlo o la liga ya ha terminado.</p>}
-      {selected.next.length > 0 && <><h4>Próximos partidos</h4><ul className={styles.matches}>{selected.next.map(match => <MatchRow key={match.id} match={match} />)}</ul></>}
-      {selected.next.some(match => match.chance) && <ChanceKey />}
+      {!solo && coming && <><h4>Próximos partidos</h4>{coming}</>}
     </div>
+    {aside && <div className={styles.card}>
+      {coming && <><h3>Próximos partidos</h3>{coming}</>}
+      {selected.schedule && <Schedule schedule={selected.schedule} />}
+    </div>}
   </div>;
 }
 
@@ -151,16 +172,16 @@ function ChanceKey() {
   return <p className={styles.key}><span><i data-r="W" />Ganar</span><span><i data-r="D" />Empatar</span><span><i data-r="L" />Perder</span></p>;
 }
 
-/** Primera tanda de partidos por jugar de todos los equipos con pronóstico. */
-export function Upcoming({ teams }: { teams: StatTeam[] }) {
+/** Partidos por jugar de los equipos con pronóstico: la primera tanda de cada uno o, con `limit`, los más cercanos. */
+export function Upcoming({ teams, limit: most }: { teams: StatTeam[]; limit?: number }) {
   const all = teams.flatMap(team => team.next.filter(match => match.chance).map(match => ({ team, match }))).sort((a, b) => a.match.date.localeCompare(b.match.date));
   if (!all.length) return null;
   const limit = Date.parse(all[0].match.date) + 4 * 86_400_000;
   const seen = new Set<string>();
-  const list = all.filter(({ team, match }) => Date.parse(match.date) < limit && !seen.has(team.id) && Boolean(seen.add(team.id)));
+  const list = most ? all.slice(0, most) : all.filter(({ team, match }) => Date.parse(match.date) < limit && !seen.has(team.id) && Boolean(seen.add(team.id)));
   const wins = list.reduce((sum, item) => sum + item.match.chance!.W, 0);
   return <div className={styles.card}>
-    <h3>La próxima jornada</h3>
+    <h3>{most ? 'Próximos partidos' : 'La próxima jornada'}</h3>
     <p className={styles.sub}>Lo esperable: {num(wins, 1)} victorias en {count(list.length, 'partido', 'partidos')}.</p>
     <ul className={styles.matches}>{list.map(({ team, match }) => <MatchRow key={match.id} match={match} team={team} />)}</ul>
     <ChanceKey />
@@ -168,25 +189,25 @@ export function Upcoming({ teams }: { teams: StatTeam[] }) {
 }
 
 /** Cuánto acierta el pronóstico: aciertos frente a la regla más simple y calibración. */
-export function ModelCheck({ check }: { check: ClubStats['check'] }) {
+export function ModelCheck({ check, wide = false }: { check: ClubStats['check']; wide?: boolean }) {
   if (check.matches < 50) return null;
   const hits = Math.round((check.hits / check.matches) * 100), simple = Math.round((check.homeHits / check.matches) * 100);
-  return <div className={styles.card}>
-    <h3>¿Acierta el pronóstico?</h3>
+  return <div className={styles.card} data-wide={wide || undefined}>
+    <div><h3>¿Acierta el pronóstico?</h3>
     <p className={styles.sub}>Lo hemos puesto a prueba con {num(check.matches)} partidos ya jugados en nuestras ligas, sabiendo solo lo ocurrido antes de cada uno.</p>
     <dl className={styles.versus}>
       <div><dt>Nuestro pronóstico acierta</dt><dd style={vars({ '--v': `${hits}%` })}><i data-own />{hits} %</dd></div>
       <div><dt>Decir siempre «gana el de casa»</dt><dd style={vars({ '--v': `${simple}%` })}><i />{simple} %</dd></div>
-    </dl>
-    <h4>Cuando decimos… ¿cuántas veces pasa?</h4>
+    </dl></div>
+    <div><h4>Cuando decimos… ¿cuántas veces pasa?</h4>
     <table className={styles.calibration}>
       <thead><tr><th scope="col">Decimos</th><th scope="col">Pasa</th><th scope="col"><span className="sr-only">Comparación</span></th></tr></thead>
       <tbody>{check.bins.filter(bin => bin.count >= 20).map(bin => <tr key={bin.from} data-tip={`${num(bin.count)} pronósticos entre el ${Math.round(bin.from * 100)} y el ${Math.round(bin.from * 100) + 20} %`}>
         <td>{Math.round(bin.predicted * 100)} %</td><td><b>{Math.round(bin.observed * 100)} %</b></td>
         <td><span className={styles.dumbbell} aria-hidden><i style={{ left: `${bin.predicted * 100}%` }} /><i data-real style={{ left: `${bin.observed * 100}%` }} /></span></td>
       </tr>)}</tbody>
-    </table>
-    <details className={styles.how}><summary>Cómo se calcula</summary>
+    </table></div>
+    <details className={styles.how} open={wide || undefined}><summary>Cómo se calcula</summary>
       <p>Medimos el ataque y la defensa de cada equipo con todos los resultados de su grupo, según a quién se ha enfrentado y si jugaba en casa. Con esas fuerzas simulamos 4.000 veces los partidos que faltan y contamos en qué puesto acaba.</p>
       <p>No sabe de lesiones, fichajes ni aplazamientos, y desempata por diferencia de goles. Las plazas de ascenso y descenso son las de las bases de la federación, sin contar los arrastres de otras categorías. Es una orientación, no una promesa.</p>
     </details>

@@ -1,0 +1,68 @@
+/* Estadísticas de un solo equipo. Los colores de resultado salen de .dashboard (stats-dashboard.module.css). */
+
+/* ---------- Resumen ---------- */
+.title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; padding: clamp(18px, 2vw, 28px) clamp(22px, 3vw, 48px) 0; border-top: 6px solid var(--cat); }
+.title h2 { font: 800 clamp(32px, 3.4vw, 52px)/.95 var(--font-display), "Arial Narrow", sans-serif; text-transform: uppercase; }
+.title p { margin-top: 5px; color: #d9c8d0; font-size: 14px; }
+.title a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: #fff; font-size: 14px; font-weight: 700; }
+.title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.kpis dt + dd { white-space: nowrap; }
+@media (min-width: 560px) { .kpis.kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .title, .run { grid-column: 1 / -1; } }
+
+.run { min-width: 0; margin: 0; padding: 0 clamp(16px, 3vw, 48px) clamp(18px, 2.4vw, 34px); color: #d9c8d0; }
+.run figcaption { max-width: 90ch; margin-bottom: 14px; font-size: 13px; line-height: 1.45; }
+.runScroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #ffffff50 transparent; }
+.runScroll ol { display: grid; grid-template-columns: repeat(var(--n), minmax(94px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.run a { display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: center; gap: 7px; height: 100%; padding: 0 5px 8px; color: #fff; text-align: center; }
+.run a:hover { background: #ffffff14; }
+.run a:focus-visible { outline-offset: -3px; }
+.runBar { position: relative; justify-self: stretch; height: 150px; margin-inline: -5px; background: linear-gradient(#ffffff2e, #ffffff2e) center / 100% 1px no-repeat; }
+.runBar i { position: absolute; left: 50%; width: min(44px, 46%); height: max(4px, calc(50% * var(--v))); transform: translateX(-50%); }
+.runBar [data-r=W] { bottom: 50%; background: #2fa866; border-radius: 3px 3px 0 0 !important; }
+.runBar [data-r=L] { top: 50%; background: #e34f65; border-radius: 0 0 3px 3px !important; }
+.runBar [data-r=D] { top: calc(50% - 3px); height: 6px; background: #b9b1b8; }
+.run b { min-width: 46px; padding: 3px 8px; border-radius: 4px !important; font-size: 14px; font-variant-numeric: tabular-nums; }
+.runRival { display: -webkit-box; overflow: hidden; font-size: 12.5px; font-weight: 600; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.run small { color: #d9c8d0; font-size: 12px; }
+
+/* ---------- En su grupo ---------- */
+.ranks { display: flex; flex-direction: column; }
+.ranks ul { flex: 1; display: grid; margin: 0; padding: 0; list-style: none; }
+.ranks li { display: grid; grid-template-columns: minmax(0, 300px) minmax(80px, 1fr) 92px; align-items: center; gap: 6px 22px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ranks li:first-child { padding-top: 0; }
+.ranks p:not(:last-child) { display: grid; gap: 2px; }
+.ranks b { font-size: 15px; }
+.ranks small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.ranks strong { font: 800 32px/1 var(--font-display), "Arial Narrow", sans-serif; text-align: right; white-space: nowrap; }
+.ranks > p { margin-top: 16px; }
+.cells { display: flex; gap: 3px; align-items: center; }
+.cells i { flex: 1; height: 16px; border-radius: 3px !important; background: var(--empty); }
+.cells i[data-r] { height: 30px; }
+@media (max-width: 640px) { .ranks li { grid-template-columns: minmax(0, 1fr) auto; } .cells { grid-column: 1 / -1; grid-row: 2; } }
+
+.scorers ol { margin: 14px 0 0; padding: 0; list-style: none; }
+.scorers li + li { border-top: 1px solid var(--line); }
+.scorers a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 9px 0; color: var(--text); font-size: 14px; }
+.scorers a > span:first-child { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.scorers a:hover > span:first-child { color: var(--red); text-decoration: underline; }
+.scorers small { color: var(--muted); font-size: 12.5px; }
+.scorers b { min-width: 24px; font: 800 24px/1 var(--font-display), "Arial Narrow", sans-serif; text-align: right; }
+.goals { display: block; height: 10px; background: var(--empty); }
+.goals i { display: block; width: calc(100% * var(--v)); height: 100%; border-radius: 0 3px 3px 0 !important; background: var(--w); }
+
+/* ---------- Rival a rival ---------- */
+.rivals table { min-width: 860px; }
+.rivals td:nth-child(n+5), .rivals thead th:nth-child(n+5) { text-align: left; }
+.rival { display: flex; align-items: center; gap: 10px; }
+.rival b { flex: none; width: 32px; font: 800 19px/1 var(--font-display), "Arial Narrow", sans-serif; }
+.rival > span:last-child { font-size: 13.5px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.results { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.results a { width: 48px; margin: 0 !important; }
+.results small, .odds small { color: var(--muted); font-size: 12.5px; }
+.odds { display: grid; gap: 4px; }
+.odds > span { display: grid; grid-template-columns: 66px minmax(60px, 1fr) 46px; align-items: center; gap: 10px; }
+.odds > span > span { height: 10px; background: var(--empty); }
+.odds i { display: block; width: calc(100% * var(--v)); height: 100%; border-radius: 0 3px 3px 0 !important; background: var(--gold); }
+.odds b { font-size: 13.5px; text-align: right; }
+@media (max-width: 560px) { .rival > span:last-child { max-width: 108px; font-size: 12.5px; white-space: normal; } .rival { gap: 7px; } .rival b { width: 26px; } }

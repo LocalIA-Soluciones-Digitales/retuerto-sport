@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bestRun, firstGoal, goalEvents, goalPhases, tally, weekendOf, type GoalEvent, type StatMatch, type StatTeam } from '../lib/club-stats';
+import { bestRun, byLevel, firstGoal, goalEvents, goalPhases, groupRanks, halfTime, margins, momentum, tally, weekendOf, type GoalEvent, type StatMatch, type StatTeam } from '../lib/club-stats';
 import type { MatchLineup } from '../lib/models';
 
-const team = (id: string, minutes = 90): StatTeam => ({ id, name: id, categoryId: 'senior', color: '#000', minutes, path: [], rounds: 0, zones: {}, next: [] });
+const team = (id: string, minutes = 90): StatTeam => ({ id, name: id, categoryId: 'senior', color: '#000', minutes, path: [], rounds: 0, zones: {}, next: [], ranks: [], rivals: [], scorers: [] });
 const match = (own: number, against: number, goals?: GoalEvent[], teamId = 'a'): StatMatch => ({
-  id: `${own}-${against}`, teamId, date: '2026-10-17T10:00:00+02:00', home: true, rival: 'X', own, against,
+  id: `${own}-${against}`, teamId, round: 1, date: '2026-10-17T10:00:00+02:00', home: true, rival: 'X', own, against,
   result: own > against ? 'W' : own < against ? 'L' : 'D', href: '/', goals,
 });
 
@@ -50,4 +50,35 @@ test('recuento y rachas con empate entre equipos', () => {
   const run = bestRun(matches, [team('a'), team('b')], item => item.result === 'W');
   assert.equal(run.value, 2);
   assert.deepEqual(run.teams.map(item => item.id), ['a', 'b']);
+});
+
+test('descanso y último tramo: puntos ganados, perdidos y 0-0 solo si el equipo tiene minutos', () => {
+  const data = halfTime([
+    match(2, 1, [{ minute: 10, own: true }, { minute: 50, own: false }, { minute: 80, own: true }]),
+    match(1, 1, [{ minute: 20, own: true }, { minute: 89, own: false }]),
+    match(0, 0),
+    match(0, 0, undefined, 'b'),
+  ], [team('a'), team('b')]);
+  assert.equal(data.played, 3);
+  assert.deepEqual([data.ahead.played, data.ahead.W, data.level.played, data.behind.played], [2, 1, 1, 0]);
+  assert.deepEqual(data.late, { won: 2, lost: 2 });
+});
+
+test('puesto en el grupo por aspectos, con empates y «menos es mejor» al encajar', () => {
+  const game = (home: string, away: string, h: number, a: number) => ({ home, away, h, a, date: '2026-10-17' });
+  const ranks = groupRanks([game('A', 'B', 2, 0), game('B', 'C', 1, 1), game('C', 'A', 0, 2)], ['A', 'B', 'C', 'D'], 'B');
+  const rank = (key: string) => ranks.find(item => item.key === key)!;
+  assert.deepEqual([rank('recent').position, rank('recent').size, rank('recent').tied, rank('recent').value], [2, 3, 1, .5]);
+  assert.equal(rank('against').position, 2);
+  assert.equal(rank('clean').position, 2);
+  assert.equal(groupRanks([], ['A', 'B'], 'A').length, 0);
+});
+
+test('nivel del rival, diferencias y momento de forma', () => {
+  const rivals = ['B', 'C', 'D', 'E', 'F'].map((club, index) => ({ club, position: index + 2, points: 0, scored: 0, conceded: 0, form: [], left: [] }));
+  const levels = byLevel([{ ...match(1, 0), rivalPosition: 2 }, { ...match(0, 1), rivalPosition: 3 }, { ...match(5, 0), rivalPosition: 6 }, match(1, 0)], [{ ...team('a'), rivals }]);
+  assert.deepEqual(levels.map(level => level.played), [1, 1, 1]);
+  assert.deepEqual(margins([match(5, 0), match(1, 0), match(0, 4)]).map(item => item.count), [1, 0, 1, 0, 0, 0, 1]);
+  assert.equal(momentum([match(1, 0)]).change, undefined);
+  assert.equal(momentum([match(0, 1), match(1, 0), match(1, 0), match(1, 0), match(1, 0), match(1, 0)]).change, .5);
 });

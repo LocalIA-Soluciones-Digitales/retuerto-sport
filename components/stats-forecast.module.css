@@ -2,7 +2,15 @@
 .explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .list, .detail, .card { min-width: 0; padding: clamp(16px, 1.8vw, 26px); background: var(--surface); border: 1px solid var(--line); }
 .detail { order: -1; scroll-margin-top: 76px; }
-@media (min-width: 1000px) { .explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .detail { order: 0; } }
+@media (min-width: 1000px) { .explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .detail { order: 0; } .explorer[data-solo=one] { grid-template-columns: minmax(0, 1fr); } .explorer[data-solo=two] { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.side > .list:last-child, .side > .card { flex: 1; }
+.links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; }
+.explorer[data-solo] .card { display: flex; flex-direction: column; }
+.explorer[data-solo] .card > h3 { margin-bottom: 8px; }
+.schedule { margin-top: auto; padding-top: 22px; }
+.schedule h4 { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.schedule .versus { margin-top: 12px; }
 
 /* ---------- Lista de equipos ---------- */
 .list { display: flex; flex-direction: column; }
@@ -93,6 +101,7 @@
 .dumbbell { position: relative; display: block; height: 2px; margin-inline: 8px; background: var(--empty); }
 .dumbbell i { position: absolute; top: 50%; width: 14px; height: 14px; border: 3px solid var(--gold); border-radius: 50% !important; transform: translate(-50%, -50%); }
 .dumbbell i[data-real] { width: 6px; height: 6px; border: 0; background: var(--text); }
+@media (min-width: 1000px) { .card[data-wide] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } .card[data-wide] h4, .card[data-wide] .how { margin-top: 0; } }
 .how { margin-top: 18px; font-size: 13.5px; line-height: 1.5; }
 .how summary { min-height: 32px; cursor: pointer; font-weight: 700; }
 .how p { margin-top: 8px; color: var(--muted); max-width: 68ch; }
