@@ -52250,9 +52250,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2027-01-02T08:06:07.799Z",
+ "updatedAt": "2027-01-02T09:06:14.741Z",
  "health": {
-  "lastOk": "2027-01-02T08:06:07.799Z",
+  "lastOk": "2027-01-02T09:06:14.741Z",
   "failures": 0
  },
  "leagueMatches": {
@@ -73901,6 +73901,76 @@
    "resultText": "9 - 4",
    "groupCode": "25193094"
   },
+  "10103308": {
+   "actaId": "10103308",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA B (BIZ) / KIMUAK B LIGA (BIZ",
+   "group": "GRUPO 15",
+   "home": "ZUAZO 2016 URDINA",
+   "away": "SD RETUERTO SPORT 2016 B",
+   "venue": "ZUAZO",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25193094"
+  },
+  "10103309": {
+   "actaId": "10103309",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA B (BIZ) / KIMUAK B LIGA (BIZ",
+   "group": "GRUPO 15",
+   "home": "ARRONTEGI 2016",
+   "away": "Gazteak Alevin 2016 Berdea",
+   "venue": "LA SIEBE TXIKI",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25193094"
+  },
+  "10103310": {
+   "actaId": "10103310",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA B (BIZ) / KIMUAK B LIGA (BIZ",
+   "group": "GRUPO 15",
+   "home": "C. PORTUGALETE 2016 HORIBELTZA",
+   "away": "DOSA Alevín",
+   "venue": "P.M. ZUAZO",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25193094"
+  },
+  "10103311": {
+   "actaId": "10103311",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA B (BIZ) / KIMUAK B LIGA (BIZ",
+   "group": "GRUPO 15",
+   "home": "Egbaclub Dream Team Alevin 1",
+   "away": "Asti-Leku 2016 Zuria",
+   "venue": "GALINDO",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25193094"
+  },
+  "10103312": {
+   "actaId": "10103312",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA B (BIZ) / KIMUAK B LIGA (BIZ",
+   "group": "GRUPO 15",
+   "home": "IKHOBA 2016 ARGIA",
+   "away": "ABANTO Alevin Berdea",
+   "venue": "POL. LASESARRE",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25193094"
+  },
   "10105038": {
    "actaId": "10105038",
    "date": "27-10-2026",
@@ -74900,6 +74970,48 @@
    "resultText": "2 - 5",
    "groupCode": "25215072"
   },
+  "10106816": {
+   "actaId": "10106816",
+   "date": "16-01-2027",
+   "competition": "BENJAMIN LIGA A (BIZ) / BENJAMINAK A LIGA (BIZ)",
+   "group": "GRUPO 5",
+   "home": "BARAKALDO CF 2017JA",
+   "away": "C. PORTUGALETE 2017 BELTZA",
+   "venue": "POL. LASESARRE",
+   "time": "",
+   "round": 7,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25215072"
+  },
+  "10106817": {
+   "actaId": "10106817",
+   "date": "16-01-2027",
+   "competition": "BENJAMIN LIGA A (BIZ) / BENJAMINAK A LIGA (BIZ)",
+   "group": "GRUPO 5",
+   "home": "SD RETUERTO SPORT 2017 A",
+   "away": "DINAMO BENJAMIN ARRANTZALE",
+   "venue": "ARTEAGABEITIA C.P.",
+   "time": "",
+   "round": 7,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25215072"
+  },
+  "10106818": {
+   "actaId": "10106818",
+   "date": "16-01-2027",
+   "competition": "BENJAMIN LIGA A (BIZ) / BENJAMINAK A LIGA (BIZ)",
+   "group": "GRUPO 5",
+   "home": "CF TRAPAGARAN 2017 T2",
+   "away": "SESTAO RIVER CLUB 2017 BELTZA",
+   "venue": "ERROTARTE",
+   "time": "",
+   "round": 7,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25215072"
+  },
   "10106949": {
    "actaId": "10106949",
    "date": "07-11-2026",
@@ -75204,6 +75316,48 @@
     "away": 1
    },
    "resultText": "6 - 1",
+   "groupCode": "25215075"
+  },
+  "10106967": {
+   "actaId": "10106967",
+   "date": "16-01-2027",
+   "competition": "BENJAMIN LIGA A (BIZ) / BENJAMINAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "UNION SPORT 2018 URDINA",
+   "away": "C. PORTUGALETE 2018 BELTZA",
+   "venue": "SAN VICENTE C.D.M.",
+   "time": "",
+   "round": 7,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25215075"
+  },
+  "10106968": {
+   "actaId": "10106968",
+   "date": "16-01-2027",
+   "competition": "BENJAMIN LIGA A (BIZ) / BENJAMINAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "BARAKALDO CF 2018TF",
+   "away": "SESTAO RIVER CLUB 2018 BELTZA",
+   "venue": "POL. LASESARRE",
+   "time": "",
+   "round": 7,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25215075"
+  },
+  "10106969": {
+   "actaId": "10106969",
+   "date": "16-01-2027",
+   "competition": "BENJAMIN LIGA A (BIZ) / BENJAMINAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "SD RETUERTO SPORT 2018",
+   "away": "PAULDARRAK 2018",
+   "venue": "ARTEAGABEITIA C.P.",
+   "time": "",
+   "round": 7,
+   "score": null,
+   "resultText": "",
    "groupCode": "25215075"
   },
   "10115823": {
@@ -92671,6 +92825,8 @@
   "24968390|2027-01-11": "2027-01-02T06:06:17.760Z",
   "24968750|2027-01-11": "2027-01-02T06:06:17.760Z",
   "24968343|2027-01-11": "2027-01-02T08:06:07.799Z",
-  "24968768|2027-01-11": "2027-01-02T08:06:07.799Z"
+  "24968768|2027-01-11": "2027-01-02T08:06:07.799Z",
+  "24968751|2027-01-11": "2027-01-02T09:06:14.741Z",
+  "24968775|2027-01-11": "2027-01-02T09:06:14.741Z"
  }
 }
