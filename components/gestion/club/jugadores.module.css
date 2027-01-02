@@ -9,10 +9,21 @@
 .opcion[aria-pressed='true'] { background: color-mix(in srgb, var(--cat, var(--text)) 16%, var(--surface)); }
 .categoria { margin: 0; padding: 7px 14px; font-size: 12.5px; font-weight: 800; color: #fff; background: color-mix(in srgb, var(--cat) 80%, #000); }
 
+.grupo { display: grid; gap: 10px; min-width: 0; }
+.grupo [hidden] { display: none; }
+.grupoCab { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; font-family: var(--font-display), sans-serif; font-size: 27px; font-weight: 800; line-height: 1; text-transform: uppercase; }
+.grupoCab::before { content: ''; width: 6px; height: 24px; background: var(--cat); }
+.grupoCab span { flex: none; white-space: nowrap; padding: 4px 8px; font-family: var(--font-sans), sans-serif; font-size: 11.5px; font-weight: 800; text-transform: none; color: #fff; background: color-mix(in srgb, var(--cat) 85%, #000); }
+.grupoCab small { margin-left: auto; font-family: var(--font-sans), sans-serif; font-size: 13px; font-weight: 600; text-transform: none; color: var(--muted); }
+.grupoCab button { color: var(--muted); }
+
 .equipo { border: 1px solid var(--line); background: var(--surface); }
 .equipo > header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); border-left: 6px solid var(--cat); background: color-mix(in srgb, var(--cat) 9%, var(--surface)); }
-.equipo h2 { margin: 0; font-family: var(--font-display), sans-serif; font-size: 23px; font-weight: 800; line-height: 1; text-transform: uppercase; }
+.equipo[data-plegado] > header { border-bottom: 0; }
+.equipo h3 { margin: 0; font-family: var(--font-display), sans-serif; font-size: 23px; font-weight: 800; line-height: 1; text-transform: uppercase; }
 .equipo header span { font-size: 13px; color: var(--muted); }
+.equipo header button { margin-left: auto; }
+.equipo header em + button { margin-left: 0; }
 .equipo header em { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-style: normal; font-weight: 700; color: #8a5600; }
 /* Las líneas entre fichas salen del hueco de 1 px sobre el color de línea. */
 .rejilla { list-style: none; margin: 0; padding: 0; display: grid; overflow: hidden; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }

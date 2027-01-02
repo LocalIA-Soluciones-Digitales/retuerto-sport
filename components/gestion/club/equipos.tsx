@@ -13,6 +13,7 @@ import type { Fila } from '../campos';
 import pn from '../economia/panel.module.css';
 import { Buscador, normal } from '../listas';
 import { Formulario } from '../formulario';
+import { Plegar, PlegarTodo, usePlegado } from '../plegado';
 import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
 import { Bloque, Tarjeta, Ventana } from '../ventana';
@@ -59,7 +60,10 @@ export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, 
   const [editando, setEditando] = useState<Fila | 'nuevo' | null>(null);
   const [asignando, setAsignando] = useState<string | null>(null);
   const [abierto, setAbierto] = useState<Fila | null>(null);
+  const { plegados, alternar, guardar } = usePlegado('equipos');
   const q = normal(buscar.trim());
+  // Al buscar se enseña todo lo que coincide, aunque esté minimizado.
+  const estaAbierto = (id: string) => Boolean(q) || !plegados.has(id);
   const grupos = useMemo(() => {
     const lista = ordenarEquipos(equipos as unknown as (EquipoPanel & Fila)[]).filter(e => !q || normal(e.nombre).includes(q)
       || normal(categoriaDe(e.categoria).nombre).includes(q) || (tecnicos[e.id] ?? []).some(t => normal(t.nombre).includes(q)));
@@ -89,21 +93,26 @@ export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, 
 
     <div className={ui.toolbar}>
       <Buscador valor={buscar} cambiar={setBuscar} placeholder="Equipo, categoría o técnico…" etiqueta="Buscar equipos" />
+      {!q && grupos.length > 0 && <PlegarTodo categorias={grupos.map(g => g.c.id)} plegados={plegados} guardar={guardar} />}
       {puedeEscribir && <button className={`${ui.btn} ${styles.anadir}`} onClick={() => setEditando('nuevo')}><Plus size={17} aria-hidden />Añadir equipo</button>}
     </div>
 
     {grupos.length === 0 ? <p className={ui.empty}>{equipos.length ? 'Nada coincide con la búsqueda.' : 'Todavía no hay equipos.'}</p> : grupos.map(({ c, lista }) => <div key={c.id} className={styles.grupo} style={tinte(c.color)}>
-      <h2 className={styles.grupoCab}>{c.nombre}{c.edad && <span>{c.edad}</span>}<small>{lista.length} {lista.length === 1 ? 'equipo' : 'equipos'}</small></h2>
-      <ul className={styles.tarjetas}>{lista.map(e => {
+      <h2 className={styles.grupoCab}>{c.nombre}{c.edad && <span>{c.edad}</span>}<small>{lista.length} {lista.length === 1 ? 'equipo' : 'equipos'}</small>
+        {!q && <span className={styles.plegarCat}><Plegar abierto={estaAbierto(c.id)} nombre={c.nombre} controla={`cat-${c.id}`} alternar={() => alternar(c.id)} /></span>}</h2>
+      <ul id={`cat-${c.id}`} hidden={!estaAbierto(c.id)} className={styles.tarjetas}>{lista.map(e => {
         const f = fichas[e.slug];
         const tec = tecnicos[e.id] ?? [];
         const p = plantillas[e.id];
-        return <li key={e.id} className={styles.tarjeta} data-inactivo={!e.activo || undefined} onClick={() => setAbierto(e)}>
+        const desplegado = estaAbierto(e.id);
+        return <li key={e.id} className={styles.tarjeta} data-inactivo={!e.activo || undefined} data-plegado={!desplegado || undefined} onClick={() => setAbierto(e)}>
           <div className={styles.cab}>
             <div><button type="button" onClick={ev => { ev.stopPropagation(); setAbierto(e); }} aria-haspopup="dialog">{e.nombre}</button>
               <small>{f?.competicion || (e.activo ? 'Sin competición enlazada' : 'Inactivo')}</small></div>
             {f?.puesto && <p className={styles.puesto}>{f.puesto}<sup>º</sup><small>de {f.equipos}</small></p>}
+            {!q && <Plegar abierto={desplegado} nombre={e.nombre} controla={`equipo-${e.id}`} alternar={() => alternar(e.id)} />}
           </div>
+          <div id={`equipo-${e.id}`} hidden={!desplegado} className={styles.cuerpo}>
           {f ? <>
             <div className={styles.numeros}>
               <p><b>{f.puntos ?? '–'}</b>puntos</p><p><b>{f.jugados}</b>jugados</p>
@@ -118,6 +127,7 @@ export function TableroEquipos({ equipos, plantillas, tecnicos, fichas, semana, 
             {tec.length ? <span className={styles.tecnico}><Avatar nombre={tec[0]!.nombre} /><span><b>{tec[0]!.nombre}</b><small>{FUNCION[tec[0]!.funcion ?? ''] ?? ''}{tec.length > 1 ? ` y ${tec.length - 1} más` : ''}</small></span></span>
               : <span className={styles.sinTecnico}><UserRoundX size={15} aria-hidden />Sin cuerpo técnico</span>}
             {f?.racha.length ? <Racha racha={f.racha} /> : <span className={styles.lugar}><Users size={13} aria-hidden />{p?.total ?? 0}</span>}
+          </div>
           </div>
         </li>;
       })}</ul>

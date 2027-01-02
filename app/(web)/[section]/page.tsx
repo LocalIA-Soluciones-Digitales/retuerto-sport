@@ -68,7 +68,7 @@ export default async function Section({ params }: Props) {
       { label: 'Equipos', value: String(data.teams.length) },
       { label: 'Jugadores', value: rows.length.toLocaleString('es-ES') },
     ].filter(fact => fact.value && fact.value !== '0')} panels={{
-      equipos: <StatsDashboard data={clubStats(data)} />,
+      equipos: <StatsDashboard data={clubStats(data)} groups={teamGroups(data)} />,
       jugadores: <>
         <Leaderboards players={rows} groups={teamGroups(data)} />
         <div className="block"><Heading title="Todos los jugadores" />
