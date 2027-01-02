@@ -1748,8 +1748,11 @@
    "venue": "IBARRETA",
    "time": "10:45",
    "round": 15,
-   "score": null,
-   "resultText": ""
+   "score": {
+    "home": 4,
+    "away": 2
+   },
+   "resultText": "4 - 2"
   },
   "10061621": {
    "actaId": "10061621",
@@ -5045,7 +5048,10 @@
      "away": "UNION SPORT \"A\"",
      "date": "02-01-2027",
      "time": "10:45",
-     "score": null
+     "score": {
+      "home": 4,
+      "away": 2
+     }
     },
     {
      "round": 16,
@@ -8943,17 +8949,17 @@
     "position": 2,
     "name": "RETUERTO \"B\"",
     "teamCode": "13696",
-    "points": 33,
-    "played": 14,
-    "won": 10,
+    "points": 36,
+    "played": 15,
+    "won": 11,
     "drawn": 3,
     "lost": 1,
-    "for": 47,
-    "against": 19,
+    "for": 51,
+    "against": 21,
     "form": [
      "D",
-     "D",
      "L",
+     "W",
      "W",
      "W"
     ]
@@ -8963,18 +8969,18 @@
     "name": "UNION SPORT \"A\"",
     "teamCode": "13102",
     "points": 30,
-    "played": 14,
+    "played": 15,
     "won": 10,
     "drawn": 0,
-    "lost": 4,
-    "for": 46,
-    "against": 24,
+    "lost": 5,
+    "for": 48,
+    "against": 28,
     "form": [
      "W",
+     "L",
+     "L",
      "W",
-     "L",
-     "L",
-     "W"
+     "L"
     ]
    },
    {
@@ -9038,57 +9044,57 @@
     "position": 7,
     "name": "ASTI-LEKU \"A\"",
     "teamCode": "30128",
-    "points": 23,
-    "played": 14,
+    "points": 24,
+    "played": 15,
     "won": 7,
-    "drawn": 2,
+    "drawn": 3,
     "lost": 5,
-    "for": 29,
-    "against": 25,
+    "for": 31,
+    "against": 27,
     "form": [
-     "L",
      "W",
      "W",
      "L",
-     "L"
+     "L",
+     "D"
     ]
    },
    {
     "position": 8,
-    "name": "PORTUGALETE \"B\"",
-    "teamCode": "12681",
-    "points": 20,
-    "played": 14,
+    "name": "TRAPAGARAN \"A\"",
+    "teamCode": "14100",
+    "points": 21,
+    "played": 15,
     "won": 6,
-    "drawn": 2,
+    "drawn": 3,
     "lost": 6,
-    "for": 36,
-    "against": 29,
+    "for": 28,
+    "against": 26,
     "form": [
      "W",
+     "L",
      "D",
      "W",
-     "L",
-     "L"
+     "W"
     ]
    },
    {
     "position": 9,
-    "name": "TRAPAGARAN \"A\"",
-    "teamCode": "14100",
-    "points": 18,
-    "played": 14,
-    "won": 5,
+    "name": "PORTUGALETE \"B\"",
+    "teamCode": "12681",
+    "points": 21,
+    "played": 15,
+    "won": 6,
     "drawn": 3,
     "lost": 6,
-    "for": 24,
-    "against": 26,
+    "for": 38,
+    "against": 31,
     "form": [
      "D",
      "W",
      "L",
-     "D",
-     "W"
+     "L",
+     "D"
     ]
    },
    {
@@ -9112,25 +9118,6 @@
    },
    {
     "position": 11,
-    "name": "IBAIONDO NERBIOI \"A\"",
-    "teamCode": "15919",
-    "points": 17,
-    "played": 14,
-    "won": 5,
-    "drawn": 2,
-    "lost": 7,
-    "for": 37,
-    "against": 47,
-    "form": [
-     "L",
-     "L",
-     "L",
-     "W",
-     "L"
-    ]
-   },
-   {
-    "position": 12,
     "name": "ZAZPI LANDA",
     "teamCode": "14834",
     "points": 17,
@@ -9146,6 +9133,25 @@
      "W",
      "L",
      "W"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "IBAIONDO NERBIOI \"A\"",
+    "teamCode": "15919",
+    "points": 17,
+    "played": 15,
+    "won": 5,
+    "drawn": 2,
+    "lost": 8,
+    "for": 37,
+    "against": 51,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
     ]
    },
    {
@@ -11786,6 +11792,88 @@
     "club": "RETUERTO A",
     "group": "GRUPO 1",
     "played": 14,
+    "goals": 1,
+    "penalties": 0
+   }
+  ],
+  "24187373": [
+   {
+    "name": "LAGE EPALZA, XABIER",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 15,
+    "goals": 17,
+    "penalties": 0
+   },
+   {
+    "name": "BIDEGUREN IBARRA, IKER",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 13,
+    "goals": 8,
+    "penalties": 1
+   },
+   {
+    "name": "ALVAREZ SANTILLAN, ALAIN",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 14,
+    "goals": 8,
+    "penalties": 0
+   },
+   {
+    "name": "FERNANDEZ MARTIN, IKER",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 13,
+    "goals": 7,
+    "penalties": 0
+   },
+   {
+    "name": "CORTES BARREIRO, LEO",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 13,
+    "goals": 3,
+    "penalties": 0
+   },
+   {
+    "name": "ZARRAGA FERNANDEZ, ANDER",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 10,
+    "goals": 2,
+    "penalties": 0
+   },
+   {
+    "name": "CASARES MONS, NECO",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 11,
+    "goals": 2,
+    "penalties": 0
+   },
+   {
+    "name": "MARQUIZ RINCON, IKER",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 14,
+    "goals": 2,
+    "penalties": 0
+   },
+   {
+    "name": "OLMOS GONZALO, DANEL",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 11,
+    "goals": 1,
+    "penalties": 0
+   },
+   {
+    "name": "BIDEGUREN IBARRA, JON",
+    "club": "RETUERTO B",
+    "group": "GRUPO 1",
+    "played": 15,
     "goals": 1,
     "penalties": 0
    }
@@ -35810,6 +35898,297 @@
     "goals": []
    }
   },
+  "10061611": {
+   "actaId": "10061611",
+   "teamCode": "13696",
+   "players": [
+    {
+     "id": "316678",
+     "number": 1,
+     "name": "CARRIL RODRIGUEZ, AITOR",
+     "starter": true
+    },
+    {
+     "id": "293307",
+     "number": 2,
+     "name": "YESA IGLESIAS, ASIER",
+     "starter": true
+    },
+    {
+     "id": "294611",
+     "number": 3,
+     "name": "ALVAREZ ROMERO, ALEX",
+     "starter": true
+    },
+    {
+     "id": "24040393",
+     "number": 4,
+     "name": "RODRÍGUEZ URZELAI, EDER",
+     "starter": true
+    },
+    {
+     "id": "289351",
+     "number": 9,
+     "name": "LAGE EPALZA, XABIER",
+     "starter": true
+    },
+    {
+     "id": "293246",
+     "number": 10,
+     "name": "ALVAREZ SANTILLAN, ALAIN",
+     "starter": true
+    },
+    {
+     "id": "305870",
+     "number": 11,
+     "name": "CASARES MONS, NECO",
+     "starter": true
+    },
+    {
+     "id": "315719",
+     "number": 12,
+     "name": "OLMOS GONZALO, DANEL",
+     "starter": true
+    },
+    {
+     "id": "294585",
+     "number": 14,
+     "name": "CORTES BARREIRO, LEO",
+     "starter": true
+    },
+    {
+     "id": "314444",
+     "number": 15,
+     "name": "FERNANDEZ MARTIN, IKER",
+     "starter": true
+    },
+    {
+     "id": "372126",
+     "number": 17,
+     "name": "FERREIRO RODRIGUEZ, XABIER",
+     "starter": true
+    },
+    {
+     "id": "294906",
+     "number": 13,
+     "name": "PARADA VILLALVILLA, ALEX",
+     "starter": false
+    },
+    {
+     "id": "294453",
+     "number": 6,
+     "name": "MARQUIZ RINCON, IKER",
+     "starter": false
+    },
+    {
+     "id": "289349",
+     "number": 7,
+     "name": "BIDEGUREN IBARRA, IKER",
+     "starter": false
+    },
+    {
+     "id": "289350",
+     "number": 8,
+     "name": "BIDEGUREN IBARRA, JON",
+     "starter": false
+    },
+    {
+     "id": "22013705",
+     "number": 20,
+     "name": "VIVANCO BLAZQUEZ, ANDONI",
+     "starter": false
+    },
+    {
+     "id": "370708",
+     "number": 21,
+     "name": "BERLANGA GARCIA, DIEGO",
+     "starter": false
+    }
+   ],
+   "subs": [
+    {
+     "inName": "BIDEGUREN IBARRA, IKER",
+     "outName": "OLMOS GONZALO, DANEL",
+     "minute": 59
+    },
+    {
+     "inName": "MARQUIZ RINCON, IKER",
+     "outName": "CASARES MONS, NECO",
+     "minute": 59
+    },
+    {
+     "inName": "VIVANCO BLAZQUEZ, ANDONI",
+     "outName": "ALVAREZ ROMERO, ALEX",
+     "minute": 64
+    },
+    {
+     "inName": "BIDEGUREN IBARRA, JON",
+     "outName": "RODRÍGUEZ URZELAI, EDER",
+     "minute": 69
+    },
+    {
+     "inName": "BERLANGA GARCIA, DIEGO",
+     "outName": "YESA IGLESIAS, ASIER",
+     "minute": 69
+    }
+   ],
+   "cards": [
+    {
+     "name": "ALVAREZ SANTILLAN, ALAIN",
+     "minute": 7,
+     "color": "yellow"
+    },
+    {
+     "name": "RODRÍGUEZ URZELAI, EDER",
+     "minute": 66,
+     "color": "yellow"
+    }
+   ],
+   "goals": [
+    {
+     "name": "LAGE EPALZA, XABIER",
+     "minute": 32,
+     "type": "normal"
+    },
+    {
+     "name": "CASARES MONS, NECO",
+     "minute": 47,
+     "type": "normal"
+    },
+    {
+     "name": "MARQUIZ RINCON, IKER",
+     "minute": 73,
+     "type": "normal"
+    },
+    {
+     "name": "FERNANDEZ MARTIN, IKER",
+     "minute": 80,
+     "type": "normal"
+    }
+   ],
+   "rival": {
+    "players": [
+     {
+      "number": 13,
+      "starter": true
+     },
+     {
+      "number": 3,
+      "starter": true
+     },
+     {
+      "number": 5,
+      "starter": true
+     },
+     {
+      "number": 7,
+      "starter": true
+     },
+     {
+      "number": 8,
+      "starter": true
+     },
+     {
+      "number": 9,
+      "starter": true
+     },
+     {
+      "number": 14,
+      "starter": true
+     },
+     {
+      "number": 16,
+      "starter": true
+     },
+     {
+      "number": 19,
+      "starter": true
+     },
+     {
+      "number": 20,
+      "starter": true
+     },
+     {
+      "number": 21,
+      "starter": true
+     },
+     {
+      "number": 1,
+      "starter": false
+     },
+     {
+      "number": 10,
+      "starter": false
+     },
+     {
+      "number": 11,
+      "starter": false
+     },
+     {
+      "number": 12,
+      "starter": false
+     },
+     {
+      "number": 22,
+      "starter": false
+     },
+     {
+      "number": 23,
+      "starter": false
+     },
+     {
+      "number": 24,
+      "starter": false
+     }
+    ],
+    "subs": [
+     {
+      "inNumber": 12,
+      "outNumber": 3,
+      "minute": 40
+     },
+     {
+      "inNumber": 10,
+      "outNumber": 20,
+      "minute": 55
+     },
+     {
+      "inNumber": 24,
+      "outNumber": 7,
+      "minute": 64
+     },
+     {
+      "inNumber": 11,
+      "outNumber": 14,
+      "minute": 64
+     }
+    ],
+    "cards": [
+     {
+      "number": 3,
+      "minute": 18,
+      "color": "yellow"
+     },
+     {
+      "number": 20,
+      "minute": 26,
+      "color": "yellow"
+     }
+    ],
+    "goals": [
+     {
+      "number": 14,
+      "minute": 9,
+      "type": "normal"
+     },
+     {
+      "number": 9,
+      "minute": 55,
+      "type": "normal"
+     }
+    ]
+   }
+  },
   "10062098": {
    "actaId": "10062098",
    "teamCode": "13683",
@@ -52031,7 +52410,7 @@
   "13689": "2026-12-26T18:14:32.844Z",
   "13690": "2026-12-26T18:14:32.844Z",
   "13692": "2026-12-26T18:14:32.844Z",
-  "13696": "2026-12-26T18:14:32.844Z",
+  "13696": "2027-01-02T12:06:20.584Z",
   "13699": "2026-12-26T19:22:11.159Z",
   "1807894": "2026-12-26T19:22:11.159Z",
   "24986412": "2026-12-26T20:09:00.005Z",
@@ -52250,9 +52629,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2027-01-02T11:06:15.302Z",
+ "updatedAt": "2027-01-02T12:06:20.584Z",
  "health": {
-  "lastOk": "2027-01-02T11:06:15.302Z",
+  "lastOk": "2027-01-02T12:06:20.584Z",
   "failures": 0
  },
  "leagueMatches": {
@@ -66848,8 +67227,11 @@
    "venue": "LOS LLANOS",
    "time": "09:00",
    "round": 15,
-   "score": null,
-   "resultText": "",
+   "score": {
+    "home": 2,
+    "away": 2
+   },
+   "resultText": "2 - 2",
    "groupCode": "24187373"
   },
   "10061610": {
@@ -66876,8 +67258,11 @@
    "venue": "IBARRETA",
    "time": "10:45",
    "round": 15,
-   "score": null,
-   "resultText": "",
+   "score": {
+    "home": 4,
+    "away": 2
+   },
+   "resultText": "4 - 2",
    "groupCode": "24187373"
   },
   "10061612": {
@@ -66946,8 +67331,11 @@
    "venue": "P.M. REKALDE",
    "time": "09:30",
    "round": 15,
-   "score": null,
-   "resultText": "",
+   "score": {
+    "home": 0,
+    "away": 4
+   },
+   "resultText": "0 - 4",
    "groupCode": "24187373"
   },
   "10061617": {
@@ -92800,8 +93188,8 @@
   "24058475|2026-12-28": "2027-01-02T10:06:03.370Z",
   "24058486|2026-12-28": "2027-01-02T11:06:15.302Z",
   "24058484|2026-12-28": "2027-01-02T11:06:15.302Z",
-  "24058478|2026-12-28": "2026-12-31T14:33:49.892Z",
-  "24058485|2026-12-28": "2026-12-31T15:10:15.764Z",
+  "24058478|2026-12-28": "2027-01-02T12:06:20.584Z",
+  "24058485|2026-12-28": "2027-01-02T12:06:20.584Z",
   "24058479|2026-12-28": "2026-12-31T15:10:15.764Z",
   "24058476|2026-12-28": "2026-12-31T18:05:52.906Z",
   "24058475|2027-01-04": "2026-12-31T18:05:52.906Z",
