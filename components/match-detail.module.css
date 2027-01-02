@@ -120,7 +120,7 @@
 
 .mark { display: inline-flex; align-items: center; gap: 1px; font-family: var(--font-sans), sans-serif; font-size: 10px; font-weight: 800; line-height: 1; }
 .shirt .mark { position: absolute; }
-.page .shirt .markGoal, .page .shirt .markOwn { top: -9px; right: -13px; padding: 0; border-radius: 999px !important; background: #fff; color: #161415; box-shadow: 0 0 0 2px #fff, 0 2px 5px rgb(0 0 0 / .45); }
+.page .shirt .markGoal, .page .shirt .markOwn { top: -9px; left: calc(100% - 9px); padding: 0; border-radius: 999px !important; background: #fff; color: #161415; box-shadow: 0 0 0 2px #fff, 0 2px 5px rgb(0 0 0 / .45); }
 .page .shirt .markGoal small, .page .shirt .markOwn small { font-size: 10px; }
 .shirt .markGoal small, .shirt .markOwn small { padding: 0 3px 0 1px; }
 .shirt .markOwn { color: #d9262c; }
@@ -392,11 +392,32 @@
   .spot { flex: 0 1 24%; }
   .spotName { max-width: 100%; font-size: 10px; line-height: 1.12; padding: 1px 2px; }
   .page .shirt { width: 25px; height: 25px; font-size: 12px; }
-  .page .shirt .markGoal { right: -10px; top: -7px; }
-  .page .shirt .markGoal svg { width: 13px; height: 13px; }
+  .page .shirt .markGoal { left: calc(100% - 7px); top: -7px; }
+  .page .shirt .markGoal svg { width: 15px; height: 15px; }
   .page .shirt .markGoal small { font-size: 8px; }
   .shirt .markCard { left: -6px; top: -5px; }
   .page .spotLink .markOut { font-size: 9px; line-height: 1; padding: 2px 3px; }
   .page .spotLink { gap: 2px; }
   .pitchTeam strong { font-size: 15px; }
 }
+
+/* Goleadores bajo cada escudo; en móvil, fila propia a todo el ancho y un gol por línea. */
+.heroGoals { display: contents; }
+.heroMain { row-gap: 0; }
+.heroScore { grid-row: 1 / span 2; grid-column: 2; }
+.heroSide { grid-row: 1; }
+.heroScorers { grid-row: 2; align-content: start; justify-self: center; max-width: 100%; }
+.scorersHome { grid-column: 1; } .scorersAway { grid-column: 3; }
+.heroScorers li { min-width: 0; white-space: nowrap; }
+.heroScorers li > a, .heroScorers li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.heroScorers b { flex: none; }
+.heroScorers .ball circle:last-child { stroke: #fff; }
+@media (max-width: 760px) {
+  .heroScore { grid-row: 1; }
+  .heroGoals { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .1); }
+  .heroScorers { grid-row: 1; justify-self: stretch; margin: 0; gap: 7px; }
+  .scorersAway { grid-column: 2; }
+  .heroScorers li { justify-content: flex-start; gap: 6px; padding: 0; background: none; }
+  .scorersAway li { flex-direction: row-reverse; }
+}
+@media (max-width: 380px) { .heroGoals { gap: 8px; } .heroScorers { font-size: 11.5px; } .heroScorers li { gap: 4px; } }

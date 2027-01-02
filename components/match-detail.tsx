@@ -11,13 +11,13 @@ const minuteText = (minute: number | null | undefined) => minute === null || min
 const cardLabel = { yellow: 'Tarjeta amarilla', 'second-yellow': 'Doble amarilla', red: 'Tarjeta roja' };
 const goalLabel = { normal: 'Gol', penalty: 'Gol de penalti', own: 'Gol en propia puerta' };
 
-/** Balón de fútbol clásico (pentágonos negros sobre blanco); lucide no trae uno. */
+/** Balón de fútbol clásico: proyección real de los pentágonos y costuras, nítida también a 13 px. */
 export function Ball({ size = 14 }: { size?: number }) {
   return <svg className={styles.ball} width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-    <circle cx="16" cy="16" r="15" fill="#fff" stroke="#111" strokeWidth="1.6" />
-    <path d="M16 10.2l5.5 4-2.1 6.5h-6.8l-2.1-6.5z" fill="#111" />
-    <path d="M16 10.2V4.4M21.5 14.2l5.6-1.8M19.4 20.7l3.4 4.7M12.6 20.7l-3.4 4.7M10.5 14.2l-5.6-1.8" stroke="#111" strokeWidth="1.5" fill="none" />
-    <path d="M12.3 1.5L16 4.4l3.7-2.9A15 15 0 0 0 12.3 1.5zM27.1 12.4l3.4 1.6a15 15 0 0 0-2.4-6.6zM22.8 25.4l-.3 4.1a15 15 0 0 0 5.1-4.6zM9.2 25.4l-4.8-.5a15 15 0 0 0 5.1 4.6zM4.9 12.4l-1-4.9a15 15 0 0 0-2.4 6.6z" fill="#111" />
+    <circle cx="16" cy="16" r="14.8" fill="#fff" />
+    <path d="M16.0 10.9L16.0 6.1M20.9 14.4L25.5 12.9M19.0 20.1L21.8 24.0M13.0 20.1L10.2 24.0M11.1 14.4L6.5 12.9" stroke="#161415" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+    <path d="M12.8 20.4L10.8 14.3L16.0 10.6L21.2 14.3L19.2 20.4zM19.2 1.9L21.2 4.6L16.0 6.3L10.8 4.6L12.8 1.9zM30.4 14.7L28.4 17.4L25.2 13.0L25.2 7.6L28.4 8.6zM21.7 29.3L18.5 28.2L21.7 23.8L26.9 22.1L26.9 25.5zM5.1 25.5L5.1 22.1L10.3 23.8L13.5 28.2L10.3 29.3zM3.6 8.6L6.8 7.6L6.8 13.0L3.6 17.4L1.6 14.7z" fill="#161415" stroke="#161415" strokeWidth=".6" strokeLinejoin="round" />
+    <circle cx="16" cy="16" r="14.8" fill="none" stroke="#161415" strokeWidth="1.6" />
   </svg>;
 }
 
@@ -31,18 +31,16 @@ export function MatchHero({ match, teamName, teamId, competition, events }: { ma
   const result = resultFor(match);
   const scorers = (side: 'home' | 'away') => {
     const goals = events.filter(event => event.kind === 'goal' && event.side === side);
-    if (!goals.length) return null;
-    return <ul className={styles.heroScorers}>{goals.map((goal, index) => {
+    return <ul className={`${styles.heroScorers} ${side === 'home' ? styles.scorersHome : styles.scorersAway}`} aria-label={`Goles de ${side === 'home' ? match.home : match.away}`}>{goals.map((goal, index) => {
       const name = goal.who.split(' ').slice(0, goal.href ? 2 : 3).join(' ');
       const suffix = goal.goal === 'penalty' ? ' (p)' : goal.goal === 'own' ? ' (p.p.)' : '';
-      return <li key={index}><Ball size={12} />{goal.href ? <Link href={goal.href} aria-label={`Ver ficha de ${goal.who}`}>{name}{suffix}</Link> : <span>{name}{suffix}</span>}<b>{minuteText(goal.minute)}</b></li>;
+      return <li key={index}><Ball size={15} />{goal.href ? <Link href={goal.href} aria-label={`Ver ficha de ${goal.who}`}>{name}{suffix}</Link> : <span>{name}{suffix}</span>}<b>{minuteText(goal.minute)}</b></li>;
     })}</ul>;
   };
-  const side = (name: string, own: boolean, label: string, key: 'home' | 'away') => <div className={`${styles.heroSide} ${own ? styles.heroOwn : ''}`}>
+  const side = (name: string, own: boolean, label: string) => <div className={`${styles.heroSide} ${own ? styles.heroOwn : ''}`}>
     <Crest name={name} club={own} size={72} />
     <strong>{name}</strong>
     <small>{label}</small>
-    {scorers(key)}
   </div>;
   return <header key={match.id} className={styles.hero} data-preview-motion={!match.score && (match.status === "scheduled" || match.status === "postponed") ? true : undefined}>
     <div className={styles.heroMeta}>
@@ -50,7 +48,7 @@ export function MatchHero({ match, teamName, teamId, competition, events }: { ma
       <span><Trophy size={13} aria-hidden /> {competition ? `${competition} · ` : ''}Jornada {match.round}</span>
     </div>
     <div className={styles.heroMain}>
-      {side(match.home, match.clubSide === 'home', 'Local', 'home')}
+      {side(match.home, match.clubSide === 'home', 'Local')}
       <div className={styles.heroScore}>
         {match.score
           ? <><b>{match.score.home}</b><i aria-hidden>-</i><b>{match.score.away}</b></>
@@ -59,7 +57,8 @@ export function MatchHero({ match, teamName, teamId, competition, events }: { ma
           {result ? `Final · ${formLabel[result]}` : match.status === 'postponed' ? 'Aplazado' : match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : 'Por jugar'}
         </span>
       </div>
-      {side(match.away, match.clubSide === 'away', 'Visitante', 'away')}
+      {side(match.away, match.clubSide === 'away', 'Visitante')}
+      {events.some(event => event.kind === 'goal') && <div className={styles.heroGoals}>{scorers('home')}{scorers('away')}</div>}
     </div>
     <div className={styles.heroFoot}>
       <span><CalendarDays size={14} aria-hidden /> {match.date ? dateLabel(match.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Fecha por confirmar'}</span>
@@ -76,7 +75,7 @@ function Marks({ man }: { man: Man }) {
   const sentOff = man.cards.some(card => card.color !== 'yellow');
   return <>
     {man.goals.length > 0 && <span className={`${styles.mark} ${styles.markGoal}`} title={man.goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')} aria-label={man.goals.map(goal => `${goalLabel[goal.type]} ${minuteText(goal.minute)}`).join(', ')}>
-      <Ball size={18} />{(goals.length > 1 || goals.length > 0 && own.length > 0) && <small>{goals.length}</small>}
+      <Ball size={19} />{(goals.length > 1 || goals.length > 0 && own.length > 0) && <small>{goals.length}</small>}
       {own.length > 0 && <small className={styles.ownLabel}>{own.length > 1 ? own.length + ' ' : ''}PP</small>}
     </span>}
     {man.cards.length > 0 && <span className={`${styles.mark} ${styles.markCard}`} title={man.cards.map(card => `${cardLabel[card.color]} ${minuteText(card.minute)}`).join(', ')}>
@@ -166,7 +165,7 @@ function EventBody({ event }: { event: TimelineEvent }) {
 }
 
 function EventIcon({ event }: { event: TimelineEvent }) {
-  if (event.kind === 'goal') return <span className={`${styles.evIcon} ${event.goal === 'own' ? styles.evOwn : styles.evGoal}`}><Ball size={17} /></span>;
+  if (event.kind === 'goal') return <span className={`${styles.evIcon} ${event.goal === 'own' ? styles.evOwn : styles.evGoal}`}><Ball size={20} /></span>;
   if (event.kind === 'card') return <span className={styles.evIcon}><CardIcon color={event.card!} /></span>;
   return <span className={`${styles.evIcon} ${styles.evSub}`}><ArrowUp size={12} strokeWidth={3} aria-hidden /><ArrowDown size={12} strokeWidth={3} aria-hidden /></span>;
 }
@@ -211,7 +210,7 @@ export function Compare({ rows }: { rows: { label: string; home: number; away: n
 /** Leyenda de iconos. */
 export function Legend() {
   return <ul className={styles.legend} aria-label="Leyenda">
-    <li><Ball size={13} /> Gol</li>
+    <li><Ball size={15} /> Gol</li>
     <li><span className={styles.ownLabel}>PP</span> Propia puerta</li>
     <li><i className={styles.cardYellow} aria-hidden /> Amarilla</li>
     <li><i className={styles.cardRed} aria-hidden /> Roja</li>
