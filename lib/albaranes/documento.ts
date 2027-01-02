@@ -6,21 +6,23 @@ import type { OcrCaja } from "./ocr";
 import type { TrozoLeido } from "@/workers/ocr-albaran.worker";
 
 const LADO_OCR = 2000;
-// Un albarán no suele tener más; el resto serían condiciones generales.
-const MAX_PAGINAS = 3;
+// Un PDF puede traer los albaranes de todo el mes, uno por página.
+const MAX_PAGINAS = 40;
 const ANCHO_PAGINA = 1600;
 
 export type EstadoLectura = "preparando" | "cargando-lector" | "leyendo";
 /** Por dónde va; `parte` (de 0 a 1), solo mientras lee. */
 export type AlAvanzar = (e: EstadoLectura, parte?: number) => void;
 
-export interface DocumentoLeido {
+/** Una foto o una página de PDF: el texto y el alto del lienzo en el que están sus posiciones. */
+export interface PaginaLeida {
   cajas: OcrCaja[];
-  // Tamaño del lienzo en el que están las posiciones de las cajas.
-  ancho: number;
   alto: number;
-  ms: number;
-  origen: "foto" | "pdf-texto" | "pdf-escaneado";
+}
+export interface ArchivoLeido {
+  paginas: PaginaLeida[];
+  /** Páginas del PDF que se han quedado sin leer por pasar del máximo. */
+  sinLeer: number;
 }
 
 function lienzo(w: number, h: number) {
@@ -136,53 +138,46 @@ async function textoDePagina(pagina: PaginaPdf): Promise<ItemTexto[]> {
   return items;
 }
 
-async function leerPdf(file: File, estado: AlAvanzar): Promise<DocumentoLeido> {
+/** Cada página por separado. Las que traen texto se leen directamente; las escaneadas, con el OCR. */
+async function leerPdf(file: File, estado: AlAvanzar): Promise<ArchivoLeido> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
   pdfjs.GlobalWorkerOptions.workerSrc = `/ocr/pdf.worker.min.mjs?v=${pdfjs.version}`;
   const carga = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), disableFontFace: true, useWasm: false });
   const doc = await carga.promise;
-
-  const paginas: HTMLCanvasElement[] = [];
-  const cajas: OcrCaja[] = [];
-  let desplazamiento = 0;
+  const total = Math.min(doc.numPages, MAX_PAGINAS);
+  const paginas: PaginaLeida[] = [];
   try {
-    for (let n = 1; n <= Math.min(doc.numPages, MAX_PAGINAS); n++) {
+    for (let n = 1; n <= total; n++) {
       const pagina = await doc.getPage(n);
       const escala = ANCHO_PAGINA / pagina.getViewport({ scale: 1 }).width;
       const vista = pagina.getViewport({ scale: escala });
-      const c = lienzo(vista.width, vista.height);
-      const ctx = c.getContext("2d")!;
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, c.width, c.height);
-      await pagina.render({ canvas: c, canvasContext: ctx, viewport: vista }).promise;
-      paginas.push(c);
+      const cajas: OcrCaja[] = [];
       for (const item of await textoDePagina(pagina)) {
         if (!("str" in item) || !item.str.trim()) continue;
         const [x, yBase] = vista.convertToViewportPoint(item.transform[4], item.transform[5]);
         const alto = Math.max(Math.hypot(item.transform[2], item.transform[3]), item.height) * escala;
-        cajas.push({ text: item.str, x, y: yBase - alto + desplazamiento, width: item.width * escala, height: alto });
+        cajas.push({ text: item.str, x, y: yBase - alto, width: item.width * escala, height: alto });
       }
-      desplazamiento += c.height;
+      if (cajas.reduce((t, c) => t + c.text.replace(/\s/g, "").length, 0) >= 30) {
+        paginas.push({ cajas, alto: vista.height });
+        estado("leyendo", n / total);
+      } else {
+        // Escaneada. Se pinta solo ahora, para no tener todas las páginas en memoria.
+        estado(lectorListo() ? "leyendo" : "cargando-lector", (n - 1) / total);
+        const c = lienzo(vista.width, vista.height);
+        const ctx = c.getContext("2d")!;
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        await pagina.render({ canvas: c, canvasContext: ctx, viewport: vista }).promise;
+        paginas.push({ cajas: await ocr(enderezar(c), (parte) => estado("leyendo", (n - 1 + parte) / total)), alto: c.height });
+        c.width = c.height = 0;
+      }
+      pagina.cleanup();
     }
   } finally {
     await carga.destroy();
   }
-
-  const letras = cajas.reduce((t, c) => t + c.text.replace(/\s/g, "").length, 0);
-  if (letras >= 30) return { cajas, ancho: ANCHO_PAGINA, alto: paginas.reduce((t, p) => t + p.height, 0), ms: 0, origen: "pdf-texto" };
-
-  // Escaneado: OCR página a página, con la posición desplazada.
-  estado(lectorListo() ? "leyendo" : "cargando-lector");
-  const leidas: OcrCaja[] = [];
-  const t0 = performance.now();
-  let dy = 0;
-  for (const [k, p] of paginas.entries()) {
-    const cajas = await ocr(enderezar(p), (parte) => estado("leyendo", (k + parte) / paginas.length));
-    leidas.push(...cajas.map((c) => ({ ...c, y: c.y + dy })));
-    dy += p.height;
-  }
-  const ms = Math.round(performance.now() - t0);
-  return { cajas: leidas, ancho: ANCHO_PAGINA, alto: paginas.reduce((t, p) => t + p.height, 0), ms, origen: "pdf-escaneado" };
+  return { paginas, sinLeer: doc.numPages - total };
 }
 
 /** La foto girada 90°, 180° o 270° (en el sentido de las agujas del reloj). */
@@ -259,7 +254,7 @@ async function leerFoto(original: HTMLCanvasElement, avance: (parte: number) => 
   }
 }
 
-export async function leerDocumento(file: File, estado: AlAvanzar = () => {}): Promise<DocumentoLeido> {
+export async function leerArchivo(file: File, estado: AlAvanzar = () => {}): Promise<ArchivoLeido> {
   estado("preparando");
   if (esPdf(file)) return leerPdf(file, estado);
   const img = await cargarImagen(file);
@@ -270,8 +265,6 @@ export async function leerDocumento(file: File, estado: AlAvanzar = () => {}): P
   original.getContext("2d")!.drawImage(img, 0, 0, original.width, original.height);
   img.close();
   estado(lectorListo() ? "leyendo" : "cargando-lector");
-  const t0 = performance.now();
   const { lienzo: recto, leidos } = await leerFoto(original, (parte) => estado("leyendo", parte));
-  const ms = Math.round(performance.now() - t0);
-  return { cajas: aCajas(leidos), ancho: recto.width, alto: recto.height, ms, origen: "foto" };
+  return { paginas: [{ cajas: aCajas(leidos), alto: recto.height }], sinLeer: 0 };
 }

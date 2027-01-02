@@ -4,7 +4,6 @@ import { useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, ChevronRight, CircleDashed, Download, Plus, X } from 'lucide-react';
 import { guardarRecurso } from '@/lib/gestion/acciones';
-import type { Borrador } from '@/lib/albaranes/apunte';
 import type { Opciones } from '@/lib/gestion/datos';
 import { diaMadrid, euros } from '@/lib/gestion/formato';
 import { RECURSOS } from '@/lib/gestion/recursos';
@@ -38,7 +37,6 @@ export function Movimientos({ apuntes, categorias, cuentas, opciones, puedeEscri
   const [limite, setLimite] = useState(POR_PAGINA);
   const [abiertos, setAbiertos] = useState<Set<string>>(new Set());
   const [editando, setEditando] = useState<Apunte | 'nuevo' | null>(null);
-  const [escaneado, setEscaneado] = useState<Borrador | null>(null);
   const [marcados, setMarcados] = useState<Record<string, boolean>>({});
   const [error, setError] = useState('');
   const [ocupado, iniciar] = useTransition();
@@ -136,7 +134,7 @@ export function Movimientos({ apuntes, categorias, cuentas, opciones, puedeEscri
       {hayFiltro && <button type="button" className={ui.btnGhost} onClick={() => filtrar(() => { setBuscar(''); setTipo('todos'); setCategoria(''); setCuenta(''); setMes(''); })}><X size={15} aria-hidden /> Quitar filtros</button>}
       <div className={ls.fin}>
         <a className={ui.btnSec} href={`/gestion/contabilidad/exportar?t=${temporada}`} download title={`Todos los apuntes de ${temporada}`}><Download size={16} aria-hidden /> CSV</a>
-        {puedeEscribir && <EscanearAlbaran apuntes={apuntes} categorias={categorias} leido={setEscaneado} fallo={setError} />}
+        {puedeEscribir && <EscanearAlbaran apuntes={apuntes} categorias={categorias} opciones={opciones} fallo={setError} />}
         {puedeEscribir && <button type="button" className={ui.btn} onClick={() => setEditando('nuevo')}><Plus size={16} aria-hidden /> Añadir apunte</button>}
       </div>
     </div>
@@ -173,7 +171,5 @@ export function Movimientos({ apuntes, categorias, cuentas, opciones, puedeEscri
 
     {editando && <Formulario recurso={RECURSOS.movimientos} fila={editando === 'nuevo' ? null : editando} opciones={opciones} puedeEscribir={puedeEscribir}
       cerrar={() => setEditando(null)} guardado={() => { setEditando(null); setMarcados({}); router.refresh(); }} />}
-    {escaneado && <Formulario recurso={{ ...RECURSOS.movimientos, descripcion: ['Leído del documento: compruébalo antes de guardar.', ...escaneado.avisos].join(' ') }} fila={null} fijos={escaneado.fijos}
-      titulo="Revisar albarán" opciones={opciones} puedeEscribir={puedeEscribir} cerrar={() => setEscaneado(null)} guardado={() => { setEscaneado(null); router.refresh(); }} />}
   </>;
 }

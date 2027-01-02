@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { agrupar, numeroDePagina, partirFoto, separar, unir, type Hoja } from '../lib/albaranes/agrupar';
 import { aApunte, CLUB, memoriaProveedores, repetido } from '../lib/albaranes/apunte';
 import { leerGasto, type OcrCaja } from '../lib/albaranes/ocr';
 
@@ -68,4 +69,60 @@ test('sin nada que leer no se inventa un apunte; si falta algo, lo dice', () => 
   const b = aApunte(leerGasto(doc('FERRETERIA EJEMPLO, S.L.', 'ALBARAN 540025', 'TOTAL    45,00'), { propios: CLUB }), [], CATEGORIAS)!;
   assert.match(b.avisos.join(), /la fecha/);
   assert.equal('fecha' in b.fijos, false);
+});
+
+// Varios a la vez ------------------------------------------------------------------------------
+const O = { propios: CLUB };
+const hoja = (archivo: number, cajas: OcrCaja[], pagina = 1): Hoja => ({ id: `${archivo}-${pagina}`, archivo, nombre: `${archivo}.jpg`, pagina, cajas, alto: 1000 });
+const albaran = (numero: string, total: string, extra = '') => doc(`PANADERIA EJEMPLO, S.L.      ${extra}`, 'CIF: B12345674', `ALBARAN Nº ${numero}        Fecha: 02/12/2026`, 'Descripción     Cantidad    Precio    Importe', `PAN             1           ${total}     ${total}`, `TOTAL ALBARAN                         ${total}`);
+const forma = (hojas: Hoja[]) => agrupar(hojas, O).map(d => [d.hojas.map(h => h.id).join('+'), d.copias.map(h => h.id).join('+')]);
+const FACTURA_1 = doc('DEPORTES EJEMPLO, S.L.      Pág. 1/2', 'CIF: B12345674', 'Factura nº: FV-2026/0012        Fecha: 14/11/2026', 'Descripción      Cantidad    Precio    Importe', 'BALON            10          20,00     200,00', 'Suma y sigue                            200,00');
+const FACTURA_2 = doc('DEPORTES EJEMPLO, S.L.      Pág. 2/2', 'Factura nº: FV-2026/0012        Fecha: 14/11/2026', 'Descripción      Cantidad    Precio    Importe', 'CONOS            5           10,00     50,00', 'Base imponible    %IVA    Cuota', '250,00            21,00   52,50', 'TOTAL FACTURA                          302,50');
+
+test('varios: albaranes distintos del mismo proveedor no se juntan, en fotos ni en un PDF', () => {
+  assert.deepEqual(forma([hoja(0, albaran('540025', '45,00')), hoja(1, albaran('540026', '45,00'))]), [['0-1', ''], ['1-1', '']]);
+  assert.deepEqual(forma([hoja(0, albaran('540025', '45,00')), hoja(0, albaran('540026', '12,00'), 2)]), [['0-1', ''], ['0-2', '']]);
+});
+
+test('varios: las hojas de una factura se unen aunque vengan desordenadas y con otro albarán en medio', () => {
+  const d = agrupar([hoja(0, FACTURA_2), hoja(1, albaran('540025', '45,00')), hoja(2, FACTURA_1)], O);
+  assert.deepEqual(d.map(x => x.hojas.map(h => h.id)), [['2-1', '0-1'], ['1-1']]);
+  assert.equal(d[0]!.leido.total, 302.5);
+  assert.equal(d[0]!.leido.lineas.length, 2);
+});
+
+test('varios: la misma foto dos veces cuenta una', () => {
+  assert.deepEqual(forma([hoja(0, albaran('540025', '45,00')), hoja(1, albaran('540025', '45,00'))]), [['0-1', '1-1']]);
+});
+
+test('varios: las condiciones generales de un PDF van con su factura; una foto que no se entiende, aparte', () => {
+  const letra = doc('CONDICIONES GENERALES DE VENTA', 'El comprador acepta las condiciones.');
+  assert.deepEqual(forma([hoja(0, FACTURA), hoja(0, letra, 2)]), [['0-1+0-2', '']]);
+  assert.deepEqual(forma([hoja(0, FACTURA), hoja(1, letra)]), [['0-1', ''], ['1-1', '']]);
+});
+
+test('varios: dos albaranes en una foto se parten, al lado o uno encima del otro; uno solo, no', () => {
+  const a = albaran('540025', '45,00'), b = albaran('540026', '12,00');
+  const lado = partirFoto(hoja(0, [...a, ...b.map(c => ({ ...c, x: c.x + 900 }))]), O), encima = partirFoto(hoja(0, [...a, ...b.map(c => ({ ...c, y: c.y + 400 }))]), O);
+  for (const l of [lado, encima]) assert.deepEqual(agrupar(l, O).map(d => [d.leido.numero, d.leido.total]), [['540025', 45], ['540026', 12]]);
+  assert.equal(partirFoto(hoja(0, FACTURA), O).length, 1);
+});
+
+test('varios: una factura que detalla sus albaranes es un solo documento', () => {
+  const f = doc('DEPORTES EJEMPLO, S.L.', 'CIF: B12345674', 'Factura nº: FV-2026/0012        Fecha: 30/11/2026', 'Descripción      Cantidad    Precio    Importe',
+    'Albarán: 7A-4446  Fecha: 20/11/2026', 'BALON            10          20,00     200,00', 'Albarán: 7A-4501  Fecha: 25/11/2026', 'CONOS            5           10,00     50,00', 'TOTAL FACTURA                          250,00');
+  assert.equal(partirFoto(hoja(0, f), O).length, 1);
+});
+
+test('varios: se puede corregir a mano, uniendo y separando', () => {
+  const [a, b] = agrupar([hoja(0, albaran('540025', '45,00')), hoja(1, albaran('540026', '12,00'))], O);
+  const junto = unir(a!, b!, O);
+  assert.equal(junto.hojas.length, 2);
+  assert.deepEqual(separar(junto, O).map(d => d.leido.total), [45, 12]);
+});
+
+test('número de página: en una frase o en su casilla', () => {
+  assert.deepEqual(numeroDePagina(doc('Hoja 2 de 3')), { n: 2, de: 3 });
+  assert.deepEqual(numeroDePagina(doc('FECHA      PAGINA', '1/2/2026   1/2')), { n: 1, de: 2 });
+  assert.equal(numeroDePagina(doc('Fecha 2/12')), null);
 });
