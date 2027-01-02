@@ -41,6 +41,6 @@ function aAcceso(request: NextRequest) {
 }
 
 export const config = {
-  // El checkout de Stripe también, para renovar la sesión antes de cobrar (el webhook no).
-  matcher: ['/gestion', '/gestion/:path*', '/mi-club', '/mi-club/:path*', '/api/pagos/checkout'],
+  // El checkout de Stripe también, para renovar la sesión antes de cobrar (el webhook no), y las fotos de los anuncios.
+  matcher: ['/gestion', '/gestion/:path*', '/mi-club', '/mi-club/:path*', '/api/pagos/checkout', '/api/anuncios/imagen/:path*'],
 };

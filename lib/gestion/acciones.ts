@@ -6,6 +6,7 @@ import { enviarDespues } from '../avisos/enviar';
 import { endpointValido } from '../avisos/tipos';
 import { destinoSeguro, entroConEnlace, errorContrasenaNueva } from './acceso';
 import { COOKIE_PERFIL, PERFILES_LOCALES, PGLITE_ACTIVO } from './dev-pglite';
+import { MAX_BYTES_FOTO } from './imagen';
 import { RECURSOS } from './recursos';
 import { mensajeError, rpc, rpcServicio } from './rpc';
 import { supabaseCorreo, supabaseUsuario } from './supabase';
@@ -45,6 +46,13 @@ export async function guardarRecurso<T = Record<string, unknown>>(tabla: string,
 export async function borrarRecurso(tabla: string, id: string): Promise<Resultado> {
   if (!TABLAS.has(tabla)) return { ok: false, error: 'Sección no válida' };
   return llamar('retuerto_admin_borrar', { p_tabla: tabla, p_id: id });
+}
+
+/** Sube una foto (JPEG ya reducido por el navegador) y devuelve su id. Queda suelta hasta que se guarda el anuncio. */
+export async function subirFotoAnuncio(form: FormData): Promise<Resultado<string>> {
+  const foto = form.get('foto');
+  if (!(foto instanceof Blob) || !foto.size || foto.size > MAX_BYTES_FOTO) return { ok: false, error: 'La foto no es válida o pesa demasiado.' };
+  return llamar<string>('retuerto_avisos_imagen_subir', { p_datos: Buffer.from(await foto.arrayBuffer()).toString('base64') });
 }
 
 // RPC concretas del panel y del portal (nunca las de servicio).

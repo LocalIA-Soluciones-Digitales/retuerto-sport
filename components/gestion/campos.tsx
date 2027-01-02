@@ -5,6 +5,7 @@ import { Check, X } from 'lucide-react';
 import type { Opcion, Opciones } from '@/lib/gestion/datos';
 import type { Campo } from '@/lib/gestion/recursos';
 import { ROLES } from '@/lib/gestion/roles';
+import { CampoFotos } from './club/fotos';
 import { opcionesDe, type Borrador } from './borrador';
 import fm from './formulario.module.css';
 import ui from './ui.module.css';
@@ -51,6 +52,7 @@ export function CampoInput({ c, valor, cambiar, ops, desactivado }: {
     </fieldset>;
   }
 
+  if (c.tipo === 'fotos') return <CampoFotos clase={clase} etiqueta={etiqueta} ayuda={ayuda} valor={valor as string[]} cambiar={cambiar} desactivado={desactivado} />;
   if (c.tipo === 'etiquetas') return <Etiquetas c={c} clase={clase} etiqueta={etiqueta} ayuda={ayuda} valor={valor as string[]} cambiar={cambiar} desactivado={desactivado} />;
   if (c.tipo === 'ref' && lista.length > MAX_LISTA) return <div className={clase}><label htmlFor={id}>{etiqueta}</label>
     <Elegir id={id} lista={lista} valor={String(valor)} cambiar={cambiar} desactivado={desactivado} nombre={nombre} />{ayuda}</div>;
