@@ -241,6 +241,29 @@
   .story { padding-block: 0; height: calc(100vh - 112px + 120vh); }
   .storyPin { position: sticky; top: 112px; display: flex; flex-direction: column; justify-content: center; height: calc(100vh - 112px); }
 }
+/* Móvil: también se queda fija, con un año en grande cada vez; arriba, la línea guarda los que ya han salido. */
+@media (max-width: 899.98px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .story { padding-block: 0; height: calc(100svh - 50px + 200svh); }
+  .storyPin { position: sticky; top: 50px; display: flex; flex-direction: column; justify-content: center; height: calc(100svh - 50px); padding-bottom: 72px; }
+  .storyPhoto img { transform: scale(calc(1.16 - .16 * var(--progress, 0))); transition: transform .4s cubic-bezier(.23, 1, .32, 1); }
+  .timeline { gap: 0; margin-top: 36px; padding: 84px 0 0; }
+  .timeline::before { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); top: 6px; bottom: auto; width: auto; height: 4px; background: #e2163f; transform: scaleX(var(--progress, 0)); transform-origin: left; }
+  .timeline li { grid-area: 1 / 1; position: static; }
+  .timeline li::before { left: calc(var(--i) * 100%); top: 0; }
+  .timeline li::after { content: attr(data-year); content: attr(data-year) / ""; position: absolute; left: calc(var(--i) * 100%); top: 26px; font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .4s cubic-bezier(.23, 1, .32, 1); }
+  .timeline li[data-on]::after { opacity: 1; transform: none; }
+  .timeline li[data-past]::after { opacity: .7; }
+  .timeline b { font-size: min(40vw, 25svh); }
+  .timeline h3 { margin-top: 20px; font-size: 22px; }
+  .timeline li > * { transform: translateY(48px); }
+  .timeline li > b { transform: translateY(60%); }
+  .timeline li[data-past] > * { opacity: 0; transform: translateY(-32px); transition-duration: .25s; transition-delay: 0s; }
+  .timeline li[data-past] > b { clip-path: inset(-10% 0 100% 0); transform: translateY(-40%); }
+}
+@media (max-width: 899.98px) and (min-height: 540px) and (max-height: 660px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .timeline b { font-size: 17svh; }
+  .timeline { margin-top: 20px; padding-top: 68px; }
+}
 @keyframes settle { from { scale: 1.12; } }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
 @media (prefers-reduced-motion: reduce) { .people img, .cta, .contact li a, .nav a::after { transition: none; } }
