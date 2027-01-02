@@ -52250,11 +52250,10 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2027-01-02T06:06:17.760Z",
+ "updatedAt": "2027-01-02T08:06:07.799Z",
  "health": {
-  "lastOk": "2027-01-02T06:06:17.760Z",
-  "failures": 1,
-  "lastError": "La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  "lastOk": "2027-01-02T08:06:07.799Z",
+  "failures": 0
  },
  "leagueMatches": {
   "10056023": {
@@ -71902,6 +71901,48 @@
    "resultText": "",
    "groupCode": "25133647"
   },
+  "10094869": {
+   "actaId": "10094869",
+   "date": "16-01-2027",
+   "competition": "INFANTIL LIGA A (BIZ) / UMEAK A LIGA (BIZ)",
+   "group": "GRUPO 6",
+   "home": "Gurutzeta Inf. 2013",
+   "away": "DINAMO INFANTIL ARRANTZALE",
+   "venue": "LA SIEBE",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25133647"
+  },
+  "10094870": {
+   "actaId": "10094870",
+   "date": "16-01-2027",
+   "competition": "INFANTIL LIGA A (BIZ) / UMEAK A LIGA (BIZ)",
+   "group": "GRUPO 6",
+   "home": "Sestao River Club 2013",
+   "away": "Asti-Leku 2013",
+   "venue": "GALINDO",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25133647"
+  },
+  "10094871": {
+   "actaId": "10094871",
+   "date": "16-01-2027",
+   "competition": "INFANTIL LIGA A (BIZ) / UMEAK A LIGA (BIZ)",
+   "group": "GRUPO 6",
+   "home": "C. PORTUGALETE 2013 HORIBELTZA",
+   "away": "SD RETUERTO SPORT 2013 B",
+   "venue": "LOS LLANOS",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25133647"
+  },
   "10096481": {
    "actaId": "10096481",
    "date": "24-10-2026",
@@ -73154,6 +73195,62 @@
    "venue": "",
    "time": "",
    "round": 9,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25097876"
+  },
+  "10096886": {
+   "actaId": "10096886",
+   "date": "16-01-2027",
+   "competition": "INFANTIL LIGA A (BIZ) / UMEAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "Gurutzeta Inf. 2014",
+   "away": "DOSA Infantil",
+   "venue": "LA SIEBE",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25097876"
+  },
+  "10096887": {
+   "actaId": "10096887",
+   "date": "16-01-2027",
+   "competition": "INFANTIL LIGA A (BIZ) / UMEAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "Asti-Leku 2014",
+   "away": "SPORTING DE LUTXANA 14 GORRIA",
+   "venue": "LOS LLANOS",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25097876"
+  },
+  "10096888": {
+   "actaId": "10096888",
+   "date": "16-01-2027",
+   "competition": "INFANTIL LIGA A (BIZ) / UMEAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "ARRONTEGI 2014",
+   "away": "SD RETUERTO SPORT 2014 B",
+   "venue": "LA SIEBE",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25097876"
+  },
+  "10096889": {
+   "actaId": "10096889",
+   "date": "16-01-2027",
+   "competition": "INFANTIL LIGA A (BIZ) / UMEAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "DINAMO INFANTIL ROMPEOLAS",
+   "away": "Ibarsusi 14 berdea",
+   "venue": "",
+   "time": "",
+   "round": 10,
    "score": null,
    "resultText": "",
    "groupCode": "25097876"
@@ -74425,6 +74522,76 @@
     "away": 4
    },
    "resultText": "3 - 4",
+   "groupCode": "25195768"
+  },
+  "10106370": {
+   "actaId": "10106370",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA D (BIZ) / KIMUAK D LIGA (BIZ)",
+   "group": "GRUPO 4",
+   "home": "SOPUERTA SPORT",
+   "away": "SOMORROSTRO 2015 URDINA",
+   "venue": "SANTA ANA",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25195768"
+  },
+  "10106371": {
+   "actaId": "10106371",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA D (BIZ) / KIMUAK D LIGA (BIZ)",
+   "group": "GRUPO 4",
+   "home": "BEGOÑAKO URDINA",
+   "away": "SANTURTZI ALEVIN 2015 D",
+   "venue": "GALINDO",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25195768"
+  },
+  "10106372": {
+   "actaId": "10106372",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA D (BIZ) / KIMUAK D LIGA (BIZ)",
+   "group": "GRUPO 4",
+   "home": "Gazteak Alevin 2015 Zuria",
+   "away": "KANPAZAR ESKOLA",
+   "venue": "SAN PEDRO DE KABIEZE",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25195768"
+  },
+  "10106373": {
+   "actaId": "10106373",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA D (BIZ) / KIMUAK D LIGA (BIZ)",
+   "group": "GRUPO 4",
+   "home": "CD MONTEFUERTE 15 GORRIA",
+   "away": "GALLARTA 2015",
+   "venue": "MARUJA TORRES",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25195768"
+  },
+  "10106374": {
+   "actaId": "10106374",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA D (BIZ) / KIMUAK D LIGA (BIZ)",
+   "group": "GRUPO 4",
+   "home": "SD RETUERTO SPORT 2015 B",
+   "away": "Asti-Leku 2015 Beltza",
+   "venue": "ARTEAGABEITIA C.P.",
+   "time": "",
+   "round": 8,
+   "score": null,
+   "resultText": "",
    "groupCode": "25195768"
   },
   "10106792": {
@@ -92502,6 +92669,8 @@
   "24058479|2027-01-11": "2027-01-01T21:43:01.974Z",
   "24058476|2027-01-11": "2027-01-01T21:43:01.974Z",
   "24968390|2027-01-11": "2027-01-02T06:06:17.760Z",
-  "24968750|2027-01-11": "2027-01-02T06:06:17.760Z"
+  "24968750|2027-01-11": "2027-01-02T06:06:17.760Z",
+  "24968343|2027-01-11": "2027-01-02T08:06:07.799Z",
+  "24968768|2027-01-11": "2027-01-02T08:06:07.799Z"
  }
 }
