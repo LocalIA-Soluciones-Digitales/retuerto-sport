@@ -50,7 +50,7 @@ escriba en «Para el entrenador». La familia lee lo que fisio escriba en «Para
 - **Escanear albarán** (Contabilidad › Movimientos): lee una foto o PDF en el propio dispositivo y rellena el gasto
   para revisarlo. Cómo funciona y cómo enseñarle formatos nuevos: `docs/ALBARANES.md`.
 - **Preguntas del chat** (`/gestion/preguntas`, solo Administración): lo que el asistente de la web no ha entendido, sin datos de quién lo escribió. Necesita `SUPABASE_SERVICE_ROLE_KEY`; sin ella el chat funciona igual, pero no se apunta nada.
-- **Registro de cambios** (`/gestion/auditoria`, solo Administración): contabilidad, cobros, lotería, familias, jugadores, usuarios y citas quedan auditados.
+- **Registro de cambios** (`/gestion/auditoria`, solo Administración): contabilidad, cobros, lotería, familias, jugadores, usuarios, citas, equipos, eventos, anuncios, documentación, reservas y tienda quedan auditados (sin las notas de documentos y pedidos).
 
 ## Probar en local (sin Supabase)
 
