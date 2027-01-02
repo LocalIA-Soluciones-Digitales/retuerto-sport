@@ -35,6 +35,10 @@ export interface Campo {
   /** Solo cifras, y cuántas. */
   cifras?: number;
   ejemplo?: string;
+  /** Textos largos con botones de formato (subtítulo, negrita, lista…). */
+  formato?: boolean;
+  /** Máximo de letras. */
+  max?: number;
 }
 
 export interface Recurso {
@@ -184,6 +188,28 @@ export const RECURSOS = {
       { clave: 'caduca', etiqueta: 'Visible hasta', tipo: 'fecha' },
     ],
     columnas: ['titulo', 'destino', 'equipo_id', 'fijado', 'publicado', 'caduca'], buscar: ['titulo', 'cuerpo'],
+  },
+  noticias: {
+    tabla: 'noticias', singular: 'noticia', plural: 'Noticias', escribir: ['presidencia'],
+    descripcion: 'Salen en la portada y en la página Noticias de la web. Las ve cualquiera.',
+    alBorrar: 'La noticia y sus fotos desaparecen de la web y los enlaces compartidos dejan de funcionar. Si solo quieres esconderla, apaga «Publicada».',
+    campos: [
+      { clave: 'titulo', etiqueta: 'Título', tipo: 'texto', requerido: true, ancho: true, max: 160, ejemplo: 'El juvenil A gana el derbi' },
+      { clave: 'resumen', etiqueta: 'Resumen', tipo: 'textarea', ancho: true, max: 400, defecto: '', ayuda: 'Una o dos frases. Sale debajo del título en la portada.' },
+      { clave: 'cuerpo', etiqueta: 'Texto', tipo: 'textarea', ancho: true, max: 30000, defecto: '', formato: true },
+      { clave: 'fotos', etiqueta: 'Fotos', tipo: 'fotos', ancho: true, defecto: [], ayuda: 'La primera es la portada. Las demás salen al final de la noticia.' },
+      { clave: 'fotos_autorizadas', etiqueta: 'Quienes salen en las fotos tienen la autorización de imagen', tipo: 'si_no', defecto: false, ayuda: 'Hay que confirmarlo para publicar con fotos: las ve cualquiera.' },
+      { clave: 'pie_foto', etiqueta: 'Pie de foto', tipo: 'texto', ancho: true, max: 300, defecto: '', ejemplo: 'Celebración del gol en Ibarreta' },
+      { clave: 'foto_web', etiqueta: 'Si no subes ninguna, usar esta del club', tipo: 'opcion', opciones: s(['/fotos/celebracion.webp', 'Celebración'], ['/fotos/jugadores.webp', 'Jugadores'], ['/fotos/duelo.webp', 'Duelo'], ['/fotos/regate.webp', 'Regate'], ['/fotos/carrera.webp', 'Carrera'], ['/fotos/capitan.webp', 'Capitán'], ['/fotos/dorsal-17.webp', 'Dorsal 17']) },
+      { clave: 'categoria', etiqueta: 'Categoría', tipo: 'texto', requerido: true, max: 40, defecto: 'Club', ejemplo: 'Club, Cantera, Primer equipo…' },
+      { clave: 'firma', etiqueta: 'Firma', tipo: 'texto', requerido: true, max: 80, defecto: 'Redacción SD Retuerto Sport' },
+      { clave: 'equipo_ids', etiqueta: 'Equipos de los que habla', tipo: 'refs', ref: 'equipos', defecto: [] },
+      { clave: 'fecha', etiqueta: 'Fecha', tipo: 'fecha', requerido: true, ayuda: 'Si pones un día que no ha llegado, sale ese día.' },
+      { clave: 'portada_hasta', etiqueta: 'En la portada hasta', tipo: 'fecha', ayuda: 'Después sigue en la página Noticias. Vacío: hasta que haya otras más nuevas.' },
+      { clave: 'destacada', etiqueta: 'Destacada', tipo: 'si_no', defecto: false, ayuda: 'Sale la primera y en la tarjeta grande de la portada.' },
+      { clave: 'publicada', etiqueta: 'Publicada', tipo: 'si_no', defecto: true, ayuda: 'Apagada se guarda como borrador y no se ve en la web.' },
+    ],
+    columnas: ['titulo', 'categoria', 'fecha', 'destacada', 'publicada'], buscar: ['titulo', 'resumen', 'cuerpo'],
   },
   espacios: {
     tabla: 'espacios', singular: 'espacio', plural: 'Espacios', escribir: ['presidencia', 'coordinacion'],

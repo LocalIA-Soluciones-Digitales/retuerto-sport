@@ -5,6 +5,7 @@ import { InicioBand, InicioBody, InicioGrid, MobileStories, NewsList, QuickLinks
 import { isExpired } from '../../lib/announcements';
 import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
+import { getNoticias } from '../../lib/noticias';
 import { byDate, homeSchedule, isFinished } from '../../lib/schedule';
 import { teamRows } from '../../lib/team-rows';
 import { pageMetadata } from '../../lib/site';
@@ -18,8 +19,8 @@ export const metadata = pageMetadata({ path: '/' });
  * resto de equipos tienen su propio apartado.
  */
 export default async function Home() {
-  const data = await getClubData();
-  const { matches, teams, announcements, competitions } = data;
+  const [data, announcements] = await Promise.all([getClubData(), getNoticias()]);
+  const { matches, teams, competitions } = data;
   const firstTeam = teams.find(team => team.id === 'primer-equipo') ?? teams[0];
   // Resumen de cada equipo: la portada enseña el primer equipo o el favorito de quien la visita.
   const rows = teamRows(data);
@@ -46,7 +47,7 @@ export default async function Home() {
   const news = announcements.filter(item => !isExpired(item)).slice(0, 3);
 
   const stories: Story[] = [
-    ...news.slice(0, 1).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, excerpt: item.excerpt, photo: '/fotos/regate.webp', featured: true })),
+    ...news.slice(0, 1).map(item => ({ href: `/anuncios/${item.slug}`, tag: 'Noticia', title: item.title, excerpt: item.excerpt, photo: item.image ?? '/fotos/regate.webp', featured: true })),
     { href: '/servicios#socios', tag: 'Club', title: 'Hazte socio', photo: '/fotos/dorsal-17.webp' },
     { href: '/equipos', tag: 'Cantera', title: `${teams.length} equipos`, photo: '/fotos/capitan.webp' },
     { href: '/servicios#loteria', tag: 'Club', title: 'Lotería', photo: '/fotos/carrera.webp' },

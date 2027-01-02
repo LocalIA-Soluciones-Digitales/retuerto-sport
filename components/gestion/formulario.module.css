@@ -104,3 +104,9 @@
 @keyframes aparece { from { opacity: 0; } }
 @keyframes sube { from { transform: translateY(14px); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .fondo, .ficha { animation: none; } .interruptor i, .interruptor i::after { transition: none; } }
+
+/* Botones de formato de los textos largos. */
+.formato { display: flex; flex-wrap: wrap; gap: 4px; }
+.formato button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.formato button:hover { border-color: var(--c, var(--red)); color: var(--c, var(--red)); }
+.formato button:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }

@@ -1,6 +1,6 @@
 // Cómo se enseña cada formulario: icono, color y en qué bloques van los campos.
 import {
-  Banknote, Box, Building2, CalendarClock, CalendarDays, ClipboardList, Dumbbell, FileText, HandCoins, HandHeart, Handshake, HeartPulse, House, KeyRound, Landmark, Megaphone, PackageOpen,
+  Banknote, Box, Building2, CalendarClock, CalendarDays, ClipboardList, Dumbbell, FileText, HandCoins, HandHeart, Handshake, HeartPulse, House, KeyRound, Landmark, Megaphone, Newspaper, PackageOpen,
   PiggyBank, Receipt, Shirt, ShoppingBag, Ticket, TicketCheck, User, UserPlus, Users, type LucideIcon,
 } from 'lucide-react';
 
@@ -24,6 +24,8 @@ export const PRESENTACION: Record<string, Presentacion> = {
     ['Quién se lo lleva', ['responsable', 'jugador_id', 'familia_id']], ['Papeletas', ['sorteo_id', 'unidades', 'entregado']], ['Lo que ha devuelto', ['devueltas', 'cobrado_centimos', 'liquidado']]] },
   loteria_pedidos: { Icono: Ticket, color: GRANATE, nota: 'Una venta hecha en el club.', bloques: [['Comprador', ['nombre', 'telefono', 'familia_id']], ['Qué compra', ['sorteo_id', 'unidades', 'estado']]] },
   avisos: { Icono: Megaphone, color: GRANATE, boton: 'Publicar', nota: 'Las familias lo ven al momento en «Mi club».', bloques: [['El anuncio', ['titulo', 'cuerpo']], ['Fotos o cartel', ['imagenes']], ['Para quién', ['destino', 'equipo_id']], ['Cómo sale', ['fijado', 'publicado', 'caduca']]] },
+  noticias: { Icono: Newspaper, color: GRANATE, nota: 'Sale en la web pública: la ve cualquiera.', bloques: [['La noticia', ['titulo', 'resumen', 'cuerpo']], ['Fotos', ['fotos', 'fotos_autorizadas', 'pie_foto', 'foto_web']],
+    ['Cuándo y dónde sale', ['fecha', 'portada_hasta', 'destacada', 'publicada']], ['Detalles', ['categoria', 'firma', 'equipo_ids']]] },
   eventos: { Icono: CalendarDays, color: NARANJA, nota: 'Campus, torneos, viajes o cenas. Las familias se apuntan desde «Mi club».', bloques: [
     ['Qué es', ['titulo', 'tipo', 'descripcion']], ['Cuándo y dónde', ['inicio', 'fin', 'lugar']], ['Plazas y precio', ['precio_centimos', 'plazas', 'equipo_ids']],
     ['Inscripción', ['publicado', 'inscripcion_abierta', 'cierre_inscripcion']]] },

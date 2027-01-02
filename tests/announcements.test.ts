@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isExpired, madridDay, renderMarkdown, safeHref } from '../lib/announcements';
+import { isExpired, madridDay, renderMarkdown, safeHref, toAnnouncements, type FilaNoticia } from '../lib/announcements';
 
 test('la fecha de los anuncios es la de Barakaldo, no la UTC', () => {
   // 23:30 UTC del 31 de diciembre = 00:30 del 1 de enero en Madrid (invierno, UTC+1).
@@ -15,6 +15,16 @@ test('un anuncio caduca al día siguiente de su fecha de caducidad', () => {
   assert.equal(isExpired(item, '2027-01-15'), false);
   assert.equal(isExpired(item, '2027-01-16'), true);
   assert.equal(isExpired({ ...item, expires: undefined }, '2099-01-01'), false);
+});
+
+test('noticias: primero la destacada vigente, la foto subida manda y el resumen sale del texto si falta', () => {
+  const fila = (slug: string, x: Partial<FilaNoticia> = {}): FilaNoticia => ({ slug, titulo: slug, resumen: '', cuerpo: '## Sub\n\nHola **a** [todos](/equipos).', categoria: 'Club', fecha: '2027-01-01', fotos: [], foto_web: '/fotos/duelo.webp', pie_foto: '', firma: 'F', destacada: false, portada_hasta: null, equipos: [], ...x });
+  const l = toAnnouncements([fila('nueva', { fecha: '2027-01-05' }), fila('caducada', { destacada: true, portada_hasta: '2027-01-02' }), fila('fija', { destacada: true, fotos: ['a', 'b'] })], '2027-01-06');
+  assert.deepEqual(l.map(n => n.slug), ['fija', 'nueva', 'caducada']);
+  assert.equal(l[0].image, '/api/noticias/foto/a');
+  assert.deepEqual(l[0].photos, ['/api/noticias/foto/b']);
+  assert.equal(l[1].image, '/fotos/duelo.webp');
+  assert.equal(l[1].excerpt, 'Hola a todos.');
 });
 
 test('solo se permiten enlaces http(s), mailto, tel y rutas internas', () => {

@@ -36,9 +36,9 @@ const securityHeaders = [
 const config: NextConfig = {
   // Sin la cabecera X-Powered-By: no anuncia el framework.
   poweredByHeader: false,
-  // Los datos sincronizados y los anuncios se leen del disco en el servidor.
+  // Los datos sincronizados se leen del disco en el servidor.
   outputFileTracingIncludes: {
-    '/*': ['./public/**/*.{png,svg,PNG,SVG,webp,jpg,jpeg,WEBP,JPG,JPEG}', './data/fvf/season.json', './content/anuncios/**/*.md'],
+    '/*': ['./public/**/*.{png,svg,PNG,SVG,webp,jpg,jpeg,WEBP,JPG,JPEG}', './data/fvf/season.json'],
   },
   // URL de la web antigua (sdretuertosport.es): siguen funcionando cuando el dominio apunte aquí.
   // Las clasificaciones viven ahora en la ficha de cada equipo.

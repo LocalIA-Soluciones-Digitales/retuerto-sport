@@ -12,7 +12,8 @@ import k from '../kit.module.css';
 import { Buscador, normal, Segmento } from '../listas';
 import ls from '../listas.module.css';
 import ui from '../ui.module.css';
-import { Fotos } from './fotos';
+import { Fotos } from '@/components/galeria';
+import { urlsFotos } from '@/lib/gestion/imagen';
 import styles from './tablon.module.css';
 
 const DESTINO: Record<string, string> = { familias: 'Todas las familias', equipo: 'Equipo', staff: 'Solo staff' };
@@ -46,7 +47,7 @@ export function Tablon({ avisos, opciones, puedeEscribir, hoy }: { avisos: Fila[
       {a.fijado ? <Pin size={15} aria-label="Fijado" className={styles.chincheta} /> : null}
     </div>
     <h3>{String(a.titulo)}</h3>
-    <Fotos ids={a.imagenes as string[] | undefined} titulo={String(a.titulo)} />
+    <Fotos urls={urlsFotos('avisos', a.imagenes)} titulo={String(a.titulo)} />
     {a.cuerpo ? <p className={styles.texto}>{String(a.cuerpo)}</p> : null}
     <div className={styles.pie}>
       <span>{a.created_at ? fechaCorta(String(a.created_at)) : ''}{a.caduca ? ` · hasta ${fechaCorta(String(a.caduca))}` : ''}{!a.publicado ? ' · sin publicar' : ''}</span>

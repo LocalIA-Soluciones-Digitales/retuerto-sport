@@ -30,7 +30,7 @@ export const GRUPOS: Record<Grupo, string> = {
 };
 
 export type Icono = 'home' | 'users' | 'user' | 'shirt' | 'calendar' | 'clipboard' | 'stethoscope' | 'heart' | 'clock' | 'wallet'
-  | 'receipt' | 'chart' | 'ticket' | 'bag' | 'party' | 'megaphone' | 'handshake' | 'hands' | 'box' | 'building' | 'file' | 'shield' | 'settings' | 'chat' | 'key';
+  | 'receipt' | 'chart' | 'ticket' | 'bag' | 'party' | 'megaphone' | 'handshake' | 'hands' | 'box' | 'building' | 'file' | 'shield' | 'settings' | 'chat' | 'key' | 'news';
 
 export interface Seccion {
   href: string;
@@ -70,6 +70,7 @@ export const SECCIONES: Seccion[] = [
   { href: '/gestion/accesos', label: 'Solicitudes de acceso', icono: 'key', grupo: 'club', roles: ['presidencia', 'secretaria'] },
   { href: '/gestion/documentos', label: 'Documentación', icono: 'file', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion'] },
   { href: '/gestion/avisos', label: 'Tablón de anuncios', icono: 'megaphone', grupo: 'club', roles: ['comunicacion', 'secretaria', 'coordinacion', 'entrenador', 'presidencia'] },
+  { href: '/gestion/noticias', label: 'Noticias de la web', icono: 'news', grupo: 'club', roles: ['presidencia'] },
   { href: '/gestion/eventos', label: 'Eventos y campus', icono: 'party', grupo: 'club', roles: ['presidencia', 'tesoreria', 'secretaria', 'coordinacion', 'eventos', 'comunicacion'] },
   { href: '/gestion/voluntarios', label: 'Voluntariado', icono: 'hands', grupo: 'club', roles: ['presidencia', 'secretaria', 'coordinacion', 'eventos'] },
 

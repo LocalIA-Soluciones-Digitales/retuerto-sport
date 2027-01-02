@@ -88,6 +88,7 @@ describe('seguridad', () => {
     const casos: [string, Record<string, unknown>, Record<string, unknown>][] = [
       ['loteria_sorteos', { nombre: 'Prueba', numero: '01234', fecha_sorteo: '2027-12-22', precio_centimos: 500, juega_centimos: 400, unidades_total: 10 }, { unidades_total: 20 }],
       ['avisos', { titulo: 'Hola', destino: 'familias' }, { fijado: true }],
+      ['noticias', { titulo: 'Noticia' }, { destacada: true }],
       ['eventos', { titulo: 'Cena', inicio: '2027-03-05T20:00:00Z' }, { publicado: true }],
       ['voluntarios', { nombre: 'Ana' }, { telefono: '600000000' }],
       ['turnos', { titulo: 'Cantina', inicio: '2027-03-06T08:00:00Z', fin: '2027-03-06T10:00:00Z' }, { puesto: 'cantina' }],

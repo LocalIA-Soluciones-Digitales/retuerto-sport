@@ -4,6 +4,7 @@ import { Crest } from './players';
 import styles from './news.module.css';
 import { dateLabel } from '../lib/dates';
 import { absoluteUrl } from '../lib/site';
+import { Fotos } from './galeria';
 import type { Announcement, Team } from '../lib/models';
 
 const url = (item: Announcement) => `/anuncios/${item.slug}`;
@@ -12,7 +13,7 @@ const longDate = (date: string) => dateLabel(date, { weekday: 'long', day: 'nume
 /** Foto de la noticia o, si no tiene, un fondo con el escudo para que la portada no quede vacía. */
 function Cover({ item, eager = false, className = '' }: { item: Announcement; eager?: boolean; className?: string }) {
   if (item.image) {
-    // eslint-disable-next-line @next/next/no-img-element -- fotos ya optimizadas en WebP en public/fotos
+    // eslint-disable-next-line @next/next/no-img-element -- fotos ya reducidas: las de public/fotos y las que sube el club
     return <img src={item.image} alt={item.imageAlt ?? ''} className={`${styles.cover} ${className}`} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchPriority: 'high' as const } : {})} />;
   }
   return <span className={`${styles.cover} ${styles.coverEmpty} ${className}`} aria-hidden><Crest name="Retuerto" club size={72} /></span>;
@@ -98,7 +99,10 @@ export function NewsArticle({ item, others, teams }: { item: Announcement; other
         {item.caption && <figcaption>{item.caption}</figcaption>}
       </figure>}
       <div className={styles.layout}>
-        <div className={styles.body} dangerouslySetInnerHTML={{ __html: item.html }} />
+        <div>
+          <div className={styles.body} dangerouslySetInnerHTML={{ __html: item.html }} />
+          {item.photos && item.photos.length > 0 && <div className={styles.photos}><Fotos urls={item.photos} titulo={item.title} /></div>}
+        </div>
         <aside className={styles.aside}>
           {related.length > 0 && <section>
             <h2>Equipos</h2>

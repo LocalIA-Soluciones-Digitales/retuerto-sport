@@ -16,12 +16,14 @@ const ogImage = { url: iconPath('icon-512.png'), width: 512, height: 512, alt: c
  * Next.js fusiona los metadatos de cada segmento de forma superficial: si la página no
  * define su propio `openGraph`, hereda el de la raíz y todas se comparten con el mismo título.
  */
-export function pageMetadata({ title, description, path, type = 'website', publishedTime }: {
+export function pageMetadata({ title, description, path, type = 'website', publishedTime, image }: {
   title?: string;
   description?: string;
   path: string;
   type?: 'website' | 'article' | 'profile';
   publishedTime?: string;
+  /** Foto al compartir el enlace. Sin ella, el escudo. */
+  image?: string;
 }): Metadata {
   const shareTitle = title ? `${title} · ${clubName}` : clubName;
   return {
@@ -35,9 +37,9 @@ export function pageMetadata({ title, description, path, type = 'website', publi
       url: path,
       title: shareTitle,
       ...(description ? { description } : {}),
-      images: [ogImage],
+      images: [image ? { url: image } : ogImage],
       ...(type === 'article' && publishedTime ? { publishedTime } : {}),
     },
-    twitter: { card: 'summary', title: shareTitle, ...(description ? { description } : {}) },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title: shareTitle, ...(description ? { description } : {}) },
   };
 }

@@ -24,6 +24,7 @@ import { Favorite } from '../../../../components/preferences';
 import { BadgeList } from '../../../../components/visual';
 import { badges, timeline } from '../../../../lib/insights';
 import { getClubData } from '../../../../lib/club';
+import { getNoticias } from '../../../../lib/noticias';
 import { leagueMatchLinks, lineupFor } from '../../../../lib/match-detail';
 import { MatchDetail } from './match';
 import { NewsArticle } from '../../../../components/news';
@@ -55,8 +56,9 @@ async function load(params: Props['params']) {
     if (match && team) return { kind: 'match' as const, data, match, team };
   }
   if (section === 'anuncios') {
-    const announcement = data.announcements.find(item => item.slug === slug);
-    if (announcement) return { kind: 'announcement' as const, announcement, data };
+    const noticias = await getNoticias();
+    const announcement = noticias.find(item => item.slug === slug);
+    if (announcement) return { kind: 'announcement' as const, announcement, noticias, data };
   }
   notFound();
 }
@@ -73,14 +75,14 @@ export async function generateMetadata({ params }: Props) {
   }
   if (item.kind === 'player') return { ...pageMetadata({ title: item.player.name, description: `Estadísticas de ${item.player.name} (${item.player.team.name}) en el Retuerto Sport.`, path: playerUrl(item.player.id), type: 'profile' }), robots: noIndex };
   const { announcement } = item;
-  return pageMetadata({ title: announcement.title, description: announcement.excerpt, path: `/anuncios/${announcement.slug}`, type: 'article', publishedTime: announcement.date });
+  return pageMetadata({ title: announcement.title, description: announcement.excerpt, path: `/anuncios/${announcement.slug}`, type: 'article', publishedTime: announcement.date, image: announcement.image });
 }
 export async function generateStaticParams() {
-  const data = await getClubData();
+  const [data, noticias] = await Promise.all([getClubData(), getNoticias()]);
   return [
     ...data.teams.map(item => ({ section: 'equipos', slug: item.id })),
     ...clubPlayers(data).map(item => ({ section: 'jugadores', slug: item.id })),
-    ...data.announcements.map(item => ({ section: 'anuncios', slug: item.slug })),
+    ...noticias.map(item => ({ section: 'anuncios', slug: item.slug })),
     // Fichas de partido ya jugados con acta; el resto se genera al visitarlas.
     ...data.matches.filter(item => lineupFor(item, data.lineups)).map(item => ({ section: 'partidos', slug: item.id })),
   ];
@@ -184,8 +186,8 @@ export default async function Detail({ params }: Props) {
   const item = await load(params);
   if (item.kind === 'match') return <MatchDetail data={item.data} match={item.match} team={item.team} />;
   if (item.kind === 'announcement') {
-    const { announcement, data } = item;
-    return <NewsArticle item={announcement} others={data.announcements.filter(other => other.slug !== announcement.slug)} teams={data.teams} />;
+    const { announcement, noticias, data } = item;
+    return <NewsArticle item={announcement} others={noticias.filter(other => other.slug !== announcement.slug)} teams={data.teams} />;
   }
   if (item.kind === 'player') return <PlayerDetail data={item.data} player={item.player} />;
 

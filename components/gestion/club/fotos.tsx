@@ -3,14 +3,14 @@
 
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ImagePlus, LoaderCircle, X } from 'lucide-react';
-import { subirFotoAnuncio } from '@/lib/gestion/acciones';
-import { MAX_FOTOS, reducirFoto, SUBIENDO, urlFoto } from '@/lib/gestion/imagen';
+import { subirFoto } from '@/lib/gestion/acciones';
+import { MAX_FOTOS, reducirFoto, SUBIENDO, urlFoto, type TablaFotos } from '@/lib/gestion/imagen';
 import ui from '../ui.module.css';
 import styles from './fotos.module.css';
 
-/** Añadir, ordenar y quitar las fotos de un anuncio. El valor es la lista de ids; la primera es la portada. */
-export function CampoFotos({ valor, cambiar, desactivado, etiqueta, ayuda, clase }: {
-  valor: string[]; cambiar: (v: string[]) => void; desactivado?: boolean; etiqueta: React.ReactNode; ayuda?: React.ReactNode; clase: string;
+/** Añadir, ordenar y quitar las fotos de un anuncio o una noticia. El valor es la lista de ids; la primera es la portada. */
+export function CampoFotos({ tabla, valor, cambiar, desactivado, etiqueta, ayuda, clase }: {
+  tabla: TablaFotos; valor: string[]; cambiar: (v: string[]) => void; desactivado?: boolean; etiqueta: React.ReactNode; ayuda?: React.ReactNode; clase: string;
 }) {
   const entrada = useRef<HTMLInputElement>(null), lista = useRef(valor);
   const [errores, setErrores] = useState<string[]>([]);
@@ -35,7 +35,7 @@ export function CampoFotos({ valor, cambiar, desactivado, etiqueta, ayuda, clase
       try {
         const datos = new FormData();
         datos.set('foto', await reducirFoto(archivo), 'foto.jpg');
-        const r = await subirFotoAnuncio(datos);
+        const r = await subirFoto(tabla, datos);
         if (!r.ok || !r.data) throw new Error(r.error ?? 'no se ha podido subir.');
         const id = r.data;
         poner(l => l.map(x => x === marca ? id : x));
@@ -53,7 +53,7 @@ export function CampoFotos({ valor, cambiar, desactivado, etiqueta, ayuda, clase
     {valor.length > 0 && <ol className={styles.fotos}>{valor.map((id, i) => {
       const subiendo = id.startsWith(SUBIENDO);
       return <li key={id}>
-        {subiendo ? <span className={styles.subiendo} role="status"><LoaderCircle size={22} aria-hidden />Subiendo…</span> : <img src={urlFoto(id)} alt={`Foto ${i + 1}`} />}
+        {subiendo ? <span className={styles.subiendo} role="status"><LoaderCircle size={22} aria-hidden />Subiendo…</span> : <img src={urlFoto(tabla, id)} alt={`Foto ${i + 1}`} />}
         {i === 0 && valor.length > 1 && <b>Portada</b>}
         {!desactivado && <div>
           <button type="button" disabled={i === 0} onClick={() => mover(i, i - 1)} aria-label={`Poner antes la foto ${i + 1}`}><ChevronLeft size={18} aria-hidden /></button>
@@ -71,30 +71,4 @@ export function CampoFotos({ valor, cambiar, desactivado, etiqueta, ayuda, clase
     {errores.length > 0 && <div className={ui.alert} role="alert">{errores.map((t, i) => <div key={i}>{t}</div>)}</div>}
     {ayuda}
   </fieldset>;
-}
-
-/** Las fotos de un anuncio: una sola, entera; varias, la portada y las demás debajo. Al pulsar se ven en grande. */
-export function Fotos({ ids, titulo, fija }: { ids: readonly string[] | undefined; titulo: string; /** Solo para mirar (vista previa). */ fija?: boolean }) {
-  const visor = useRef<HTMLDialogElement>(null);
-  const [vista, setVista] = useState<number | null>(null);
-  const fotos = (ids ?? []).filter(id => !id.startsWith(SUBIENDO));
-  if (!fotos.length) return null;
-  const abrir = (i: number) => { setVista(i); visor.current?.showModal(); };
-  const pasar = (n: number) => setVista(v => ((v ?? 0) + n + fotos.length) % fotos.length);
-  const foto = (id: string, i: number, resto = 0) => {
-    const dentro = <><img src={urlFoto(id)} alt={fotos.length > 1 ? `${titulo}, foto ${i + 1} de ${fotos.length}` : titulo} loading={fija ? undefined : 'lazy'} />{resto > 0 && <b>+{resto}</b>}</>;
-    return fija ? <span key={id}>{dentro}</span> : <button key={id} type="button" onClick={() => abrir(i)} aria-label={`Ver en grande: ${titulo}, foto ${i + 1}`}>{dentro}</button>;
-  };
-  return <div className={styles.galeria} data-varias={fotos.length > 1 ? fotos.length : undefined}>
-    {foto(fotos[0]!, 0)}
-    {fotos.length > 1 && <div className={styles.tira}>{fotos.slice(1, 4).map((id, i) => foto(id, i + 1, i === 2 ? fotos.length - 4 : 0))}</div>}
-    {!fija && <dialog ref={visor} className={styles.visor} aria-label={titulo} onClose={() => setVista(null)} onClick={e => { if (e.target === e.currentTarget) visor.current?.close(); }}
-      onKeyDown={e => { if (fotos.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) pasar(e.key === 'ArrowRight' ? 1 : -1); }}>
-      {vista !== null && fotos[vista] && <>
-        <img src={urlFoto(fotos[vista])} alt={`${titulo}, foto ${vista + 1} de ${fotos.length}`} />
-        <button type="button" className={styles.cerrar} onClick={() => visor.current?.close()} aria-label="Cerrar"><X size={24} aria-hidden /></button>
-        {fotos.length > 1 && <p><button type="button" onClick={() => pasar(-1)} aria-label="Foto anterior"><ChevronLeft size={24} aria-hidden /></button><span aria-live="polite">{vista + 1} de {fotos.length}</span><button type="button" onClick={() => pasar(1)} aria-label="Foto siguiente"><ChevronRight size={24} aria-hidden /></button></p>}
-      </>}
-    </dialog>}
-  </div>;
 }

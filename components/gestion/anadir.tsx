@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Plus, X } from 'lucide-react';
 import { accion } from '@/lib/gestion/acciones';
 import type { Opcion, Opciones } from '@/lib/gestion/datos';
+import { diaMadrid } from '@/lib/gestion/formato';
 import { recurso, refsDe, type ClaveRecurso } from '@/lib/gestion/recursos';
 import { conColor } from './color';
 import { Formulario } from './formulario';
@@ -17,6 +18,7 @@ import ui from './ui.module.css';
 const COSAS = [
   ['loteria_sorteos', 'Sorteo de lotería', 'Número, precio y unidades', '/gestion/loteria?tab=sorteos'],
   ['avisos', 'Anuncio', 'Para familias, equipo o staff', '/gestion/avisos'],
+  ['noticias', 'Noticia de la web', 'La ve cualquiera en la portada', '/gestion/noticias'],
   ['eventos', 'Evento o campus', 'Campus, torneo, viaje, cena…', '/gestion/eventos'],
   ['turnos', 'Turno de voluntariado', 'Cantina, mesa, taquilla…', '/gestion/voluntarios'],
   ['tienda_productos', 'Producto de la tienda', 'Precio, tallas y existencias', '/gestion/tienda?tab=productos'],
@@ -65,7 +67,7 @@ export function AnadirRapido({ puede }: { puede: string[] }) {
             <span><p.Icono size={22} aria-hidden /></span><b>{titulo}</b><small>{nota}</small></button>; })}</div></div>
       </div>
     </div>}
-    {elegida && <Formulario recurso={recurso(elegida.clave)} fila={null} opciones={elegida.opciones} puedeEscribir cerrar={() => setElegida(null)}
+    {elegida && <Formulario recurso={recurso(elegida.clave)} fila={null} fijos={elegida.clave === 'noticias' ? { fecha: diaMadrid() } : undefined} opciones={elegida.opciones} puedeEscribir cerrar={() => setElegida(null)}
       guardado={() => { const { ir } = elegida; setElegida(null); router.push(ir); router.refresh(); }} />}
   </>;
 }

@@ -7,7 +7,10 @@ import type { Opciones } from '@/lib/gestion/datos';
 import { euros, fecha, madridAIso } from '@/lib/gestion/formato';
 import { categoriaTienda } from '@/lib/gestion/tienda';
 import type { Borrador } from './campos';
-import { Fotos } from './club/fotos';
+import { Fotos } from '../galeria';
+import { renderMarkdown } from '@/lib/announcements';
+import { urlsFotos } from '@/lib/gestion/imagen';
+import noticia from './club/noticias.module.css';
 import { conColor } from './color';
 import k from './kit.module.css';
 import { enLaWeb } from './resumenes';
@@ -81,9 +84,22 @@ function PreviaAviso({ b, opciones }: P) {
   return <div className={k.tarjeta} style={conColor(color)}>
     <p className={k.datos}><span className={k.etiqueta}>{b.destino === 'equipo' ? opciones.equipos?.find(e => e.id === b.equipo_id)?.label ?? 'Elige el equipo' : b.destino === 'staff' ? 'Solo staff' : 'Todas las familias'}</span>{b.fijado && <Pin size={15} aria-label="Fijado" />}</p>
     <h3>{txt(b.titulo) || 'Título del anuncio'}</h3>
-    <Fotos ids={b.imagenes as string[]} titulo={txt(b.titulo) || 'Anuncio'} fija />
+    <Fotos urls={urlsFotos('avisos', b.imagenes)} titulo={txt(b.titulo) || 'Anuncio'} fija />
     <p className={k.parrafo}>{txt(b.cuerpo) || 'Aquí se leerá el texto.'}</p>
     <small className={k.nota}>{b.publicado ? b.caduca ? `Se ve hasta el ${fecha(txt(b.caduca))}` : 'Se ve hasta que lo quites' : 'Guardado sin publicar'}</small>
+  </div>;
+}
+
+function PreviaNoticia({ b }: P) {
+  const fotos = urlsFotos('noticias', b.fotos), portada = fotos[0] ?? (txt(b.foto_web) || null), cuerpo = txt(b.cuerpo);
+  return <div className={k.tarjeta} style={conColor('#b4102f')}>
+    {portada && <Fotos urls={[portada]} titulo={txt(b.titulo) || 'Noticia'} fija />}
+    <p className={k.datos}><span className={k.etiqueta}>{txt(b.categoria) || 'Club'}</span>{b.destacada && <Pin size={15} aria-label="Destacada" />}</p>
+    <h3 className={noticia.titular}>{txt(b.titulo) || 'Título de la noticia'}</h3>
+    <p className={k.parrafo}>{txt(b.resumen) || (cuerpo ? '' : 'Aquí se leerá el resumen.')}</p>
+    {cuerpo && <div className={noticia.texto} dangerouslySetInnerHTML={{ __html: renderMarkdown(cuerpo) }} />}
+    {fotos.length > 1 && <Fotos urls={fotos.slice(1)} titulo="Más fotos" fija />}
+    <small className={k.nota}>{b.publicada ? b.fecha ? `Con fecha ${fecha(txt(b.fecha))}` : 'Elige la fecha' : 'Borrador: no se ve en la web'}</small>
   </div>;
 }
 
@@ -113,5 +129,5 @@ function PreviaPatrocinador({ b }: P) {
 
 /** Formularios que enseñan cómo va a quedar lo que se está escribiendo. */
 export const PREVIAS: Record<string, ((p: P) => React.ReactNode) | undefined> = {
-  loteria_sorteos: PreviaSorteo, eventos: PreviaEvento, avisos: PreviaAviso, tienda_productos: PreviaProducto, patrocinadores: PreviaPatrocinador,
+  loteria_sorteos: PreviaSorteo, eventos: PreviaEvento, avisos: PreviaAviso, noticias: PreviaNoticia, tienda_productos: PreviaProducto, patrocinadores: PreviaPatrocinador,
 };

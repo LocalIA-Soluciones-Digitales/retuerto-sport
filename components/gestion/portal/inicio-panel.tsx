@@ -3,7 +3,8 @@ import { ArrowRight, Bell, CalendarDays, CalendarHeart, CircleCheck, CreditCard,
 import { DOCUMENTOS, ESTADO_MEDICO, type InicioPortal, type CargoPortal } from '@/components/gestion/portal/datos';
 import { Crest, initials } from '@/components/players';
 import { Notificaciones } from '@/components/gestion/portal/notificaciones';
-import { Fotos } from '@/components/gestion/club/fotos';
+import { Fotos } from '@/components/galeria';
+import { urlsFotos } from '@/lib/gestion/imagen';
 import type { Evento, Inscripcion } from '@/components/gestion/portal/eventos';
 import styles from '@/components/gestion/portal/portal.module.css';
 import ui from '@/components/gestion/ui.module.css';
@@ -203,7 +204,7 @@ export function InicioPanel({ tutor, datos, pagos, matches, eventos, demo = fals
           <div className={styles.avisosCompactos}>{datos.avisos.map(a => <article key={a.id} className={styles.avisoCompacto}>
             <h3>{a.fijado && <Pin size={15} aria-label="Fijado" />}{a.titulo}</h3>
             <small>{a.equipo ?? 'Todo el club'} · {fecha(a.created_at)}</small>
-            <Fotos ids={a.imagenes} titulo={a.titulo} />
+            <Fotos urls={urlsFotos('avisos', a.imagenes)} titulo={a.titulo} />
             {a.cuerpo && <p>{a.cuerpo}</p>}
           </article>)}</div>
         </section>}

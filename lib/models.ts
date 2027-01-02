@@ -148,10 +148,12 @@ export interface Announcement {
   /** Fecha a partir de la cual el anuncio deja de destacarse en portada. */
   expires?: string;
   teamIds: string[];
-  /** Foto de portada (ruta local, p. ej. /fotos/celebracion.webp), su texto alternativo y pie de foto. */
+  /** Foto de portada (ruta de la propia web), su texto alternativo y pie de foto. */
   image?: string;
   imageAlt?: string;
   caption?: string;
+  /** Más fotos, después del texto. */
+  photos?: string[];
   /** Firma de la noticia. */
   author: string;
   /** Minutos de lectura aproximados. */
@@ -183,7 +185,7 @@ export interface SportsData {
   lineups?: MatchLineup[];
 }
 
-export interface ClubData extends SportsData { announcements: Announcement[] }
+export type ClubData = SportsData;
 
 export interface ClubDataProvider { read(): Promise<SportsData> }
 

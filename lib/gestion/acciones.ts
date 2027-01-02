@@ -1,12 +1,14 @@
 'use server';
 
 import { cookies } from 'next/headers';
+import { updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { enviarDespues } from '../avisos/enviar';
 import { endpointValido } from '../avisos/tipos';
 import { destinoSeguro, entroConEnlace, errorContrasenaNueva } from './acceso';
 import { COOKIE_PERFIL, PERFILES_LOCALES, PGLITE_ACTIVO } from './dev-pglite';
-import { MAX_BYTES_FOTO } from './imagen';
+import { ETIQUETA_NOTICIAS } from '../noticias';
+import { MAX_BYTES_FOTO, type TablaFotos } from './imagen';
 import { RECURSOS } from './recursos';
 import { mensajeError, rpc, rpcServicio } from './rpc';
 import { supabaseCorreo, supabaseUsuario } from './supabase';
@@ -40,19 +42,22 @@ export async function guardarRecurso<T = Record<string, unknown>>(tabla: string,
   if (!TABLAS.has(tabla)) return { ok: false, error: 'Sección no válida' };
   const resultado = await llamar<T>('retuerto_admin_guardar', { p_tabla: tabla, p_datos: datos });
   if (resultado.ok && TABLAS_CON_AVISOS.has(tabla)) enviarDespues();
+  if (resultado.ok && tabla === 'noticias') updateTag(ETIQUETA_NOTICIAS); // La web pública se rehace al momento.
   return resultado;
 }
 
 export async function borrarRecurso(tabla: string, id: string): Promise<Resultado> {
   if (!TABLAS.has(tabla)) return { ok: false, error: 'Sección no válida' };
-  return llamar('retuerto_admin_borrar', { p_tabla: tabla, p_id: id });
+  const resultado = await llamar('retuerto_admin_borrar', { p_tabla: tabla, p_id: id });
+  if (resultado.ok && tabla === 'noticias') updateTag(ETIQUETA_NOTICIAS);
+  return resultado;
 }
 
-/** Sube una foto (JPEG ya reducido por el navegador) y devuelve su id. Queda suelta hasta que se guarda el anuncio. */
-export async function subirFotoAnuncio(form: FormData): Promise<Resultado<string>> {
+/** Sube una foto (JPEG ya reducido por el navegador) y devuelve su id. Queda suelta hasta que se guarda el anuncio o la noticia. */
+export async function subirFoto(tabla: TablaFotos, form: FormData): Promise<Resultado<string>> {
   const foto = form.get('foto');
   if (!(foto instanceof Blob) || !foto.size || foto.size > MAX_BYTES_FOTO) return { ok: false, error: 'La foto no es válida o pesa demasiado.' };
-  return llamar<string>('retuerto_avisos_imagen_subir', { p_datos: Buffer.from(await foto.arrayBuffer()).toString('base64') });
+  return llamar<string>(tabla === 'noticias' ? 'retuerto_noticias_foto_subir' : 'retuerto_avisos_imagen_subir', { p_datos: Buffer.from(await foto.arrayBuffer()).toString('base64') });
 }
 
 // RPC concretas del panel y del portal (nunca las de servicio).

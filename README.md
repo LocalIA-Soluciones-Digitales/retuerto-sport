@@ -24,7 +24,7 @@ Sin datos sincronizados la web muestra datos de demostración y un aviso.
 | Ruta | Contenido |
 | --- | --- |
 | `/` | Anuncios destacados, tus equipos favoritos, resumen del primer equipo, partidos de la semana, últimos resultados y la cantera |
-| `/anuncios` | Comunicados del club (`content/anuncios/*.md`) |
+| `/anuncios` | Noticias del club (se escriben en `/gestion/noticias`) |
 | `/partidos` | Agenda y resultados de todos los equipos, filtrable por categoría, equipo y casa/fuera (`?estado=resultados&equipo=<slug>`) |
 | `/equipos`, `/equipos/<slug>` | Cantera por categorías; ficha con cifras, calendario, resultados, plantilla (líderes, jugadores, goles por tramo), clasificación y goleadores del grupo |
 | `/jugadores`, `/jugadores/<id>` | Buscador de jugadores por nombre y categoría; ficha con partidos, minutos, goles, cada cuánto marca, tarjetas y partido a partido |
@@ -88,26 +88,9 @@ Para cambiar de temporada, actualiza `season` (el estado se reinicia solo al cam
 
 Solo se guardan nombres de jugadores de los equipos con estadísticas individuales activadas, y únicamente los del Retuerto (de los rivales no se guarda ni se publica ningún dato personal, tampoco de la tabla de goleadores del grupo). La mayoría de la cantera son menores: activar sus estadísticas individuales (`playerStatsCategories` o `teams.<código>.playerStats`) es una decisión del club que requiere el consentimiento de las familias.
 
-## Anuncios
+## Noticias
 
-Cada anuncio es un archivo `content/anuncios/<slug>.md` con cabecera:
-
-```markdown
----
-title: Inscripciones para la temporada 2027/28
-date: 2027-05-01
-category: Inscripciones
-pinned: true          # fijado arriba…
-expires: 2027-06-15   # …hasta esta fecha
-teams: [alevin-2016-a]
-draft: false
-excerpt: Resumen opcional para la portada.
----
-
-Texto en **Markdown**.
-```
-
-Se pueden crear y editar desde la web de GitHub (*Add file → Create new file*); al guardar, Vercel vuelve a publicar. `content/anuncios/_plantilla.md` sirve de modelo. El HTML incrustado y las imágenes en el Markdown se ignoran.
+Las escribe el club en el panel, en `/gestion/noticias`: texto con formato, fotos, fecha de salida y si se destacan en la portada. Salen en la web al guardar, sin desplegar. Ver [docs/GESTION.md](docs/GESTION.md).
 
 ## Despliegue
 
@@ -135,7 +118,6 @@ Al empezar la temporada (o con muchas actas atrasadas) hay cientos de páginas p
 ```
 app/                 páginas (App Router)
 components/          interfaz
-content/anuncios/    anuncios en Markdown
 config/fvf.json      configuración de la sincronización
 data/fvf/            datos sincronizados (generado)
 lib/fvf/             cliente, parsers y sincronización con la federación

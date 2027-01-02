@@ -6,6 +6,7 @@ import type { Opcion, Opciones } from '@/lib/gestion/datos';
 import type { Campo } from '@/lib/gestion/recursos';
 import { ROLES } from '@/lib/gestion/roles';
 import { CampoFotos } from './club/fotos';
+import { TextoFormato } from './texto-formato';
 import { opcionesDe, type Borrador } from './borrador';
 import fm from './formulario.module.css';
 import ui from './ui.module.css';
@@ -52,20 +53,22 @@ export function CampoInput({ c, valor, cambiar, ops, desactivado }: {
     </fieldset>;
   }
 
-  if (c.tipo === 'fotos') return <CampoFotos clase={clase} etiqueta={etiqueta} ayuda={ayuda} valor={valor as string[]} cambiar={cambiar} desactivado={desactivado} />;
+  if (c.tipo === 'fotos') return <CampoFotos tabla={c.clave === 'imagenes' ? 'avisos' : 'noticias'} clase={clase} etiqueta={etiqueta} ayuda={ayuda} valor={valor as string[]} cambiar={cambiar} desactivado={desactivado} />;
   if (c.tipo === 'etiquetas') return <Etiquetas c={c} clase={clase} etiqueta={etiqueta} ayuda={ayuda} valor={valor as string[]} cambiar={cambiar} desactivado={desactivado} />;
   if (c.tipo === 'ref' && lista.length > MAX_LISTA) return <div className={clase}><label htmlFor={id}>{etiqueta}</label>
     <Elegir id={id} lista={lista} valor={String(valor)} cambiar={cambiar} desactivado={desactivado} nombre={nombre} />{ayuda}</div>;
 
+  if (c.formato) return <TextoFormato id={id} clase={clase} etiqueta={etiqueta} ayuda={ayuda} valor={String(valor)} cambiar={cambiar} desactivado={desactivado} max={c.max} />;
+
   let control: React.ReactNode;
-  const comun = { id, disabled: desactivado, required: c.requerido };
+  const comun = { id, disabled: desactivado, required: c.requerido, maxLength: c.max };
   switch (c.tipo) {
     case 'textarea':
       control = <textarea {...comun} className={ui.textarea} rows={4} placeholder={c.ejemplo} value={String(valor)} onChange={e => cambiar(e.target.value)} />;
       break;
     case 'opcion': case 'ref': {
       const grupos = [...new Set(lista.map(o => o.grupo).filter(Boolean))] as string[];
-      control = <select {...comun} className={ui.select} value={String(valor)} onChange={e => cambiar(e.target.value)}>
+      control = <select id={id} disabled={desactivado} required={c.requerido} className={ui.select} value={String(valor)} onChange={e => cambiar(e.target.value)}>
         <option value="">{c.requerido ? 'Elige…' : '—'}</option>
         {grupos.length
           ? grupos.map(g => <optgroup key={g} label={g}>{lista.filter(o => o.grupo === g).map(o => <option key={o.id} value={o.id}>{o.label}</option>)}</optgroup>)
