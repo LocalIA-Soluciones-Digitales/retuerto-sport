@@ -3,8 +3,11 @@
   "source": "fvf",
   "updatedAt": "2027-01-02T13:06:27.066Z",
   "seasonId": "2026-27",
-  "warnings": [],
-  "failures": 0
+  "warnings": [
+   "No se pudo leer la lista de equipos del club; se usa la última conocida.",
+   "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
+  ],
+  "failures": 1
  },
  "seasons": [
   {
@@ -54523,7 +54526,7 @@
    "timeTbd": false,
    "home": "Gernika \"A\"",
    "away": "Astrabuduako \"A\"",
-   "status": "scheduled"
+   "status": "pending"
   },
   {
    "id": "10061303",
@@ -54533,7 +54536,7 @@
    "timeTbd": false,
    "home": "Iturrigorri \"A\"",
    "away": "Arenas \"A\"",
-   "status": "scheduled"
+   "status": "pending"
   },
   {
    "id": "10061306",
