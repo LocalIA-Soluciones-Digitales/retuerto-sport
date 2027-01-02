@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Bus, CalendarHeart, Clock, Handshake, IdCard, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { crest } from '../lib/branding';
 import { clubContact, mapsUrl } from '../lib/club-info';
 import type { TeamGroup } from '../lib/team-groups';
 import { socials } from './club-bar';
@@ -27,8 +28,8 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
   // El primer año de los alevines marca el corte entre los dos teléfonos.
   const cut = Number(groups.find(group => group.id === 'alevin')?.born.match(/\d{4}/)?.[0]) || null;
   const ways = [
-    { ...federado, born: cut && `${cut - 1} o antes` },
-    { ...escolar, born: cut && `${cut} o después` },
+    { ...federado, shot: '/fotos/jugadores.webp', at: '60% 42%', born: cut && `${cut - 1} o antes` },
+    { ...escolar, shot: '/fotos/capitan.webp', at: '50% 46%', born: cut && `${cut} o después` },
   ];
 
   return <div className={styles.page}>
@@ -41,7 +42,7 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
 
     <div className={styles.ways}>
       {ways.map(way => <section key={way.name} aria-label={way.name}>
-        <header><i><Phone size={20} aria-hidden /></i><h2>{way.name}</h2></header>
+        <header><span className={styles.shot}><Image src={way.shot} alt="" fill sizes="(min-width: 900px) 1px, 50vw" style={{ objectPosition: way.at }} /></span><i><Phone size={20} aria-hidden /></i><h2>{way.name}</h2></header>
         <a className={styles.main} href={way.href}>{way.label}</a>
         <p>{way.born && <b><small>Nacidos en </small>{way.born}</b>}{way.who}</p>
         <div className={styles.action}>
@@ -50,6 +51,7 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
         </div>
       </section>)}
       <section className={styles.mail} aria-label="Correo">
+        {crest && <span className={styles.shot}><Image src={crest.src} alt="" fill sizes="210px" /></span>}
         <header><i><Mail size={20} aria-hidden /></i><h2>Correo</h2></header>
         <a className={`${styles.main} ${styles.email}`} href={`mailto:${clubContact.email}`}>{clubContact.email}</a>
         <p><b>Para todo lo demás</b>Inscripciones, cuotas y documentación</p>
