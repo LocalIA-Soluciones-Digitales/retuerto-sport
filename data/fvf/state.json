@@ -52250,9 +52250,9 @@
    "name": "FÚTBOL SALA BENJAMÍN / BENJAMINEN ARETO FUTBOLA"
   }
  ],
- "updatedAt": "2027-01-01T21:43:01.974Z",
+ "updatedAt": "2027-01-02T06:06:17.760Z",
  "health": {
-  "lastOk": "2027-01-01T21:43:01.974Z",
+  "lastOk": "2027-01-02T06:06:17.760Z",
   "failures": 0
  },
  "leagueMatches": {
@@ -70646,6 +70646,76 @@
    "resultText": "",
    "groupCode": "25044021"
   },
+  "10086934": {
+   "actaId": "10086934",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA R (BIZ) / KIMUAK R LIGA (BIZ)",
+   "group": "GRUPO 3",
+   "home": "DANOK BAT 2015 A",
+   "away": "BARAKALDO CF 2015IM",
+   "venue": "MALLONA B",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25044021"
+  },
+  "10086935": {
+   "actaId": "10086935",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA R (BIZ) / KIMUAK R LIGA (BIZ)",
+   "group": "GRUPO 3",
+   "home": "DEUSTO 15 GORRI",
+   "away": "PEÑA GALDAMES ATHLETIC 2015",
+   "venue": "",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25044021"
+  },
+  "10086936": {
+   "actaId": "10086936",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA R (BIZ) / KIMUAK R LIGA (BIZ)",
+   "group": "GRUPO 3",
+   "home": "Loiola Indautxu 15R",
+   "away": "LAGUN ARTEA 15A",
+   "venue": "AITXARTE",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25044021"
+  },
+  "10086937": {
+   "actaId": "10086937",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA R (BIZ) / KIMUAK R LIGA (BIZ)",
+   "group": "GRUPO 3",
+   "home": "ROMO FC 2015 IBAIONDO",
+   "away": "C. PORTUGALETE 2015 HORIA",
+   "venue": "GOBELA",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25044021"
+  },
+  "10086938": {
+   "actaId": "10086938",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA R (BIZ) / KIMUAK R LIGA (BIZ)",
+   "group": "GRUPO 3",
+   "home": "SD RETUERTO SPORT 2015 A",
+   "away": "SANTUTXU 15 GORRIA",
+   "venue": "ARTEAGABEITIA C.P.",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25044021"
+  },
   "10090981": {
    "actaId": "10090981",
    "date": "24-10-2026",
@@ -72427,6 +72497,62 @@
    "venue": "PARQUE RIVAS",
    "time": "09:00",
    "round": 9,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25099367"
+  },
+  "10096526": {
+   "actaId": "10096526",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA A (BIZ) / KIMUAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "C. PORTUGALETE 2016 BELTZA",
+   "away": "Asti-Leku 2016 Berdea",
+   "venue": "P.M. ZUAZO",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25099367"
+  },
+  "10096527": {
+   "actaId": "10096527",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA A (BIZ) / KIMUAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "DINAMO ALEVIN ROMPEOLAS",
+   "away": "SESTAO RIVER CLUB 2016 BELTZA",
+   "venue": "",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25099367"
+  },
+  "10096528": {
+   "actaId": "10096528",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA A (BIZ) / KIMUAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "PEÑA GALDAMES ATHLETIC 2016",
+   "away": "SD RETUERTO SPORT 2016 A",
+   "venue": "POL ATXURIAGA",
+   "time": "",
+   "round": 10,
+   "score": null,
+   "resultText": "",
+   "groupCode": "25099367"
+  },
+  "10096529": {
+   "actaId": "10096529",
+   "date": "16-01-2027",
+   "competition": "ALEVIN LIGA A (BIZ) / KIMUAK A LIGA (BIZ)",
+   "group": "GRUPO 8",
+   "home": "SOMORROSTRO 2016 urdina",
+   "away": "CF TRAPAGARAN 2016 T2",
+   "venue": "MALECON BERRIA",
+   "time": "",
+   "round": 10,
    "score": null,
    "resultText": "",
    "groupCode": "25099367"
@@ -92373,6 +92499,8 @@
   "24441743|2027-01-11": "2027-01-01T21:06:14.508Z",
   "24058485|2027-01-11": "2027-01-01T21:06:14.508Z",
   "24058479|2027-01-11": "2027-01-01T21:43:01.974Z",
-  "24058476|2027-01-11": "2027-01-01T21:43:01.974Z"
+  "24058476|2027-01-11": "2027-01-01T21:43:01.974Z",
+  "24968390|2027-01-11": "2027-01-02T06:06:17.760Z",
+  "24968750|2027-01-11": "2027-01-02T06:06:17.760Z"
  }
 }
