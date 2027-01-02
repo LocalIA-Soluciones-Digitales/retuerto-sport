@@ -22,7 +22,7 @@ Una persona puede tener **varios roles** (por ejemplo, entrenador y lotería).
 | Lotería | Sorteos, talonarios entregados, ventas |
 | Tienda | Productos y pedidos de equipaciones |
 | Eventos y campus | Eventos, inscripciones, voluntariado y turnos |
-| Comunicación | Avisos |
+| Comunicación | Avisos (con fotos o cartel) |
 
 Las familias no tienen rol: entran con el email de un **tutor** (dado de alta por secretaría en *Familias y socios*).
 
@@ -94,6 +94,7 @@ npm test                 # incluye tests/gestion-db.test.ts: permisos por rol, d
 - **Lotería online**: comprobar con la administración de lotería y la normativa aplicable la venta de
   participaciones por internet antes de activar «Venta en Mi club».
 - **Remesas SEPA**: los mandatos se guardan (solo tesorería ve el IBAN); falta generar el fichero XML de la remesa.
+- **Fotos de los anuncios**: quien puede escribir en el tablón sube hasta 6 por anuncio. El navegador las reduce a 1600 px y quita los datos de la cámara. Se guardan en `retuerto.aviso_imagenes` y se sirven por `/api/anuncios/imagen/<id>`, solo a quien puede ver el anuncio. Al quitarlas o borrar el anuncio se borran.
 - **Emails**: el envío por email está por hacer. Los avisos al móvil están en [AVISOS.md](AVISOS.md).
 - **Subida de documentos** (DNI, reconocimientos): hoy se registra el estado; adjuntar ficheros necesitaría Supabase Storage.
 - **Facturas/recibos** en PDF y **TicketBAI** para ventas de la tienda, si el club lo necesita.

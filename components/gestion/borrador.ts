@@ -1,6 +1,7 @@
 // De la fila al formulario y vuelta. Puro: se puede probar sin navegador.
 import type { Opcion, Opciones } from '@/lib/gestion/datos';
 import { euros, fecha, fechaHora, isoAMadrid, madridAIso } from '@/lib/gestion/formato';
+import { SUBIENDO } from '@/lib/gestion/imagen';
 import type { Campo, Recurso } from '@/lib/gestion/recursos';
 import { ROLES, type Rol } from '@/lib/gestion/roles';
 
@@ -33,7 +34,7 @@ export function aBorrador(r: Recurso, fila: Fila | null, fijos: Record<string, u
     const v = fila ? fila[c.clave] : fijos[c.clave] ?? c.defecto;
     switch (c.tipo) {
       case 'si_no': b[c.clave] = Boolean(v); break;
-      case 'refs': case 'etiquetas': case 'roles': b[c.clave] = Array.isArray(v) ? v.map(String) : []; break;
+      case 'refs': case 'etiquetas': case 'roles': case 'fotos': b[c.clave] = Array.isArray(v) ? v.map(String) : []; break;
       case 'dinero': b[c.clave] = v === null || v === undefined || v === '' ? '' : (Number(v) / 100).toFixed(2).replace('.', ','); break;
       case 'fechahora': b[c.clave] = isoAMadrid(v as string | null); break;
       case 'hora': b[c.clave] = v ? String(v).slice(0, 5) : ''; break;
@@ -53,11 +54,15 @@ export function deBorrador(r: Recurso, b: Borrador, creando: boolean): { datos: 
     if (c.soloLectura || (c.soloAlCrear && !creando)) continue;
     if (!seVe(c, b)) { if (c.defecto === undefined) datos[c.clave] = null; continue; }
     const v = b[c.clave];
-    const vacio = v === '' || v === undefined || (Array.isArray(v) && c.tipo !== 'refs' && c.tipo !== 'etiquetas' && !v.length);
+    const vacio = v === '' || v === undefined || (Array.isArray(v) && c.tipo !== 'refs' && c.tipo !== 'etiquetas' && c.tipo !== 'fotos' && !v.length);
     if (c.requerido && vacio) return { datos, error: `Falta «${c.etiqueta}».` };
     switch (c.tipo) {
       case 'si_no': datos[c.clave] = Boolean(v); break;
       case 'refs': case 'roles': datos[c.clave] = v; break;
+      case 'fotos':
+        if ((v as string[]).some(id => id.startsWith(SUBIENDO))) return { datos, error: 'Espera un momento: todavía se están subiendo las fotos.' };
+        datos[c.clave] = v;
+        break;
       case 'etiquetas': datos[c.clave] = Array.isArray(v) ? v : String(v).split(',').map(x => x.trim()).filter(Boolean); break;
       case 'numero': {
         if (vacio) { datos[c.clave] = typeof c.defecto === 'number' ? c.defecto : null; break; }

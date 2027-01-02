@@ -5,7 +5,7 @@ import type { Rol } from './roles';
 import { CATEGORIAS_TIENDA } from './tienda';
 
 export type TipoCampo = 'texto' | 'textarea' | 'email' | 'tel' | 'numero' | 'dinero' | 'fecha' | 'fechahora' | 'hora'
-  | 'si_no' | 'opcion' | 'ref' | 'refs' | 'etiquetas' | 'color' | 'roles';
+  | 'si_no' | 'opcion' | 'ref' | 'refs' | 'etiquetas' | 'color' | 'roles' | 'fotos';
 
 /** Tablas de las que se piden opciones (retuerto_admin_opciones). */
 export type TablaOpciones = 'equipos' | 'familias' | 'jugadores' | 'staff' | 'fisios' | 'espacios' | 'cuentas' | 'categorias_contables'
@@ -176,6 +176,7 @@ export const RECURSOS = {
     campos: [
       { clave: 'titulo', etiqueta: 'Título', tipo: 'texto', requerido: true, ancho: true, ejemplo: 'Cambio de horario del viernes' },
       { clave: 'cuerpo', defecto: '', etiqueta: 'Texto', tipo: 'textarea', ancho: true },
+      { clave: 'imagenes', etiqueta: 'Fotos', tipo: 'fotos', ancho: true, defecto: [], ayuda: 'Si salen jugadores, solo los que tengan la autorización de imagen.' },
       { clave: 'destino', etiqueta: 'Para', tipo: 'opcion', opciones: s(['familias', 'Todas las familias'], ['equipo', 'Un equipo'], ['staff', 'Solo staff (panel)']), defecto: 'familias' },
       { clave: 'equipo_id', etiqueta: 'Equipo', tipo: 'ref', ref: 'equipos', requerido: true, si: { campo: 'destino', valor: 'equipo' } },
       { clave: 'fijado', etiqueta: 'Fijado arriba', tipo: 'si_no', defecto: false },

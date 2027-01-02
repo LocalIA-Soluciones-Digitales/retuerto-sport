@@ -23,7 +23,7 @@ export const PRESENTACION: Record<string, Presentacion> = {
   loteria_asignaciones: { Icono: TicketCheck, color: GRANATE, nota: 'Papeletas que se lleva alguien para venderlas.', bloques: [
     ['Quién se lo lleva', ['responsable', 'jugador_id', 'familia_id']], ['Papeletas', ['sorteo_id', 'unidades', 'entregado']], ['Lo que ha devuelto', ['devueltas', 'cobrado_centimos', 'liquidado']]] },
   loteria_pedidos: { Icono: Ticket, color: GRANATE, nota: 'Una venta hecha en el club.', bloques: [['Comprador', ['nombre', 'telefono', 'familia_id']], ['Qué compra', ['sorteo_id', 'unidades', 'estado']]] },
-  avisos: { Icono: Megaphone, color: GRANATE, boton: 'Publicar', nota: 'Las familias lo ven al momento en «Mi club».', bloques: [['El anuncio', ['titulo', 'cuerpo']], ['Para quién', ['destino', 'equipo_id']], ['Cómo sale', ['fijado', 'publicado', 'caduca']]] },
+  avisos: { Icono: Megaphone, color: GRANATE, boton: 'Publicar', nota: 'Las familias lo ven al momento en «Mi club».', bloques: [['El anuncio', ['titulo', 'cuerpo']], ['Fotos o cartel', ['imagenes']], ['Para quién', ['destino', 'equipo_id']], ['Cómo sale', ['fijado', 'publicado', 'caduca']]] },
   eventos: { Icono: CalendarDays, color: NARANJA, nota: 'Campus, torneos, viajes o cenas. Las familias se apuntan desde «Mi club».', bloques: [
     ['Qué es', ['titulo', 'tipo', 'descripcion']], ['Cuándo y dónde', ['inicio', 'fin', 'lugar']], ['Plazas y precio', ['precio_centimos', 'plazas', 'equipo_ids']],
     ['Inscripción', ['publicado', 'inscripcion_abierta', 'cierre_inscripcion']]] },

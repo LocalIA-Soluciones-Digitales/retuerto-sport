@@ -7,6 +7,7 @@ import type { Opciones } from '@/lib/gestion/datos';
 import { euros, fecha, madridAIso } from '@/lib/gestion/formato';
 import { categoriaTienda } from '@/lib/gestion/tienda';
 import type { Borrador } from './campos';
+import { Fotos } from './club/fotos';
 import { conColor } from './color';
 import k from './kit.module.css';
 import { enLaWeb } from './resumenes';
@@ -80,6 +81,7 @@ function PreviaAviso({ b, opciones }: P) {
   return <div className={k.tarjeta} style={conColor(color)}>
     <p className={k.datos}><span className={k.etiqueta}>{b.destino === 'equipo' ? opciones.equipos?.find(e => e.id === b.equipo_id)?.label ?? 'Elige el equipo' : b.destino === 'staff' ? 'Solo staff' : 'Todas las familias'}</span>{b.fijado && <Pin size={15} aria-label="Fijado" />}</p>
     <h3>{txt(b.titulo) || 'Título del anuncio'}</h3>
+    <Fotos ids={b.imagenes as string[]} titulo={txt(b.titulo) || 'Anuncio'} fija />
     <p className={k.parrafo}>{txt(b.cuerpo) || 'Aquí se leerá el texto.'}</p>
     <small className={k.nota}>{b.publicado ? b.caduca ? `Se ve hasta el ${fecha(txt(b.caduca))}` : 'Se ve hasta que lo quites' : 'Guardado sin publicar'}</small>
   </div>;

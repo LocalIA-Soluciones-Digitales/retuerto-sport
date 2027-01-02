@@ -14,7 +14,7 @@ export interface InicioPortal {
   jugadores: JugadorPortal[];
   pendiente_centimos: number;
   proximas_citas: { id: string; inicio: string; estado: string; jugador: string | null; tipo: string | null }[];
-  avisos: { id: string; titulo: string; cuerpo: string; fijado: boolean; equipo: string | null; created_at: string }[];
+  avisos: { id: string; titulo: string; cuerpo: string; fijado: boolean; /** Ids de sus fotos. */ imagenes?: string[]; equipo: string | null; created_at: string }[];
   notificaciones: { id: string; titulo: string; cuerpo: string; enlace: string | null; leida: boolean; created_at: string }[];
 }
 

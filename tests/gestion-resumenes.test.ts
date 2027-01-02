@@ -65,6 +65,13 @@ test('formularios: un campo que no se ve no se exige y se guarda vacío', () => 
   assert.match(deBorrador(r, { ...b, destino: 'equipo' }, true).error ?? '', /Equipo/);
 });
 
+test('formularios: un anuncio no se guarda con fotos a medio subir', () => {
+  const r = recurso('avisos'), b = { ...aBorrador(r, null), titulo: 'Hola' };
+  assert.deepEqual(deBorrador(r, b, true).datos.imagenes, []);
+  assert.match(deBorrador(r, { ...b, imagenes: ['a', 'subiendo:x'] }, true).error ?? '', /subiendo/);
+  assert.deepEqual(deBorrador(r, { ...b, imagenes: ['b', 'a'] }, true).datos.imagenes, ['b', 'a']);
+});
+
 test('formularios: número de lotería de 5 cifras e importes vacíos con su valor por defecto', () => {
   const r = recurso('loteria_sorteos'), b = { ...aBorrador(r, null), nombre: 'Navidad', fecha_sorteo: '2027-12-22', numero: '123', precio_centimos: '5', juega_centimos: '4', unidades_total: '100' };
   assert.match(deBorrador(r, b, true).error ?? '', /5 cifras/);
