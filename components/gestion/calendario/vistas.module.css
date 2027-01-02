@@ -31,7 +31,7 @@
 @keyframes subir { from { transform: translate(-50%, 8px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .cargando, .toast { animation: none; }
+  .cargando.cargando, .toast { animation: none; }
 }
 
 /* Instalaciones: título, semana y botones en una fila; espacios y leyenda en otra. El alto es para la agenda. */
