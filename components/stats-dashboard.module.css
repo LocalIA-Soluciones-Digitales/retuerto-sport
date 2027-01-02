@@ -12,7 +12,7 @@
 .dashboard [data-r=L] { background: var(--l); color: #fff; }
 
 /* ---------- Filtro y titulares ---------- */
-.filter { position: sticky; z-index: 6; top: 0; margin-bottom: calc(-1 * clamp(16px, 2vw, 32px)); padding: 14px 0 10px; background: var(--bg); }
+.filter { position: sticky; z-index: 6; top: env(safe-area-inset-top); margin-bottom: calc(-1 * clamp(16px, 2vw, 32px)); padding: 14px 0 10px; background: var(--bg); }
 @media (min-width: 900px) { .filter { top: 62px; } }
 .filter { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .filter > div { min-width: 0; }

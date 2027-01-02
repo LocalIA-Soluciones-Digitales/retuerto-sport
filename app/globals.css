@@ -1212,6 +1212,8 @@ html { overflow-x: clip; }
 @media (max-width: 899px) {
   .header { position: relative !important; }
   html.scrolled .header { box-shadow: none; }
+  /* App instalada en iPhone: franja fija bajo la hora y la batería, para que la página no pase por detrás. */
+  body::before { content: ''; position: fixed; z-index: 16; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--club); pointer-events: none; }
 }
 
 /* Mientras se ve la intro del escudo, las entradas de la portada esperan a que se abra (ver components/intro.tsx) */

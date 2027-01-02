@@ -27,8 +27,8 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
   // El primer año de los alevines marca el corte entre los dos teléfonos.
   const cut = Number(groups.find(group => group.id === 'alevin')?.born.match(/\d{4}/)?.[0]) || null;
   const ways = [
-    { ...federado, born: cut && `Nacidos en ${cut - 1} o antes` },
-    { ...escolar, born: cut && `Nacidos en ${cut} o después` },
+    { ...federado, born: cut && `${cut - 1} o antes` },
+    { ...escolar, born: cut && `${cut} o después` },
   ];
 
   return <div className={styles.page}>
@@ -43,7 +43,7 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
       {ways.map(way => <section key={way.name} aria-label={way.name}>
         <header><i><Phone size={20} aria-hidden /></i><h2>{way.name}</h2></header>
         <a className={styles.main} href={way.href}>{way.label}</a>
-        <p>{way.born && <b>{way.born}</b>}{way.who}</p>
+        <p>{way.born && <b><small>Nacidos en </small>{way.born}</b>}{way.who}</p>
         <div className={styles.action}>
           <a className={styles.call} href={way.href} aria-label={`Llamar a ${way.name.toLowerCase()}`}><Phone size={17} aria-hidden />Llamar</a>
           <CopyButton value={way.label} label={`el teléfono de ${way.name.toLowerCase()}`} />
