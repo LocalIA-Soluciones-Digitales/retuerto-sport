@@ -15,8 +15,6 @@
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 @media (min-width: 560px) { .grid { gap: 12px; } }
 @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
-@media (min-width: 1120px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 .card {
   position: relative; display: flex; flex-direction: column; min-width: 0;
@@ -71,8 +69,18 @@
   .stats b { font-size: 12px; }
   .stats .minutes { display: none; }
 }
+/* Escritorio: fichas apaisadas, con la foto pequeña a la izquierda */
 @media (min-width: 900px) {
-  .last { font-size: 20px; }
+  .squad { gap: 22px; }
+  .groupTitle { margin-bottom: 10px; font-size: 22px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 10px; }
+  .card { flex-direction: row; min-height: 104px; }
+  .photo { flex: 0 0 84px; aspect-ratio: auto; }
+  .photo img { position: absolute; inset: 0; }
+  .number { min-width: 28px; padding: 4px 6px 3px; font-size: 16px; }
+  .body { flex: 1; align-content: center; padding: 9px 12px; }
+  .last { font-size: 18px; }
+  .stats { margin-top: 6px; padding-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .card::after, .photo img { transition: none; }

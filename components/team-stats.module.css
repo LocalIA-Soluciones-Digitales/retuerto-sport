@@ -189,8 +189,6 @@ a.scorerRow:focus-visible { outline: 2px solid var(--club); outline-offset: -3px
 .runBand .headline span { font-size: 23px; }
 .gauges { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px; }
 .gauge svg { width: 59px; height: 59px; }
-.goalSection { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 13px; }
-.goalSection h3 { font-size: 14px; margin: 0 0 10px; font-weight: 750; }
 .recordText span { white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 1000px) {
   .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
@@ -229,3 +227,26 @@ a.scorerRow:focus-visible { outline: 2px solid var(--club); outline-offset: -3px
 .goalTotals > div { background: var(--bg); padding: 10px 12px; display: grid; gap: 3px; }
 .goalTotals small { font-size: 13px; color: var(--muted); }
 .goalTotals b { font: 800 38px/1 var(--font-display),sans-serif; }
+
+/* ---------- Reparto en escritorio ---------- */
+.stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.stack > section { flex: 1 1 auto; }
+@media (min-width: 1000px) {
+  .evolution > .wideChart { height: 280px; max-width: none; }
+  .featureCard .evolutionBody { flex: 1; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; }
+  .featureCard .chartStat b { font-size: 60px; }
+  .featureCard .evolution { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; }
+  .featureCard .evolution > :is(svg, .chartLegend, .chartNote) { grid-column: 1 / -1; }
+  .featureCard .chartSelection { gap: 18px; padding-block: 0; }
+  .dashboard[data-minutes="false"] > .listCard { grid-column: 1 / -1; }
+  .listCard .records { flex: 1; }
+  .strip { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); }
+}
+@media (min-width: 1360px) {
+  .dashboard { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .dashboard > * { grid-column: span 4; }
+  .dashboard > .featureCard { grid-column: span 8; }
+  .dashboard[data-league="true"][data-minutes="true"] > .listCard { grid-column: span 6; }
+  .dashboard[data-league="false"][data-minutes="false"] > .listCard { grid-column: span 8; }
+  .dashboard > section:last-child { grid-column: 1 / -1; }
+}
