@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { StatDetail, StatRows, MatchStatRow } from './stat-detail';
 import { roundUrl } from '../lib/navigation-links';
 import { navigateWithinPage } from './navigation-query';
@@ -21,6 +21,27 @@ const colors = { W: '#157a43', D: '#9a7a1c', L: '#b4102f' } as const;
 const zoneColors: Record<StandingZone, string> = { promotion: '#157a43', playoff: '#967013', relegation: '#b4102f' };
 const shortZones: Record<StandingZone, string> = { promotion: 'Ascenso', playoff: 'Promoción', relegation: 'Descenso' };
 
+/** En escritorio la gráfica tiene alto fijo y ocupa todo el ancho: el lienzo se ensancha sin agrandar letras ni puntos. */
+function useChartWidth(base: number, height: number) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [width, setWidth] = useState(base);
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    const desktop = window.matchMedia('(min-width: 1000px)');
+    const measure = () => {
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return; // pestaña oculta
+      setWidth(desktop.matches ? Math.max(base, Math.round(height * rect.width / rect.height)) : base);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [base, height]);
+  return [ref, width] as const;
+}
+
 /** Histórico calculado; la posición actual oficial se muestra por separado. */
 export function EvolutionChart({ teamId, data, zones, position, pointsCurrent, availableRounds }: { teamId: string; data: Evolution; zones?: StandingZones; position?: number; pointsCurrent: number; availableRounds: number[] }) {
   const { points, kind, max } = data;
@@ -29,7 +50,9 @@ export function EvolutionChart({ teamId, data, zones, position, pointsCurrent, a
   const selected = points[selectedIndex];
   const last = points.at(-1), first = last ? points.find(p => p.round >= last.round - 5) : undefined;
   const delta = last && first && last.round !== first.round && kind === 'position' ? first.value - last.value : null;
-  const W = 440, H = 212, left = 32, right = 23, top = 23, bottom = 29;
+  const H = 212;
+  const [chartRef, W] = useChartWidth(440, H);
+  const left = 32, right = 23, top = 23, bottom = 29;
   const n = points.length, minRound = points[0]?.round ?? 1, maxRound = last?.round ?? 1;
   const x = (round: number) => left + (round - minRound) * (W - left - right) / Math.max(1, maxRound - minRound);
   const yMax = Math.max(2, max);
@@ -39,6 +62,8 @@ export function EvolutionChart({ teamId, data, zones, position, pointsCurrent, a
   const stride = Math.max(1, Math.ceil((maxRound - minRound) / 5));
   const activeZones = kind === 'position' && zones ? (['promotion', 'playoff', 'relegation'] as const).filter(z => zones[z].some(p => p <= max)) : [];
   const officialZone = position ? zoneFor(position, zones) : undefined;
+  // El globo no se sale por la izquierda: taparía los puestos del eje.
+  const labelX = selected ? Math.max(left + 18, x(selected.round)) : 0;
   const choose = (e: PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const cx = (e.clientX - rect.left) / rect.width * W;
@@ -55,7 +80,7 @@ export function EvolutionChart({ teamId, data, zones, position, pointsCurrent, a
       </div>}
     </div>
     {n < 2 ? <p className={styles.empty}>La gráfica aparece cuando hay al menos dos jornadas con resultados.</p> : <figure className={styles.evolution} data-animate-chart>
-      <svg viewBox={`0 0 ${W} ${H}`} className={styles.scrubChart} onPointerDown={e => { if(e.pointerType !== "mouse") e.currentTarget.setPointerCapture(e.pointerId); choose(e); }} onPointerMove={e => { if(e.pointerType === "mouse" || e.currentTarget.hasPointerCapture(e.pointerId)) choose(e); }} role="img" aria-label={`${kind === 'position' ? 'Puestos orientativos' : 'Puntos acumulados'}: ${points.map(p => `Jornada ${p.round}, ${p.label}`).join('; ')}`}>
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className={`${styles.scrubChart} ${styles.wideChart}`} onPointerDown={e => { if(e.pointerType !== "mouse") e.currentTarget.setPointerCapture(e.pointerId); choose(e); }} onPointerMove={e => { if(e.pointerType === "mouse" || e.currentTarget.hasPointerCapture(e.pointerId)) choose(e); }} role="img" aria-label={`${kind === 'position' ? 'Puestos orientativos' : 'Puntos acumulados'}: ${points.map(p => `Jornada ${p.round}, ${p.label}`).join('; ')}`}>
         {activeZones.flatMap(zone => (zones?.[zone] ?? []).filter(p => p > 0 && p <= max).map(p =>
           <rect key={`${zone}-${p}`} x={left} y={top + (p - 1) * (H - top - bottom) / yMax} width={W - left - right} height={(H - top - bottom) / yMax} fill={zoneColors[zone]} opacity=".13" />))}
         {ticks.map(tick => <g key={tick}><line x1={left} x2={W - right} y1={y(tick)} y2={y(tick)} className={styles.grid} /><text x={left - 7} y={y(tick) + 4} className={styles.axis} textAnchor="end">{kind === 'position' ? `${tick}º` : tick}</text></g>)}
@@ -63,7 +88,7 @@ export function EvolutionChart({ teamId, data, zones, position, pointsCurrent, a
         {points.map((point, i) => <g key={point.round}><circle cx={x(point.round)} cy={y(point.value)} r={i === selectedIndex ? 5 : 2.8} className={styles.dot}><title>{`J${point.round}: ${point.label}`}</title></circle>
           {(i === 0 || (i !== n - 1 && (point.round - minRound) % stride === 0 && maxRound - point.round >= stride) || i === n - 1) && <text x={x(point.round)} y={H - 10} textAnchor="middle" className={styles.axis}>J{point.round}</text>}
         </g>)}
-        {selected && <g><line x1={x(selected.round)} x2={x(selected.round)} y1={top} y2={H-bottom} className={styles.selectedLine}/><rect x={x(selected.round) - 16} y={y(selected.value) - 23} width="32" height="17" rx="4" fill="var(--club)" /><text x={x(selected.round)} y={y(selected.value) - 11} textAnchor="middle" className={styles.endLabel}>{selected.label}</text></g>}
+        {selected && <g><line x1={x(selected.round)} x2={x(selected.round)} y1={top} y2={H-bottom} className={styles.selectedLine}/><rect x={labelX - 16} y={y(selected.value) - 23} width="32" height="17" rx="4" fill="var(--club)" /><text x={labelX} y={y(selected.value) - 11} textAnchor="middle" className={styles.endLabel}>{selected.label}</text></g>}
       </svg>
       {selected && <><RoundPicker count={n} index={selectedIndex} round={selected.round} onChange={setPicked}/><div className={styles.chartSelection}><strong>J{selected.round} · {selected.label}{kind === 'points' ? ' pts' : ''}</strong>{availableRounds.includes(selected.round) ? <Link href={roundUrl(teamId,selected.round)} className={styles.chartLink} onClick={event => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;

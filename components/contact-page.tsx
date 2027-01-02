@@ -49,12 +49,12 @@ export function ContactPage({ photo, groups }: { photo: string; groups: TeamGrou
           <CopyButton value={way.label} label={`el teléfono de ${way.name.toLowerCase()}`} />
         </div>
       </section>)}
-      <section aria-label="Correo">
+      <section className={styles.mail} aria-label="Correo">
         <header><i><Mail size={20} aria-hidden /></i><h2>Correo</h2></header>
         <a className={`${styles.main} ${styles.email}`} href={`mailto:${clubContact.email}`}>{clubContact.email}</a>
         <p><b>Para todo lo demás</b>Inscripciones, cuotas y documentación</p>
         <div className={styles.action}>
-          <a className={styles.call} href={`mailto:${clubContact.email}`}><Mail size={17} aria-hidden />Escribir</a>
+          <a className={styles.call} href={`mailto:${clubContact.email}`}><Mail size={17} aria-hidden /><span>Escribir</span></a>
           <CopyButton value={clubContact.email} label="el correo" />
         </div>
       </section>
