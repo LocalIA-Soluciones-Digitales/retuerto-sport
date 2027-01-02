@@ -92,3 +92,14 @@
 .rotulo .hora { flex: none; line-height: 17px; }
 .rotulo .titulo { max-width: 100%; line-height: 17px; }
 .rotulo .detalle { flex-basis: 100%; }
+/* La hora actual pasa por detrás de los bloques: no tacha el texto (el punto asoma por el borde). */
+.cal[data-claro] .ahora { z-index: 0; }
+/* Con poco alto manda el nombre: no se encoge, y el detalle va en una sola línea. */
+.cal[data-claro] .bloque > * { flex-shrink: 0; }
+.cal[data-claro] .bloque[data-justo] { padding-top: 4px; gap: 1px; }
+.cal[data-claro] .bloque[data-justo] .detalle { white-space: nowrap; }
+/* Medio campo en pantallas estrechas: letra menor para que se lea el nombre entero. */
+@container (max-width: 62px) {
+  .cal[data-claro] .hora { font-size: 11px; }
+  .cal[data-claro] .titulo { font-size: 10.5px; line-height: 1.12; overflow-wrap: anywhere; }
+}
