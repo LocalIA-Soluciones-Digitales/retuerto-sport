@@ -86,6 +86,39 @@
 .end p a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 559px) { .end ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; } }
+/* Móvil y tableta: los dos teléfonos en paralelo, el correo en una franja y las gestiones en cuadrícula. */
+@media (max-width: 899px) {
+  .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 3px solid var(--club-ink, #181718); }
+  .ways section { margin: 0; padding: 18px clamp(11px, 3.6vw, 28px); }
+  .ways section + section { border-top: 0; border-left: 1px solid var(--line); }
+  .ways header { gap: 10px; }
+  .ways header i { width: 40px; height: 40px; background: var(--club); color: #fff; }
+  .ways h2 { font-size: clamp(17px, 4.9vw, 24px); }
+  .main { min-height: 44px; margin-top: 10px; font-size: clamp(24px, 7.3vw, 46px); }
+  .ways p { margin: 4px 0 16px; font-size: 13.5px; line-height: 1.4; }
+  .ways p b { margin-bottom: 2px; }
+  .ways .action { gap: 6px; }
+  .ways .call { gap: 7px; min-height: 48px; padding: 0 4px; }
+  .ways .call svg { flex: none; }
+  .ways .copy { flex: 0 0 48px; min-height: 48px; padding: 0; }
+  .ways .copy span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ways .mail { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; border-top: 1px solid var(--line); border-left: 0; background: var(--tint); }
+  .mail header { display: none; }
+  .mail .main { align-self: end; min-height: 32px; margin: 0; font-size: clamp(12.5px, 3.9vw, 22px); }
+  .mail p { grid-row: 2; margin: 0; }
+  .mail .action { grid-area: 1 / 2 / 3 / 3; width: auto; margin: 0; }
+  .mail .call { flex: 0 0 48px; padding: 0; }
+  .mail .call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mail .copy { background: var(--surface); }
+}
+@media (max-width: 359px) { .ways .call svg { display: none; } .ways .mail .call svg { display: block; } .mail .main { grid-column: 1 / -1; font-size: 16px; } .mail .action { grid-area: 2 / 2; } }
+@media (max-width: 699px) {
+  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .links li:nth-child(2) { border-top: 0; }
+  .links li:nth-child(even) { border-left: 1px solid var(--line); }
+  .links a { position: relative; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px; }
+  .links svg:last-child { position: absolute; top: 20px; right: 14px; }
+}
 @media (min-width: 900px) {
   .intro { padding-block: 46px 38px; }
   .photo { left: 35%; }
