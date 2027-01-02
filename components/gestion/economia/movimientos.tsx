@@ -26,12 +26,12 @@ const signo = (c: number) => `${c > 0 ? '+' : ''}${euros(c)}`;
 const diaSemana = (d: string) => new Intl.DateTimeFormat('es-ES', { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
 
 /** Libro de movimientos: meses arriba para filtrar y apuntes por mes y día, con los cobros automáticos agrupados. */
-export function Movimientos({ apuntes, categorias, cuentas, opciones, puedeEscribir, temporada, cuentaInicial }: {
-  apuntes: Apunte[]; categorias: CategoriaFila[]; cuentas: CuentaFila[]; opciones: Opciones; puedeEscribir: boolean; temporada: string; cuentaInicial: string;
+export function Movimientos({ apuntes, categorias, cuentas, opciones, puedeEscribir, temporada, cuentaInicial, tipoInicial }: {
+  apuntes: Apunte[]; categorias: CategoriaFila[]; cuentas: CuentaFila[]; opciones: Opciones; puedeEscribir: boolean; temporada: string; cuentaInicial: string; tipoInicial: 'todos' | 'ingreso' | 'gasto';
 }) {
   const router = useRouter();
   const [buscar, setBuscar] = useState('');
-  const [tipo, setTipo] = useState<'todos' | 'ingreso' | 'gasto' | 'pendientes'>('todos');
+  const [tipo, setTipo] = useState<'todos' | 'ingreso' | 'gasto' | 'pendientes'>(tipoInicial);
   const [categoria, setCategoria] = useState('');
   const [cuenta, setCuenta] = useState(cuentaInicial);
   const [mes, setMes] = useState('');
