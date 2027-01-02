@@ -13,9 +13,8 @@ interface Item { href: string; label: string; sub?: string }
 
 const SERVICES: Item[] = SERVICIOS.map(s => ({ href: `/servicios#${s.slug}`, label: s.titulo, sub: s.resumen }));
 
-/* La gestión conserva el acceso autenticado existente; Mi club tiene también acceso visible desde Más. */
+/* Mi club no va aquí: su acceso es la llave de la cabecera (AccessKey). */
 const MORE: (Item & { mobileOnly?: boolean })[] = [
-  { href: '/mi-club', label: 'Mi club', sub: 'Citas, pagos y gestiones de tu familia' },
   { href: '/anuncios', label: 'Noticias', sub: 'Actualidad, comunicados y avisos' },
   { href: '/estadisticas', label: 'Estadísticas', sub: 'Equipos, jugadores y comparador' },
   { href: '/club', label: 'El club', sub: 'Historia, cantera, Ibarreta y directiva', mobileOnly: true },
@@ -154,7 +153,7 @@ export function Nav({ teams, crest }: { teams: TeamGroup[]; crest: string | null
   const more = useRef<HTMLDetailsElement>(null);
   const isActive = (href: string) => {
     const path = href.split('#')[0]!;
-    return path === '/' ? pathname === '/' : path === '/mi-club' ? pathname === path || pathname.startsWith(path + '/') || pathname.startsWith('/mi-club-demo') || pathname.startsWith('/acceso') : pathname === path || pathname.startsWith(path + '/');
+    return path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(path + '/');
   };
   const closeMore = () => { if (more.current) more.current.open = false; };
 
