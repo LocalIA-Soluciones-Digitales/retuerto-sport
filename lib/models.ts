@@ -1,3 +1,5 @@
+import type { Position } from './positions';
+
 /**
  * Modelos de dominio de la web. Los datos deportivos llegan normalizados desde
  * la Federación Vizcaína de Fútbol (ver lib/fvf y scripts/sync-fvf.ts) o, si
@@ -192,6 +194,8 @@ export interface ClubDataProvider { read(): Promise<SportsData> }
 /** Un jugador del Retuerto en el acta de un partido. */
 export interface LineupPlayer {
   playerId: string;
+  /** Puesto, solo si el acta lo trae escrito. */
+  position?: Position;
   name: string;
   /** Nombre corto para el campo: «Julen Rodríguez». */
   short: string;
@@ -217,6 +221,8 @@ export interface MatchLineup {
 
 export interface RivalPlayer {
   number?: number;
+  /** Puesto, solo si el acta lo trae escrito. */
+  position?: Position;
   starter: boolean;
   in?: number | null;
   out?: number | null;

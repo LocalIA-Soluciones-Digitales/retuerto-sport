@@ -31,7 +31,28 @@ export function positionOf(playerId: string, number?: number): Position | undefi
 
 export const isManualPosition = (playerId: string) => manual.has(playerId);
 
-type Rosterable = { playerId: string; number?: number; goals: number; minutes: number };
+/** Cómo puede venir escrito el puesto en un acta (castellano, euskera y abreviaturas sin ambigüedad). */
+const written: [RegExp, Position][] = [
+  [/^(p|pt|ps|por|port|portero|portera|atezaina?)$/, 'portero'],
+  [/^(def|dfc|ld|li|defensa|defentsa|atzelaria?|central|lateral( (derecho|izquierdo))?)$/, 'defensa'],
+  [/^(med|mc|mcd|mco|medio|media|centrocampista|mediocentro|erdilaria?)$/, 'medio'],
+  [/^(del|dc|ed|ei|delantero|delantera|extremo( (derecho|izquierdo))?|aurrelaria?)$/, 'delantero'],
+];
+
+/** Puesto escrito en el acta; undefined si no se reconoce («C», por ejemplo, es el capitán). */
+export function parsePosition(text: string): Position | undefined {
+  const value = text.normalize('NFD').replace(/[\u0300-\u036f.]/g, '').trim().toLowerCase();
+  return written.find(([pattern]) => pattern.test(value))?.[1];
+}
+
+/** «GARCIA LOPEZ, IKER (DEF)» → nombre limpio y puesto. Los paréntesis que no son un puesto se respetan. */
+export function splitPosition(text: string): { name: string; position?: Position } {
+  const match = text.match(/^(.*\S)\s*\(([^()]+)\)$/);
+  const position = match ? parsePosition(match[2]) : undefined;
+  return match && position ? { name: match[1], position } : { name: text };
+}
+
+type Rosterable = { playerId: string; number?: number; goals: number; minutes: number; /** Puesto escrito en el acta: manda sobre todo lo demás. */ position?: Position };
 
 /**
  * Reparte la plantilla por puestos. Los dorsales que no indican puesto (12, 14…) se
@@ -42,7 +63,7 @@ export function assignPositions<T extends Rosterable>(players: T[]): Map<T, Posi
   const result = new Map<T, Position>();
   const unknown: T[] = [];
   for (const player of players) {
-    const position = positionOf(player.playerId, player.number);
+    const position = player.position ?? positionOf(player.playerId, player.number);
     if (position) result.set(player, position); else unknown.push(player);
   }
   const count = (position: Position) => [...result.values()].filter(value => value === position).length;

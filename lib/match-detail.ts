@@ -1,6 +1,7 @@
 import { playerUrl } from './players';
 import { key } from './fvf/text';
-import type { LeagueResult, Match, MatchLineup } from './models';
+import type { LeagueResult, Match, MatchLineup, PlayerStat } from './models';
+import { assignPositions, isManualPosition, positionOf, type Position } from './positions';
 
 type Goal = { minute: number | null; type: 'normal' | 'penalty' | 'own' };
 type Card = { minute: number | null; color: 'yellow' | 'second-yellow' | 'red' };
@@ -9,6 +10,10 @@ type Card = { minute: number | null; color: 'yellow' | 'second-yellow' | 'red' }
 export interface Man {
   key: string;
   number?: number;
+  /** Puesto escrito en el acta, si lo trae. */
+  position?: Position;
+  /** Goles y minutos de la temporada (solo Retuerto), para colocar a quien no tiene puesto. */
+  season?: { goals: number; minutes: number };
   /** Nombre corto (solo jugadores del Retuerto). */
   short?: string;
   name?: string;
@@ -26,40 +31,50 @@ export interface Side {
   men: Man[];
 }
 
-/** Líneas orientativas según los jugadores de campo (el acta no indica posiciones). */
-const presets: Record<number, number[]> = {
-  10: [4, 4, 2], 9: [4, 3, 2], 8: [3, 3, 2], 7: [3, 3, 1], 6: [2, 3, 1], 5: [2, 2, 1], 4: [2, 1, 1], 3: [1, 1, 1], 2: [1, 1], 1: [1],
-};
+type Starter = Pick<Man, 'key' | 'number' | 'position' | 'goals' | 'season'>;
 
 /**
- * Coloca a los titulares: el portero (dorsal 1 o 13, o el primero del acta) y el resto
- * por dorsal en líneas de defensa a ataque. Es una disposición aproximada, no la táctica real.
+ * Coloca a los titulares en defensa, medio y delantera. Manda el puesto escrito en el acta;
+ * si no, el indicado por el club; si no, el dorsal clásico (2-5, 6-8-10, 7-9-11). El resto
+ * completa las líneas por descarte: los que más marcan, delante; los que menos, atrás.
+ * `known` indica que todos los puestos son reales y, por tanto, que el dibujo también lo es.
  */
-export function formation<T extends { number?: number }>(starters: T[]) {
-  if (!starters.length) return { keeper: undefined, lines: [] as T[][], shape: '' };
-  const keeper = starters.find(player => player.number === 1) ?? starters.find(player => player.number === 13) ?? starters[0];
+export function formation<T extends Starter>(starters: T[]) {
+  if (!starters.length) return { keeper: undefined, lines: [] as T[][], shape: '', known: false };
+  const fixed = (player: T) => player.position ?? (isManualPosition(player.key) ? positionOf(player.key) : undefined);
+  const free = starters.filter(player => !fixed(player));
+  const keeper = starters.find(player => fixed(player) === 'portero')
+    ?? [1, 13, 25].map(number => free.find(player => player.number === number)).find(Boolean) ?? free[0] ?? starters[0];
   const field = starters.filter(player => player !== keeper).sort((a, b) => (a.number ?? 99) - (b.number ?? 99));
-  const third = Math.ceil(field.length / 3);
-  const sizes = presets[field.length] ?? [third, third, field.length - 2 * third].filter(Boolean);
-  const lines: T[][] = [];
-  let start = 0;
-  for (const size of sizes) { lines.push(field.slice(start, start + size)); start += size; }
-  return { keeper, lines, shape: sizes.join('-') };
+  const entries = field.map(player => {
+    const position = fixed(player);
+    const scored = player.season ?? { goals: player.goals.filter(goal => goal.type !== 'own').length, minutes: 90 };
+    return {
+      player, playerId: player.key, ...scored, position: position === 'portero' ? undefined : position,
+      // Con el portero ya elegido, un 1, un 13 o un 25 de campo no dice nada del puesto.
+      number: [1, 13, 25].includes(player.number ?? 0) ? undefined : player.number,
+    };
+  });
+  const positions = assignPositions(entries);
+  const lines = (['defensa', 'medio', 'delantero'] as const)
+    .map(line => entries.filter(entry => positions.get(entry) === line).map(entry => entry.player)).filter(line => line.length);
+  return { keeper, lines, shape: lines.map(line => line.length).join('-'), known: free.length === 0 };
 }
 
 /** Los dos equipos del acta: el Retuerto con nombres y el rival solo con dorsales. */
-export function sidesOf(match: Match, lineup: MatchLineup, profileIds?: ReadonlySet<string>): { home: Side; away: Side } {
+export function sidesOf(match: Match, lineup: MatchLineup, profileIds?: ReadonlySet<string>, stats: PlayerStat[] = []): { home: Side; away: Side } {
+  const season = new Map(stats.filter(stat => stat.teamId === lineup.teamId).map(stat => [stat.playerId, { goals: stat.goals, minutes: stat.minutes }]));
   const club: Side = {
     name: match.clubSide === 'home' ? match.home : match.away, club: true,
     men: lineup.players.map(player => ({
-      key: player.playerId, number: player.number, short: player.short, name: player.name, href: !profileIds || profileIds.has(player.playerId) ? playerUrl(player.playerId) : undefined,
+      key: player.playerId, number: player.number, position: player.position, season: season.get(player.playerId), short: player.short, name: player.name, href: !profileIds || profileIds.has(player.playerId) ? playerUrl(player.playerId) : undefined,
       starter: player.starter, in: player.in, out: player.out, goals: player.goals, cards: player.cards,
     })),
   };
   const rival: Side = {
     name: match.clubSide === 'home' ? match.away : match.home, club: false,
     men: (lineup.rival?.players ?? []).map((player, index) => ({
-      key: `r${player.number ?? `i${index}`}`, number: player.number, starter: player.starter,
+      key: `r${player.number ?? `i${index}`}`, number: player.number, position: player.position, starter: player.starter,
       in: player.in, out: player.out, goals: [
         ...player.goals,
         ...(player.number !== undefined && lineup.rival?.players.filter(p => p.number === player.number).length === 1

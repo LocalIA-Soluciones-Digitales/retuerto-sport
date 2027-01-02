@@ -78,7 +78,7 @@ export function MatchDetail({ data, match, team }: { data: ClubData; match: Matc
 
   let body: React.ReactNode;
   if (lineup) {
-    const { home, away } = sidesOf(match, lineup, profileIds);
+    const { home, away } = sidesOf(match, lineup, profileIds, data.players);
     for (const side of [home, away]) for (const man of side.men) man.href = playerFromMatch(man.href, match.id);
     const subs = benchSubs(lineup, profileIds);
     for (const sub of subs.club) sub.outHref = playerFromMatch(sub.outHref, match.id);

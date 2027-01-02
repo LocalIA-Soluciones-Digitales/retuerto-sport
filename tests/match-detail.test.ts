@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lineupFrom, shortName } from '../lib/fvf/players';
+import { clubSheetFrom, lineupFrom, shortName } from '../lib/fvf/players';
+import { parseMatchSheet } from '../lib/fvf/parsers';
+import { parsePosition, splitPosition } from '../lib/positions';
 import { leagueMatchLinks, formation, isDetailed, sideNumbers, sidesOf, timelineOf } from '../lib/match-detail';
 import type { Match } from '../lib/models';
 
@@ -49,9 +51,51 @@ test('acta: cambios, tarjetas, goles y cronología', () => {
 
 test('formación orientativa por dorsales', () => {
   const lineup = lineupFrom('t', sheet);
-  const { keeper, shape } = formation(lineup.players.filter(p => p.starter));
+  const { keeper, shape } = formation(sidesOf(match, lineup).home.men.filter(p => p.starter));
   assert.equal(keeper?.number, 1);
-  assert.equal(shape, '4-4-2');
+  assert.equal(shape, '4-3-3');
+});
+
+const man = (number: number, extra: object = {}) => ({ key: `r${number}`, number, goals: [], ...extra });
+const numbers = (lines: { number?: number }[][]) => lines.map(line => line.map(player => player.number));
+
+test('campo: dorsal clásico primero y el resto por descarte, con los goleadores delante', () => {
+  const goal = { goals: [{ minute: 5, type: 'normal' as const }] };
+  const plan = formation([1, 2, 3, 7, 8, 9, 14, 18, 20, 21, 24].map(n => man(n, n === 20 ? goal : {})));
+  assert.equal(plan.keeper?.number, 1);
+  assert.deepEqual(numbers(plan.lines), [[2, 3, 21, 24], [8, 14, 18], [7, 9, 20]]);
+  assert.equal(plan.known, false);
+  // Con datos de temporada mandan los goles por minuto, no los de ese partido.
+  const season = formation([1, 2, 3, 7, 8, 9, 14, 18, 20, 21, 24].map(n => man(n, { season: { goals: n === 24 ? 9 : 0, minutes: 900 } })));
+  assert.deepEqual(numbers(season.lines)[2], [7, 9, 24]);
+});
+
+test('campo: nadie se pierde con pocos jugadores, sin dorsal o con dos porteros', () => {
+  for (const list of [[1], [13, 1, 25], [30, 31, 32, 33, 34, 35, 36], [1, 6, 8, 10, 12, 14, 16, 18]]) {
+    const plan = formation(list.map(n => man(n)));
+    assert.equal(plan.lines.flat().length + 1, list.length);
+  }
+  assert.equal(formation([2, 9, 25].map(n => man(n))).keeper?.number, 25);
+  const blank = formation([{ key: 'a', goals: [] }, { key: 'b', goals: [] }]);
+  assert.equal(blank.lines.flat().length, 1);
+});
+
+test('campo: el puesto escrito en el acta manda sobre el dorsal', () => {
+  const plan = formation([man(9, { position: 'portero' }), man(1, { position: 'delantero' }), man(7, { position: 'defensa' })]);
+  assert.equal(plan.keeper?.number, 9);
+  assert.deepEqual(numbers(plan.lines), [[7], [1]]);
+  assert.equal(plan.known, true);
+});
+
+test('puesto en el acta: se reconoce y no ensucia el nombre', () => {
+  assert.deepEqual(splitPosition('GARCIA LOPEZ, IKER (DEF.)'), { name: 'GARCIA LOPEZ, IKER', position: 'defensa' });
+  assert.deepEqual(splitPosition('GARCIA LOPEZ, IKER (C)'), { name: 'GARCIA LOPEZ, IKER (C)' });
+  assert.equal(parsePosition('Atezaina'), 'portero');
+  const team = (rows: string) => `<h5>Titularrak</h5><table>${rows}</table>`;
+  const html = team('<tr><td>9</td><td>UNO, ANE</td><td>Medio</td></tr>') + team('<tr><td>4</td><td>DOS, JON (Delantero)</td></tr><tr><td>5</td><td>TRES, JON</td></tr>');
+  const lineup = lineupFrom('t', clubSheetFrom(parseMatchSheet(html, '1'), 'home', '1'));
+  assert.equal(lineup.players[0].position, 'medio');
+  assert.deepEqual(lineup.rival!.players.map(p => p.position), ['delantero', undefined]);
 });
 
 test('los cambios enlazan al jugador que entra y al que sale, solo cuando tienen ficha', () => {

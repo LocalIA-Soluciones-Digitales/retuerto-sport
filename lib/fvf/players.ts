@@ -1,5 +1,6 @@
 import type { LineupPlayer, MatchLineup, PlayerAppearance, PlayerStat, RivalLineup, RivalPlayer } from '../models';
 import type { MatchSheet, SheetCard, SheetGoal, SheetPlayer, SheetSub } from './parsers';
+import type { Position } from '../positions';
 import { key, personName, slugify } from './text';
 
 /**
@@ -8,7 +9,7 @@ import { key, personName, slugify } from './text';
  */
 /** Rival en el acta, solo con dorsales: nunca se guardan nombres de jugadores de otros clubes. */
 export interface RivalSheet {
-  players: { number?: number; starter: boolean }[];
+  players: { number?: number; starter: boolean; position?: Position }[];
   subs: { inNumber?: number; outNumber?: number; minute: number | null }[];
   cards: { number?: number; minute: number | null; color: SheetCard['color'] }[];
   goals: { number?: number; minute: number | null; type: SheetGoal['type'] }[];
@@ -32,7 +33,8 @@ export function clubSheetFrom(sheet: MatchSheet, side: 'home' | 'away', teamCode
   const rivalNumber = new Map([...other.starters, ...other.bench].map(player => [key(player.name), player.number]));
   const numberOf = (name: string) => rivalNumber.get(key(name));
   const rival: RivalSheet = {
-    players: [...other.starters.map(player => ({ number: player.number, starter: true })), ...other.bench.map(player => ({ number: player.number, starter: false }))],
+    players: [...other.starters.map(player => ({ player, starter: true })), ...other.bench.map(player => ({ player, starter: false }))]
+      .map(({ player, starter }) => ({ number: player.number, starter, ...(player.position ? { position: player.position } : {}) })),
     subs: other.subs.map(sub => ({ inNumber: numberOf(sub.inName), outNumber: numberOf(sub.outName), minute: sub.minute })),
     cards: other.cards.filter(card => rivalNumber.has(key(card.name))).map(card => ({ number: numberOf(card.name), minute: card.minute, color: card.color })),
     // Goles que no son de jugadores del Retuerto (incluidos los del rival en propia puerta).
@@ -159,6 +161,7 @@ export function lineupFrom(teamId: string, sheet: ClubSheet): MatchLineup {
     return {
       playerId, name: personName(player.name), short: shortName(player.name),
       ...(player.number !== undefined ? { number: player.number } : {}),
+      ...(player.position ? { position: player.position } : {}),
       starter: player.starter, goals: [], cards: [],
     };
   });
@@ -185,7 +188,7 @@ export function lineupFrom(teamId: string, sheet: ClubSheet): MatchLineup {
 
 /** Rival listo para la ficha: dorsales, entradas, salidas, goles y tarjetas. */
 function rivalLineup(rival: RivalSheet): RivalLineup {
-  const players: RivalPlayer[] = rival.players.map(player => ({ ...(player.number !== undefined ? { number: player.number } : {}), starter: player.starter, goals: [], cards: [] }));
+  const players: RivalPlayer[] = rival.players.map(player => ({ ...(player.number !== undefined ? { number: player.number } : {}), ...(player.position ? { position: player.position } : {}), starter: player.starter, goals: [], cards: [] }));
   const find = (number?: number) => number === undefined ? undefined : players.find(player => player.number === number);
   for (const sub of rival.subs) {
     const inPlayer = find(sub.inNumber);

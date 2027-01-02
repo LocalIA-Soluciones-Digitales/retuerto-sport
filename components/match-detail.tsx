@@ -105,7 +105,10 @@ function Half({ side, where }: { side: Side; where: 'home' | 'away' }) {
 
 /** Los dos onces sobre el mismo campo: local a la izquierda (arriba en móvil), visitante enfrente. */
 export function Pitch({ home, away }: { home: Side; away: Side }) {
-  const shape = (side: Side) => formation(side.men.filter(man => man.starter)).shape;
+  // El dibujo (4-4-2…) solo se escribe si los puestos son reales, no estimados.
+  const plans = [home, away].map(side => formation(side.men.filter(man => man.starter)));
+  const shape = (side: Side) => { const plan = plans[side === home ? 0 : 1]; return plan.known ? plan.shape : ''; };
+  const estimated = plans.some(plan => plan.keeper && !plan.known);
   const head = (side: Side) => <div className={styles.pitchTeam}>
     <Crest name={side.name} club={side.club} size={26} />
     <div className={styles.pitchTeamText}><strong>{side.name}</strong>
@@ -127,7 +130,7 @@ export function Pitch({ home, away }: { home: Side; away: Side }) {
       <Half side={home} where="home" />
       <Half side={away} where="away" />
     </div>
-    <figcaption>Disposición orientativa por dorsales: el acta no publica posiciones. Del rival solo se muestran los dorsales.</figcaption>
+    <figcaption>{estimated && 'Disposición orientativa: los puestos que no constan se estiman por el dorsal. '}Del rival solo se muestran los dorsales.</figcaption>
   </figure>;
 }
 

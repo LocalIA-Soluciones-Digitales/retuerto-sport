@@ -11,6 +11,7 @@ import * as cheerio from 'cheerio';
 import type { Element } from 'domhandler';
 import type { FormResult } from '../models';
 import { clean, toInt } from './text';
+import { parsePosition, splitPosition, type Position } from '../positions';
 
 export interface FvfOption { code: string; name: string }
 
@@ -66,7 +67,7 @@ export interface TeamFixture {
 
 export interface TeamPage { name: string; competition: string; group: string; fixtures: TeamFixture[] }
 
-export interface SheetPlayer { id?: string; number?: number; name: string }
+export interface SheetPlayer { id?: string; number?: number; name: string; /** Puesto, solo si el acta lo trae. */ position?: Position }
 export interface SheetSub { inName: string; outName: string; minute: number | null }
 export interface SheetCard { name: string; minute: number | null; color: 'yellow' | 'second-yellow' | 'red' }
 export interface TeamSheet { name: string; starters: SheetPlayer[]; bench: SheetPlayer[]; subs: SheetSub[]; cards: SheetCard[] }
@@ -274,7 +275,10 @@ function parseSheetPlayers($: cheerio.CheerioAPI, table: cheerio.Cheerio<Element
     const cells = $(row).children('td');
     const id = ($(row).attr('onclick') ?? '').match(/jugador=(\d+)/)?.[1];
     const number = toInt(cells.eq(0).text(), NaN);
-    return { id, number: Number.isNaN(number) ? undefined : number, name: clean(cells.eq(1).text()) };
+    // Las actas no suelen traer el puesto; si viene (en otra columna o entre paréntesis), se respeta.
+    const { name, position: inName } = splitPosition(clean(cells.eq(1).text()));
+    const position = inName ?? cells.slice(2).toArray().map(cell => parsePosition(clean($(cell).text()))).find(Boolean);
+    return { id, number: Number.isNaN(number) ? undefined : number, name, ...(position ? { position } : {}) };
   }).filter(player => player.name);
 }
 

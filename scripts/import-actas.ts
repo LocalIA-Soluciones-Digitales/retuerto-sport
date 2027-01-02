@@ -14,6 +14,7 @@ import type { SportsData } from '../lib/models';
 import type { MatchSheet, SheetCard, SheetPlayer, SheetSub, TeamSheet } from '../lib/fvf/parsers';
 import type { SyncState } from '../lib/fvf/sync';
 import { key } from '../lib/fvf/text';
+import { splitPosition } from '../lib/positions';
 
 const root = process.cwd();
 const statePath = path.join(root, 'data', 'fvf', 'state.json');
@@ -53,7 +54,7 @@ function rosterEntries(lines: string[]): SheetPlayer[] {
   const flush = () => {
     if (cur) {
       const name = cur.parts.join(' ').replace(/\s+/g, ' ').trim();
-      if (name && !/[:]/.test(name)) out.push({ number: cur.number, name });
+      if (name && !/[:]/.test(name)) out.push({ number: cur.number, ...splitPosition(name) });
     }
     cur = null;
   };
