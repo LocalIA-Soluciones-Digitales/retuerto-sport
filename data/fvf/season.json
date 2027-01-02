@@ -7,7 +7,7 @@
    "No se pudo leer la lista de equipos del club; se usa la última conocida.",
    "Sincronización parcial (semanas recientes): La federación ha dejado de responder (posible límite de peticiones). Se guarda lo sincronizado y se reintentará en la próxima ejecución."
   ],
-  "failures": 1
+  "failures": 2
  },
  "seasons": [
   {
@@ -52451,7 +52451,7 @@
    "timeTbd": false,
    "home": "Urduliz \"A\"",
    "away": "Astrabuduako \"B\"",
-   "status": "scheduled"
+   "status": "pending"
   },
   {
    "id": "10058108",
@@ -58212,7 +58212,7 @@
    "timeTbd": false,
    "home": "Sestao River \"B\"",
    "away": "Balmaseda \"B\"",
-   "status": "scheduled"
+   "status": "pending"
   },
   {
    "id": "10062193",
