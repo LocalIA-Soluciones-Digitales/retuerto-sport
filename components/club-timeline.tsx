@@ -25,8 +25,7 @@ export function ClubTimeline({ items, children }: { items: readonly { year: stri
 
     const progressNow = (row: boolean, box: DOMRect) => {
       const screen = window.innerHeight;
-      // Cada año sale ya bien dentro de la pantalla, no pegado a la barra de abajo.
-      if (!row) return (screen * 0.62 - box.top) / box.height;
+      if (!row) return (screen * 0.8 - box.top) / box.height;
       const travel = story.offsetHeight - pin.offsetHeight;
       if (travel < 1) return (screen * 0.88 - box.top) / (screen * 0.5); // Sin sitio para fijarla.
       const start = parseFloat(getComputedStyle(pin).top) || 0;
