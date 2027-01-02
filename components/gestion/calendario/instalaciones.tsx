@@ -29,10 +29,12 @@ interface Props {
   inicial: Reserva[];
   lunesInicial: string;
   editable: boolean;
+  /** Botones de la página, junto a «Nueva reserva». */
+  acciones?: React.ReactNode;
 }
 
 const FRACCION = { completo: 'Campo entero', mitad_1: 'Mitad A', mitad_2: 'Mitad B' } as const;
-export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, lunesInicial, editable }: Props) {
+export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, lunesInicial, editable, acciones }: Props) {
   const [lunes, setLunes] = useState(lunesInicial);
   const [espacio, setEspacio] = useState(espacios[0]?.id ?? '');
   const [reservas, setReservas] = useState(inicial);
@@ -139,21 +141,27 @@ export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, 
   const primeras = bloques.map(x => enMadrid(x.inicio).min);
   const enfoque = primeras.length ? Math.max(desdeH * 60, Math.min(...primeras) - 30) : 16 * 60;
 
-  if (!espacios.length) return <p className={ui.empty}>No hay espacios dados de alta.{editable && ' Crea el primero más abajo.'}</p>;
+  const titulo = <h1 className={ui.title}>Instalaciones</h1>;
+  if (!espacios.length) return <div className={styles.vista}>
+    <div className={styles.barra}>{titulo}{acciones}</div>
+    <p className={ui.empty}>No hay espacios dados de alta.</p>
+  </div>;
 
-  return <div className={styles.vista}>
-    <div className={styles.barra}>
-      <div className={ui.actions}>
+  return <div className={`${styles.vista} ${styles.compacta}`}>
+    <div className={styles.cabecera}>
+      {titulo}
+      <div className={styles.navegar}>
         <button className={`${ui.btnSec} ${ui.small}`} onClick={() => irA(diaMadrid())}>Hoy</button>
         <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => irA(sumarDias(movil ? dia : lunes, -paso))} aria-label={movil ? 'Día anterior' : 'Semana anterior'}><ChevronLeft size={18} /></button>
         <button className={`${ui.btnGhost} ${ui.small}`} onClick={() => irA(sumarDias(movil ? dia : lunes, paso))} aria-label={movil ? 'Día siguiente' : 'Semana siguiente'}><ChevronRight size={18} /></button>
         <SelectorFecha valor={movil ? dia : diaSel} etiqueta={movil ? etiquetaLarga(dia) : etiquetaRango(dias[0]!, dias[6]!)} onElegir={irA} rango={{ desde: diasVista[0]!, hasta: diasVista[diasVista.length - 1]! }} />
         {cargando && <span className={styles.cargando} aria-label="Cargando" />}
       </div>
-      {editable && <button className={`${ui.btn} ${ui.small}`} onClick={() => setEdicion({ nueva: { dia: diaMadrid() >= dias[0]! && diaMadrid() <= dias[6]! ? diaMadrid() : dias[0]!, min: 18 * 60, fraccion: 'completo' } })}>
-        <Plus size={16} aria-hidden />Nueva reserva</button>}
+      <div className={styles.acciones}>{acciones}{editable && <button className={ui.btn} onClick={() => setEdicion({ nueva: { dia: diaMadrid() >= dias[0]! && diaMadrid() <= dias[6]! ? diaMadrid() : dias[0]!, min: 18 * 60, fraccion: 'completo' } })}>
+        <Plus size={17} aria-hidden />Nueva reserva</button>}</div>
     </div>
 
+    <div className={styles.filtros}>
     <div className={ui.chips} role="group" aria-label="Espacio">
       {espacios.map(e => <button key={e.id} className={ui.chip} aria-pressed={e.id === espacio} onClick={() => setEspacio(e.id)}>{e.label}</button>)}
     </div>
@@ -162,6 +170,7 @@ export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, 
       {categoriasVista.map(c => <span key={c.id} style={tinte(c.color)}><i />{c.nombre}</span>)}
       {hayPartidos && <span><i data-partido />Partido en casa</span>}
     </p>}
+    </div>
     {choques.length > 0 && <p className={ui.alert} role="status"><TriangleAlert size={17} aria-hidden /><span>{choques.length === 1 ? 'Una reserva coincide' : `${choques.length} reservas coinciden`} con un partido en casa: {choques.map(({ r, t }) => `${tituloReserva(r.titulo, porId.get(r.equipo_id ?? '')?.nombre)} (${etiquetaLarga(t.dia)}, ${hhmm(t.desde)})`).join('; ')}.</span></p>}
 
     {movil && <div className={styles.dias} role="group" aria-label="Día de la semana">
@@ -171,7 +180,7 @@ export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, 
       </button>)}
     </div>}
 
-    <Semana dias={diasVista} desde={desdeH} hasta={hastaH} bloques={bloques} px={1.1} reserva={editable ? 48 : 16} claro comprimir
+    <Semana dias={diasVista} desde={desdeH} hasta={hastaH} bloques={bloques} px={1.1} reserva={44} claro comprimir
       sinHora={filasSinHora ? { etiqueta: 'Hora por fijar', alto: filasSinHora * 43 + 9, dias: Object.fromEntries(diasVista.map(d => [d, sinHora.filter(p => p.dia === d).map(p =>
         <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className={styles.porFijar} style={tinte(colorDe(p.slug))} title={`${p.equipo} – ${p.rival}`}>
           <b>{p.equipo}{p.marcador ? ` · ${p.marcador}` : p.desde !== null ? ` · ${hhmm(p.desde)}` : ''}</b>
@@ -181,7 +190,9 @@ export function CalendarioInstalaciones({ espacios, equipos, partidos, inicial, 
       onAbrir={abrir} enfoque={enfoque}
       etiquetaVacio={!bloques.length && !filasSinHora && !cargando ? `${esp?.label ?? 'Este espacio'} está libre ${movil ? 'este día' : 'toda la semana'}.` : undefined} />
 
-    {editable && <p className={ui.help}>Pulsa un hueco para reservar, arrastra una reserva para moverla o tira de su borde inferior para cambiar la hora de fin.</p>}
+    <p className={ui.help}>{editable
+      ? 'Pulsa un hueco para reservar, arrastra una reserva para moverla o tira de su borde inferior para alargarla. Los partidos en casa entran solos desde la federación.'
+      : 'Los partidos en casa entran solos desde la federación. Para pedir un cambio, habla con coordinación.'}</p>
 
     <QuienEntrena equipos={equipos} sesiones={sesiones} partidos={semana} dias={dias} onAbrir={abrir} />
 

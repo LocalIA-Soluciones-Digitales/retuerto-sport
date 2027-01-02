@@ -87,3 +87,11 @@ button.pill:hover { background: color-mix(in srgb, var(--c, var(--muted)) 22%, v
   .select { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .giro, .fila { transition: none; } }
+
+/* Flecha de minimizar: hereda el color de la cabecera donde va. */
+.plegar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.plegar:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.plegar:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.plegar svg { transition: transform .18s ease; }
+.plegar[aria-expanded='false'] svg { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .plegar svg { transition: none; } }

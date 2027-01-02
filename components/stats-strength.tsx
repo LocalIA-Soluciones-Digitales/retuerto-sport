@@ -45,7 +45,7 @@ export function StrengthTable({ rows, categories }: { rows: { team: StatTeam; to
       </tbody>)}
     </table></div>
     {ranked && <div className={styles.tops}>{tops.map(({ title, list, value }) => <section key={title}><h3>{title}</h3>
-      <ol>{list.slice(0, 5).map(spot => <li key={spot.team.id} style={vars({ '--cat': spot.team.color })}>
+      <ol>{list.slice(0, 9).map(spot => <li key={spot.team.id} style={vars({ '--cat': spot.team.color })}>
         <Link href={`/equipos/${spot.team.id}`}><span className="cat-dot" />{spot.team.name}</Link><b>{versus(value(spot))}</b></li>)}</ol>
     </section>)}</div>}
   </div>;

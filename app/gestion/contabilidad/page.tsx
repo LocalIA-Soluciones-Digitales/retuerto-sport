@@ -34,7 +34,7 @@ interface Resumen {
   pendiente_cobro: { centimos: number; cargos: number; vencido_centimos: number };
 }
 
-export default async function Pagina({ searchParams }: { searchParams: Promise<{ tab?: string; t?: string; cuenta?: string }> }) {
+export default async function Pagina({ searchParams }: { searchParams: Promise<{ tab?: string; t?: string; cuenta?: string; tipo?: string }> }) {
   const sesion = await exigirSeccion('/gestion/contabilidad');
   const q = await searchParams;
   const tab = pestana(q.tab, PESTANAS);
@@ -49,7 +49,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
     </Cabecera>
     <Pestanas base="/gestion/contabilidad" actual={tab} items={PESTANAS} extra={`&t=${temporada}`} />
     {tab === 'resumen' && <ResumenTemporada temporada={temporada} />}
-    {tab === 'movimientos' && <TabMovimientos sesion={sesion} temporada={temporada} cuenta={q.cuenta ?? ''} />}
+    {tab === 'movimientos' && <TabMovimientos sesion={sesion} temporada={temporada} cuenta={q.cuenta ?? ''} tipo={q.tipo === 'ingreso' || q.tipo === 'gasto' ? q.tipo : 'todos'} />}
     {tab === 'presupuesto' && <TabPresupuesto sesion={sesion} temporada={temporada} />}
     {tab === 'cuentas' && <TabCuentas sesion={sesion} temporada={temporada} />}
   </div>;
@@ -59,12 +59,12 @@ const listar = <T,>(tabla: string, filtros: Record<string, unknown> = {}) => rpc
 const apuntesDe = (temporada: string) => { const { desde, hasta } = rangoTemporada(temporada); return listar<Apunte>('movimientos', { fecha__gte: desde, fecha__lte: hasta }); };
 const Fallo = ({ error }: { error: Parameters<typeof mensajeError>[0] }) => <p className={`${ui.alert} ${ui.error}`} role="alert">{mensajeError(error)}</p>;
 
-async function TabMovimientos({ sesion, temporada, cuenta }: { sesion: Sesion; temporada: string; cuenta: string }) {
+async function TabMovimientos({ sesion, temporada, cuenta, tipo }: { sesion: Sesion; temporada: string; cuenta: string; tipo: 'todos' | 'ingreso' | 'gasto' }) {
   const [apuntes, categorias, cuentas, ops] = await Promise.all([apuntesDe(temporada), listar<CategoriaFila>('categorias_contables'), listar<CuentaFila>('cuentas'), opciones(['categorias_contables', 'cuentas'])]);
   if (apuntes.error) return <Fallo error={apuntes.error} />;
   const lista = cuentas.data ?? [];
-  return <Movimientos key={`${temporada}${cuenta}`} apuntes={apuntes.data ?? []} categorias={categorias.data ?? []} cuentas={lista} opciones={ops}
-    puedeEscribir={puedeEscribir(sesion, 'movimientos')} temporada={temporada} cuentaInicial={lista.some(c => c.id === cuenta) ? cuenta : ''} />;
+  return <Movimientos key={`${temporada}${cuenta}${tipo}`} apuntes={apuntes.data ?? []} categorias={categorias.data ?? []} cuentas={lista} opciones={ops}
+    puedeEscribir={puedeEscribir(sesion, 'movimientos')} temporada={temporada} cuentaInicial={lista.some(c => c.id === cuenta) ? cuenta : ''} tipoInicial={tipo} />;
 }
 
 async function TabPresupuesto({ sesion, temporada }: { sesion: Sesion; temporada: string }) {
@@ -154,18 +154,18 @@ async function ResumenTemporada({ temporada }: { temporada: string }) {
         <span className={pn.kpiSub}>{enCurso ? <>Cierre previsto <b>{euros(saldoCierre)}</b></> : 'Todas las cuentas, hoy'}</span>
         {saldos.length > 1 && <Sparkline valores={saldos} etiqueta={`Saldo de ${euros(saldos[0]!)} a ${euros(saldo)} esta temporada`} />}
       </div>
-      <div className={pn.kpi}>
+      <Link href={`/gestion/contabilidad?tab=movimientos&t=${temporada}&tipo=ingreso`} className={pn.kpi} title="Ver los ingresos de la temporada">
         <span className={pn.kpiLabel}><TrendingUp size={13} aria-hidden />Ingresos</span>
         <span className={pn.kpiValor}>{euros(ingresos)}</span>
         <span className={pn.kpiSub}>{presIngresos ? <><b>{pct(pctI)}</b> de {euros(presIngresos)} previstos</> : <>Ritmo <b>{euros(p.ritmoIngresos)}</b>/mes</>}</span>
         <span className={pn.pista}><i style={{ width: `${Math.min(100, (pctI ?? 0) * 100)}%`, background: 'var(--serie-1)' }} />{enCurso && presIngresos > 0 && <span className={pn.marca} style={{ left: `${transcurrido * 100}%` }} title="Parte de la temporada transcurrida" />}</span>
-      </div>
-      <div className={pn.kpi}>
+      </Link>
+      <Link href={`/gestion/contabilidad?tab=movimientos&t=${temporada}&tipo=gasto`} className={pn.kpi} title="Ver los gastos de la temporada">
         <span className={pn.kpiLabel}><TrendingDown size={13} aria-hidden />Gastos</span>
         <span className={pn.kpiValor}>{euros(gastos)}</span>
         <span className={pn.kpiSub}>{presGastos ? <><b className={pctG! > transcurrido + .05 ? pn.baja : undefined}>{pct(pctG)}</b> de {euros(presGastos)} presupuestados</> : <>Ritmo <b>{euros(p.ritmoGastos)}</b>/mes</>}</span>
         <span className={pn.pista}><i style={{ width: `${Math.min(100, (pctG ?? 0) * 100)}%`, background: 'var(--serie-2)' }} />{enCurso && presGastos > 0 && <span className={pn.marca} style={{ left: `${transcurrido * 100}%` }} title="Parte de la temporada transcurrida" />}</span>
-      </div>
+      </Link>
       <div className={pn.kpi}>
         <span className={pn.kpiLabel}>Resultado</span>
         <span className={`${pn.kpiValor} ${resultado >= 0 ? pn.sube : pn.baja}`}>{resultado >= 0 ? '+' : ''}{euros(resultado)}</span>

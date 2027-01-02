@@ -43,11 +43,11 @@ export function useGuardar() {
 }
 
 /** Botón de añadir para las cabeceras. `ir`: adónde se va al guardar (si no, se queda en la página). */
-export function BotonAnadir({ clave, texto, opciones, fijos, ir }: { clave: ClaveRecurso; texto: string; opciones: Opciones; fijos?: Record<string, unknown>; ir?: string }) {
+export function BotonAnadir({ clave, texto, opciones, fijos, ir, secundario }: { clave: ClaveRecurso; texto: string; opciones: Opciones; fijos?: Record<string, unknown>; ir?: string; secundario?: boolean }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
   return <>
-    <button type="button" className={ui.btn} onClick={() => setAbierto(true)}><Plus size={17} aria-hidden />{texto}</button>
+    <button type="button" className={secundario ? ui.btnSec : ui.btn} onClick={() => setAbierto(true)}><Plus size={17} aria-hidden />{texto}</button>
     {abierto && <Formulario recurso={recurso(clave)} fila={null} fijos={fijos} opciones={opciones} puedeEscribir cerrar={() => setAbierto(false)}
       guardado={() => { setAbierto(false); if (ir) router.push(ir); router.refresh(); }} />}
   </>;

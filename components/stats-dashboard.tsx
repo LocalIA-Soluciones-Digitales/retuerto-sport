@@ -1,26 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, CalendarCheck, Check, Flame, Mountain, Shield, Shirt, Target, Trophy, Undo2 } from 'lucide-react';
-import {
-  bestRun, firstGoal, goalPhases, PHASES, tally, weekendOf, weekends,
-  type ClubStats, type StatMatch, type StatTeam, type Tally,
-} from '../lib/club-stats';
-import type { FormResult } from '../lib/models';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
+import { ArrowDown, ArrowUp, CalendarCheck, Flame, Goal, Mountain, Shield, Target, Trophy } from 'lucide-react';
+import { bestRun, momentum, tally, weekendOf, weekends, type ClubStats, type StatMatch, type StatTeam, type Tally } from '../lib/club-stats';
+import type { Match } from '../lib/models';
 import { formLabel, formShort } from '../lib/stats';
-import { FilterMenu, tint } from './filter-menu';
+import type { TeamGroup } from '../lib/team-groups';
 import { useFavorites } from './preferences';
 import { ForecastExplorer, ModelCheck, Upcoming } from './stats-forecast';
 import { count, dayMonth, month, num, share, signed, vars } from './stats-format';
+import { FirstGoal, HalfTime, HomeAway, Levels, Margins, Phases } from './stats-keys';
+import { matchTip, plural, RESULTS, ResultLegend, ResultSplit, type Row } from './stats-parts';
 import { StrengthTable } from './stats-strength';
+import { GroupRanks, Rivals, Scorers, TeamSummary } from './stats-team';
+import { TeamPicker } from './team-picker';
 import styles from './stats-dashboard.module.css';
-
-const RESULTS: FormResult[] = ['W', 'D', 'L'];
-const plural: Record<FormResult, string> = { W: 'Victorias', D: 'Empates', L: 'Derrotas' };
-const matchTip = (match: StatMatch) => `${match.own}-${match.against} · ${formLabel[match.result]}\n${match.home ? 'En casa contra' : 'Fuera contra'} ${match.rival}\n${dayMonth(match.date)}`;
-
-interface Row { team: StatTeam; matches: StatMatch[]; total: Tally }
 
 function Block({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
   return <section id={id} className={styles.block}>
@@ -31,25 +26,6 @@ function Block({ id, title, lead, children }: { id: string; title: string; lead?
 
 function TeamLink({ team }: { team: StatTeam }) {
   return <Link href={`/equipos/${team.id}`} className={styles.team}>{team.name}</Link>;
-}
-
-/** Reparto de victorias, empates y derrotas con el número dentro de cada tramo. */
-function ResultSplit({ total, large = false }: { total: Tally; large?: boolean }) {
-  return <div className={large ? `${styles.split} ${styles.splitLarge}` : styles.split} role="img"
-    aria-label={RESULTS.map(key => `${plural[key]}: ${total[key]}`).join(', ')}>
-    {RESULTS.filter(key => total[key] > 0).map(key => <span key={key} data-r={key} style={{ flexGrow: total[key] }}
-      data-tip={`${plural[key]}: ${total[key]}\n${share(total[key], total.played)} % de ${count(total.played, 'partido', 'partidos')}`}>
-      {share(total[key], total.played) >= 8 && total[key]}
-    </span>)}
-  </div>;
-}
-
-function ResultLegend() {
-  return <p className={styles.legend}>{RESULTS.map(key => <span key={key}><i data-r={key} />{plural[key]}</span>)}</p>;
-}
-
-function GoalLegend() {
-  return <p className={styles.legend}><span><i data-r="W" />Marcados</span><span><i data-r="L" />Encajados</span></p>;
 }
 
 /** El pulso de la temporada: una barra por partido, en orden. Hacia arriba se gana y hacia abajo se pierde, tanto como la diferencia de goles. */
@@ -124,71 +100,43 @@ function Season({ rows, columns }: { rows: Row[]; columns: string[] }) {
   </div>;
 }
 
-function HomeAway({ matches }: { matches: StatMatch[] }) {
-  const sides = [{ label: 'En casa', total: tally(matches.filter(match => match.home)) }, { label: 'Fuera', total: tally(matches.filter(match => !match.home)) }];
-  return <div className={styles.panel}>
-    <h3>En casa y fuera</h3>
-    <p className={styles.hint}>Porcentaje de partidos ganados en cada campo.</p>
-    <div className={styles.sides}>{sides.map(({ label, total }) => <div key={label}>
-      <p className={styles.sideHead}><span>{label}</span><strong>{total.played ? `${share(total.W, total.played)} %` : '–'}</strong></p>
-      {total.played > 0 && <><ResultSplit total={total} />
-        <p className={styles.small}>{num(total.goalsFor / total.played, 1)} goles marcados y {num(total.goalsAgainst / total.played, 1)} encajados por partido</p></>}
-    </div>)}</div>
-    <ResultLegend />
-  </div>;
-}
-
-function Phases({ matches, teams }: { matches: StatMatch[]; teams: StatTeam[] }) {
-  const detailed = matches.filter(match => match.goals);
-  const phases = goalPhases(detailed, teams);
-  const max = Math.max(1, ...phases.flatMap(phase => [phase.own, phase.against]));
-  const bar = (value: number, key: FormResult) => <span className={styles.phaseBar}><b>{value}</b><i data-r={key} style={{ height: `${(value / max) * 100}%` }} /></span>;
-  return <div className={styles.panel}>
-    <h3>Cuándo llegan los goles</h3>
-    <p className={styles.hint}>Cada parte, dividida en tres tramos iguales.</p>
-      <div className={styles.halves}>{[0, 3].map(start => <div key={start}>
-        <div className={styles.phases}>{phases.slice(start, start + 3).map((phase, index) => <div key={index} data-tip={`${start ? '2ª' : '1ª'} parte, ${PHASES[start + index].toLowerCase()}\n${count(phase.own, 'gol marcado', 'goles marcados')}\n${count(phase.against, 'gol encajado', 'goles encajados')}`}>
-          <div className={styles.phasePair}>{bar(phase.own, 'W')}{bar(phase.against, 'L')}</div>
-          <small>{PHASES[start + index]}</small>
-        </div>)}</div>
-        <p>{start ? '2ª parte' : '1ª parte'}</p>
-      </div>)}</div>
-      <GoalLegend />
-      <p className={styles.small}>Con {count(detailed.length, 'partido', 'partidos')} cuya acta recoge el minuto de todos los goles.</p>
-  </div>;
-}
-
-function FirstGoal({ matches }: { matches: StatMatch[] }) {
-  const { scored, conceded, comebacks } = firstGoal(matches);
-  return <div className={styles.panel}>
-    <h3>El primer gol</h3>
-    <p className={styles.hint}>Cuánto ganamos según quién marca antes.</p>
-      <div className={styles.sides}>{[{ label: 'Si marcamos primero', total: scored }, { label: 'Si marca primero el rival', total: conceded }].map(({ label, total }) => <div key={label}>
-        <p className={styles.sideHead}><span>{label}</span><strong>{total.played ? `${share(total.W, total.played)} %` : '–'}</strong></p>
-        {total.played > 0 && <><ResultSplit total={total} /><p className={styles.small}>{count(total.played, 'partido', 'partidos')}</p></>}
-      </div>)}</div>
-      <p className={styles.callout}><Undo2 size={18} aria-hidden /><span><b>{count(comebacks.length, 'remontada', 'remontadas')}</b>: partidos ganados después de empezar perdiendo.</span></p>
-  </div>;
+/** Quién llega mejor: los últimos cinco partidos frente a la media de la temporada. */
+function Momentum({ rows }: { rows: Row[] }) {
+  const list = rows.filter(row => row.matches.length).map(row => ({ ...row, form: momentum(row.matches) }))
+    .sort((a, b) => (b.form.change ?? -9) - (a.form.change ?? -9) || b.form.now - a.form.now);
+  return <ul className={styles.momentum} style={vars({ '--n': Math.min(list.length, 6), '--m': Math.min(list.length, 3) })}>{list.map(({ team, matches, form }) => {
+    const change = form.change === undefined ? null : Math.round(form.change * 10) / 10;
+    return <li key={team.id} style={vars({ '--cat': team.color })}>
+      <TeamLink team={team} />
+      <p><strong>{num(form.now, 1)}</strong><span>puntos por partido</span></p>
+      <span className={styles.form}>{matches.slice(-5).map(match => <i key={match.id} data-r={match.result} data-tip={matchTip(match)}>{formShort[match.result]}</i>)}</span>
+      <small data-tone={change ? change > 0 ? 'up' : 'down' : undefined}>{change === null ? 'Pocas jornadas para comparar' : change === 0 ? 'Igual que en la temporada'
+        : <>{change > 0 ? <ArrowUp size={14} aria-hidden /> : <ArrowDown size={14} aria-hidden />}{num(Math.abs(change), 1)} {change > 0 ? 'más' : 'menos'} que en la temporada</>}</small>
+    </li>;
+  })}</ul>;
 }
 
 function Records({ rows, matches, columns }: { rows: Row[]; matches: StatMatch[]; columns: string[] }) {
   const teams = rows.map(row => row.team);
-  const name = (match: StatMatch) => teams.find(team => team.id === match.teamId)?.name ?? '';
-  const names = (list: StatTeam[]) => list.length > 2 ? `${list[0].name} y ${list.length - 1} equipos más` : list.map(team => team.name).join(' y ');
+  const solo = teams.length === 1;
+  const against = (match: StatMatch) => solo ? `${match.home ? 'En casa contra' : 'Fuera contra'} ${match.rival}` : `${teams.find(team => team.id === match.teamId)?.name ?? ''} contra ${match.rival}`;
+  const names = (list: StatTeam[]) => solo ? 'Su mejor racha de la temporada' : list.length > 2 ? `${list[0].name} y ${list.length - 1} equipos más` : list.map(team => team.name).join(' y ');
   const biggest = matches.filter(match => match.result === 'W').sort((a, b) => (b.own - b.against) - (a.own - a.against) || b.own - a.own)[0];
-  const festival = [...matches].sort((a, b) => (b.own + b.against) - (a.own + a.against))[0];
+  const festival = [...matches].sort((a, b) => (b.own + b.against) - (a.own + a.against) || Math.abs(a.own - a.against) - Math.abs(b.own - b.against))[0];
   const wins = bestRun(matches, teams, match => match.result === 'W');
   const unbeaten = bestRun(matches, teams, match => match.result !== 'L');
   const cleanest = Math.max(0, ...rows.map(row => row.total.cleanSheets));
+  const scoring = matches.filter(match => match.own > 0).length;
   const weeks = columns.map(week => ({ week, total: tally(matches.filter(match => weekendOf(match.date) === week)) }));
   const best = weeks.sort((a, b) => b.total.W - a.total.W || b.total.W / b.total.played - a.total.W / a.total.played)[0];
   const items = [
-    biggest && { icon: Trophy, title: 'Mayor goleada', value: `${biggest.own}-${biggest.against}`, detail: `${name(biggest)} contra ${biggest.rival}`, href: biggest.href },
-    festival && festival.own + festival.against > 0 && { icon: Target, title: 'Partido con más goles', value: `${festival.own}-${festival.against}`, detail: `${name(festival)} contra ${festival.rival}`, href: festival.href },
+    biggest && { icon: Trophy, title: 'Mayor goleada', value: `${biggest.own}-${biggest.against}`, detail: against(biggest), href: biggest.href },
+    festival && festival.own + festival.against > 0 && { icon: Target, title: 'Partido con más goles', value: `${festival.own}-${festival.against}`, detail: against(festival), href: festival.href },
     wins.value > 1 && { icon: Flame, title: 'Más victorias seguidas', value: num(wins.value), detail: names(wins.teams) },
     unbeaten.value > 1 && { icon: Mountain, title: 'Más partidos sin perder', value: num(unbeaten.value), detail: names(unbeaten.teams) },
-    cleanest > 0 && { icon: Shield, title: 'Más partidos sin encajar', value: num(cleanest), detail: names(rows.filter(row => row.total.cleanSheets === cleanest).map(row => row.team)) },
-    best && best.total.W > 0 && { icon: CalendarCheck, title: 'Mejor fin de semana', value: count(best.total.W, 'victoria', 'victorias'), detail: `${dayMonth(best.week)}, en ${count(best.total.played, 'partido', 'partidos')}` },
+    cleanest > 0 && { icon: Shield, title: solo ? 'Partidos sin encajar' : 'Más partidos sin encajar', value: num(cleanest), detail: solo ? `${share(cleanest, matches.length)} % de los jugados` : names(rows.filter(row => row.total.cleanSheets === cleanest).map(row => row.team)) },
+    solo && scoring > 0 && { icon: Goal, title: 'Partidos marcando', value: num(scoring), detail: `${share(scoring, matches.length)} % de los jugados` },
+    !solo && best && best.total.W > 0 && { icon: CalendarCheck, title: 'Mejor fin de semana', value: count(best.total.W, 'victoria', 'victorias'), detail: `${dayMonth(best.week)}, en ${count(best.total.played, 'partido', 'partidos')}` },
   ].filter(item => !!item);
   return <ul className={styles.records}>{items.map(({ icon: Icon, title, value, detail, ...item }) => <li key={title}>
     <Icon size={22} aria-hidden /><span>{title}</span><strong>{value}</strong>
@@ -230,7 +178,8 @@ function TeamTable({ rows, season }: { rows: Row[]; season: string }) {
   </table></div>;
 }
 
-const SECTIONS = [['pronostico', 'Pronóstico'], ['fuerza', 'Fuerza'], ['temporada', 'Temporada'], ['claves', 'Claves'], ['records', 'Récords'], ['numeros', 'Números']] as const;
+const SECTIONS = [['pronostico', 'Pronóstico'], ['forma', 'Forma'], ['fuerza', 'Fuerza'], ['temporada', 'Temporada'], ['claves', 'Claves'], ['records', 'Récords'], ['numeros', 'Números']] as const;
+const TEAM_SECTIONS = [['pronostico', 'Pronóstico'], ['grupo', 'En su grupo'], ['claves', 'Claves'], ['records', 'Récords'], ['rivales', 'Rivales']] as const;
 
 interface Tip { text: string; x: number; y: number; below: boolean }
 
@@ -243,31 +192,28 @@ function placeTip(mark: Element, pointer?: number): Tip {
   return { text: mark.getAttribute('data-tip') ?? '', x: Math.min(window.innerWidth - half - 8, Math.max(half + 8, center)), y: below ? box.bottom + 8 : box.top - 8, below };
 }
 
-/** Filtro de categoría: una lista desplegable, cada categoría con su color y cuántos equipos tiene. */
-function CategoryPicker({ data, value, onChange }: { data: ClubStats; value: string; onChange: (id: string) => void }) {
-  const options = data.categories.map(item => {
-    const teams = data.teams.filter(team => team.categoryId === item.id);
-    return { ...item, color: teams[0]?.color, size: teams.length };
-  });
-  const current = options.find(item => item.id === value);
-  return <FilterMenu name="Categoría" className={styles.picker} label={current?.name ?? 'Todo el club'} color={current?.color} icon={<Shirt size={18} aria-hidden />}>
-    {[{ id: '', name: 'Todo el club', color: undefined, size: data.teams.length }, ...options].map(item =>
-      <button key={item.id || 'all'} type="button" className={styles.option} style={tint(item.color)} aria-pressed={value === item.id} onClick={() => onChange(item.id)}>
-        <strong>{item.name}</strong><small>{count(item.size, 'equipo', 'equipos')}</small>{value === item.id && <Check size={18} aria-hidden />}
-      </button>)}
-  </FilterMenu>;
-}
+const noop = () => () => {};
+const NO_MATCHES = new Map<string, Match>();
 
-/** Panel de estadísticas de equipos: un filtro de categoría arriba y todo lo demás responde a él. */
-export function StatsDashboard({ data }: { data: ClubStats }) {
-  const [category, setCategory] = useState('');
+/**
+ * Panel de estadísticas de equipos. Un filtro arriba (todo el club, una categoría o un equipo) y todo lo demás
+ * responde a él. Con un solo equipo cambian los apartados: las comparaciones entre equipos dejan paso a las de su grupo.
+ * El filtro va en la dirección (?equipo= o ?categoria=), como en Partidos.
+ */
+export function StatsDashboard({ data, groups }: { data: ClubStats; groups: TeamGroup[] }) {
+  const query = useSyncExternalStore(noop, () => window.location.search, () => '');
+  const [picked, setPicked] = useState<{ category: string; team: string } | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
   const [chosen, setChosen] = useState('');
   const [favorite] = useFavorites();
-  const rows = useMemo(() => data.teams.filter(team => !category || team.categoryId === category).map((team): Row => {
+  const root = useRef<HTMLDivElement>(null);
+  const params = new URLSearchParams(query);
+  const only = data.teams.find(team => team.id === (picked ? picked.team : params.get('equipo')));
+  const category = only?.categoryId ?? data.categories.find(item => item.id === (picked ? picked.category : params.get('categoria')))?.id ?? '';
+  const rows = useMemo(() => data.teams.filter(team => only ? team === only : !category || team.categoryId === category).map((team): Row => {
     const matches = data.matches.filter(match => match.teamId === team.id);
     return { team, matches, total: tally(matches) };
-  }), [data, category]);
+  }), [data, category, only]);
   const teams = rows.map(row => row.team);
   const matches = useMemo(() => {
     const ids = new Set(rows.map(row => row.team.id));
@@ -279,6 +225,20 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
   const selected = teams.find(team => team.id === chosen) ?? teams.find(team => team.id === favorite) ?? teams[0];
   const predicts = teams.some(team => team.forecast);
   const withMinutes = matches.some(match => match.goals);
+  // Con pocos equipos la lista es corta: la próxima jornada la completa y el examen del pronóstico va a lo ancho.
+  const few = teams.length <= 4;
+
+  function choose(nextCategory: string, team: string) {
+    setTip(null);
+    setPicked({ category: nextCategory, team });
+    const url = new URL(window.location.href);
+    url.searchParams.delete('equipo'); url.searchParams.delete('categoria');
+    if (team) url.searchParams.set('equipo', team); else if (nextCategory) url.searchParams.set('categoria', nextCategory);
+    url.hash = '';
+    window.history.replaceState(null, '', url);
+    // Los apartados cambian con el filtro: si se eligió más abajo, se vuelve al resumen.
+    if (root.current && root.current.getBoundingClientRect().top < 0) root.current.scrollIntoView({ block: 'start' });
+  }
 
   useEffect(() => {
     if (!tip) return;
@@ -298,19 +258,28 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
     setTip(placeTip(mark, 'clientX' in event ? event.clientX : undefined));
   }
 
-  return <div className={styles.dashboard} onPointerOver={showTip} onPointerLeave={() => setTip(null)} onFocus={showTip} onBlur={() => setTip(null)}>
+  return <div ref={root} className={styles.dashboard} onPointerOver={showTip} onPointerLeave={() => setTip(null)} onFocus={showTip} onBlur={() => setTip(null)}>
     <div className={styles.filter}>
-      <CategoryPicker data={data} value={category} onChange={id => { setTip(null); setCategory(id); }} />
-      <nav aria-label="Secciones de estadísticas">{SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{id === 'pronostico' && !predicts ? 'Equipos' : label}</a>)}</nav>
+      <TeamPicker groups={groups} next={NO_MATCHES} category={category} team={only?.id ?? ''} onCategory={id => choose(id, '')} onTeam={id => choose('', id)} />
+      <nav aria-label="Secciones de estadísticas">{(only ? TEAM_SECTIONS : SECTIONS).filter(([id]) => id !== 'grupo' && id !== 'rivales' || only?.rivals.length).map(([id, label]) => <a key={id} href={`#${id}`}>{id === 'pronostico' && !predicts ? only ? 'Camino' : 'Equipos' : label}</a>)}</nav>
     </div>
 
     {total.played === 0 ? <p className="empty">Las estadísticas aparecerán en cuanto se juegue el primer partido.</p> : <>
-      <section aria-label="Resumen de la temporada"><Summary total={total} rows={rows} matches={matches} /></section>
+      <section aria-label="Resumen de la temporada">{only ? <TeamSummary key={only.id} team={only} total={total} matches={matches} /> : <Summary total={total} rows={rows} matches={matches} />}</section>
 
-      {selected && <Block id="pronostico" title={predicts ? 'Dónde vamos a acabar' : 'Cómo va cada equipo'} lead={predicts ? 'Simulamos 4.000 veces lo que queda de liga. Elige un equipo para ver su camino y lo que tiene por delante.' : 'Elige un equipo para ver su camino en la tabla.'}>
-        <ForecastExplorer teams={teams} selected={selected} onSelect={setChosen} />
-        {predicts && <div className={styles.duo}><Upcoming teams={teams} /><ModelCheck check={data.check} /></div>}
+      {selected && <Block id="pronostico" title={predicts ? 'Dónde vamos a acabar' : only ? 'Cómo va' : 'Cómo va cada equipo'} lead={only ? predicts && 'Simulamos 4.000 veces lo que queda de liga para saber en qué puesto puede terminar.' : predicts ? 'Simulamos 4.000 veces lo que queda de liga. Elige un equipo para ver su camino y lo que tiene por delante.' : 'Elige un equipo para ver su camino en la tabla.'}>
+        <ForecastExplorer teams={teams} selected={selected} onSelect={setChosen} onFilter={id => choose('', id)} solo={Boolean(only)}>{predicts && few && !only && <Upcoming teams={teams} limit={9 - teams.length} />}</ForecastExplorer>
+        {predicts && (few ? <div className={styles.below}><ModelCheck check={data.check} wide /></div> : <div className={styles.duo}><Upcoming teams={teams} /><ModelCheck check={data.check} /></div>)}
       </Block>}
+
+      {only && only.rivals.length > 0 && <Block id="grupo" title="En su grupo" lead={`Qué puesto ocupa entre los ${only.rivals.length + 1} equipos en cada aspecto del juego, del primero al último.`}>
+        <div className={styles.pair} data-two={only.scorers.length > 0 || undefined}><GroupRanks team={only} />{only.scorers.length > 0 && <Scorers team={only} goals={total.goalsFor} />}</div>
+      </Block>}
+
+      {!only && <>
+      <Block id="forma" title="Quién llega mejor" lead="Puntos por partido en los cinco últimos, comparados con los de toda la temporada.">
+        <Momentum rows={rows} />
+      </Block>
 
       <Block id="fuerza" title="Ataque y defensa" lead="Si cada equipo marca y encaja más o menos que un equipo normal de su grupo, teniendo en cuenta contra quién ha jugado. Barra verde, mejor que la media; roja, peor.">
         <StrengthTable rows={rows} categories={data.categories} />
@@ -319,15 +288,20 @@ export function StatsDashboard({ data }: { data: ClubStats }) {
       <Block id="temporada" title="La temporada, fin de semana a fin de semana" lead="Pulsa un resultado para abrir el partido. El primer número es siempre el del Retuerto.">
         <Season rows={rows} columns={columns} />
       </Block>
+      </>}
 
       <Block id="claves" title="Cómo se ganan los partidos">
-        <div className={styles.trio}><HomeAway matches={matches} />{withMinutes && <><Phases matches={matches} teams={teams} /><FirstGoal matches={matches} /></>}</div>
-        {!withMinutes && <p className={styles.note}>En esta categoría la federación no publica el minuto de los goles, así que no se puede saber cuándo llegan ni quién marca primero.</p>}
+        <div className={styles.trio}>
+          <HomeAway matches={matches} /><Levels matches={matches} teams={teams} /><Margins matches={matches} />
+          {withMinutes && <><Phases matches={matches} teams={teams} /><FirstGoal matches={matches} /><HalfTime matches={matches} teams={teams} /></>}
+        </div>
+        {!withMinutes && <p className={styles.note}>La federación no publica aquí el minuto de los goles, así que no se puede saber cuándo llegan ni quién marca primero.</p>}
       </Block>
 
       <Block id="records" title="Récords de la temporada"><Records rows={rows} matches={matches} columns={columns} /></Block>
 
-      <Block id="numeros" title="Todos los números" lead="Pulsa una columna para ordenar."><TeamTable rows={rows} season={data.season} /></Block>
+      {only ? only.rivals.length > 0 && <Block id="rivales" title="Rival a rival" lead="Cómo es cada rival, qué pasó contra él y qué opciones hay en lo que queda."><Rivals team={only} matches={matches} /></Block>
+        : <Block id="numeros" title="Todos los números" lead="Pulsa una columna para ordenar."><TeamTable rows={rows} season={data.season} /></Block>}
     </>}
 
     {tip && <div className={styles.tip} data-below={tip.below || undefined} style={{ left: tip.x, top: tip.y }} aria-hidden>
