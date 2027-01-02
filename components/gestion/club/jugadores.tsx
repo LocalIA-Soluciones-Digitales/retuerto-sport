@@ -13,6 +13,7 @@ import pn from '../economia/panel.module.css';
 import { Buscador, Desplegable, normal, Segmento } from '../listas';
 import ls from '../listas.module.css';
 import { Formulario } from '../formulario';
+import { Plegar, PlegarTodo, usePlegado } from '../plegado';
 import { Avatar } from '../recurso';
 import ui from '../ui.module.css';
 import styles from './jugadores.module.css';
@@ -51,6 +52,7 @@ export function ListaJugadores({ jugadores, equipos, opciones, puedeEscribir, eq
   const [orden, setOrden] = useState<Orden>('equipo');
   const [limite, setLimite] = useState(120);
   const [editando, setEditando] = useState<Fila | 'nuevo' | null>(null);
+  const { plegados, alternar, guardar } = usePlegado('jugadores');
   const hoy = diaMadrid();
 
   const lista = useMemo(() => ordenarEquipos(equipos), [equipos]);
@@ -71,6 +73,13 @@ export function ListaJugadores({ jugadores, equipos, opciones, puedeEscribir, eq
     ...lista.map(e => ({ e: e as EquipoPanel | null, js: ordenados.filter(j => j.equipo_id === e.id) })),
     { e: null, js: ordenados.filter(j => !j.equipo_id || !porId.has(j.equipo_id)) },
   ].filter(g => g.js.length);
+  const categorias = [
+    ...CATEGORIAS.map(c => ({ id: c.id as string, nombre: c.nombre, edad: c.edad, color: c.color, gs: grupos.filter(g => g.e && categoriaDe(g.e.categoria).id === c.id) })),
+    { id: 'sin', nombre: 'Sin equipo', edad: '', color: categoriaDe(undefined).color, gs: grupos.filter(g => !g.e) },
+  ].filter(c => c.gs.length);
+  // Al buscar o elegir un equipo se enseña todo lo que coincide, aunque esté minimizado.
+  const plegable = !q && !equipo;
+  const estaAbierto = (id: string) => !plegable || !plegados.has(id);
 
   const edades = veEdad ? activos.filter(j => j.fecha_nacimiento).map(j => edad(j.fecha_nacimiento!, hoy)) : [];
   const conEquipo = new Set(activos.map(j => j.equipo_id).filter(Boolean)).size;
@@ -125,20 +134,25 @@ export function ListaJugadores({ jugadores, equipos, opciones, puedeEscribir, eq
         ...(conjuntos.bajas.length || ver === 'bajas' ? [{ valor: 'bajas' as const, texto: 'Bajas', n: conjuntos.bajas.length }] : []),
       ]} />
       <span className={ls.fin}>
+        {plegable && orden === 'equipo' && categorias.length > 0 && <PlegarTodo categorias={categorias.map(c => c.id)} plegados={plegados} guardar={guardar} />}
         <Desplegable etiqueta="Ordenar jugadores" valor={orden} cambiar={v => filtrar(() => setOrden(v as Orden))} opciones={[['equipo', 'Por equipo y dorsal'], ['apellidos', 'Por apellidos'], ...(veEdad ? [['edad', 'De mayor a menor'] as const] : [])]} />
         {puedeEscribir && <button className={ui.btn} onClick={() => setEditando('nuevo')}><Plus size={17} aria-hidden />Añadir jugador</button>}
       </span>
     </div>
 
     {!visibles.length ? <p className={ui.empty}>{!todos.length ? 'Todavía no hay jugadores.' : q ? 'Nada coincide con la búsqueda.' : 'Ningún jugador en este grupo.'}</p>
-      : orden === 'equipo' ? <div className={ls.grupos}>{grupos.map(({ e, js }) => {
-        const incompletas = js.filter(j => faltas(j).length).length, c = categoriaDe(e?.categoria);
-        return <section key={e?.id ?? 'sin'} className={styles.equipo} style={tinte(c.color)}>
-          <header><h2>{e?.nombre ?? 'Sin equipo'}</h2><span>{js.length} {js.length === 1 ? 'jugador' : 'jugadores'}</span>
-            {incompletas > 0 && <em><TriangleAlert size={14} aria-hidden />{incompletas} {incompletas === 1 ? 'ficha incompleta' : 'fichas incompletas'}</em>}</header>
-          <ul className={styles.rejilla}>{js.map(j => ficha(j, false))}</ul>
+      : orden === 'equipo' ? <div className={ls.grupos}>{categorias.map(c => { const n = c.gs.reduce((s, g) => s + g.js.length, 0); return <section key={c.id} className={styles.grupo} style={tinte(c.color)}>
+        <h2 className={styles.grupoCab}>{c.nombre}{c.edad && <span>{c.edad}</span>}<small>{c.id !== 'sin' && `${c.gs.length} ${c.gs.length === 1 ? 'equipo' : 'equipos'} · `}{n} {n === 1 ? 'jugador' : 'jugadores'}</small>
+          {plegable && <Plegar abierto={estaAbierto(c.id)} nombre={c.nombre} controla={`cat-${c.id}`} alternar={() => alternar(c.id)} />}</h2>
+        <div id={`cat-${c.id}`} hidden={!estaAbierto(c.id)} className={ls.grupos}>{c.gs.map(({ e, js }) => {
+        const incompletas = js.filter(j => faltas(j).length).length, id = e?.id ?? 'sin-equipo';
+        return <section key={id} className={styles.equipo} data-plegado={!estaAbierto(id) || undefined}>
+          <header><h3>{e?.nombre ?? 'Sin equipo'}</h3><span>{js.length} {js.length === 1 ? 'jugador' : 'jugadores'}</span>
+            {incompletas > 0 && <em><TriangleAlert size={14} aria-hidden />{incompletas} {incompletas === 1 ? 'ficha incompleta' : 'fichas incompletas'}</em>}
+            {plegable && <Plegar abierto={estaAbierto(id)} nombre={e?.nombre ?? 'Sin equipo'} controla={`equipo-${id}`} alternar={() => alternar(id)} />}</header>
+          <ul id={`equipo-${id}`} hidden={!estaAbierto(id)} className={styles.rejilla}>{js.map(j => ficha(j, false))}</ul>
         </section>;
-      })}</div>
+      })}</div></section>; })}</div>
       : <div className={styles.equipo}><ul className={styles.rejilla}>{ordenados.slice(0, limite).map(j => ficha(j, true))}</ul>
         {ordenados.length > limite && <button type="button" className={ls.mostrar} onClick={() => setLimite(l => l + 120)}>Mostrar más (quedan {ordenados.length - limite})</button>}</div>}
 
