@@ -4,6 +4,7 @@ import { ArrowUpRight, Bell, CalendarPlus, GitCompareArrows } from 'lucide-react
 import { Heading } from '../../../../components/content';
 import { standingZones, zoneFor, zoneLabels } from '../../../../lib/standing-zones';
 import { FormCard, MatchRows, MiniStandings, NextMatchCard } from '../../../../components/team-hub';
+import { UntilKickoff } from '../../../../components/use-now';
 import { PlayerStatDetail } from '../../../../components/player-stat-detail';
 import { PlayerBack } from '../../../../components/detail-back';
 import { matchUrl } from '../../../../lib/match-detail';
@@ -32,7 +33,7 @@ import { dateLabel } from '../../../../lib/dates';
 import { categories as categoryInfo } from '../../../../lib/fvf/teams';
 import type { ClubData, Team } from '../../../../lib/models';
 import { appearanceRows, clubPlayers, derived, goalBuckets, playerUrl, type ClubPlayer } from '../../../../lib/players';
-import { byDate, isFinished, isUpcoming, undated } from '../../../../lib/schedule';
+import { byDate, isFinished, isNext, isUpcoming, undated } from '../../../../lib/schedule';
 import { pageMetadata } from '../../../../lib/site';
 import { average, goalsOf, percent, resultFor, teamStats } from '../../../../lib/stats';
 
@@ -197,8 +198,7 @@ export default async function Detail({ params }: Props) {
   const finished = matches.filter(isFinished).sort((a, b) => byDate(b, a));
   // Por jugar (con fecha futura) y, al final, los que aún no tienen fecha. Nunca partidos ya pasados.
   const pending = matches.filter(match => isUpcoming(match) || undated(match)).sort(byDate);
-  const next = pending.find(match => isUpcoming(match));
-  const later = pending.filter(match => match !== next);
+  const [next, following] = pending.filter(match => isNext(match));
   // Ya pasados sin marcador: pendientes de que la federación publique el resultado, o aplazados.
   const noResult = matches.filter(match => !isFinished(match) && !pending.includes(match)).sort((a, b) => byDate(b, a));
   const stats = teamStats(matches);
@@ -222,15 +222,15 @@ export default async function Detail({ params }: Props) {
 
   const recent = finished.slice(0, 5).reverse();
   const categoryName = data.categories.find(category => category.id === team.categoryId)?.name;
-  const upcomingAll = next ? [next, ...later] : later;
   const season = data.seasons[0]?.name;
   const zones = standingZones(team.competitionId, data.seasons[0]?.id);
   const positionZone = row ? zoneFor(row.position, zones) : undefined;
   // Rival del próximo partido: su puesto, su racha y el partido de ida, si ya se jugó.
   const norm = (name: string) => name.toLowerCase().replace(/["'.]/g, '').replace(/\s+/g, ' ').trim();
-  const rivalOf = (match: typeof next) => match ? (match.clubSide === 'home' ? match.away : match.home) : '';
-  const rivalRow = next ? table?.rows.find(entry => norm(entry.club) === norm(rivalOf(next))) : undefined;
-  const firstLeg = next ? finished.find(match => norm(rivalOf(match)) === norm(rivalOf(next))) : undefined;
+  const rivalOf = (match?: typeof next) => match ? (match.clubSide === 'home' ? match.away : match.home) : '';
+  const nextCard = (match?: typeof next) => <NextMatchCard match={match} teamName={team.name}
+    rival={match && table?.rows.find(entry => norm(entry.club) === norm(rivalOf(match)))}
+    firstLeg={match && finished.find(played => norm(rivalOf(played)) === norm(rivalOf(match)))} />;
   const leader = table?.rows[0];
   const above = row ? table?.rows.find(entry => entry.position === row.position - 1) : undefined;
 
@@ -241,8 +241,8 @@ export default async function Detail({ params }: Props) {
     </section>
     <section className={hub.card} id="partidos" aria-labelledby="t-partidos">
       <div className={hub.panelHead}><div><h2 id="t-partidos" className={hub.cardTitle}>Partidos</h2></div><a className={hub.panelButton} href={`/calendario/${team.id}.ics`} download={`${team.id}.ics`}><CalendarPlus size={15} aria-hidden /> Al calendario</a></div>
-      <TeamTabs queryKey="partidos" initial={upcomingAll.length ? 'proximos' : 'resultados'} tabs={[
-        { id: 'proximos', label: 'Próximos', content: <MatchRows matches={upcomingAll} empty="No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana." /> },
+      <TeamTabs queryKey="partidos" initial={pending.length ? 'proximos' : 'resultados'} tabs={[
+        { id: 'proximos', label: 'Próximos', content: <MatchRows matches={pending} empty="No hay partidos publicados por jugar. La federación suele publicar los horarios a mitad de semana." /> },
         { id: 'resultados', label: 'Resultados', content: <MatchRows matches={finished} empty="Todavía no hay resultados." /> },
         ...(leagueFixtures.length ? [{ id: 'jornadas', label: 'Jornadas', content: <div className={hub.rounds}><LeagueRounds results={leagueFixtures} matchLinks={leagueMatchLinks(leagueFixtures, data.matches)} expectedMatches={table?.rows.length ? Math.floor(table.rows.length / 2) : undefined} caption={caption || 'Liga'} /></div> }] : []),
         ...(noResult.length ? [{ id: 'sin-resultado', label: 'Sin resultado', content: <MatchRows matches={noResult} empty="" /> }] : []),
@@ -341,7 +341,7 @@ export default async function Detail({ params }: Props) {
     <TeamSwitcher groups={teamGroups(data)} current={team.id} />
 
     <section key={`summary-${team.id}`} className={hub.dash} aria-label="Resumen del equipo">
-      <NextMatchCard match={next} teamName={team.name} rival={rivalRow} firstLeg={firstLeg} />
+      {next ? <UntilKickoff match={next} after={nextCard(following)}>{nextCard(next)}</UntilKickoff> : nextCard()}
       <FormCard positionZone={positionZone ? zoneLabels[positionZone] : undefined} position={row?.position} points={row?.points ?? (stats.played ? stats.points : undefined)} goalsFor={stats.goalsFor} goalsAgainst={stats.goalsAgainst} last={recent}
         gaps={[
           ...(row && leader && row.position > 1 ? [`A ${leader.points - row.points} pts del líder`] : row?.position === 1 ? ['Líder del grupo'] : []),

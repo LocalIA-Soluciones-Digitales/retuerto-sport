@@ -243,3 +243,16 @@ test('descarga las jornadas completas de los grupos del club y las publica', asy
   assert.equal(own?.teamId, 'primer-equipo');
   assert.deepEqual(own?.score, { home: 2, away: 2 });
 });
+
+test('si la federación cambia el día de un partido, manda el horario semanal y no la ficha del equipo', () => {
+  const state = emptyState('22');
+  const game = { round: 13, home: 'BASURTO "A"', away: 'RETUERTO "C"', score: null };
+  const comp = { competition: 'PRIMERA DIVISIÓN 1C / LEHEN MAILA', group: 'GRUPO 1' };
+  state.teams['13683'] = { teamCode: '13683', label: '1C - RETUERTO "C"', prefix: '1C', fvfName: 'RETUERTO "C"', ...comp, competitionCode: '1', groupCode: '2' };
+  state.teamPages['13683'] = { name: 'RETUERTO "C"', ...comp, fixtures: [{ ...game, date: '03-01-2027', time: '18:00' }] } as (typeof state.teamPages)[string];
+  state.weekMatches['1'] = { ...game, ...comp, actaId: '1', date: '02-01-2027', time: '18:00', venue: 'IPARRALDE', resultText: '' };
+  const dateAt = (now: string) => buildSportsData(config, state, [], new Date(now)).matches[0].date;
+  assert.equal(dateAt('2027-01-02T10:00:00Z'), '2027-01-02T18:00:00+01:00');
+  // Fuera de las semanas que se releen siempre, vale la ficha.
+  assert.equal(dateAt('2026-11-01T10:00:00Z'), '2027-01-03T18:00:00+01:00');
+});

@@ -1,22 +1,23 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MatchWeeks } from './match-tile';
 import { MatchCalendar } from './match-calendar';
 import { FixturesHero } from './fixtures-hero';
+import { useNow } from './use-now';
 import { TeamPicker } from './team-picker';
 import { WherePicker } from './where-picker';
 import { addDays, dayKey } from '../lib/calendar-dates';
-import { byDate, isFinished, isUpcoming, undated } from '../lib/schedule';
+import { byDate, isFinished, isNext, isUpcoming, undated, withLiveStatus } from '../lib/schedule';
 import styles from './fixtures.module.css';
 import type { Category, Match, Team } from '../lib/models';
 import type { TeamGroup } from '../lib/team-groups';
 
 const PAGE = 24;
 
-export function Fixtures({ title, description, photo, groups, matches, teams, categories, initialResults, initialTeam = '', initialCategory = '', initialWhere = '' }: {
-  title: string; description: string; photo: string | null; groups: TeamGroup[]; matches: Match[]; teams: Team[]; categories: Category[]; initialResults: boolean; initialTeam?: string; initialCategory?: string; initialWhere?: string;
+export function Fixtures({ title, description, photo, groups, matches: saved, teams, categories, initialResults, initialTeam = '', initialCategory = '', initialWhere = '', renderedAt }: {
+  title: string; description: string; photo: string | null; groups: TeamGroup[]; matches: Match[]; teams: Team[]; categories: Category[]; initialResults: boolean; initialTeam?: string; initialCategory?: string; initialWhere?: string; renderedAt: number;
 }) {
   const knownTeam = teams.some(item => item.id === initialTeam) ? initialTeam : '';
   const [mode, setMode] = useState(initialResults ? 'results' : 'upcoming');
@@ -37,8 +38,11 @@ export function Fixtures({ title, description, photo, groups, matches, teams, ca
   }, [mode, team, category, where]);
   const [day, setDay] = useState<string | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
-  const [today] = useState(() => dayKey(new Date().toISOString()));
-  const [now] = useState(() => Date.now());
+  const now = useNow(renderedAt);
+  const today = dayKey(new Date(now).toISOString());
+  // La página se guarda en caché hasta una hora: el estado se recalcula con la hora de quien la abre, para que
+  // un partido ya jugado salga como «Sin resultado» y no con su hora, como si estuviera por jugar.
+  const matches = useMemo(() => withLiveStatus(saved, now), [saved, now]);
   // Próximos: por jugar, o sin fecha todavía. Resultados: todo lo demás (jugados, con o sin marcador publicado, y aplazados ya pasados).
   // Así ningún partido queda fuera de las dos vistas y ninguno ya pasado aparece como «próximo».
   const inUpcoming = (match: Match) => isUpcoming(match, now) || undated(match);
@@ -52,10 +56,10 @@ export function Fixtures({ title, description, photo, groups, matches, teams, ca
   const whereCounts = { '': inMode.length, home, away: inMode.length - home };
   // Próximo partido con fecha de cada equipo, para la lista del filtro.
   const next = new Map<string, Match>();
-  for (const match of matches.filter(item => item.date && isUpcoming(item, now)).sort(byDate)) if (!next.has(match.teamId)) next.set(match.teamId, match);
+  for (const match of matches.filter(item => item.date && isNext(item, now)).sort(byDate)) if (!next.has(match.teamId)) next.set(match.teamId, match);
   // Lo que enseña la cabecera sigue a los filtros: el próximo partido o el último resultado de lo elegido.
   const recent = filtered.filter(isFinished).sort((a, b) => byDate(b, a)).slice(0, 5);
-  const highlight = mode === 'results' ? recent[0] : filtered.filter(match => match.date && isUpcoming(match, now)).sort(byDate)[0];
+  const highlight = mode === 'results' ? recent[0] : filtered.filter(match => match.date && isNext(match, now)).sort(byDate)[0];
   const counts = new Map<string, number>();
   for (const match of filtered) if (match.date) { const key = dayKey(match.date); counts.set(key, (counts.get(key) ?? 0) + 1); }
 
@@ -120,7 +124,7 @@ export function Fixtures({ title, description, photo, groups, matches, teams, ca
             ? 'Todavía no hay resultados para esta selección.'
             : 'No hay próximos partidos publicados para esta selección. La federación suele publicar los horarios a mitad de semana.'}</p>
           : <>
-            <MatchWeeks matches={shown} teams={teams} categories={categories} today={today} newestFirst={!from && mode === 'results'} />
+            <MatchWeeks matches={shown} teams={teams} categories={categories} today={today} now={now} newestFirst={!from && mode === 'results'} />
             {visible.length > shown.length && <p className={styles.more}>
               <button type="button" className="button" onClick={() => setMore({ key: filterKey, count: limit + PAGE })}>
                 Ver más partidos <span className={styles.moreCount}>({visible.length - shown.length} más)</span>

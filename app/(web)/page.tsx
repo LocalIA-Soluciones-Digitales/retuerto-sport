@@ -6,7 +6,7 @@ import { isExpired } from '../../lib/announcements';
 import { crest } from '../../lib/branding';
 import { getClubData } from '../../lib/club';
 import { getNoticias } from '../../lib/noticias';
-import { byDate, homeSchedule, isFinished } from '../../lib/schedule';
+import { byDate, isFinished, isNext } from '../../lib/schedule';
 import { teamRows } from '../../lib/team-rows';
 import { pageMetadata } from '../../lib/site';
 
@@ -26,7 +26,7 @@ export default async function Home() {
   const rows = teamRows(data);
   const homeTeams: HomeTeam[] = teams.map(team => {
     const own = matches.filter(match => match.teamId === team.id);
-    const next = homeSchedule(own).upcoming.find(match => match.date);
+    const next = own.filter(match => isNext(match)).sort(byDate).slice(0, 3);
     const row = rows.find(item => item.team.id === team.id);
     // Tres filas de la tabla con el equipo en medio (o en un extremo, si es primero o último).
     const table = [...data.tables.find(item => item.competitionId === team.competitionId)?.rows ?? []].sort((a, b) => a.position - b.position);
@@ -35,7 +35,7 @@ export default async function Home() {
     const nearby = index < 0 ? [] : table.slice(from, from + 3).map(item => ({ position: item.position, club: item.club, points: item.points, own: item.teamId === team.id }));
     return {
       id: team.id, name: team.name, next,
-      nextCompetition: competitions.find(item => item.id === next?.competitionId)?.name,
+      nextCompetition: competitions.find(item => item.id === next[0]?.competitionId)?.name,
       last: own.filter(isFinished).sort((a, b) => byDate(b, a))[0],
       position: row?.position, points: row?.points, played: row?.played ?? 0, competition: row?.competition, nearby,
     };

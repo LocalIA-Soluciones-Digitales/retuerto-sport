@@ -3,7 +3,7 @@ import { House, MapPin } from 'lucide-react';
 import { addDays, dayKey, keyLabel, weekLabel, weekStart } from '../lib/calendar-dates';
 import { dateLabel } from '../lib/dates';
 import type { Category, Match, Team } from '../lib/models';
-import { byDate } from '../lib/schedule';
+import { byDate, isPlaying } from '../lib/schedule';
 import { formLabel, resultFor } from '../lib/stats';
 import { compareTeams } from '../lib/team-order';
 import { matchUrl } from '../lib/match-detail';
@@ -13,7 +13,7 @@ import styles from './match-tile.module.css';
 const hourOf = (match: Match) => match.date && !match.timeTbd ? dateLabel(match.date, { hour: '2-digit', minute: '2-digit' }) : null;
 
 /** Lo que va en el centro de la fila: marcador, hora o el motivo por el que no hay ninguno. */
-function Center({ match }: { match: Match }) {
+function Center({ match, now }: { match: Match; now: number }) {
   const result = resultFor(match);
   const hour = hourOf(match);
   const playedAt = hour && <small className={styles.playedAt}>{hour}</small>;
@@ -22,12 +22,13 @@ function Center({ match }: { match: Match }) {
   </span>{playedAt}</>;
   if (match.status === 'postponed') return <span className={styles.flag}>Aplazado</span>;
   if (match.status === 'pending' && match.date) return <><span className={styles.flag} title="La federación todavía no ha publicado el resultado">Sin resultado</span>{playedAt}</>;
+  if (isPlaying(match, now)) return <><span className={styles.live}>En juego</span>{playedAt}</>;
   if (!hour) return <span className={styles.tbd}>Hora por<br />confirmar</span>;
   return <span className={styles.time}>{hour}</span>;
 }
 
 /** Una fila de partido: equipo y jornada, local, marcador u hora, visitante y campo. */
-export function MatchRow({ match, team }: { match: Match; team?: Team }) {
+export function MatchRow({ match, team, now }: { match: Match; team?: Team; now: number }) {
   const side = (name: string, own: boolean, home: boolean) =>
     <span className={[styles.side, home ? styles.homeSide : '', own ? styles.own : ''].join(' ')}>
       <Crest name={name} club={own} size={30} />
@@ -40,7 +41,7 @@ export function MatchRow({ match, team }: { match: Match; team?: Team }) {
       <small>Jornada {match.round}</small>
     </span>
     {side(match.home, match.clubSide === 'home', true)}
-    <Link href={matchUrl(match)} className={styles.center} aria-label={`Ficha del partido ${match.home} - ${match.away}${hour ? `, ${hour}` : ''}`}><Center match={match} /></Link>
+    <Link href={matchUrl(match)} className={styles.center} aria-label={`Ficha del partido ${match.home} - ${match.away}${hour ? `, ${hour}` : ''}`}><Center match={match} now={now} /></Link>
     {side(match.away, match.clubSide === 'away', false)}
     <span className={styles.where}>
       <span className={styles.locationBadge}>
@@ -52,8 +53,8 @@ export function MatchRow({ match, team }: { match: Match; team?: Team }) {
 }
 
 /** Partidos agrupados por semana y, dentro de cada semana, por día: una barra por día y una fila por partido. */
-export function MatchWeeks({ matches, teams, categories, today, newestFirst = false, headings = true }: {
-  matches: Match[]; teams: Team[]; categories: Category[]; today?: string; newestFirst?: boolean; headings?: boolean;
+export function MatchWeeks({ matches, teams, categories, today, now, newestFirst = false, headings = true }: {
+  matches: Match[]; teams: Team[]; categories: Category[]; today?: string; now: number; newestFirst?: boolean; headings?: boolean;
 }) {
   if (!matches.length) return <p className="empty">No hay partidos para esta selección.</p>;
   const weeks = new Map<string, Map<string, Match[]>>();
@@ -100,7 +101,7 @@ export function MatchWeeks({ matches, teams, categories, today, newestFirst = fa
             <small>{dayMatches.length} {dayMatches.length === 1 ? 'partido' : 'partidos'}</small>
           </h3>
           <ul className={styles.rows}>
-            {dayMatches.sort(byAge).map(match => <MatchRow key={match.id} match={match} team={teams.find(item => item.id === match.teamId)} />)}
+            {dayMatches.sort(byAge).map(match => <MatchRow key={match.id} match={match} team={teams.find(item => item.id === match.teamId)} now={now} />)}
           </ul>
         </div>)}
       </section>;

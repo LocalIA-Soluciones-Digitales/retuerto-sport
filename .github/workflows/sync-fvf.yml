@@ -17,6 +17,10 @@ on:
         description: 'Uso interno: número de ejecución dentro de una carga encadenada'
         type: number
         default: 0
+      retry:
+        description: 'Uso interno: reintento tras un corte de la federación'
+        type: boolean
+        default: false
     # Nota: no hay opción de "empezar de cero" (reset) a propósito. Borraría las jornadas y
     # actas cargadas a mano. El cambio de temporada ya reinicia solo (config/fvf.json → fvfCode).
     # Si de verdad hiciera falta un reinicio, se hace en local: npm run sync -- --reset
@@ -36,7 +40,7 @@ env:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: write   # subir data/fvf
       issues: write     # abrir/cerrar la incidencia de salud
@@ -145,3 +149,14 @@ jobs:
             fi
             exit 1
           fi
+
+      # Si la federación ha dejado de responder, se prueba una sola vez más pasados 15 minutos, en lugar de
+      # esperar a la siguiente hora (o a las 3 horas entre semana). El reintento no lanza otro.
+      - name: Reintentar tras un corte de la federación
+        if: ${{ !cancelled() && steps.sync.outputs.failed == 'true' && !inputs.retry }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+        run: |
+          sleep 900
+          gh workflow run sync-fvf.yml --repo "$GITHUB_REPOSITORY" --ref "$REF" -f retry=true

@@ -1,8 +1,11 @@
 import type { Match, MatchStatus } from './models';
 
 const DAY = 86_400_000;
-/** Margen tras la hora de inicio durante el que un partido sigue considerándose «en juego» y no pendiente de resultado. */
-export const MATCH_GRACE_MS = 3 * 3_600_000;
+/**
+ * Margen tras la hora de inicio durante el que un partido sigue considerándose «en juego» y no pendiente
+ * de resultado. Dos horas: 90 minutos, descanso y descuento.
+ */
+export const MATCH_GRACE_MS = 2 * 3_600_000;
 
 const time = (match: Match) => (match.date ? Date.parse(match.date) : NaN);
 /** Orden cronológico real (las cadenas ISO con desfases +01:00/+02:00 no se pueden comparar como texto). */
@@ -30,6 +33,17 @@ export const withLiveStatus = (matches: Match[], now = Date.now()): Match[] =>
 export const isUpcoming = (match: Match, now = Date.now()) =>
   !match.score && match.status !== 'finished' && !Number.isNaN(time(match)) && time(match) >= now - MATCH_GRACE_MS;
 
+/** Ha llegado la hora de inicio. Sin hora confirmada no se sabe, así que no cuenta. */
+export const hasStarted = (match: Pick<Match, 'date' | 'timeTbd'>, now = Date.now()) =>
+  Boolean(match.date) && !match.timeTbd && Date.parse(match.date!) <= now;
+
+/** Próximo de verdad: por jugar y sin empezar. Desde su hora de inicio, el «próximo partido» es el siguiente. */
+export const isNext = (match: Match, now = Date.now()) => isUpcoming(match, now) && !hasStarted(match, now);
+
+/** Se está jugando, según la hora (la federación no da el marcador en directo). */
+export const isPlaying = (match: Match, now = Date.now()) =>
+  isUpcoming(match, now) && hasStarted(match, now) && match.status !== 'postponed';
+
 /** Ya debería haberse jugado, pero la federación aún no ha publicado el marcador. */
 export const awaitingResult = (match: Match, now = Date.now()) =>
   !match.score && !Number.isNaN(time(match)) && time(match) < now - MATCH_GRACE_MS && match.status !== 'postponed';
@@ -52,3 +66,6 @@ export function homeSchedule(matches: Match[], now = Date.now()) {
     recent: results.filter(match => time(match) > lastDay - 4 * DAY).slice(0, 12),
   };
 }
+
+/** Hora a la que se pinta la página en el servidor: la primera que usa el navegador, para que las dos coincidan. */
+export const renderTime = () => Date.now();

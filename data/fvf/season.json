@@ -3943,6 +3943,22 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "10062196",
+   "teamId": "cadete-c",
+   "competitionId": "24188571",
+   "round": 13,
+   "date": "2027-01-02T18:00:00+01:00",
+   "home": "Basurto \"A\"",
+   "away": "Retuerto \"C\"",
+   "clubSide": "away",
+   "venue": "Iparralde",
+   "status": "scheduled",
+   "externalId": "10062196",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2027-01-02T15:06:21.547Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "10056763",
    "teamId": "aficionado-b",
    "competitionId": "24109531",
@@ -3986,22 +4002,6 @@
    "venue": "Maiona A",
    "status": "scheduled",
    "externalId": "10057802",
-   "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2027-01-02T15:06:21.547Z",
-   "confirmation": "confirmed"
-  },
-  {
-   "id": "10062196",
-   "teamId": "cadete-c",
-   "competitionId": "24188571",
-   "round": 13,
-   "date": "2027-01-03T18:00:00+01:00",
-   "home": "Basurto \"A\"",
-   "away": "Retuerto \"C\"",
-   "clubSide": "away",
-   "venue": "Iparralde",
-   "status": "scheduled",
-   "externalId": "10062196",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2027-01-02T15:06:21.547Z",
    "confirmation": "confirmed"
@@ -4124,6 +4124,22 @@
    "confirmation": "confirmed"
   },
   {
+   "id": "10056773",
+   "teamId": "aficionado-b",
+   "competitionId": "24109531",
+   "round": 16,
+   "date": "2027-01-09T15:45:00+01:00",
+   "home": "Trueba",
+   "away": "Retuerto \"B\"",
+   "clubSide": "away",
+   "venue": "Buenos Aires",
+   "status": "scheduled",
+   "externalId": "10056773",
+   "source": "Federación Vizcaína de Fútbol",
+   "updatedAt": "2027-01-02T15:06:21.547Z",
+   "confirmation": "confirmed"
+  },
+  {
    "id": "10056164",
    "teamId": "primer-equipo",
    "competitionId": "24106729",
@@ -4221,22 +4237,6 @@
    "venue": "Iparralde",
    "status": "scheduled",
    "externalId": "10058113",
-   "source": "Federación Vizcaína de Fútbol",
-   "updatedAt": "2027-01-02T15:06:21.547Z",
-   "confirmation": "confirmed"
-  },
-  {
-   "id": "10056773",
-   "teamId": "aficionado-b",
-   "competitionId": "24109531",
-   "round": 16,
-   "date": "2027-01-10T15:45:00+01:00",
-   "home": "Trueba",
-   "away": "Retuerto \"B\"",
-   "clubSide": "away",
-   "venue": "Buenos Aires",
-   "status": "scheduled",
-   "externalId": "10056773",
    "source": "Federación Vizcaína de Fútbol",
    "updatedAt": "2027-01-02T15:06:21.547Z",
    "confirmation": "confirmed"
@@ -58510,7 +58510,7 @@
    "timeTbd": false,
    "home": "Zuazo \"A\"",
    "away": "Indautxu \"C\"",
-   "status": "scheduled"
+   "status": "pending"
   },
   {
    "id": "10062196",

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Match } from '../lib/models';
-import { awaitingResult, byDate, homeSchedule, isUpcoming, liveStatus, withLiveStatus } from '../lib/schedule';
+import { awaitingResult, byDate, homeSchedule, isNext, isPlaying, isUpcoming, liveStatus, withLiveStatus } from '../lib/schedule';
 import { weekendMatches } from '../lib/insights';
 import { parseTeamPage } from '../lib/fvf/parsers';
 
@@ -22,10 +22,26 @@ test('un partido ya pasado que la sincronización dejó como «programado» no e
   assert.equal(weekendMatches([stale], now).length, 0);
 });
 
-test('un partido en juego (menos de 3 h desde el inicio) sigue en la agenda', () => {
+test('un partido en juego (menos de 2 h desde el inicio) sigue en la agenda', () => {
   const live = match('b', '2027-01-10T10:30:00+01:00', 'scheduled');
   assert.equal(isUpcoming(live, now), true);
   assert.equal(liveStatus(live, now), 'scheduled');
+});
+
+test('al llegar la hora de inicio, el próximo partido es el siguiente y el que empieza está en juego', () => {
+  const started = match('n1', '2027-01-10T12:00:00+01:00', 'scheduled');
+  const later = match('n2', '2027-01-10T18:00:00+01:00', 'scheduled');
+  assert.deepEqual([started, later].filter(item => isNext(item, now)).map(item => item.id), ['n2']);
+  assert.equal(isNext(started, now - 60_000), true);
+  assert.equal(isPlaying(started, now), true);
+  assert.equal(isPlaying(later, now), false);
+  assert.equal(isPlaying({ ...started, timeTbd: true }, now), false);
+});
+
+test('a las 2 h del inicio deja de ser próximo y queda pendiente de resultado', () => {
+  const justEnded = match('b2', '2027-01-10T09:55:00+01:00', 'scheduled');
+  assert.equal(isUpcoming(justEnded, now), false);
+  assert.equal(withLiveStatus([justEnded], now)[0].status, 'pending');
 });
 
 test('un partido con marcador siempre está finalizado y nunca se inventa un resultado', () => {

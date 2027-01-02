@@ -21,9 +21,10 @@ import { getClubData } from '../../../lib/club';
 import { getNoticias } from '../../../lib/noticias';
 import { pageMetadata } from '../../../lib/site';
 import { StatsDashboard } from '../../../components/stats-dashboard';
+import { renderTime } from '../../../lib/schedule';
 import { clubStats } from '../../../lib/club-stats';
 
-export const revalidate = 3600;
+export const revalidate = 600;
 
 const pages = {
   anuncios: ['Noticias', 'Actualidad, comunicados y avisos del SD Retuerto Sport.'],
@@ -63,7 +64,7 @@ export default async function Section({ params }: Props) {
     {section !== 'club' && section !== 'contacto' && section !== 'equipos' && section !== 'partidos' && section !== 'estadisticas' && <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div></div>}
     {section === 'equipos' && <TeamSwitcher groups={teamGroups(data)} />}
     {section === 'equipos' && (data.teams.length ? <TeamCards rows={teamRows(data)} categories={data.categories} /> : <p className="empty">No hay equipos disponibles.</p>)}
-    {section === 'partidos' && <FixturesFromUrl photo={heroPhoto?.src ?? null} title={title} description={description} groups={teamGroups(data)} matches={data.matches} teams={data.teams} categories={data.categories} />}
+    {section === 'partidos' && <FixturesFromUrl renderedAt={renderTime()} photo={heroPhoto?.src ?? null} title={title} description={description} groups={teamGroups(data)} matches={data.matches} teams={data.teams} categories={data.categories} />}
     {section === 'estadisticas' && <StatsTabs title={title} facts={[
       { label: 'Temporada', value: data.seasons[0]?.name ?? '' },
       { label: 'Equipos', value: String(data.teams.length) },

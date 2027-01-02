@@ -67,7 +67,7 @@ async function main() {
     // Carga inicial: si queda trabajo y esta ejecución ha avanzado, GitHub Actions lanza otra enseguida.
     const catchup = after.total > 0 && after.total < before.total && !state.health?.failures;
     if (catchup) console.log('Queda carga pendiente y se ha avanzado: se puede lanzar otra ejecución.');
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `catchup=${catchup}\npending=${after.total}\n`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `catchup=${catchup}\npending=${after.total}\nfailed=${Boolean(state.health?.failures)}\n`);
   }
 
   mkdirSync(dataDir, { recursive: true });

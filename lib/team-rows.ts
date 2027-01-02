@@ -1,6 +1,6 @@
 import { finishedOf } from './insights';
 import type { ClubData, FormResult, Match, Team } from './models';
-import { homeSchedule } from './schedule';
+import { homeSchedule, isNext } from './schedule';
 import { teamStats } from './stats';
 
 export interface TeamRow {
@@ -30,7 +30,7 @@ export function teamRows(data: Pick<ClubData, 'teams' | 'matches' | 'tables' | '
       played: stats.played,
       form: stats.form.slice(-5),
       last: finished.filter(match => match.teamId === team.id).at(-1),
-      next: upcoming.find(match => match.teamId === team.id),
+      next: upcoming.find(match => match.teamId === team.id && isNext(match)),
     };
   });
 }

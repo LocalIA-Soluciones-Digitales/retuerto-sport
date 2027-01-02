@@ -3,6 +3,8 @@
 import { Star } from 'lucide-react';
 import type { Match } from '../lib/models';
 import { LastResult, NextMatch, Standing, type NearbyRow } from './inicio';
+import { hasStarted } from '../lib/schedule';
+import { useNow } from './use-now';
 import { useFavorites } from './preferences';
 import styles from './inicio.module.css';
 
@@ -10,7 +12,8 @@ import styles from './inicio.module.css';
 export interface HomeTeam {
   id: string;
   name: string;
-  next?: Match;
+  /** Sus próximos partidos: al empezar uno, la portada pasa al siguiente sin esperar a que se regenere. */
+  next: Match[];
   nextCompetition?: string;
   last?: Match;
   position?: number;
@@ -34,8 +37,9 @@ function useHomeTeam(teams: HomeTeam[], defaultId: string) {
 /** Próximo partido del equipo de la portada. */
 export function HomeNext({ teams, defaultId }: { teams: HomeTeam[]; defaultId: string }) {
   const { current, teamName } = useHomeTeam(teams, defaultId);
+  const now = useNow(0);
   if (!current) return <NextMatch />;
-  return <NextMatch match={current.next} competition={current.nextCompetition} teamName={teamName}
+  return <NextMatch match={current.next.find(match => !hasStarted(match, now))} competition={current.nextCompetition} teamName={teamName}
     picker={teamName ? <p className={styles.favNote}><Star size={12} fill="currentColor" aria-hidden />Tu equipo favorito</p> : undefined} />;
 }
 

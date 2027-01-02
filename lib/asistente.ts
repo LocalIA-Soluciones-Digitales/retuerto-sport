@@ -6,7 +6,7 @@ import { diaMadrid, sumarDias } from './gestion/formato';
 import type { ClubData, Match, PlayerStat, Team } from './models';
 import { squadUrl } from './navigation-links';
 import { clubPlayers, playerUrl, type ClubPlayer } from './players';
-import { awaitingResult, byDate, isFinished, isUpcoming } from './schedule';
+import { awaitingResult, byDate, isFinished, isNext, isUpcoming } from './schedule';
 import { compareTeams } from './team-order';
 
 /**
@@ -296,7 +296,7 @@ function contraRival(q: string, partidos: Match[]) {
 }
 
 function proximos(datos: Datos, equipos: Team[], partidos: Match[], rango: Rango | null, ahora: number): Respuesta {
-  const futuros = partidos.filter(m => isUpcoming(m, ahora)).sort(byDate);
+  const futuros = partidos.filter(m => isNext(m, ahora)).sort(byDate);
   if (rango) {
     const lista = partidos.filter(m => m.status !== 'postponed' && enRango(m, rango)).sort(byDate);
     const quien = deQuien(datos, equipos);

@@ -7,6 +7,7 @@ import {
 import { aggregatePlayers, clubSheetFrom, lineupsFrom, type ClubSheet } from './players';
 import { categories, categorize, categoryById, nameTeams } from './teams';
 import { clean, fvfDate, key, madridIso, personName, teamTitle, titleCase } from './text';
+import { MATCH_GRACE_MS } from '../schedule';
 import { compareTeams } from '../team-order';
 
 export interface FvfConfig {
@@ -505,11 +506,17 @@ function prettyCompetition(name: string) {
   return titleCase(spanish).replace(/\b([123]|H|P)([a-z]{1,2})\b/gi, (match) => match.toUpperCase()).replace(/\(biz\)/i, '').trim();
 }
 
+/** La semana de esa fecha se vuelve a leer en cada sincronización (ver syncWindows). */
+const isRecentWeek = (iso: string, now: Date) => {
+  const at = Date.parse(iso);
+  return at >= now.getTime() - 8 * DAY && at <= now.getTime() + 15 * DAY;
+};
+
 function statusFor(date: string | null, score: unknown, resultText: string, now: Date): MatchStatus {
   if (score) return 'finished';
   if (resultText && /APL|SUSP|APLAZ|ETEN/i.test(resultText)) return 'postponed';
   if (!date) return 'pending';
-  return new Date(date).getTime() < now.getTime() - 3 * 3600_000 ? 'pending' : 'scheduled';
+  return new Date(date).getTime() < now.getTime() - MATCH_GRACE_MS ? 'pending' : 'scheduled';
 }
 
 /** Construye el JSON que consume la web a partir del estado sincronizado. */
@@ -571,8 +578,12 @@ export function buildSportsData(config: FvfConfig, state: SyncState, warnings: s
       const opponent = key(clubSide === 'home' ? fixture.away : fixture.home);
       const row = rows.find(({ row }) => row.round === fixture.round && (key(row.home) === opponent || key(row.away) === opponent))?.row;
       if (row) used.add(row.actaId);
-      const when = fixture.date ? madridIso(fixture.date, fixture.time ?? row?.time) : row ? madridIso(row.date, row.time) : null;
       const score = fixture.score ?? row?.score ?? undefined;
+      const fromPage = fixture.date ? madridIso(fixture.date, fixture.time ?? row?.time) : null;
+      const fromWeek = row ? madridIso(row.date, row.time) : null;
+      // Por jugar: manda el horario semanal, que se lee en cada sincronización. La ficha del equipo puede tener
+      // hasta una semana y no enterarse de un cambio de día u hora.
+      const when = !score && fromWeek && !fromWeek.timeTbd && isRecentWeek(fromWeek.iso, now) ? fromWeek : fromPage ?? fromWeek;
       matches.push({
         id: row?.actaId ?? `${out.id}-j${fixture.round}`,
         teamId: out.id, competitionId: out.competitionId, round: fixture.round,
